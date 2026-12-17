@@ -12,6 +12,7 @@ from datetime import date, datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import exchange_calendars as xc
 import swisseph as swe
 
 NY = ZoneInfo("America/New_York")
@@ -35,6 +36,31 @@ def load_prices(raw):
     if len(set(d for d, _ in rows)) != len(rows) or any(not math.isfinite(p) or p <= 0 for _, p in rows):
         raise ValueError("Duplicate dates or invalid market closes")
     return rows
+
+
+# Documented boundary reconciliation; general gaps are never filled.
+START_CLOSE = date(1999, 12, 31)
+START_PRICE = 1469.25
+SUNDAY = date(2026, 12, 6)
+PRIOR_FRIDAY = date(2026, 12, 4)
+
+
+def validated_closes(entries, end):
+    observed = {d: close for d, close in entries if START_CLOSE <= d <= end}
+    calendar = xc.get_calendar("XNYS", start=START_CLOSE.isoformat(), end=end.isoformat())
+    expected = {stamp.date() for stamp in calendar.sessions}
+    receipt = {"calendar": "XNYS", "calendar_version": xc.__version__, "known_corrections": []}
+    if START_CLOSE not in observed:
+        observed[START_CLOSE] = START_PRICE
+        receipt["known_corrections"].append("1999-12-31: externally sourced 1469.25 prior close")
+    if SUNDAY in observed and observed[SUNDAY] == observed.get(PRIOR_FRIDAY):
+        del observed[SUNDAY]
+        receipt["known_corrections"].append("2026-12-06: removed Sunday duplicate of Friday close")
+    missing, extra = sorted(expected - observed.keys()), sorted(observed.keys() - expected)
+    if missing or extra:
+        raise ValueError(f"XNYS coverage mismatch: missing={missing[:10]}, extra={extra[:10]}")
+    receipt["validated_closes_including_prior"] = len(observed)
+    return sorted(observed.items()), receipt
 
 
 def summarize(group):
@@ -110,11 +136,12 @@ def main():
     entries = load_prices(raw)
     if entries[0][0] >= date(2000,1,1) or entries[-1][0] < cfg.end:
         raise ValueError("Input does not cover requested bounds including prior close")
-    entries = [(d, close, in_retrograde(d)) for d, close in entries if date(1999,12,1) <= d <= cfg.end]
+    checked_entries, coverage = validated_closes(entries, cfg.end)
+    entries = [(d, close, in_retrograde(d)) for d, close in checked_entries]
     sample = [(d, close/pc-1, retro, prev) for (_,pc,prev),(d,close,retro) in zip(entries, entries[1:])
               if d.year >= 2000]
     assert in_retrograde(date(2024,4,10)) and not in_retrograde(date(2024,5,10))
-    report = {"input_sha256":hashlib.sha256(raw).hexdigest(),"pyswisseph_engine":swe.version,
+    report = {"input_sha256":hashlib.sha256(raw).hexdigest(),"swisseph_engine":swe.version,"coverage":coverage,
               "seed":171217,"bootstrap_draws":cfg.resamples,"timing_placebo_draws":999}
     for label, rows in [("full",sample),("early_2000_2019",[x for x in sample if x[0].year<2020]),
                        ("later_2020_2026",[x for x in sample if x[0].year>=2020])]:

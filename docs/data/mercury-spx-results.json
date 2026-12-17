@@ -1,6 +1,15 @@
 {
   "input_sha256": "98f203c47d83cca180f77d21400cabd42d8a6512e38f9da279c19cd60feb59b0",
-  "pyswisseph_engine": "2.10.03",
+  "swisseph_engine": "2.10.03",
+  "coverage": {
+    "calendar": "XNYS",
+    "calendar_version": "4.13.2",
+    "known_corrections": [
+      "1999-12-31: externally sourced 1469.25 prior close",
+      "2026-12-06: removed Sunday duplicate of Friday close"
+    ],
+    "validated_closes_including_prior": 6780
+  },
   "seed": 171217,
   "bootstrap_draws": 10000,
   "timing_placebo_draws": 999,
@@ -9,27 +18,27 @@
     "end": "2026-12-15",
     "years_resampled": 27,
     "n_retrograde": 1298,
-    "n_other": 5482,
+    "n_other": 5481,
     "mean_retrograde_bp": -3.053013017007002,
-    "mean_other_bp": 4.4592732992707305,
-    "mean_difference_bp": -7.512286316277732,
+    "mean_other_bp": 4.454188672199634,
+    "mean_difference_bp": -7.507201689206636,
     "mean_abs_retrograde_bp": 83.89105750768437,
-    "mean_abs_other_bp": 79.42575613097713,
-    "mean_abs_difference_bp": 4.465301376707226,
+    "mean_abs_other_bp": 79.44614545234312,
+    "mean_abs_difference_bp": 4.444912055341244,
     "year_bootstrap_95_pct_bp": [
-      -15.660398742026343,
-      -0.016693139821301047
+      -15.660370023949039,
+      -0.0015089164470043302
     ],
-    "timing_placebo_two_sided_p": 0.024,
-    "hold_annualized_price_return": 0.05916560598221832,
+    "timing_placebo_two_sided_p": 0.018,
+    "hold_annualized_price_return": 0.05903754080660639,
     "flat_when_retrograde_gross": {
-      "end_value_per_1": 7.186838335618454,
-      "annualized_price_return": 0.07592847856951357,
+      "end_value_per_1": 7.163456959239881,
+      "annualized_price_return": 0.07579838657183613,
       "one_way_turns": 170
     },
     "flat_when_retrograde_5bp": {
-      "end_value_per_1": 6.601058976503206,
-      "annualized_price_return": 0.07253941390391883,
+      "end_value_per_1": 6.579583351587302,
+      "annualized_price_return": 0.07240973168272857,
       "one_way_turns": 170
     }
   },
@@ -40,25 +49,25 @@
     "n_retrograde": 962,
     "n_other": 4069,
     "mean_retrograde_bp": -1.0370819296806852,
-    "mean_other_bp": 3.064570365626479,
-    "mean_difference_bp": -4.101652295307165,
+    "mean_other_bp": 3.0566253879228795,
+    "mean_difference_bp": -4.093707317603565,
     "mean_abs_retrograde_bp": 81.72698045329923,
-    "mean_abs_other_bp": 78.43221128041964,
-    "mean_abs_difference_bp": 3.2947691728795956,
+    "mean_abs_other_bp": 78.44015625812324,
+    "mean_abs_difference_bp": 3.2868241951759978,
     "year_bootstrap_95_pct_bp": [
-      -12.464853006760443,
-      3.632848115876043
+      -12.46216877044971,
+      3.6469290661292173
     ],
-    "timing_placebo_two_sided_p": 0.277,
-    "hold_annualized_price_return": 0.04037055295403591,
+    "timing_placebo_two_sided_p": 0.278,
+    "hold_annualized_price_return": 0.04020098969679142,
     "flat_when_retrograde_gross": {
-      "end_value_per_1": 2.4365416216255884,
-      "annualized_price_return": 0.045553450713730737,
+      "end_value_per_1": 2.428614673215615,
+      "annualized_price_return": 0.04538304272955407,
       "one_way_turns": 126
     },
     "flat_when_retrograde_5bp": {
-      "end_value_per_1": 2.28773880981196,
-      "annualized_price_return": 0.0422630363569938,
+      "end_value_per_1": 2.2802959706008625,
+      "annualized_price_return": 0.04209316465613866,
       "one_way_turns": 126
     }
   },
@@ -67,18 +76,18 @@
     "end": "2026-12-15",
     "years_resampled": 7,
     "n_retrograde": 336,
-    "n_other": 1413,
+    "n_other": 1412,
     "mean_retrograde_bp": -8.824815713459135,
-    "mean_other_bp": 8.475583445766453,
-    "mean_difference_bp": -17.300399159225588,
+    "mean_other_bp": 8.481585983617563,
+    "mean_difference_bp": -17.306401697076698,
     "mean_abs_retrograde_bp": 90.08701621696557,
-    "mean_abs_other_bp": 82.28685591648207,
-    "mean_abs_difference_bp": 7.80016030048349,
+    "mean_abs_other_bp": 82.34513272662123,
+    "mean_abs_difference_bp": 7.741883490344336,
     "year_bootstrap_95_pct_bp": [
-      -36.40494717428461,
-      -2.4188604578157347
+      -36.41331061719236,
+      -2.424839991239839
     ],
-    "timing_placebo_two_sided_p": 0.021,
+    "timing_placebo_two_sided_p": 0.023,
     "hold_annualized_price_return": 0.11518337185750638,
     "flat_when_retrograde_gross": {
       "end_value_per_1": 2.9496062254104283,

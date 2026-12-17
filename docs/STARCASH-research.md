@@ -29,7 +29,7 @@ The script uses Cboe's public **SPX price index closes**, not an investable inst
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install pysweph==2.10.3.6
+python -m pip install pysweph==2.10.3.6 exchange-calendars==4.13.2
 curl -fsSL https://cdn.cboe.com/api/global/us_indices/daily_prices/SPX_History.csv -o SPX_History.csv
 python scripts/mercury_spx_backtest.py SPX_History.csv > mercury-spx-results.json
 ```
@@ -44,10 +44,14 @@ python scripts/mercury_spx_backtest.py SPX_History.csv > mercury-spx-results.jso
 
 | Period | Retro / other sessions | Mean daily return gap, retro minus other | Year-bootstrap 95% interval | Price-only hold / flat rule at 5 bp |
 | --- | ---: | ---: | ---: | ---: |
-| 2000–2026 | 1,298 / 5,482 | −7.51 bp | −15.66 to −0.02 bp | 5.92% / 7.25% annualized |
-| 2000–2019 | 962 / 4,069 | −4.10 bp | −12.46 to +3.63 bp | 4.04% / 4.23% annualized |
-| 2020–2026 | 336 / 1,413 | −17.30 bp | −36.40 to −2.42 bp | 11.52% / 16.47% annualized |
+| 2000–2026 | 1,298 / 5,481 | −7.51 bp | −15.66 to approximately 0 bp | 5.90% / 7.24% annualized |
+| 2000–2019 | 962 / 4,069 | −4.09 bp | −12.46 to +3.65 bp | 4.02% / 4.21% annualized |
+| 2020–2026 | 336 / 1,412 | −17.31 bp | −36.41 to −2.42 bp | 11.52% / 16.47% annualized |
 
-One basis point is 0.01 percentage point. Across the full sample, average daily price returns were −0.0305% in retrograde and +0.0446% otherwise. Mean absolute move was 0.839% vs. 0.794%, a relative difference of about 5.6%; that is for Mercury and an absolute-return proxy, not a full-moon volatility test. The full-sample timing placebo tail fraction was 0.024 (999 rotations, exploratory, unadjusted). The later block has only seven year clusters and drives much of the full-sample difference. The historical signal is worth checking prospectively; it is not evidence of a stable, causal, or tradable edge. The rule carries less market exposure than buy-and-hold, and this simple comparison does not risk-match them.
+One basis point is 0.01 percentage point. Across the full sample, average daily price returns were −0.0305% in retrograde and +0.0446% otherwise. Mean absolute move was 0.839% vs. 0.794%, a relative difference of about 5.6%; that is for Mercury and an absolute-return proxy, not a full-moon volatility test. The full-sample timing placebo tail fraction was 0.018 (999 rotations, exploratory, unadjusted). The later block has only seven year clusters and drives much of the full-sample difference. The historical signal is worth checking prospectively; it is not evidence of a stable, causal, or tradable edge. The rule carries less market exposure than buy-and-hold, and this simple comparison does not risk-match them.
+
+### Session coverage audit
+
+The original input had an extra Sunday row, **December 6, 2026**, repeating the December 4 close (7,297.07), and omitted the actual **December 31, 1999** early-close session needed to compute the first return. The script removes that exact duplicate and uses the independently reported 1,469.25 prior close if the input lacks it. The [SEC confirms December 31 trading](https://www.sec.gov/newsroom/press-releases/99-177-foreign-markets-experience-millennium-change-its-business-usual-us-securities-markets); the [contemporaneous close report](https://www.thestreet.com/investing/daily01-02-00-851968) supplies the price. The corrected sequence matches all 6,780 sessions in the pinned [XNYS calendar implementation](https://github.com/gerrymanoim/exchange_calendars), including the prior close, leaving **6,779 analyzed returns**. Any other missing or unexpected in-range date causes the run to fail. Date reconciliation is not an independent verification of every price.
 
 See the [machine-readable run receipt](data/mercury-spx-results.json). The January 16, 2024 Cboe close (4,765.98) matched the [FRED SP500 series](https://fred.stlouisfed.org/data/SP500) in a single spot check, not a full provider reconciliation. Next: lock a genuinely prospective date range, use an investable total-return proxy with cash yields and actual spreads, compare against calendar-matched and same-exposure baselines, and adjust for multiple hypotheses before making claims.
