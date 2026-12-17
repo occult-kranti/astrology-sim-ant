@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "52a5dddf6050ac0b75f0f8b4d58aff3733e7a5ba33192a3e2ed35f7a8277cf5a",
-  "totalBytes": 52972098,
+  "version": "f02584e800dbe3076f8501756703c074f70238ebc2519cb0c7907b2fc45bc7d8",
+  "totalBytes": 52986347,
   "files": [
     {
       "path": "assets/css/birth-chart-console.css",
@@ -327,6 +327,11 @@
       "path": "assets/js/app/assistant.js",
       "bytes": 29145,
       "sha256": "54ce2e2bf9ae49c5ed5e6bb3c693f50c4106afde4c293747f15489c6603258d9"
+    },
+    {
+      "path": "assets/js/app/astrocartography.js",
+      "bytes": 3623,
+      "sha256": "3a2e31b1919dcc2e8635751578032cb355ddd87ec6aa383e48812fbb55f37c1e"
     },
     {
       "path": "assets/js/app/autolink.js",
@@ -907,6 +912,11 @@
       "path": "assets/js/core/astro.js",
       "bytes": 14873,
       "sha256": "d8a57e6cd5e463a07fafbfecba1466ab516b82f2acf513fdf0d4c7517fdde2ab"
+    },
+    {
+      "path": "assets/js/core/astrocartography.js",
+      "bytes": 2477,
+      "sha256": "57253ed3ec28a4aa8ca53467a8735b2c144e49fcc061bd36cd8ba95b4da571da"
     },
     {
       "path": "assets/js/core/birth-reading.js",
@@ -1860,8 +1870,8 @@
     },
     {
       "path": "assets/search-index.json",
-      "bytes": 296670,
-      "sha256": "0212819e400112575cfccc6280a99a1c1a27fd6e264d8d076a20b8de1462c045"
+      "bytes": 299274,
+      "sha256": "b804860507ffbb1a68ef3c105726b2a772cc77c891d1774beea05bb20fe0bd16"
     },
     {
       "path": "assets/vendor/adhan/Adhan.js",
@@ -1975,8 +1985,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26404,
-      "sha256": "7105cba5ec27c088f31216c8a258f0cb80ff85bf2f82c0d761e10ffbf5bbf835"
+      "bytes": 26500,
+      "sha256": "d86ede0ba68af1c012ab395553f1750e7586825fef4cff9dc51d0505cd5c7d09"
     },
     {
       "path": "manifest.webmanifest",
@@ -2009,6 +2019,16 @@
       "sha256": "be93bc0b60a916326b156f225f14e2395901fb8ef3ffa1620b44ef31ebd8f1bb"
     },
     {
+      "path": "pages/astrocartography-method.html",
+      "bytes": 1952,
+      "sha256": "0bfb60029160972d3ac37237ba1f9adaa9ed27ec2705ff5b06060ceaf2ee1ce7"
+    },
+    {
+      "path": "pages/astrocartography.html",
+      "bytes": 3414,
+      "sha256": "d2606a587ba04719bfddcd88fda9febd7066adfb63530cf121683eae522a1252"
+    },
+    {
       "path": "pages/autopilot.html",
       "bytes": 8262,
       "sha256": "8782f8c10352d9414e34da1d9cae605a4c21c0b2c3a975ae6b2549a30fb39e53"
@@ -2020,8 +2040,8 @@
     },
     {
       "path": "pages/birth-reading.html",
-      "bytes": 11318,
-      "sha256": "2eabfc40dc6b2b8e61d98155fc408470db3a9d6d8fa9d0eb7521001deaddb161"
+      "bytes": 11401,
+      "sha256": "010cb69cc36729a14891dc86abae4a8d94e38515585070f9e3a291e2739f2d0c"
     },
     {
       "path": "pages/book1/degrees.html",
