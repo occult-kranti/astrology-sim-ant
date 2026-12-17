@@ -1,0 +1,94 @@
+{
+  "input_sha256": "98f203c47d83cca180f77d21400cabd42d8a6512e38f9da279c19cd60feb59b0",
+  "pyswisseph_engine": "2.10.03",
+  "seed": 171217,
+  "bootstrap_draws": 10000,
+  "timing_placebo_draws": 999,
+  "full": {
+    "start": "2000-01-03",
+    "end": "2026-12-15",
+    "years_resampled": 27,
+    "n_retrograde": 1298,
+    "n_other": 5482,
+    "mean_retrograde_bp": -3.053013017007002,
+    "mean_other_bp": 4.4592732992707305,
+    "mean_difference_bp": -7.512286316277732,
+    "mean_abs_retrograde_bp": 83.89105750768437,
+    "mean_abs_other_bp": 79.42575613097713,
+    "mean_abs_difference_bp": 4.465301376707226,
+    "year_bootstrap_95_pct_bp": [
+      -15.660398742026343,
+      -0.016693139821301047
+    ],
+    "timing_placebo_two_sided_p": 0.024,
+    "hold_annualized_price_return": 0.05916560598221832,
+    "flat_when_retrograde_gross": {
+      "end_value_per_1": 7.186838335618454,
+      "annualized_price_return": 0.07592847856951357,
+      "one_way_turns": 170
+    },
+    "flat_when_retrograde_5bp": {
+      "end_value_per_1": 6.601058976503206,
+      "annualized_price_return": 0.07253941390391883,
+      "one_way_turns": 170
+    }
+  },
+  "early_2000_2019": {
+    "start": "2000-01-03",
+    "end": "2019-12-31",
+    "years_resampled": 20,
+    "n_retrograde": 962,
+    "n_other": 4069,
+    "mean_retrograde_bp": -1.0370819296806852,
+    "mean_other_bp": 3.064570365626479,
+    "mean_difference_bp": -4.101652295307165,
+    "mean_abs_retrograde_bp": 81.72698045329923,
+    "mean_abs_other_bp": 78.43221128041964,
+    "mean_abs_difference_bp": 3.2947691728795956,
+    "year_bootstrap_95_pct_bp": [
+      -12.464853006760443,
+      3.632848115876043
+    ],
+    "timing_placebo_two_sided_p": 0.277,
+    "hold_annualized_price_return": 0.04037055295403591,
+    "flat_when_retrograde_gross": {
+      "end_value_per_1": 2.4365416216255884,
+      "annualized_price_return": 0.045553450713730737,
+      "one_way_turns": 126
+    },
+    "flat_when_retrograde_5bp": {
+      "end_value_per_1": 2.28773880981196,
+      "annualized_price_return": 0.0422630363569938,
+      "one_way_turns": 126
+    }
+  },
+  "later_2020_2026": {
+    "start": "2020-01-02",
+    "end": "2026-12-15",
+    "years_resampled": 7,
+    "n_retrograde": 336,
+    "n_other": 1413,
+    "mean_retrograde_bp": -8.824815713459135,
+    "mean_other_bp": 8.475583445766453,
+    "mean_difference_bp": -17.300399159225588,
+    "mean_abs_retrograde_bp": 90.08701621696557,
+    "mean_abs_other_bp": 82.28685591648207,
+    "mean_abs_difference_bp": 7.80016030048349,
+    "year_bootstrap_95_pct_bp": [
+      -36.40494717428461,
+      -2.4188604578157347
+    ],
+    "timing_placebo_two_sided_p": 0.021,
+    "hold_annualized_price_return": 0.11518337185750638,
+    "flat_when_retrograde_gross": {
+      "end_value_per_1": 2.9496062254104283,
+      "annualized_price_return": 0.16836063807570922,
+      "one_way_turns": 44
+    },
+    "flat_when_retrograde_5bp": {
+      "end_value_per_1": 2.885407612176584,
+      "annualized_price_return": 0.16466797579765458,
+      "one_way_turns": 44
+    }
+  }
+}
