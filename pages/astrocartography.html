@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrocartography — The Astrologer’s Workbench</title>
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/site-themes.css">
+<style>
+.ac-form{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin-block:1rem}
+.ac-form fieldset{display:flex;flex-wrap:wrap;gap:.7rem;margin:0}
+.ac-map{display:block;width:100%;height:auto;background:#111c31;border:1px solid #557092;border-radius:.5rem}
+#ac-grid{stroke:#415573;fill:none;stroke-width:.25}#ac-land{fill:#263d57;stroke:#6b83a5;stroke-width:.35}
+#ac-tracks{fill:none;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.ac-key{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0}.ac-key b{border-bottom:2px solid currentColor}
+.ac-frame{background:#111c31;color:#f1f4ff;padding:.75rem;border-radius:.75rem}
+</style></head>
+<body data-page-family="observatory"><main class="wrap">
+<p><a href="../index.html">Calendar Observatory</a> · <a href="birth-reading.html">Private birth reader</a></p>
+<h1>Astrocartography</h1>
+<p>See where each body was crossing the horizon or meridian for one instant. Calculation is local; your inputs are not stored or sent by this page. Astrology’s interpretations are traditional, not validated guidance.</p>
+<form id="ac-form" class="ac-form"><label for="ac-instant">Birth or reference time (UTC)<br><input id="ac-instant" type="datetime-local" min="1800-01-01T00:00" max="2200-12-31T23:59" required></label>
+<label for="ac-body">Show body<br><select id="ac-body"></select></label>
+<fieldset><legend>Angles</legend><label><input id="ac-MC" type="checkbox" checked> MC</label><label><input id="ac-IC" type="checkbox" checked> IC</label><label><input id="ac-ASC" type="checkbox" checked> ASC</label><label><input id="ac-DSC" type="checkbox" checked> DSC</label></fieldset>
+<button type="submit">Calculate</button></form>
+<p>Convert local birth time to UTC before entry. Once the instant is fixed, the birth city does not change the angular lines. The map omits polar latitudes beyond ±85° and does not draw horizon lines where a body cannot rise or set.</p>
+<p id="ac-status" role="status"></p><noscript>This calculator needs JavaScript.</noscript>
+<div class="ac-frame"><ul class="ac-key" aria-label="Legend"><li><b style="color:#FFD176">MC</b> upper meridian</li><li><b style="color:#AAAEFF">IC</b> lower meridian</li><li><b style="color:#6AF0BD">ASC</b> rising</li><li><b style="color:#FF94BA">DSC</b> setting</li></ul>
+<svg id="ac-map" class="ac-map" viewBox="0 0 360 170" role="img" aria-label="Angular world map"><g id="ac-grid"></g><g id="ac-land"></g><g id="ac-tracks"></g></svg>
+<small>Schematic continents and 30° graticule, not a navigation map.</small></div>
+<details><summary>Read sampled coordinates</summary><table><caption>Sampled latitudes and east-positive longitudes</caption><thead><tr><th scope="col">Angle</th><th scope="col">Latitude (°)</th><th scope="col">Longitude (°)</th></tr></thead><tbody id="ac-table"></tbody></table></details>
+<p><a href="astrocartography-method.html">Calculation method and limits</a></p></main>
+<script type="module" src="../assets/js/app/astrocartography.js"></script></body></html>
