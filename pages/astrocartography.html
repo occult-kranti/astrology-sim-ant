@@ -1,30 +1,72 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Astrocartography — The Astrologer’s Workbench</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
-<link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/site-themes.css">
-<style>
-.ac-form{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin-block:1rem}
-.ac-form fieldset{display:flex;flex-wrap:wrap;gap:.7rem;margin:0}
-.ac-map{display:block;width:100%;height:auto;background:#111c31;border:1px solid #557092;border-radius:.5rem}
-#ac-grid{stroke:#415573;fill:none;stroke-width:.25}#ac-land{fill:#263d57;stroke:#6b83a5;stroke-width:.35}
-#ac-tracks{fill:none;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
-.ac-key{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0}.ac-key b{border-bottom:2px solid currentColor}
-.ac-frame{background:#111c31;color:#f1f4ff;padding:.75rem;border-radius:.75rem}
-</style></head>
-<body data-page-family="observatory"><main class="wrap">
-<p><a href="../index.html">Calendar Observatory</a> · <a href="birth-reading.html">Private birth reader</a></p>
-<h1>Astrocartography</h1>
-<p>See where each body was crossing the horizon or meridian for one instant. Calculation is local; your inputs are not stored or sent by this page. Astrology’s interpretations are traditional, not validated guidance.</p>
-<form id="ac-form" class="ac-form"><label for="ac-instant">Birth or reference time (UTC)<br><input id="ac-instant" type="datetime-local" min="1800-01-01T00:00" max="2200-12-31T23:59" required></label>
-<label for="ac-body">Show body<br><select id="ac-body"></select></label>
-<fieldset><legend>Angles</legend><label><input id="ac-MC" type="checkbox" checked> MC</label><label><input id="ac-IC" type="checkbox" checked> IC</label><label><input id="ac-ASC" type="checkbox" checked> ASC</label><label><input id="ac-DSC" type="checkbox" checked> DSC</label></fieldset>
-<button type="submit">Calculate</button></form>
-<p>Convert local birth time to UTC before entry. Once the instant is fixed, the birth city does not change the angular lines. The map omits polar latitudes beyond ±85° and does not draw horizon lines where a body cannot rise or set.</p>
-<p id="ac-status" role="status"></p><noscript>This calculator needs JavaScript.</noscript>
-<div class="ac-frame"><ul class="ac-key" aria-label="Legend"><li><b style="color:#FFD176">MC</b> upper meridian</li><li><b style="color:#AAAEFF">IC</b> lower meridian</li><li><b style="color:#6AF0BD">ASC</b> rising</li><li><b style="color:#FF94BA">DSC</b> setting</li></ul>
-<svg id="ac-map" class="ac-map" viewBox="0 0 360 170" role="img" aria-label="Angular world map"><g id="ac-grid"></g><g id="ac-land"></g><g id="ac-tracks"></g></svg>
-<small>Schematic continents and 30° graticule, not a navigation map.</small></div>
-<details><summary>Read sampled coordinates</summary><table><caption>Sampled latitudes and east-positive longitudes</caption><thead><tr><th scope="col">Angle</th><th scope="col">Latitude (°)</th><th scope="col">Longitude (°)</th></tr></thead><tbody id="ac-table"></tbody></table></details>
-<p><a href="astrocartography-method.html">Calculation method and limits</a></p></main>
-<script type="module" src="../assets/js/app/astrocartography.js"></script></body></html>
+<title>Astrocartography — The Astrologer’s Workbench</title>
+<meta name="description" content="Map planetary angular lines for a chosen UTC instant. Inspect display layers and export sampled coordinates without sending personal data.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css">
+<link rel="stylesheet" href="../assets/css/astrocartography.css">
+</head>
+<body data-page-family="observatory">
+<main id="content" class="ac-page wrap no-autolink">
+  <nav class="ac-crumb" aria-label="Section"><a href="../index.html">Observatory</a><span aria-hidden="true">/</span><a href="birth-reading.html">Private birth reading</a><span aria-hidden="true">/</span><span aria-current="page">Astrocartography</span></nav>
+  <div class="ac-intro">
+    <div><p class="ac-eyebrow">Geographic astronomy</p><h1>Astrocartography</h1><p class="ac-deck">See where a planet was rising, setting, or crossing the meridian at one moment.</p></div>
+    <div class="ac-intro-links"><a class="ac-mobile-jump" href="#ac-map-heading">View map <span aria-hidden="true">↓</span></a><a href="astrocartography-method.html">Read the calculation method <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="ac-workspace">
+    <section class="ac-controls ac-sheet" aria-labelledby="ac-controls-heading">
+      <p class="ac-eyebrow">01 / Set the moment</p>
+      <h2 id="ac-controls-heading">Time and body</h2>
+      <form id="ac-form" autocomplete="off">
+        <label for="ac-instant">Date and time <strong>UTC</strong></label>
+        <input id="ac-instant" type="datetime-local" min="1800-01-01T00:00" max="2200-12-31T23:59" aria-describedby="ac-time-help" required>
+        <p id="ac-time-help" class="ac-note">Convert local birth time to UTC first.</p>
+        <label for="ac-body">Celestial body</label>
+        <select id="ac-body"></select>
+        <div class="ac-buttons"><button type="submit" class="ac-primary">Apply time</button><button type="button" id="ac-now">Use now</button></div>
+        <div class="ac-step"><button type="button" id="ac-back" aria-label="Go back one hour">−1 hour</button><button type="button" id="ac-forward" aria-label="Go forward one hour">+1 hour</button></div>
+      </form>
+      <details class="ac-settings">
+        <summary>Display settings</summary>
+        <label><input type="checkbox" id="ac-grid-toggle" checked> Latitude / longitude grid</label>
+        <label><input type="checkbox" id="ac-land-toggle" checked> Schematic land outlines</label>
+        <button type="button" id="ac-reset">Reset display</button>
+      </details>
+    </section>
+    <section class="ac-results" aria-labelledby="ac-map-heading">
+      <div class="ac-map-head"><div><p class="ac-eyebrow">02 / Read the map</p><h2 id="ac-map-heading">Angular lines</h2></div><div class="ac-map-links"><a class="ac-mobile-jump" href="#ac-controls-heading">Edit time ↑</a><a href="#ac-coordinates">Coordinates ↓</a></div></div>
+      <p id="ac-status" class="ac-status" role="status">Preparing the map.</p>
+      <noscript><p>JavaScript is required to calculate lines. The <a href="astrocartography-method.html">method notes</a> are still available.</p></noscript>
+      <figure class="ac-figure">
+        <svg id="ac-map" viewBox="0 0 360 170" role="img" aria-label="Angular world map">
+          <g id="ac-land"></g><g id="ac-grid"></g><g id="ac-tracks"></g>
+        </svg>
+        <figcaption><span>180° W <span aria-hidden="true">·</span> 180° E</span><span>Latitude ±85°</span><span>Schematic map</span></figcaption>
+      </figure>
+      <fieldset class="ac-layers"><legend>Visible angles</legend>
+        <label><input id="ac-MC" type="checkbox" checked><span class="ac-key ac-mc"><b>MC</b><small>Upper transit</small></span></label>
+        <label><input id="ac-IC" type="checkbox" checked><span class="ac-key ac-ic"><b>IC</b><small>Lower transit</small></span></label>
+        <label><input id="ac-ASC" type="checkbox" checked><span class="ac-key ac-asc"><b>ASC</b><small>Rising</small></span></label>
+        <label><input id="ac-DSC" type="checkbox" checked><span class="ac-key ac-dsc"><b>DSC</b><small>Setting</small></span></label>
+      </fieldset>
+    </section>
+  </div>
+  <section class="ac-data ac-sheet" aria-labelledby="ac-coordinates">
+    <div class="ac-data-head"><div><p class="ac-eyebrow">03 / Check the numbers</p><h2 id="ac-coordinates">Coordinates</h2></div><button type="button" id="ac-csv" disabled>Download CSV</button></div>
+    <p class="ac-note">Sampled points on visible lines. North and east are positive. Export includes the exact UTC instant and selected body.</p>
+    <details><summary>Inspect sampled coordinates</summary>
+      <p id="ac-table-empty" hidden>No visible angles. Turn on a line above.</p>
+      <table id="ac-coordinate-table"><caption>Sampled positions for the displayed map</caption><thead><tr><th scope="col">Angle</th><th scope="col">Latitude (°)</th><th scope="col">Longitude (°)</th></tr></thead><tbody id="ac-table"></tbody></table>
+    </details>
+  </section>
+  <p class="ac-limit">Calculated on this device. This page does not save or send the entered time. Angular lines describe geometric position, not physical visibility, relocation advice, or a forecast. <a href="astrocartography-method.html">What the map can and can’t tell you</a>.</p>
+</main>
+<script type="module" src="../assets/js/app/astrocartography.js"></script>
+</body>
+</html>

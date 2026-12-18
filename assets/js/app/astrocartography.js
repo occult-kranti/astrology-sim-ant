@@ -1,4 +1,7 @@
+import { mountChrome } from './shared.js';
 import { ANGLES, BODIES, buildMap, parseMapInstant, splitDateline } from '../core/astrocartography.js';
+
+mountChrome('astrocartography');
 
 const el=id=>document.getElementById(id);
 const svg=el('ac-map');
@@ -27,31 +30,124 @@ for(const points of [
   [[130,32],[137,34],[145,44],[143,39],[137,32]],[[166,-46],[172,-42],[178,-35],[175,-43]],[[46,-13],[50,-17],[46,-25],[43,-23]]
 ]) draw('path',{d:path(points)+'Z'},landscape);
 
-const body=el('ac-body'),form=el('ac-form');
-for(const name of BODIES){const item=document.createElement('option');item.value=item.textContent=name;body.append(item);}
-el('ac-instant').value=new Date().toISOString().slice(0,16);
-function render(event){
-  event?.preventDefault();
-  const status=el('ac-status'), tracks=el('ac-tracks');
-  tracks.replaceChildren();el('ac-table').replaceChildren();
-  try{
-    const t=parseMapInstant(el('ac-instant').value);
-    const [entry]=buildMap(t,[body.value]);
-    const enabled=ANGLES.filter(k=>el('ac-'+k).checked);
-    for(const k of enabled){
-      for(const seg of splitDateline(entry.lines[k])) draw('path',{d:path(seg),stroke:colors[k],'stroke-dasharray':dash[k]},tracks);
-      for(const lat of [-60,-30,0,30,60]){
-        if (lat<entry.lines[k][0][1]||lat>entry.lines[k].at(-1)[1])continue;
-        const lon=k==='MC'||k==='IC'?entry.lines[k][0][0]:entry.lines[k].reduce((a,b)=>Math.abs(a[1]-lat)<Math.abs(b[1]-lat)?a:b)[0];
-        const tr=el('ac-table').insertRow();
-        [k,(k==='MC'||k==='IC'?lat:entry.lines[k].reduce((a,b)=>Math.abs(a[1]-lat)<Math.abs(b[1]-lat)?a:b)[1]).toFixed(2),lon.toFixed(2)].forEach(v=>{tr.insertCell().textContent=v;});
-      }
-    }
-    status.textContent=entry.name+' at '+t.toISOString()+' • '+enabled.length+' lines shown';
-    svg.setAttribute('aria-label',status.textContent);
-  }catch(err){status.textContent=err instanceof RangeError?err.message:'Could not calculate the map.';svg.setAttribute('aria-label','No angular lines displayed');}
+const body = el('ac-body');
+const form = el('ac-form');
+const input = el('ac-instant');
+const status = el('ac-status');
+const tracks = el('ac-tracks');
+const table = el('ac-table');
+const download = el('ac-csv');
+const gridToggle = el('ac-grid-toggle');
+const landToggle = el('ac-land-toggle');
+const angleToggles = ANGLES.map(key => [key, el('ac-' + key)]);
+const stepControls = [-1, 1].map(delta => [delta, el(delta < 0 ? 'ac-back' : 'ac-forward')]);
+let applied = null;
+let cached = null;
+let points = [];
+let error = '';
+
+for (const name of BODIES) body.add(new Option(name, name));
+const stamp = date => date.toISOString().slice(0, 16);
+const timeLabel = date => stamp(date).replace('T', ' ') + ' UTC';
+const shifted = (date, delta) => new Date(+date + delta * 3_600_000);
+const withinLimits = date => date.getUTCFullYear() >= 1800 && date.getUTCFullYear() <= 2200;
+const pending = () => !applied || input.value !== stamp(applied);
+
+function updateStatus(enabled) {
+  const current = applied ? body.value + ' · ' + timeLabel(applied) : 'No map calculated';
+  const result = enabled.length ? enabled.length + (enabled.length === 1 ? ' angle' : ' angles') + ' shown' : 'no angles selected';
+  const stale = pending();
+  status.dataset.state = error ? 'error' : stale ? 'pending' : 'ready';
+  status.textContent = error
+    ? error + (applied ? ' Showing ' + current + '.' : '')
+    : stale ? 'Time changed. Select Apply time. Showing ' + current + '.'
+    : current + ' · ' + result;
+  svg.setAttribute('aria-label', current + ' · ' + result);
+  download.disabled = stale || !!error || !points.length;
+  for (const [delta, button] of stepControls) button.disabled = stale || !!error || !withinLimits(shifted(applied, delta));
 }
-form.addEventListener('submit',render);
-body.addEventListener('change',render);
-for(const k of ANGLES)el('ac-'+k).addEventListener('change',render);
-render();
+
+function render() {
+  if (!applied) { updateStatus([]); return; }
+  if (!cached || cached.name !== body.value || cached.time !== +applied) {
+    const [entry] = buildMap(applied, [body.value]);
+    cached = { ...entry, time: +applied };
+  }
+  const enabled = angleToggles.filter(([, input]) => input.checked).map(([key]) => key);
+  tracks.replaceChildren();
+  table.replaceChildren();
+  points = [];
+  for (const key of enabled) {
+    const line = cached.lines[key];
+    for (const segment of splitDateline(line)) {
+      draw('path', {d: path(segment), stroke: colors[key], 'stroke-dasharray': dash[key], 'data-angle': key}, tracks);
+    }
+    for (const latitude of [-60, -30, 0, 30, 60]) {
+      if (!line.length || latitude < line[0][1] || latitude > line.at(-1)[1]) continue;
+      const [lon, lat] = key === 'MC' || key === 'IC'
+        ? [line[0][0], latitude]
+        : line.reduce((a, b) => Math.abs(a[1] - latitude) < Math.abs(b[1] - latitude) ? a : b);
+      const point = [key, lat.toFixed(2), lon.toFixed(2)];
+      points.push(point);
+      const row = table.insertRow();
+      for (const value of point) row.insertCell().textContent = value;
+    }
+  }
+  el('ac-table-empty').hidden = !!points.length;
+  el('ac-coordinate-table').hidden = !points.length;
+  updateStatus(enabled);
+}
+
+function applyTime() {
+  try {
+    const date = parseMapInstant(input.value);
+    applied = date;
+    input.value = stamp(date);
+    input.removeAttribute('aria-invalid');
+    error = '';
+    render();
+  } catch (err) {
+    error = err instanceof RangeError ? err.message : 'Could not calculate the map.';
+    input.setAttribute('aria-invalid', 'true');
+    updateStatus(angleToggles.filter(([, input]) => input.checked).map(([key]) => key));
+    input.focus();
+  }
+}
+function applyDisplay() {
+  svg.dataset.grid = gridToggle.checked ? 'on' : 'off';
+  svg.dataset.land = landToggle.checked ? 'on' : 'off';
+}
+
+form.noValidate = true; // Use the same range and error reporting for keyboard and pointer input.
+form.addEventListener('submit', event => { event.preventDefault(); applyTime(); });
+input.addEventListener('input', () => {
+  input.removeAttribute('aria-invalid');
+  error = '';
+  updateStatus(angleToggles.filter(([, input]) => input.checked).map(([key]) => key));
+});
+el('ac-now').addEventListener('click', () => { input.value = stamp(new Date()); applyTime(); });
+for (const [delta, button] of stepControls) button.addEventListener('click', () => {
+  input.value = stamp(shifted(applied, delta)); applyTime();
+});
+body.addEventListener('change', render);
+for (const [, toggle] of angleToggles) toggle.addEventListener('change', render);
+for (const toggle of [gridToggle, landToggle]) toggle.addEventListener('change', applyDisplay);
+el('ac-reset').addEventListener('click', () => {
+  for (const toggle of [gridToggle, landToggle, ...angleToggles.map(([, input]) => input)]) toggle.checked = true;
+  applyDisplay();
+  render();
+});
+download.addEventListener('click', () => {
+  if (download.disabled) return;
+  const utc = applied.toISOString();
+  const rows = ['utc,body,angle,latitude_deg,longitude_deg', ...points.map(point => [utc, body.value, ...point].join(','))];
+  const url = URL.createObjectURL(new Blob([rows.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'astrocartography-' + body.value.toLowerCase() + '-' + stamp(applied).replace(':', '') + 'Z.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+input.value = stamp(new Date());
+applyDisplay();
+applyTime();

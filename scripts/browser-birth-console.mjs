@@ -86,6 +86,63 @@ async function consoleJourney(page,context){
 
 async function mobileJourney(page,width){await fill(page);await cast(page);await reflow(page,width+'px console');const controls=await page.locator('.birth-chart-console button,.birth-chart-console select,.birth-chart-console input').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>({tag:n.tagName,type:n.type,height:n.getBoundingClientRect().height,font:parseFloat(getComputedStyle(n).fontSize)})));check(controls.every(n=>n.height>=24)&&controls.filter(n=>n.tag==='SELECT').every(n=>n.font>=16),'Mobile controls retain usable targets and native-select font size',controls);await page.locator('[data-bcc-body]').focus();await page.keyboard.press('Home');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');check((await page.locator('[data-bcc-readout]').innerText()).length>60,'Body selector updates instrument reading from the keyboard');await page.locator('input[data-bcc-zoom]').focus();await page.keyboard.press('End');check(await page.locator('input[data-bcc-zoom]').inputValue()==='220','Zoom range accepts keyboard maximum');await page.locator('[data-bcc-action="reset"]').click();await shot(page,'console','.birth-chart-console');check(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),'Journey exercises reduced-motion preference');if(width===390){await page.setViewportSize({width:640,height:1000});await page.evaluate(()=>document.documentElement.style.zoom='2');await reflow(page,'200% CSS zoom console');await page.locator('select[data-bcc-frame]').scrollIntoViewIfNeeded();await shot(page,'zoom');await page.evaluate(()=>document.documentElement.style.removeProperty('zoom'));}}
 
+async function astroJourney(page, width) {
+  await page.goto(base+'pages/astrocartography.html',{waitUntil:'networkidle'});
+  await page.locator('header.site').waitFor();
+  check(await page.locator('nav.main[aria-label] a[aria-current="page"][href$="astrocartography.html"]').count()===1,'Astrocartography has shared navigation and a current route');
+  check(await page.locator('a.skip-link[href="#content"]').count()===1,'Skip link targets the map main landmark');
+  const before=await privateState(page);
+  const instant=page.locator('#ac-instant'), status=page.locator('#ac-status'), csv=page.locator('#ac-csv');
+  await instant.fill('2024-04-08T18:30');
+  check(await csv.isDisabled()&&(await status.textContent()).includes('Time changed'),'Pending time retains the prior map and disables export');
+  await instant.press('Enter');
+  await page.locator('#ac-body').selectOption('Moon');
+  check((await status.textContent()).includes('Moon · 2024-04-08 18:30 UTC'),'Known UTC time and body label agree');
+  await page.locator('#ac-forward').click();
+  check(await instant.inputValue()==='2024-04-08T19:30','One-hour step adjusts exactly in UTC');
+  await page.locator('#ac-back').click();
+  await instant.fill('');
+  await page.getByRole('button',{name:'Apply time'}).click();
+  check(await instant.getAttribute('aria-invalid')==='true'&&(await status.textContent()).includes('2024-04-08 18:30 UTC')&&await csv.isDisabled(),'Empty input preserves and identifies the previous map without exporting');
+  await instant.fill('2200-12-31T23:59');
+  await instant.press('Enter');
+  check(await page.locator('#ac-forward').isDisabled(),'Date range guards the one-hour step at upper bound');
+  await instant.fill('2024-04-08T18:30');
+  await page.getByRole('button',{name:'Apply time'}).click();
+  for(const key of ['MC','IC','ASC','DSC'])await page.locator('#ac-'+key).uncheck();
+  check(await page.locator('#ac-tracks path').count()===0&&await csv.isDisabled()&&(await status.textContent()).includes('no angles selected'),'All lines off has an explicit empty state');
+  await page.getByText('Display settings',{exact:true}).click();
+  await page.locator('#ac-grid-toggle').uncheck();
+  await page.locator('#ac-land-toggle').uncheck();
+  check(await page.locator('#ac-grid').isHidden()&&await page.locator('#ac-land').isHidden(),'Display settings hide the actual SVG grid and land');
+  await page.locator('#ac-reset').click();
+  check(await page.locator('#ac-grid').isVisible()&&await page.locator('#ac-land').isVisible()&&await page.locator('#ac-tracks path[data-angle="MC"]').count()>0,'Reset restores both layers and angles');
+  await page.getByText('Display settings',{exact:true}).click();
+  await page.locator('#ac-DSC').uncheck();
+  await page.getByText('Inspect sampled coordinates',{exact:true}).click();
+  const bytes=await download(page,'#ac-csv','Visible map coordinate CSV');
+  const lines=bytes.toString('utf8').trim().split(/\r?\n/);
+  check(lines[0]==='utc,body,angle,latitude_deg,longitude_deg'&&lines.length===1+await page.locator('#ac-table tr').count()&&lines.slice(1).every(x=>x.startsWith('2024-04-08T18:30:00.000Z,Moon,')&&!x.includes(',DSC,')),'CSV matches visible samples, UTC, and selected body');
+  check(JSON.stringify(await privateState(page))===JSON.stringify(before),'Map calculation and export do not persist or send time through the URL');
+  await reflow(page,'Astrocartography at '+width+'px');
+  const minTarget=await page.locator('#ac-form button').evaluateAll(nodes=>Math.min(...nodes.map(n=>n.getBoundingClientRect().height)));
+  check(minTarget>=44,'Map time controls measure at least 44px');
+  await page.evaluate(()=>scrollTo(0,0));await shot(page,'map');
+  if(width===320){
+    await page.getByRole('link',{name:'View map'}).click();
+    check(new URL(page.url()).hash==='#ac-map-heading','Mobile view jump targets the map');
+    await shot(page,'map-detail');
+    await page.getByRole('link',{name:'Edit time'}).click();
+    check(new URL(page.url()).hash==='#ac-controls-heading','Mobile map links back to the time controls');
+  }
+  await page.getByRole('link',{name:'Read the calculation method'}).click();
+  await page.locator('header.site').waitFor();
+  await reflow(page,'Method at '+width+'px');
+  if(width===1440)await shot(page,'method');
+  await page.getByRole('link',{name:'Return to the map'}).click();
+  check(await page.locator('#ac-map').count()===1,'Method page links back to the calculator');
+}
+
 async function offlineJourney(page,context,controls){
   const capability=await page.evaluate(()=>({protocol:location.protocol,secureContext:isSecureContext,serviceWorker:typeof navigator.serviceWorker==='object'}));check(capability.protocol==='https:'&&capability.secureContext&&capability.serviceWorker,'HTTPS origin exposes a real secure-context service-worker API',capability);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
@@ -111,7 +168,7 @@ async function offlineJourney(page,context,controls){
   await page.locator('#ac-body').selectOption('Moon');
   check((await page.locator('#ac-status').textContent()).includes('Moon')&&await page.locator('#ac-tracks path').count()>0&&await page.locator('#ac-table tr').count()>0,'Offline Astrocartography modules calculate and draw Moon tracks and coordinates');
   await page.locator('#ac-MC').uncheck();
-  check((await page.locator('#ac-status').textContent()).includes('3 lines shown'),'Offline map angle control redraws the active tracks');
+  check((await page.locator('#ac-status').textContent()).includes('3 angles shown'),'Offline map angle control redraws the active tracks');
   const methodResponse=await page.goto(base+astroMethod,{waitUntil:'networkidle',timeout:30000});
   check(methodResponse?.ok()&&methodResponse.fromServiceWorker()&&sha(await methodResponse.body())===pack.files.find(file=>file.path===astroMethod).sha256,'Previously unvisited Astrocartography method page opens offline with exact packed content');
   await page.goto(base+'pages/birth-reading.html',{waitUntil:'networkidle',timeout:30000});const beforeOfflineCast=await privateState(page);await fill(page);await cast(page);check(await page.locator('#br-chart svg').count()===1,'Birth worker calculates a fresh reading with network unavailable');check(JSON.stringify(await privateState(page))===JSON.stringify(beforeOfflineCast),'Offline birth calculation adds no URL or local/session record');
@@ -131,5 +188,5 @@ try{
   const key=await readFile(keyPath),cert=await readFile(certPath),publicKey=new X509Certificate(cert).publicKey.export({type:'spki',format:'der'}),spki=createHash('sha256').update(publicKey).digest('base64');
   receipt.environment.tls={protocol:'https:',host:testHost,certificateSHA256:sha(cert),spkiSHA256Base64:spki,trust:'Only the ephemeral test certificate SPKI is allowlisted in this browser process'};
   receipt.environment.browserSelection=process.env.CHROME_PATH?'Explicit CHROME_PATH':'Playwright default headless_shell';
-  server=createServer({key,cert},serve);await new Promise(done=>server.listen(0,testHost,done));origin='https://'+testHost+':'+server.address().port;base=origin+prefix;const pkg=await import(process.env.PLAYWRIGHT_PKG?pathToFileURL(resolve(process.env.PLAYWRIGHT_PKG)).href:'playwright');browser=await(pkg.chromium||pkg.default.chromium).launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--ignore-certificate-errors-spki-list='+spki]});receipt.browser=browser.version();for(const[name,width,fn,options]of [['console-1440',1440,consoleJourney],['console-320',320,p=>mobileJourney(p,320)],['console-390',390,p=>mobileJourney(p,390)],['offline-1440',1440,offlineJourney,{workers:'allow'}]]){await run(name,width,fn,options);if(receipt.errors.length)break;}}catch(error){receipt.failures.push({journey:'harness',message:error.message,stack:error.stack});}
+  server=createServer({key,cert},serve);await new Promise(done=>server.listen(0,testHost,done));origin='https://'+testHost+':'+server.address().port;base=origin+prefix;const pkg=await import(process.env.PLAYWRIGHT_PKG?pathToFileURL(resolve(process.env.PLAYWRIGHT_PKG)).href:'playwright');browser=await(pkg.chromium||pkg.default.chromium).launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--ignore-certificate-errors-spki-list='+spki]});receipt.browser=browser.version();for(const[name,width,fn,options]of [['console-1440',1440,consoleJourney],['console-320',320,p=>mobileJourney(p,320)],['console-390',390,p=>mobileJourney(p,390)],['offline-1440',1440,offlineJourney,{workers:'allow'}],['astro-1440',1440,p=>astroJourney(p,1440)],['astro-320',320,p=>astroJourney(p,320)]]){await run(name,width,fn,options);if(receipt.errors.length)break;}}catch(error){receipt.failures.push({journey:'harness',message:error.message,stack:error.stack});}
 finally{await browser?.close();if(server){server.closeAllConnections();await new Promise(done=>server.close(done));}if(tlsDirectory){await rm(tlsDirectory,{recursive:true,force:true});if(receipt.environment.tls)receipt.environment.tls.temporaryFilesRemoved=true;}const after=await manifest();receipt.source.afterSHA256=sha(JSON.stringify(after));receipt.source.changedFiles=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(path=>before[path]!==after[path]);for(const[label,detail]of[['Source changed during run',receipt.source.changedFiles],['Runtime errors',receipt.errors],['Missing responses',receipt.missing],['Unexpected external requests',receipt.externalRequests]])if(detail.length)receipt.failures.push({label,detail});receipt.pass=receipt.failures.length===0;receipt.acceptanceEligible=receipt.pass;receipt.checkCount=receipt.checks.length;receipt.completedAt=new Date().toISOString();await writeFile(resolve(output,'source-before.json'),JSON.stringify(before,null,2)+'\n');await writeFile(resolve(output,'source-after.json'),JSON.stringify(after,null,2)+'\n');await writeFile(resolve(output,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify({pass:receipt.pass,checks:receipt.checkCount,failures:receipt.failures.map(f=>({label:f.label,journey:f.journey,message:f.message})),receipt:resolve(output,'receipt.json')},null,2));if(!receipt.pass)process.exitCode=1;}

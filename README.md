@@ -1,6 +1,6 @@
 # The Astrologer's Workbench — Calendar Observatory
 
-[Astrocartography](pages/astrocartography.html) maps apparent geocentric MC, IC, rising and setting lines for a UTC instant, with [calculation notes](pages/astrocartography-method.html). It runs locally and does not claim relocation or predictive validity.
+[Astrocartography](pages/astrocartography.html) maps apparent geocentric MC, IC, rising and setting lines for a UTC instant, with [calculation notes](pages/astrocartography-method.html). It runs locally and does not claim relocation or predictive validity. Choose a body, enter and apply UTC, then toggle the four angles on the map. Use the one-hour controls to compare nearby times, hide the grid or land outlines in Display settings, or export the visible coordinate samples as CSV. Unapplied time edits keep the previous map labelled and disable export. The input is not saved to the browser; the CSV contains the selected UTC instant.
 
 [STARCASH and financial astrology research](docs/STARCASH-research.md) documents the claims, published evidence, and the reproducible Mercury retrograde / S&P 500 backtest separately from the map.
 
