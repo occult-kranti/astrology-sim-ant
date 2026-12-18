@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "2a41b048b02d820785548fa816e549463e0e4cad4cf098598ec6487ba6483234",
-  "totalBytes": 53001891,
+  "version": "a1d9e9f557c1bd4db88693dde6ab4987f6ab11bd31f8a8ae61eb076712830550",
+  "totalBytes": 53777611,
   "files": [
     {
       "path": "assets/css/astrocartography.css",
-      "bytes": 6653,
-      "sha256": "0d0a11ec907b161584d20fcf539012ee328cbe421cb2502df2b142c5f83b8d87"
+      "bytes": 9449,
+      "sha256": "1de120917f2892dca8546a4893f2465016e510999de32fdab301da3f54f10bdd"
     },
     {
       "path": "assets/css/birth-chart-console.css",
@@ -334,9 +334,14 @@
       "sha256": "54ce2e2bf9ae49c5ed5e6bb3c693f50c4106afde4c293747f15489c6603258d9"
     },
     {
+      "path": "assets/js/app/astrocartography-globe.js",
+      "bytes": 6343,
+      "sha256": "3afb4c20459be9db32a5aa2efe476e49981481a16d4e50187a3e44369671bac6"
+    },
+    {
       "path": "assets/js/app/astrocartography.js",
-      "bytes": 7449,
-      "sha256": "8d218e0d1c742e9717d2ad9da7c3e1166f641be2321de133ce5492a16f602641"
+      "bytes": 10546,
+      "sha256": "de6397c918f33977f2d8696beb6d6b7818555b744bdda2bbd5043cab7770da17"
     },
     {
       "path": "assets/js/app/autolink.js",
@@ -912,6 +917,16 @@
       "path": "assets/js/core/aspects.js",
       "bytes": 3517,
       "sha256": "837e71a913479605b776414018f3a17b210eaf3aad221b72bbc63d3e0a6f98be"
+    },
+    {
+      "path": "assets/js/core/astro-alignment.js",
+      "bytes": 1395,
+      "sha256": "891ff7749a4b66493dbc1a6efd067392b0889c5df4947c18d1ef6469037e1db5"
+    },
+    {
+      "path": "assets/js/core/astro-coastlines.js",
+      "bytes": 86620,
+      "sha256": "ef02fe3af5c82afc345fe664123b1b45a214d58275b8be6328e7d83051a09e82"
     },
     {
       "path": "assets/js/core/astro.js",
@@ -1849,6 +1864,11 @@
       "sha256": "068f1445ed0c636c94818fe6d20d7d125120e605e0bab9fc4675c3d531be5ad7"
     },
     {
+      "path": "assets/js/lib/three.module.min.js",
+      "bytes": 670681,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    {
       "path": "assets/js/workers/birth-reading-worker.js",
       "bytes": 218,
       "sha256": "cee63768fb3c818f17fd51765fa2705c5a9e0dfc53406ec7e1cf1c2a7fa7b839"
@@ -1875,8 +1895,8 @@
     },
     {
       "path": "assets/search-index.json",
-      "bytes": 300277,
-      "sha256": "9ad3419c1c0bd6c6eedac1d6db21839c236dd236e3477bec02577db9af4625d7"
+      "bytes": 301038,
+      "sha256": "9cefc3befa63109ea2de6809b08126686afff6c42c6b557d1b850da035ad60d7"
     },
     {
       "path": "assets/vendor/adhan/Adhan.js",
@@ -2025,13 +2045,13 @@
     },
     {
       "path": "pages/astrocartography-method.html",
-      "bytes": 3373,
-      "sha256": "362839f1c0bf420f115d42a3e785c96938d343896e2b59a50b1b39e0e22f7ae9"
+      "bytes": 3589,
+      "sha256": "85765af5bef280fffd05c988068c1a788ea3ed1064072efe09359eaec99b76e7"
     },
     {
       "path": "pages/astrocartography.html",
-      "bytes": 5869,
-      "sha256": "080f4a1c882f10e90f782321d4feb2061a92f4cec686bffb353720220a033fb8"
+      "bytes": 9680,
+      "sha256": "1907d3667d33fea5ee8aa438d349d909a0ff683b47a0208ac789e10e59c6ffe9"
     },
     {
       "path": "pages/autopilot.html",

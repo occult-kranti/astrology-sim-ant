@@ -26,7 +26,7 @@
         <li>At latitude φ, altitude h satisfies sin h = sin φ sin δ + cos φ cos δ cos H. At h = 0, use H = −acos(−tan φ tan δ) for rising and the positive root for setting. If no root exists, the body is circumpolar or never rises. The roots meet at tangency.</li>
       </ol></section>
     </div>
-    <aside class="ac-sheet"><h2>What this leaves out</h2><p>No refraction, elevation, solar or lunar limb, topocentric lunar parallax, historical ΔT error estimate, time-zone solver, or external geocoder.</p><p>The equirectangular map is sampled at about 0.5°, split at the antimeridian, and clipped to ±85°. It is not a local space chart, house-cusp map, or parans calculator.</p><p>Astrological interpretations are traditional, not validated relocation advice or financial signals.</p><a href="astrocartography.html">Return to the map ↗</a></aside>
+    <aside class="ac-sheet"><h2>What this leaves out</h2><p>No refraction, elevation, solar or lunar limb, topocentric lunar parallax, historical ΔT error estimate, time-zone solver, or external geocoder.</p><p>Both views use identical angular lines. The Three.js globe displays them on a sphere; the flat equirectangular map is sampled at about 0.5°, split at the antimeridian, and clipped to ±85°. It is not a local space chart, house-cusp map, or parans calculator.</p><p>Astrological interpretations are traditional, not validated relocation advice or financial signals. The optional alignment layer just connects two coordinates on a sphere. It is not part of the angular calculation or export.</p><a href="astrocartography.html">Return to the map ↗</a></aside>
   </div>
 </main>
 <script type="module">import { mountChrome } from '../assets/js/app/shared.js'; mountChrome('astrocartography');</script>

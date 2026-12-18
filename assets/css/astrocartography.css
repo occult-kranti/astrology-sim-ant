@@ -37,7 +37,7 @@ body.observatory-shell .ac-page { max-width: 1320px; padding-bottom: 3rem; color
 .ac-page .ac-status { font-size: .9rem; color: var(--ui-muted); margin: .55rem 0; min-height: 1.6em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ac-status[data-state="pending"], .ac-status[data-state="error"] { color: var(--ui-warning); }
 .ac-figure { margin: 0; background: #111d30; color: #e4ebf8; border: 1px solid #50657a; padding: clamp(.42rem, 1.4vw, .85rem); border-radius: 8px; }
-.ac-figure svg { width: 100%; height: auto; display: block; background: #142237; border: 1px solid #55677d; }
+.ac-figure svg { overflow:hidden; width: 100%; height: auto; display: block; background: #142237; border: 1px solid #55677d; }
 .ac-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .65rem; padding-top: .5rem; font-size: .72rem; }
 #ac-grid { stroke: #627892; stroke-width: .32; fill: none; }
 #ac-land { fill: #2d4459; stroke: #8c9cae; stroke-width: .35; }
@@ -69,3 +69,32 @@ body.observatory-shell .ac-page { max-width: 1320px; padding-bottom: 3rem; color
 }
 @media(max-width: 480px) { .ac-page .ac-layers { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media print { .ac-controls,.ac-layers,.ac-crumb,.ac-data button { display:none; } .ac-workspace { display:block; } }
+
+/* Geographic atlas: the reading desk surrounds one held map or globe. */
+.ac-page .ac-view-bar { margin-top:.65rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.45rem; border-top:1px solid var(--ui-border); padding-top:.6rem; }
+.ac-view-options { display:flex; gap:.38rem; }
+.ac-page .ac-view-options button[aria-pressed="true"] { background:var(--ui-action); color:var(--ui-on-action); border-color:var(--ui-action); font-weight:750; }
+.ac-plate-mark { font:600 .72rem var(--mono,monospace); color:var(--ui-muted); letter-spacing:.1em; }
+.ac-page [hidden] { display:none!important; }
+.ac-visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.ac-visually-hidden[data-visible="true"] { position:static; width:auto; height:auto; margin:.35rem 0; clip-path:none; white-space:normal; color:var(--ui-warning); }
+.ac-globe-host { position:relative; min-height:16rem; height:clamp(17rem,50vw,31rem); border:1px solid #55677d; background:#101c31; overflow:hidden; }
+.ac-globe-host canvas { display:block; width:100%; height:100%; }
+.ac-globe-host canvas:focus-visible { outline-offset:-4px; }
+.ac-globe-controls { display:flex; flex-wrap:wrap; gap:.4rem; padding-top:.65rem; }
+.ac-page .ac-globe-controls button { min-width:44px; background:#152337; border-color:#72869f; color:#eaf1fb; }
+.ac-page .ac-globe-controls :focus-visible { outline-color:#8fddff; }
+#ac-alignment-track { fill:none; stroke:#ffb392; stroke-width:1.32; stroke-dasharray:2 2; }
+.ac-research-grid { margin-top:1.6rem; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0,1.35fr); gap:1rem; align-items:start; }
+.ac-research-grid .ac-note { margin-block:.65rem; }
+.ac-calendar-date { font-variant-numeric:tabular-nums; padding:.75rem 0 .2rem; font-weight:700; }
+.ac-align-panel { border-top:1px solid var(--ui-border); }
+.ac-align-panel form fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; min-width:0; border:0; padding:.3rem 0; margin:0; }
+.ac-align-panel form legend { font-weight:700; }
+.ac-align-panel form label { min-width:0; color:var(--ui-muted); font-size:.85rem; }
+.ac-page .ac-align-panel input { min-height:44px; width:100%; min-width:0; box-sizing:border-box; font-size:1rem; background:var(--ui-surface); color:var(--ui-ink); border:1px solid var(--ui-border); border-radius:5px; padding:.4rem .55rem; }
+@media(max-width:760px){.ac-research-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.ac-plate-mark{display:none}}
+.ac-globe-host { background:radial-gradient(ellipse at 50% 44%,#213d59,#101c31 73%); }
+.ac-globe-host canvas { touch-action:pan-y; cursor:grab; }
+.ac-globe-host canvas:active { cursor:grabbing; }

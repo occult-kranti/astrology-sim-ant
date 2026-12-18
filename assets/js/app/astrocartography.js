@@ -1,3 +1,5 @@
+import { prepareCoastlines } from '../core/astro-coastlines.js';
+import { greatCircleAlignment } from '../core/astro-alignment.js';
 import { mountChrome } from './shared.js';
 import { ANGLES, BODIES, buildMap, parseMapInstant, splitDateline } from '../core/astrocartography.js';
 
@@ -6,7 +8,7 @@ mountChrome('astrocartography');
 const el=id=>document.getElementById(id);
 const svg=el('ac-map');
 const ns='http://www.w3.org/2000/svg';
-const colors={MC:'#FFD176',IC:'#AAAEFF',ASC:'#6AF0BD',DSC:'#FF94BA'};
+const colors={MC:'#FFD176',IC:'#AAAEFF',ASC:'#6AF0BD',DSC:'#FF94BA',ALIGNMENT:'#FFB392'};
 const dash={MC:'',IC:'10 4',ASC:'3 4',DSC:'11 4 2 4'};
 const x=lon=>lon+180, y=lat=>85-lat;
 function draw(tag,attrs,target){
@@ -19,16 +21,8 @@ const path=points=>points.map(([lon,lat],i)=>(i?'L':'M')+x(lon).toFixed(3)+' '+y
 const grid=el('ac-grid'), landscape=el('ac-land');
 for(let lon=-150;lon<=150;lon+=30) draw('path',{d:path([[lon,-85],[lon,85]])},grid);
 for(let lat=-60;lat<=60;lat+=30) draw('path',{d:path([[-180,lat],[180,lat]])},grid);
-// Original schematic traces: orientation only, not geographic boundary data.
-for(const points of [
-  [[-168,66],[-143,71],[-113,72],[-82,76],[-61,58],[-53,49],[-67,44],[-79,31],[-81,25],[-97,19],[-84,12],[-78,8],[-91,16],[-105,22],[-121,38],[-128,51],[-148,60]],
-  [[-80,10],[-66,12],[-49,1],[-35,-7],[-41,-20],[-55,-29],[-67,-55],[-75,-50],[-74,-22],[-81,-8]],
-  [[-74,76],[-55,82],[-23,79],[-18,68],[-44,60],[-53,67]],
-  [[-10,36],[-9,44],[6,50],[4,58],[23,71],[57,73],[89,74],[124,73],[160,68],[179,65],[161,55],[142,49],[133,34],[121,22],[107,10],[99,1],[96,18],[82,9],[74,8],[68,23],[56,25],[51,14],[43,13],[35,30],[27,36],[14,38],[2,36]],
-  [[-17,15],[-13,29],[0,36],[19,33],[32,31],[44,11],[51,10],[41,-5],[37,-18],[21,-35],[18,-33],[12,-18],[9,4],[-1,5]],
-  [[112,-22],[116,-34],[131,-34],[146,-39],[154,-27],[148,-18],[137,-12],[123,-15]],
-  [[130,32],[137,34],[145,44],[143,39],[137,32]],[[166,-46],[172,-42],[178,-35],[175,-43]],[[46,-13],[50,-17],[46,-25],[43,-23]]
-]) draw('path',{d:path(points)+'Z'},landscape);
+const coastlines = prepareCoastlines();
+for(const points of coastlines) draw('path',{d:path(points)+'Z'},landscape);
 
 const body = el('ac-body');
 const form = el('ac-form');
@@ -45,6 +39,17 @@ let applied = null;
 let cached = null;
 let points = [];
 let error = '';
+let globe = null;
+let requestedView = 'flat';
+let alignment = null;
+const globePanel = el('ac-globe');
+const viewStatus = el('ac-view-status');
+const flatButton = el('ac-flat-button');
+const globeButton = el('ac-globe-button');
+const calendarLink = el('ac-calendar-link');
+const alignmentForm = el('ac-alignment-form');
+const alignmentStatus = el('ac-alignment-status');
+
 
 for (const name of BODIES) body.add(new Option(name, name));
 const stamp = date => date.toISOString().slice(0, 16);
@@ -64,6 +69,11 @@ function updateStatus(enabled) {
     : current + ' · ' + result;
   svg.setAttribute('aria-label', current + ' · ' + result);
   download.disabled = stale || !!error || !points.length;
+  calendarLink.hidden = stale || !!error;
+  el('ac-calendar-pending').hidden = !calendarLink.hidden;
+  el('ac-calendar-date').textContent = applied ? timeLabel(applied) : 'No time applied';
+  if(calendarLink.hidden) calendarLink.removeAttribute('href');
+  else calendarLink.href = 'calendar-atlas.html?at=' + encodeURIComponent(applied.toISOString());
   for (const [delta, button] of stepControls) button.disabled = stale || !!error || !withinLimits(shifted(applied, delta));
 }
 
@@ -96,6 +106,7 @@ function render() {
   el('ac-table-empty').hidden = !!points.length;
   el('ac-coordinate-table').hidden = !points.length;
   updateStatus(enabled);
+  syncGlobe();
 }
 
 function applyTime() {
@@ -117,7 +128,72 @@ function applyTime() {
 function applyDisplay() {
   svg.dataset.grid = gridToggle.checked ? 'on' : 'off';
   svg.dataset.land = landToggle.checked ? 'on' : 'off';
+  syncGlobe();
 }
+
+function syncGlobe(){
+  if(!globe||!cached||globePanel.hidden)return;
+  const lines=Object.fromEntries(angleToggles.filter(([,toggle])=>toggle.checked).map(([key])=>[key,cached.lines[key]]));
+  if(alignment)lines.ALIGNMENT=alignment.points;
+  globe.update({lines,colors,grid:gridToggle.checked,land:landToggle.checked});
+}
+function setView(view){
+  const isGlobe=view==='globe';
+  el('ac-flat').hidden=isGlobe;globePanel.hidden=!isGlobe;
+  flatButton.setAttribute('aria-pressed',String(!isGlobe));
+  globeButton.setAttribute('aria-pressed',String(isGlobe));
+}
+function fallback(){
+  requestedView='flat';globe=null;
+  el('ac-globe-host').replaceChildren();setView('flat');
+  viewStatus.dataset.visible='true';
+  viewStatus.textContent='3D is unavailable on this device. The flat map shows the same lines.';
+}
+flatButton.addEventListener('click',()=>{
+  requestedView='flat';setView('flat');viewStatus.dataset.visible='false';viewStatus.textContent='Flat map selected.';
+});
+globeButton.addEventListener('click',async()=>{
+  if(globeButton.disabled)return;
+  requestedView='globe';
+  globeButton.disabled=true;
+  viewStatus.dataset.visible='true';viewStatus.textContent='Loading 3D globe…';
+  try{
+    const {createAstroGlobe}=await import('./astrocartography-globe.js');
+    if(requestedView!=='globe')return;
+    setView('globe');
+    globe??=createAstroGlobe(el('ac-globe-host'),{land:coastlines,onUnavailable:fallback});
+    if(!globe){fallback();return;}
+    globe.resize();syncGlobe();
+    viewStatus.dataset.visible='false';viewStatus.textContent='3D globe selected.';
+  }catch{fallback();}
+  finally{globeButton.disabled=false;}
+});
+const globeActions={
+  left:()=>globe.rotate(-12,0),right:()=>globe.rotate(12,0),up:()=>globe.rotate(0,-12),down:()=>globe.rotate(0,12),
+  in:()=>globe.zoom(1.18),out:()=>globe.zoom(1/1.18),reset:()=>globe.reset()
+};
+for(const button of globePanel.querySelectorAll('[data-globe-action]')){
+  button.addEventListener('click',()=>{if(globe)globeActions[button.dataset.globeAction]();});
+}
+function showAlignment(message){
+  alignmentStatus.hidden=!message;alignmentStatus.textContent=message;
+  const overlay=el('ac-alignment-track');
+  overlay.replaceChildren();
+  if(alignment)for(const segment of splitDateline(alignment.points))draw('path',{d:path(segment)},overlay);
+  syncGlobe();
+}
+alignmentForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  const coordinate=id=>el(id).valueAsNumber;
+  try{
+    alignment=greatCircleAlignment({lat:coordinate('ac-a-lat'),lon:coordinate('ac-a-lon')},{lat:coordinate('ac-b-lat'),lon:coordinate('ac-b-lon')});
+    showAlignment('Hypothetical alignment plotted: '+alignment.degrees.toFixed(2)+'° · approximately '+Math.round(alignment.km).toLocaleString('en')+' km.');
+  }catch(err){alignment=null;showAlignment(err.message);}
+});
+el('ac-alignment-clear').addEventListener('click',()=>{alignmentForm.reset();alignment=null;showAlignment('');});
+alignmentForm.addEventListener('input',()=>{
+  if(alignment){alignment=null;showAlignment('Coordinates changed. Select Plot arc to update the overlay.');}
+});
 
 form.noValidate = true; // Use the same range and error reporting for keyboard and pointer input.
 form.addEventListener('submit', event => { event.preventDefault(); applyTime(); });

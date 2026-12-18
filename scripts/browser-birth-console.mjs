@@ -98,6 +98,59 @@ async function astroJourney(page, width) {
   await instant.press('Enter');
   await page.locator('#ac-body').selectOption('Moon');
   check((await status.textContent()).includes('Moon · 2024-04-08 18:30 UTC'),'Known UTC time and body label agree');
+  const calendar=page.locator('#ac-calendar-link');
+  check(new URL(await calendar.getAttribute('href'),page.url()).searchParams.get('at')==='2024-04-08T18:30:00.000Z','Calendar link carries the applied UTC instant exactly');
+  check(await page.locator('#ac-globe-host canvas').count()===0,'Flat map is default; 3D has not created a canvas');
+  const globeRequest=page.waitForResponse(response=>response.url().endsWith('/three.module.min.js'));
+  await page.getByRole('button',{name:'3D globe'}).click();
+  check((await globeRequest).ok(),'Globe loads the pinned local Three.js bundle on demand');
+  await page.locator('#ac-globe-host canvas').waitFor();
+  check(await page.locator('#ac-flat').isHidden()&&await page.getByRole('button',{name:'3D globe'}).getAttribute('aria-pressed')==='true','Globe replaces the flat view without discarding the active calculation');
+  const canvas=page.locator('#ac-globe-host canvas');
+  await canvas.evaluate(node=>{
+    window.__atlasFrames=[];
+    const gl=node.getContext('webgl2');
+    node.addEventListener('atlas-render',()=>{
+      const bytes=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
+      gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+      let hash=2166136261, painted=0;
+      for(let i=0;i<bytes.length;i+=4){
+        hash=Math.imul(hash^bytes[i],16777619);
+        hash=Math.imul(hash^bytes[i+1],16777619);
+        hash=Math.imul(hash^bytes[i+2],16777619);
+        painted+=bytes[i+3]>0;
+      }
+      window.__atlasFrames.push({hash,painted});
+    });
+  });
+  async function renderedBy(action){
+    const count=await page.evaluate(()=>window.__atlasFrames.length);
+    await action();
+    await page.waitForFunction(n=>window.__atlasFrames.length>n,count);
+    return page.evaluate(()=>window.__atlasFrames.at(-1));
+  }
+  const reset=()=>page.getByRole('button',{name:'Reset view'}).click();
+  const first=await renderedBy(reset);
+  check(first.painted>0,'Three.js paints real globe pixels');
+  const turned=await renderedBy(()=>page.getByRole('button',{name:'Rotate globe right'}).click());
+  check(turned.hash!==first.hash,'Globe rotation changes the rendered pixels');
+  const restored=await renderedBy(reset);
+  check(restored.hash===first.hash,'Globe reset restores the starting camera');
+  await page.getByText('Plot a landmark alignment',{exact:true}).click();
+  for(const [id,value] of [['#ac-a-lat','20'],['#ac-a-lon','170'],['#ac-b-lat','35'],['#ac-b-lon','-169']])await page.locator(id).fill(value);
+  await renderedBy(()=>page.getByRole('button',{name:'Plot arc'}).click());
+  check(await page.locator('#ac-alignment-track path').count()===2,'Dateline alignment is separate and split in 2D');
+  await page.locator('#ac-a-lon').fill('76');
+  await page.locator('#ac-b-lon').fill('111');
+  await page.waitForFunction(hash=>window.__atlasFrames.at(-1)?.hash===hash,first.hash);
+  const overlay=await renderedBy(()=>page.getByRole('button',{name:'Plot arc'}).click());
+  check(overlay.hash!==first.hash,'A visible hypothetical alignment also draws on the globe');
+  if(width===1440){await canvas.scrollIntoViewIfNeeded();await shot(page,'globe');}
+  await page.getByRole('button',{name:'Flat map',exact:true}).click();
+  check(await page.locator('#ac-flat').isVisible()&&await page.locator('#ac-globe').isHidden()&&(await status.textContent()).includes('18:30 UTC'),'Switching back restores the same map, time and angles');
+  await page.locator('#ac-alignment-clear').click();
+  check(await page.locator('#ac-alignment-track path').count()===0,'Clearing the optional alignment leaves angular layers intact');
+
   const exactPath=await page.locator('#ac-tracks [data-angle="MC"]').getAttribute('d');
   await instant.fill('2024-04-08T18:30:45');
   await page.getByRole('button',{name:'Apply time'}).click();
@@ -149,7 +202,21 @@ async function astroJourney(page, width) {
   await reflow(page,'Method at '+width+'px');
   if(width===1440)await shot(page,'method');
   await page.getByRole('link',{name:'Return to the map'}).click();
+  await page.locator('#ac-map').waitFor();
   check(await page.locator('#ac-map').count()===1,'Method page links back to the calculator');
+}
+
+async function astroFallback(page,context){
+  await context.addInitScript(()=>{
+    const original=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+      return /^webgl/.test(type)?null:original.call(this,type,...args);
+    };
+  });
+  await page.goto(base+'pages/astrocartography.html',{waitUntil:'networkidle'});
+  await page.getByRole('button',{name:'3D globe'}).click();
+  await page.getByText('3D is unavailable on this device.',{exact:false}).waitFor();
+  check(await page.locator('#ac-flat').isVisible()&&await page.locator('#ac-tracks path').count()>0&&await page.locator('#ac-globe-host canvas').count()===0,'Blocked WebGL falls back to a working flat map');
 }
 
 async function offlineJourney(page,context,controls){
@@ -178,6 +245,13 @@ async function offlineJourney(page,context,controls){
   check((await page.locator('#ac-status').textContent()).includes('Moon')&&await page.locator('#ac-tracks path').count()>0&&await page.locator('#ac-table tr').count()>0,'Offline Astrocartography modules calculate and draw Moon tracks and coordinates');
   await page.locator('#ac-MC').uncheck();
   check((await page.locator('#ac-status').textContent()).includes('3 angles shown'),'Offline map angle control redraws the active tracks');
+  const offlineGlobe=page.waitForResponse(response=>response.url().endsWith('/three.module.min.js'));
+  await page.getByRole('button',{name:'3D globe'}).click();
+  const libraryResponse=await offlineGlobe;
+  check(libraryResponse.ok()&&libraryResponse.fromServiceWorker(),'Unvisited Three.js bundle loads offline from the verified pack');
+  await page.locator('#ac-globe-host canvas').waitFor();
+  check(await page.locator('#ac-globe').isVisible(),'The offline globe renders the held chart');
+
   const methodResponse=await page.goto(base+astroMethod,{waitUntil:'networkidle',timeout:30000});
   check(methodResponse?.ok()&&methodResponse.fromServiceWorker()&&sha(await methodResponse.body())===pack.files.find(file=>file.path===astroMethod).sha256,'Previously unvisited Astrocartography method page opens offline with exact packed content');
   await page.goto(base+'pages/birth-reading.html',{waitUntil:'networkidle',timeout:30000});const beforeOfflineCast=await privateState(page);await fill(page);await cast(page);check(await page.locator('#br-chart svg').count()===1,'Birth worker calculates a fresh reading with network unavailable');check(JSON.stringify(await privateState(page))===JSON.stringify(beforeOfflineCast),'Offline birth calculation adds no URL or local/session record');
@@ -197,5 +271,5 @@ try{
   const key=await readFile(keyPath),cert=await readFile(certPath),publicKey=new X509Certificate(cert).publicKey.export({type:'spki',format:'der'}),spki=createHash('sha256').update(publicKey).digest('base64');
   receipt.environment.tls={protocol:'https:',host:testHost,certificateSHA256:sha(cert),spkiSHA256Base64:spki,trust:'Only the ephemeral test certificate SPKI is allowlisted in this browser process'};
   receipt.environment.browserSelection=process.env.CHROME_PATH?'Explicit CHROME_PATH':'Playwright default headless_shell';
-  server=createServer({key,cert},serve);await new Promise(done=>server.listen(0,testHost,done));origin='https://'+testHost+':'+server.address().port;base=origin+prefix;const pkg=await import(process.env.PLAYWRIGHT_PKG?pathToFileURL(resolve(process.env.PLAYWRIGHT_PKG)).href:'playwright');browser=await(pkg.chromium||pkg.default.chromium).launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--ignore-certificate-errors-spki-list='+spki]});receipt.browser=browser.version();for(const[name,width,fn,options]of [['console-1440',1440,consoleJourney],['console-320',320,p=>mobileJourney(p,320)],['console-390',390,p=>mobileJourney(p,390)],['offline-1440',1440,offlineJourney,{workers:'allow'}],['astro-1440',1440,p=>astroJourney(p,1440)],['astro-320',320,p=>astroJourney(p,320)]]){await run(name,width,fn,options);if(receipt.errors.length)break;}}catch(error){receipt.failures.push({journey:'harness',message:error.message,stack:error.stack});}
+  server=createServer({key,cert},serve);await new Promise(done=>server.listen(0,testHost,done));origin='https://'+testHost+':'+server.address().port;base=origin+prefix;const pkg=await import(process.env.PLAYWRIGHT_PKG?pathToFileURL(resolve(process.env.PLAYWRIGHT_PKG)).href:'playwright');browser=await(pkg.chromium||pkg.default.chromium).launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-certificate-errors-spki-list='+spki]});receipt.browser=browser.version();for(const[name,width,fn,options]of [['console-1440',1440,consoleJourney],['console-320',320,p=>mobileJourney(p,320)],['console-390',390,p=>mobileJourney(p,390)],['offline-1440',1440,offlineJourney,{workers:'allow'}],['astro-1440',1440,p=>astroJourney(p,1440)],['astro-320',320,p=>astroJourney(p,320)],['astro-fallback',390,astroFallback]]){await run(name,width,fn,options);if(receipt.errors.length)break;}}catch(error){receipt.failures.push({journey:'harness',message:error.message,stack:error.stack});}
 finally{await browser?.close();if(server){server.closeAllConnections();await new Promise(done=>server.close(done));}if(tlsDirectory){await rm(tlsDirectory,{recursive:true,force:true});if(receipt.environment.tls)receipt.environment.tls.temporaryFilesRemoved=true;}const after=await manifest();receipt.source.afterSHA256=sha(JSON.stringify(after));receipt.source.changedFiles=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(path=>before[path]!==after[path]);for(const[label,detail]of[['Source changed during run',receipt.source.changedFiles],['Runtime errors',receipt.errors],['Missing responses',receipt.missing],['Unexpected external requests',receipt.externalRequests]])if(detail.length)receipt.failures.push({label,detail});receipt.pass=receipt.failures.length===0;receipt.acceptanceEligible=receipt.pass;receipt.checkCount=receipt.checks.length;receipt.completedAt=new Date().toISOString();await writeFile(resolve(output,'source-before.json'),JSON.stringify(before,null,2)+'\n');await writeFile(resolve(output,'source-after.json'),JSON.stringify(after,null,2)+'\n');await writeFile(resolve(output,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify({pass:receipt.pass,checks:receipt.checkCount,failures:receipt.failures.map(f=>({label:f.label,journey:f.journey,message:f.message})),receipt:resolve(output,'receipt.json')},null,2));if(!receipt.pass)process.exitCode=1;}

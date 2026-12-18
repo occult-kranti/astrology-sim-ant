@@ -2,6 +2,8 @@
 
 [Astrocartography](pages/astrocartography.html) maps apparent geocentric MC, IC, rising and setting lines for a UTC instant, with [calculation notes](pages/astrocartography-method.html). It runs locally and does not claim relocation or predictive validity. Choose a body, enter and apply UTC, then toggle the four angles on the map. Use the one-hour controls to compare nearby times, hide the grid or land outlines in Display settings, or export the visible coordinate samples as CSV. Unapplied time edits keep the previous map labelled and disable export. The input is not saved to the browser; the CSV contains the selected UTC instant.
 
+[Astrocartography product review and roadmap](docs/ASTROCARTOGRAPHY-PRODUCT-REVIEW.md) covers the optional Three.js globe, same-instant Calendar Atlas handoff and separate user-defined alignment overlay.
+
 [STARCASH and financial astrology research](docs/STARCASH-research.md) documents the claims, published evidence, and the reproducible Mercury retrograde / S&P 500 backtest separately from the map.
 
 The [private birth reader](pages/birth-reading.html) includes an interactive chart console inspired by LCARS: inspect planets and houses, compare the three declared frames, switch drawing layers and keep portable image exports. Its **offline library** explicitly downloads the public static calculators and local reference data. A downloadable portable ZIP can also run on your own computer with a local static server; private HTML readings open directly from disk. External books and hosted AI services remain online features. Read the [chart and offline guide](docs/2026-11-chart-console-offline.md).
