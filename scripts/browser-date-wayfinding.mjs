@@ -133,7 +133,10 @@ async function countriesJourney(page) {
 }
 
 async function routeSmoke(page, route) {
-  await page.goto(base + 'pages/' + route + '.html'); await page.locator('.date-nav:visible').first().waitFor({ timeout: 60000 }); await privacy(page, route + ' initial');
+  // The solar-term lane chooses the nearest term. Near year-end a live
+  // start can already sit at max after the ordinary +1 day step.
+  const query = route === 'calendar-atlas' ? '?at=2026-12-01T14%3A43%3A30Z' : '';
+  await page.goto(base + 'pages/' + route + '.html' + query); await page.locator('.date-nav:visible').first().waitFor({ timeout: 60000 }); await privacy(page, route + ' initial');
   if (route === 'newton-chronology') {
     await page.waitForFunction(() => document.querySelector('.newton-workbench')?.dataset.state === 'ready', null, { timeout: 60000 });
     await newtonPassivePreviewRegression(page);
@@ -149,8 +152,17 @@ async function routeSmoke(page, route) {
     check(await slider.evaluate(e => e === document.activeElement), route + ' rebuilt date lane restores keyboard focus');
     const values = await page.locator('#atlas-lunar-dates .date-nav-slider,#atlas-solar-dates .date-nav-slider,#atlas-reading-dates .date-nav-slider,[id^=atlas-method-] .date-nav-slider,#sky-chart-dates .date-nav-slider,#sky-simple-dates .date-nav-slider').evaluateAll(els => els.filter(e => !e.closest('[data-date-navigator="atlas-events-nav"]')).map(e => e.value)); check(new Set(values).size === 1, route + ' date lanes synchronize selected index', values);
     if (route === 'calendar-atlas') {
-      const solar = page.locator('#atlas-event-dates .date-nav-slider'); await solar.focus(); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => !document.getElementById('atlas-json').disabled);
-      const solved = await page.locator('#atlas-event-dates .date-nav-selected-date').innerText(); check(await page.locator('#atlas-context > span').first().innerText() === solved, 'selecting a solved solar term retains its exact UTC milliseconds');
+      const solar = page.locator('#atlas-event-dates .date-nav-slider');
+      const startIndex = Number(await solar.inputValue()), maximum = Number(await solar.getAttribute('max'));
+      check(startIndex < maximum, 'solar-term fixture starts before the endpoint', {startIndex, maximum});
+      await solar.press('ArrowRight'); await page.waitForFunction(() => !document.getElementById('atlas-json').disabled);
+      check(Number(await solar.inputValue()) === startIndex + 1, 'ArrowRight selects the next solar term');
+      const solved = await page.locator('#atlas-event-dates .date-nav-selected-date').innerText();
+      const context = await page.locator('#atlas-context > span').first().innerText();
+      check(context === solved, 'selecting a solved solar term retains its exact UTC milliseconds', {context, solved});
+      check(Number(await solar.inputValue()) === maximum, 'the selected term is the endpoint in this fixture');
+      await solar.press('ArrowRight');
+      check(Number(await solar.inputValue()) === maximum && await page.locator('#atlas-context > span').first().innerText() === solved, 'ArrowRight past the last solar term preserves the held instant');
       const nav = page.locator('#sky-rule-dates .date-nav'); await openCard(nav); await (await card(nav)).locator('.date-nav-bookmark').click(); await page.keyboard.press('Escape');
       const first = JSON.parse(await page.evaluate(k => localStorage.getItem(k), key)).entries[0]; await page.locator('#atlas-lunar-dates .date-nav-slider').focus(); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => !document.getElementById('atlas-json').disabled);
       await openCard(nav); check(await (await card(nav)).locator('.date-nav-bookmark').getAttribute('aria-pressed') === 'false', 'same named rule at another instant does not reuse an earlier bookmark'); await (await card(nav)).locator('.date-nav-bookmark').click(); await page.keyboard.press('Escape');
