@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>Astrocartography — The Astrologer’s Workbench</title>
+<meta name="description" content="Map planetary angular lines for a chosen UTC instant. Inspect display layers and export sampled coordinates without sending personal data.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/astrocartography.css">
+</head>
+<body data-page-family="observatory">
+<main id="content" class="ac-page wrap no-autolink">
+  <nav class="ac-crumb" aria-label="Section"><a href="../index.html">Observatory</a><span aria-hidden="true">/</span><a href="birth-reading.html">Private birth reading</a><span aria-hidden="true">/</span><span aria-current="page">Astrocartography</span></nav>
+  <div class="ac-intro">
+    <div><p class="ac-eyebrow">Geographic astronomy</p><h1>Astrocartography</h1><p class="ac-deck">Trace the sky across Earth. Follow a body on the flat chart or globe, then take the same moment into the calendar.</p></div>
+    <div class="ac-intro-links"><a class="ac-mobile-jump" href="#ac-map-heading">View map <span aria-hidden="true">↓</span></a><a href="astrocartography-method.html">Read the calculation method <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="ac-workspace">
+    <section class="ac-controls ac-sheet" aria-labelledby="ac-controls-heading">
+      <p class="ac-eyebrow">01 / Set the moment</p>
+      <h2 id="ac-controls-heading">Time and body</h2>
+      <form id="ac-form" autocomplete="off">
+        <label for="ac-instant">Date and time <strong>UTC</strong></label>
+        <input id="ac-instant" type="datetime-local" step="60" min="1800-01-01T00:00" max="2200-12-31T23:59" aria-describedby="ac-time-help" required>
+        <p id="ac-time-help" class="ac-note">Convert local birth time to UTC first. Use whole minutes.</p>
+        <label for="ac-body">Celestial body</label>
+        <select id="ac-body"></select>
+        <div class="ac-buttons"><button type="submit" class="ac-primary">Apply time</button><button type="button" id="ac-now">Use now</button></div>
+        <div class="ac-step"><button type="button" id="ac-back" aria-label="Go back one hour">−1 hour</button><button type="button" id="ac-forward" aria-label="Go forward one hour">+1 hour</button></div>
+      </form>
+      <details class="ac-settings">
+        <summary>Display settings</summary>
+        <label><input type="checkbox" id="ac-grid-toggle" checked> Latitude / longitude grid</label>
+        <label><input type="checkbox" id="ac-land-toggle" checked> Land outlines</label>
+        <button type="button" id="ac-reset">Reset display</button>
+      </details>
+    </section>
+    <section class="ac-results" aria-labelledby="ac-map-heading">
+      <div class="ac-map-head"><div><p class="ac-eyebrow">02 / Read the map</p><h2 id="ac-map-heading">Angular lines</h2></div><div class="ac-map-links"><a class="ac-mobile-jump" href="#ac-controls-heading">Edit time ↑</a><a href="#ac-coordinates">Coordinates ↓</a></div></div>
+      <div class="ac-view-bar">
+        <div class="ac-view-options" role="group" aria-label="Map display">
+          <button type="button" id="ac-flat-button" aria-pressed="true" aria-controls="ac-flat">Flat map</button>
+          <button type="button" id="ac-globe-button" aria-pressed="false" aria-controls="ac-globe">3D globe</button>
+        </div>
+        <span class="ac-plate-mark" aria-hidden="true">ANGULAR ATLAS / 01</span>
+      </div>
+      <p id="ac-view-status" class="ac-visually-hidden" role="status"></p>
+      <p id="ac-status" class="ac-status" role="status">Preparing the map.</p>
+      <noscript><p>JavaScript is required to calculate lines. The <a href="astrocartography-method.html">method notes</a> are still available.</p></noscript>
+      <figure id="ac-flat" class="ac-figure">
+        <svg id="ac-map" viewBox="0 0 360 170" role="img" aria-label="Angular world map">
+          <g id="ac-land"></g><g id="ac-grid"></g><g id="ac-tracks"></g><g id="ac-alignment-track"></g>
+        </svg>
+        <figcaption><span>180° W <span aria-hidden="true">·</span> 180° E</span><span>Latitude ±85°</span><span>Natural Earth · 1:110m</span></figcaption>
+      </figure>
+      <figure id="ac-globe" class="ac-figure ac-globe" hidden>
+        <div id="ac-globe-host" class="ac-globe-host"></div>
+        <figcaption><span>Drag to rotate, or use the arrow keys.</span><span>Geometric lines, not physical visibility</span></figcaption>
+        <div class="ac-globe-controls" role="group" aria-label="Globe controls">
+          <button type="button" data-globe-action="left" aria-label="Rotate globe left">←</button>
+          <button type="button" data-globe-action="right" aria-label="Rotate globe right">→</button>
+          <button type="button" data-globe-action="up" aria-label="Rotate globe up">↑</button>
+          <button type="button" data-globe-action="down" aria-label="Rotate globe down">↓</button>
+          <button type="button" data-globe-action="in" aria-label="Zoom globe in">+</button>
+          <button type="button" data-globe-action="out" aria-label="Zoom globe out">−</button>
+          <button type="button" data-globe-action="reset">Reset view</button>
+        </div>
+      </figure>
+      <fieldset class="ac-layers"><legend>Visible angles</legend>
+        <label><input id="ac-MC" type="checkbox" checked><span class="ac-key ac-mc"><b>MC</b><small>Upper transit</small></span></label>
+        <label><input id="ac-IC" type="checkbox" checked><span class="ac-key ac-ic"><b>IC</b><small>Lower transit</small></span></label>
+        <label><input id="ac-ASC" type="checkbox" checked><span class="ac-key ac-asc"><b>ASC</b><small>Rising</small></span></label>
+        <label><input id="ac-DSC" type="checkbox" checked><span class="ac-key ac-dsc"><b>DSC</b><small>Setting</small></span></label>
+      </fieldset>
+    </section>
+  </div>
+  <div class="ac-research-grid">
+    <section class="ac-sheet" aria-labelledby="ac-calendar-heading">
+      <p class="ac-eyebrow">03 / Follow the date</p><h2 id="ac-calendar-heading">Same moment, other calendars</h2>
+      <p id="ac-calendar-date" class="ac-calendar-date">No time applied</p>
+      <p class="ac-note">Open the selected instant in Calendar Atlas to compare calendar systems and solar terms. The chosen UTC time goes into the destination URL.</p>
+      <p id="ac-calendar-pending" class="ac-note" hidden>Apply the edited time before continuing.</p>
+      <a id="ac-calendar-link" hidden>Open Calendar Atlas <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="ac-sheet" aria-labelledby="ac-alignment-heading">
+      <p class="ac-eyebrow">04 / Optional layer</p><h2 id="ac-alignment-heading">Ley-line hypothesis</h2>
+      <p class="ac-note">Plot a shortest great-circle arc between two points. This is a user-defined geometric comparison, not evidence of energy or a historical connection.</p>
+      <details class="ac-align-panel">
+        <summary>Plot a landmark alignment</summary>
+        <form id="ac-alignment-form" autocomplete="off">
+          <fieldset><legend>Point A</legend>
+            <label>Latitude <input id="ac-a-lat" type="number" min="-90" max="90" step="any" required></label>
+            <label>Longitude <input id="ac-a-lon" type="number" min="-180" max="180" step="any" required></label>
+          </fieldset>
+          <fieldset><legend>Point B</legend>
+            <label>Latitude <input id="ac-b-lat" type="number" min="-90" max="90" step="any" required></label>
+            <label>Longitude <input id="ac-b-lon" type="number" min="-180" max="180" step="any" required></label>
+          </fieldset>
+          <p class="ac-note">North and east are positive. This layer is not included in the angular CSV.</p>
+          <div class="ac-buttons"><button type="submit" class="ac-primary">Plot arc</button><button type="button" id="ac-alignment-clear">Clear</button></div>
+        </form>
+      </details>
+      <p id="ac-alignment-status" class="ac-note" role="status" hidden></p>
+    </section>
+  </div>
+  <section class="ac-data ac-sheet" aria-labelledby="ac-coordinates">
+    <div class="ac-data-head"><div><p class="ac-eyebrow">05 / Check the numbers</p><h2 id="ac-coordinates">Coordinates</h2></div><button type="button" id="ac-csv" disabled>Download CSV</button></div>
+    <p class="ac-note">Sampled points on visible lines. North and east are positive. Export includes the exact UTC instant and selected body.</p>
+    <details><summary>Inspect sampled coordinates</summary>
+      <p id="ac-table-empty" hidden>No visible angles. Turn on a line above.</p>
+      <table id="ac-coordinate-table"><caption>Sampled positions for the displayed map</caption><thead><tr><th scope="col">Angle</th><th scope="col">Latitude (°)</th><th scope="col">Longitude (°)</th></tr></thead><tbody id="ac-table"></tbody></table>
+    </details>
+  </section>
+  <p class="ac-limit">Calculated on this device. This page does not save or send the entered time. Angular lines describe geometric position, not physical visibility, relocation advice, or a forecast. <a href="astrocartography-method.html">What the map can and can’t tell you</a>.</p>
+</main>
+<script type="module" src="../assets/js/app/astrocartography.js"></script>
+</body>
+</html>

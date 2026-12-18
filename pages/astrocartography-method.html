@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>Astrocartography calculation notes — The Astrologer’s Workbench</title>
+<meta name="description" content="The coordinate frame, horizon equations and practical limits behind the Astrocartography map.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/astrocartography.css">
+</head>
+<body data-page-family="observatory">
+<main id="content" class="ac-page ac-method wrap no-autolink">
+  <nav class="ac-crumb" aria-label="Section"><a href="../index.html">Observatory</a><span aria-hidden="true">/</span><a href="astrocartography.html">Astrocartography</a><span aria-hidden="true">/</span><span aria-current="page">Method</span></nav>
+  <p class="ac-eyebrow">Map reference</p><h1>How the angular map works</h1>
+  <p class="ac-deck">Four lines show where a body meets the horizon or the meridian at a single UTC instant.</p>
+  <div class="ac-method-grid">
+    <div>
+      <section class="ac-sheet"><h2>Start with the clock</h2><p>Convert the recorded local time to UTC using the historical offset at the birthplace. A one-hour error shifts meridian lines by roughly 15°; even four minutes is roughly 1°. If the birth time is uncertain, compare plausible times instead of treating any one line as exact. Once converted to UTC, the birth city does not change the lines.</p></section>
+      <section class="ac-sheet"><h2>From sky coordinates to the map</h2><ol>
+        <li>Using the bundled <a href="https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md">Astronomy Engine</a>, get the apparent geocentric vector and rotate from J2000 to the true equator and equinox of date. Read right ascension α and declination δ. Greenwich apparent sidereal time θ supplies Earth’s rotation.</li>
+        <li>With east-positive longitude λ, hour angle H = θ + λ − α, all in degrees. MC is at H = 0° and IC at H = 180°. Neither transit guarantees visibility.</li>
+        <li>At latitude φ, altitude h satisfies sin h = sin φ sin δ + cos φ cos δ cos H. At h = 0, use H = −acos(−tan φ tan δ) for rising and the positive root for setting. If no root exists, the body is circumpolar or never rises. The roots meet at tangency.</li>
+      </ol></section>
+    </div>
+    <aside class="ac-sheet"><h2>What this leaves out</h2><p>No refraction, elevation, solar or lunar limb, topocentric lunar parallax, historical ΔT error estimate, time-zone solver, or external geocoder.</p><p>Both views use identical angular lines. The Three.js globe displays them on a sphere; the flat equirectangular map is sampled at about 0.5°, split at the antimeridian, and clipped to ±85°. It is not a local space chart, house-cusp map, or parans calculator.</p><p>Astrological interpretations are traditional, not validated relocation advice or financial signals. The optional alignment layer just connects two coordinates on a sphere. It is not part of the angular calculation or export.</p><a href="astrocartography.html">Return to the map ↗</a></aside>
+  </div>
+</main>
+<script type="module">import { mountChrome } from '../assets/js/app/shared.js'; mountChrome('astrocartography');</script>
+</body>
+</html>
