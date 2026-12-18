@@ -98,6 +98,15 @@ async function astroJourney(page, width) {
   await instant.press('Enter');
   await page.locator('#ac-body').selectOption('Moon');
   check((await status.textContent()).includes('Moon · 2024-04-08 18:30 UTC'),'Known UTC time and body label agree');
+  const exactPath=await page.locator('#ac-tracks [data-angle="MC"]').getAttribute('d');
+  await instant.fill('2024-04-08T18:30:45');
+  await page.getByRole('button',{name:'Apply time'}).click();
+  check(await instant.getAttribute('aria-invalid')==='true'&&(await status.textContent()).includes('whole minutes')&&await csv.isDisabled(),'Nonzero seconds cannot produce a map or export with a misleading minute label');
+  check(await page.locator('#ac-tracks [data-angle="MC"]').getAttribute('d')===exactPath,'Rejecting seconds preserves the previous map geometry');
+  await instant.evaluate(input => { input.value = '2024-04-08T18:30:00'; input.dispatchEvent(new Event('input', {bubbles:true})); });
+  await page.getByRole('button',{name:'Apply time'}).click();
+  check(!(await csv.isDisabled())&&await instant.inputValue()==='2024-04-08T18:30','Zero seconds normalize to the identical whole-minute result');
+
   await page.locator('#ac-forward').click();
   check(await instant.inputValue()==='2024-04-08T19:30','One-hour step adjusts exactly in UTC');
   await page.locator('#ac-back').click();

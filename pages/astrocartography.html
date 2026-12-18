@@ -25,8 +25,8 @@
       <h2 id="ac-controls-heading">Time and body</h2>
       <form id="ac-form" autocomplete="off">
         <label for="ac-instant">Date and time <strong>UTC</strong></label>
-        <input id="ac-instant" type="datetime-local" min="1800-01-01T00:00" max="2200-12-31T23:59" aria-describedby="ac-time-help" required>
-        <p id="ac-time-help" class="ac-note">Convert local birth time to UTC first.</p>
+        <input id="ac-instant" type="datetime-local" step="60" min="1800-01-01T00:00" max="2200-12-31T23:59" aria-describedby="ac-time-help" required>
+        <p id="ac-time-help" class="ac-note">Convert local birth time to UTC first. Use whole minutes.</p>
         <label for="ac-body">Celestial body</label>
         <select id="ac-body"></select>
         <div class="ac-buttons"><button type="submit" class="ac-primary">Apply time</button><button type="button" id="ac-now">Use now</button></div>

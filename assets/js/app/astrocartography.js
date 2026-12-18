@@ -101,6 +101,7 @@ function render() {
 function applyTime() {
   try {
     const date = parseMapInstant(input.value);
+    if (date.getUTCSeconds() !== 0) throw new RangeError("Enter whole minutes in UTC, without seconds.");
     applied = date;
     input.value = stamp(date);
     input.removeAttribute('aria-invalid');
