@@ -140,11 +140,14 @@ async function astroJourney(page, width) {
   for(const [id,value] of [['#ac-a-lat','20'],['#ac-a-lon','170'],['#ac-b-lat','35'],['#ac-b-lon','-169']])await page.locator(id).fill(value);
   await renderedBy(()=>page.getByRole('button',{name:'Plot arc'}).click());
   check(await page.locator('#ac-alignment-track path').count()===2,'Dateline alignment is separate and split in 2D');
-  await page.locator('#ac-a-lon').fill('76');
-  await page.locator('#ac-b-lon').fill('111');
+  // The reset camera faces approximately 9°E, not 90°E. Keep this witness
+  // near the center to avoid testing a partly occluded limb at mobile size.
+  await page.locator('#ac-a-lon').fill('0');
+  await page.locator('#ac-b-lon').fill('30');
   await page.waitForFunction(hash=>window.__atlasFrames.at(-1)?.hash===hash,first.hash);
-  const overlay=await renderedBy(()=>page.getByRole('button',{name:'Plot arc'}).click());
-  check(overlay.hash!==first.hash,'A visible hypothetical alignment also draws on the globe');
+  await page.getByRole('button',{name:'Plot arc'}).click();
+  await page.waitForFunction(hash=>window.__atlasFrames.at(-1)?.hash!==hash,first.hash);
+  check(await page.locator('#ac-alignment-track path').count()===1,'A visible hypothetical alignment also draws on the globe');
   if(width===1440){await canvas.scrollIntoViewIfNeeded();await shot(page,'globe');}
   await page.getByRole('button',{name:'Flat map',exact:true}).click();
   check(await page.locator('#ac-flat').isVisible()&&await page.locator('#ac-globe').isHidden()&&(await status.textContent()).includes('18:30 UTC'),'Switching back restores the same map, time and angles');
