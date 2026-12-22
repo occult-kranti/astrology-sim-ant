@@ -154,7 +154,7 @@ function outline(main) {
   const box = document.createElement('div'); box.className = 'ol-box'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'On this page');
   document.body.append(box, btn);
   const heads = () => [...main.querySelectorAll('h2')].filter(h => h.offsetParent !== null && !h.closest('dialog,[hidden],details:not([open])') && h.textContent.trim());
-  const check = () => { btn.hidden = heads().length < 4 || document.documentElement.scrollHeight < innerHeight * 3; };
+  const check = () => { btn.hidden = heads().length < 4 || document.documentElement.scrollHeight < innerHeight * 3; document.body.classList.toggle('has-ol', !btn.hidden); };
   check(); setTimeout(check, 1200); setTimeout(check, 4000);
   const close = () => { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
   btn.onclick = () => {
