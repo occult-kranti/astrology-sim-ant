@@ -10,7 +10,7 @@ import { KAMEAS } from './data/kameas.js';
 import { SEPHIROTH, PATHS } from './data/kabbalah-data.js';
 import { GEOMANTIC_FIGURES } from './data/geomantic-figures.js';
 import { PLANET_GLYPHS } from './astro.js';
-export const SOURCES = { lilly: ['Lilly, 1647', '#e9bd62'], agrippa: ['Agrippa, 1533', '#6fd3b0'], picatrix: ['Picatrix', '#7fc0f5'], gd: ['Golden Dawn, 1890s', '#b9a3ff'], geo: ['Geomancy', '#ff9ac2'] };
+export const SOURCES = { lilly: ['Lilly, 1647', '#dc3b2f'], agrippa: ['Agrippa, 1533', '#3f9b58'], picatrix: ['Picatrix', '#2a6db9'], gd: ['Golden Dawn, 1890s', '#7f4a9f'], geo: ['Geomancy', '#f0862c'] };
 export const TYPES = { planet: 'Planets', sign: 'Signs', house: 'Houses', day: 'Days', metal: 'Metals', stone: 'Stones', square: 'Number squares', sphere: 'The Tree', card: 'Cards and letters', figure: 'Geomantic figures' };
 const SEVEN = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'], DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const id = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

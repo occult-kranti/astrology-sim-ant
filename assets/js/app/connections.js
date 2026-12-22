@@ -5,7 +5,7 @@ import { ITEMS, withTag } from '../core/data/atlas-map.js';
 import { esc, R, store } from './chrome.js';
 mountChrome('connections');
 const $ = id => document.getElementById(id), g = buildGraph(), N = i => g.nodes.get(i); let sel = null, api = null, flat = store.get('wb:dim') === 'flat', src = null;
-const glyph = n => `<i data-t="${n.type}"${n.type === 'planet' ? ` style="--c:var(--chart-body-${n.id})"` : ''}>${esc(n.glyph)}</i>`;
+const glyph = n => `<i data-t="${n.type}">${esc(n.glyph)}</i>`;
 const other = (e, i) => e.a === i ? [e.ab, e.b] : [e.ba, e.a];
 const PAGES = { planet: 'planets', sign: 'signs', house: 'houses' };
 function panel() {
@@ -33,3 +33,4 @@ $('wc-src').innerHTML = `<button type="button" data-s="" aria-pressed="true">Eve
 $('wc-src').onclick = e => { const b = e.target.closest('button'); if (!b) return; src = b.dataset.s || null; $('wc-src').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); api?.source(src); if (flat) drawFlat(); };
 $('wc-3d').onclick = () => { flat = false; store.set('wb:dim', '3d'); show(); }; $('wc-2d').onclick = () => { flat = true; store.set('wb:dim', 'flat'); show(); };
 const h = location.hash.slice(1); if (N(h)) sel = h; panel(); $('wc-find').value = sel || ''; show();
+new MutationObserver(() => { if (api) show(); }).observe(document.documentElement, { attributeFilter: ['data-ui-theme'] });

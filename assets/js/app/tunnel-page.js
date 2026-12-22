@@ -5,6 +5,8 @@ import { PLANET_GLYPHS, MODERN_GLYPHS, SIGN_GLYPHS, skyPosition, signOf } from '
 import { moonPhase, fmtTime } from '../core/sky-facts.js';
 import { esc, R, store, moonSVG, phaseName } from './chrome.js';
 import { openPlanet, strengthWord } from './planet-card.js';
+import { signColor, inkOn } from '../core/hue.js';
+import { planetDisc } from '../core/disc.js';
 mountChrome('yeartunnel');
 const $ = id => document.getElementById(id), GL = { ...PLANET_GLYPHS, ...MODERN_GLYPHS }, ALL = [...OLD, ...NEW], NUM = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 let m, api, day = 0, flat = store.get('wb:dim') === 'flat', busy = 0; const off = new Set(['Moon', ...NEW]);
@@ -32,11 +34,11 @@ let lastCard = 0, cardT = 0;
 function card() { const now = performance.now(); clearTimeout(cardT); if (now - lastCard < 90) { cardT = setTimeout(card, 100); return; } lastCard = now;
   if (!m) return; const d = m.dates[day], a = moonPhase(d); $('yt-scrub').value = day; $('yt-date').textContent = long(d); $('yt-moon').innerHTML = `${moonSVG(a, 40)}<span>${phaseName(a)}<br>in ${signAt(m, 'Moon', day)}</span>`;
   const ev = m.events.filter(e => Math.abs(dayIndex(m, e.date) - day) <= 1); $('yt-ev').innerHTML = ev.map(e => `<li><b>${dayIndex(m, e.date) === day ? 'Today' : dayIndex(m, e.date) < day ? 'Yesterday' : 'Tomorrow'}</b> ${e.type === 'phase' || e.type === 'eclipse' ? esc(e.text) : `${e.body} ${esc(e.text)}`}, ${fmtTime(e.date)}</li>`).join('') || '<li class="muted">Nothing changes sign or turns within a day of this.</li>';
-  $('yt-list').innerHTML = OLD.map(b => { const s = m.bodies[b].score[day]; return `<li><button type="button" class="lk" data-b="${b}" style="--c:var(--chart-body-${b.toLowerCase()})"><i>${GL[b]}</i> ${b}</button><span>${signAt(m, b, day)}${m.bodies[b].speed[day] < 0 ? ', backward' : ''}</span><em data-s="${Math.sign(s)}" title="${strengthWord(s)}">${NUM(s)}</em></li>`; }).join('');
+  $('yt-list').innerHTML = OLD.map(b => { const s = m.bodies[b].score[day]; return `<li><button type="button" class="lk" data-b="${b}" ><span class="yt-pd">${planetDisc(b, m.bodies[b].lon[day], 30)}</span>${b}</button><span>${signAt(m, b, day)}${m.bodies[b].speed[day] < 0 ? ', backward' : ''}</span><em data-s="${Math.sign(s)}" title="${strengthWord(s)}">${NUM(s)}</em></li>`; }).join('');
   const t = $('yt-strip').querySelector('.yt-cur'); if (t) t.setAttribute('transform', `translate(${x(day)} 0)`);
   $('yt-links').innerHTML = `<a class="chiplink" href="${R(`pages/calendar-compare.html?at=${d.toISOString()}&lat=51.48&lon=0&zone=UTC&system=regiomontanus`)}">This day in every calendar</a>`;
 }
-function legend() { $('yt-leg').innerHTML = ALL.map(b => `<button type="button" data-b="${b}" aria-pressed="${!off.has(b)}" style="--c:var(--chart-body-${b.toLowerCase()})"><i>${GL[b]}</i> ${b}</button>`).join(''); }
+function legend() { $('yt-leg').innerHTML = ALL.map(b => `<button type="button" data-b="${b}" aria-pressed="${!off.has(b)}"><i>${GL[b]}</i> ${b}</button>`).join(''); }
 $('yt-leg').onclick = e => { const b = e.target.closest('button')?.dataset.b; if (!b) return; off.has(b) ? off.delete(b) : off.add(b); api?.show(b, !off.has(b)); legend(); strip(); $('yt-leg').querySelector(`[data-b="${b}"]`).focus(); };
 $('yt-list').onclick = e => { const b = e.target.closest('[data-b]')?.dataset.b; if (b) pick(b); };
 
@@ -45,9 +47,9 @@ const PX = 3, L = 92, RH = 54, x = i => L + i * PX;
 function strip() {
   const rows = ALL.filter(b => !off.has(b) && b !== 'Moon'), H = 34 + rows.length * RH + 26, W = L + m.n * PX + 10; let o = '';
   for (const { i, mid } of m.months) { o += `<path d="M${x(i)} 24V${H - 18}" stroke="var(--ui-border)"/><text x="${x(i) + 6}" y="17" class="yt-mo">${mid.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' })}</text>`; }
-  rows.forEach((b, r) => { const y = 34 + r * RH + RH / 2, q = m.bodies[b], h = i => 2 + (Math.max(-5, Math.min(9, q.smooth[i])) + 5) * 1.35; let up = '', dn = ''; for (let i = 0; i < m.n; i += 2) { up += `${i ? 'L' : 'M'}${x(i)} ${(y - h(i)).toFixed(1)}`; dn = `L${x(i)} ${(y + h(i)).toFixed(1)}` + dn; }
-    const c = `var(--chart-body-${b.toLowerCase()})`; o += `<path d="${up}${dn}Z" fill="${c}" opacity=".8"/><text x="8" y="${y + 6}" class="yt-nm" style="fill:${c}">${GL[b]} ${b}</text>`;
-    let i0 = 0; for (let i = 1; i <= m.n; i++) if (i === m.n || Math.floor(q.lon[i] / 30) !== Math.floor(q.lon[i - 1] / 30)) { if ((i - i0) * PX > 22) o += `<text x="${x((i0 + i) / 2)}" y="${y + 6}" class="yt-sg">${SIGN_GLYPHS[Math.floor(q.lon[i0] / 30)]}</text>`; if (i < m.n) o += `<path d="M${x(i)} ${y - 22}v44" stroke="var(--ui-canvas)" stroke-width="2"/>`; i0 = i; }
+  rows.forEach((b, r) => { const y = 34 + r * RH + RH / 2, q = m.bodies[b], h = i => 2 + (Math.max(-5, Math.min(9, q.smooth[i])) + 5) * 1.35; const band = (a, z, c) => { let up = '', dn = ''; for (let i = a; i <= z; i += Math.max(1, Math.min(2, z - i))) { up += `${i === a ? 'M' : 'L'}${x(i)} ${(y - h(Math.min(m.n - 1, i))).toFixed(1)}`; dn = `L${x(i)} ${(y + h(Math.min(m.n - 1, i))).toFixed(1)}` + dn; if (i === z) break; } return `<path d="${up}${dn}Z" fill="${c}"/>`; };
+    const c = 'var(--ui-ink)'; let gl = ''; o += `<text x="8" y="${y + 6}" class="yt-nm">${GL[b]} ${b}</text>`;
+    let i0 = 0; for (let i = 1; i <= m.n; i++) if (i === m.n || Math.floor(q.lon[i] / 30) !== Math.floor(q.lon[i - 1] / 30)) { const sg = Math.floor(q.lon[i0] / 30); o += band(i0, i, signColor(sg)); if ((i - i0) * PX > 22) gl += `<text x="${x((i0 + i) / 2)}" y="${y + 6}" class="yt-sg" fill="${inkOn(signColor(sg))}">${SIGN_GLYPHS[sg]}</text>`; if (i < m.n) gl += `<path d="M${x(i)} ${y - 22}v44" stroke="var(--ui-canvas)" stroke-width="2"/>`; i0 = i; } o += gl;
     for (let i = 1; i < m.n; i++) if (q.speed[i] < 0) { const s = i; while (i < m.n && q.speed[i] < 0) i++; o += `<path d="M${x(s)} ${y + 23}H${x(i)}" stroke="${c}" stroke-width="3" stroke-dasharray="3 4"/>`; } });
   for (const e of m.events) { const i = (e.date - m.t0 - 432e5) / 864e5; if (e.type === 'phase' && e.quarter % 2 === 0) o += `<circle cx="${x(i)}" cy="${H - 10}" r="4.500" fill="${e.quarter ? 'var(--moon-lit)' : 'none'}" stroke="var(--ui-muted)"/>`; if (e.type === 'eclipse') o += `<path d="M${x(i)} 26V${H - 18}" stroke="var(--ui-accent)" stroke-width="1.500" stroke-dasharray="2 3"/>`; }
   $('yt-strip').innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="The year as a strip. Each planet is a band, wider when Lilly’s table calls it stronger.">${o}<g class="yt-cur" transform="translate(${x(day)} 0)"><path d="M0 22V${H - 18}" stroke="var(--ui-ink)" stroke-width="2"/><circle cy="22" r="5" fill="var(--ui-ink)"/></g></svg>`;
@@ -69,3 +71,4 @@ function rails() { const v = $('yt-birth').value; $('yt-birth-say').textContent 
   $('yt-birth-say').innerHTML = hits.length ? 'In this stretch ' + hits.slice(0, 6).map(([i, b, nb]) => `${b} crosses your ${nb} on ${m.dates[i].toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`).join('; ') + '.' : 'Mars, Jupiter and Saturn cross none of these places this year.'; }
 $('yt-birth').onchange = () => m && rails();
 load();
+new MutationObserver(() => { if (m && api) show(); }).observe(document.documentElement, { attributeFilter: ['data-ui-theme'] });
