@@ -124,10 +124,15 @@ try {
       const geometry = root => [...root.querySelectorAll('path,circle,ellipse,line,polyline,polygon,rect,text,g')].map(el => ({
         tag: el.localName, attributes: [...el.attributes].filter(a => /^(d|points|x|y|x1|x2|y1|y2|cx|cy|rx|ry|r|width|height|transform)$/.test(a.name)).map(a => [a.name, a.value]),
       }));
-      return { parserError: !!exported.querySelector('parsererror'), live: geometry(live), exported: geometry(exported.documentElement),
+      // The copy brings the page's paper along as one sheet behind the drawing. Check that it is exactly that, then compare the rest.
+      const sheets = [...exported.querySelectorAll('[data-chart-ground]')], box = (live.getAttribute('viewBox') || '').split(/\s+/).join(',');
+      const sheet = sheets.map(el => ({ tag: el.localName, first: el.parentNode === exported.documentElement && ![...el.parentNode.children].slice(0, [...el.parentNode.children].indexOf(el)).some(b => /^(path|circle|ellipse|line|polyline|polygon|rect|text|g)$/.test(b.localName)), box: ['x', 'y', 'width', 'height'].map(n => el.getAttribute(n)).join(',') === box }));
+      for (const el of sheets) el.remove();
+      return { sheet, parserError: !!exported.querySelector('parsererror'), live: geometry(live), exported: geometry(exported.documentElement),
         viewBox: [live.getAttribute('viewBox'), exported.documentElement.getAttribute('viewBox')] };
     }, { selector, source });
     assert.equal(comparison.parserError, false, 'export is valid SVG XML');
+    assert.ok(comparison.sheet.length <= 1 && comparison.sheet.every(q => q.tag === 'rect' && q.first && q.box), 'the paper behind an export is one sheet, at the back, the size of the drawing: ' + JSON.stringify(comparison.sheet));
     assert.deepEqual(comparison.live, comparison.exported, 'export preserves the displayed geometry and transforms');
     assert.equal(comparison.viewBox[0], comparison.viewBox[1]);
   }
