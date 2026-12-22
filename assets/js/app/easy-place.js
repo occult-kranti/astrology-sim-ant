@@ -24,7 +24,7 @@ export function easyPlaces(root) {
     if (!fold) { fold = document.createElement('details'); fold.className = 'ep-fold'; fold.innerHTML = '<summary>Exact coordinates and time zone</summary><div class="field-row"></div>'; const row = host.closest('.field-row, .grid, form, .calc') || host.parentElement; (row === host.parentElement && !row.matches('form,.calc') ? row : host).after(fold); }
     const inner = fold.querySelector('.field-row, .atlas-fields') || fold;
     for (const e of [place, lat, lon, off, zone]) if (e && !fold.contains(e) && e.type !== 'hidden') inner.append(wrap(e));
-    const name = async () => { const a = +lat.value, o = +lon.value; if (lat.value === '' || !Number.isFinite(a) || !Number.isFinite(o)) return; const c = await nearestTown(a, o); if (!c) return; box.value = { label: c.km < 25 ? cityLabel(c) : `Near ${cityLabel(c)}`, lat: a, lon: o }; zoneName = c.km < 60 ? c.timeZone : null; };
+    const name = async () => { const a = +lat.value, o = +lon.value; if (lat.value === '' || !Number.isFinite(a) || !Number.isFinite(o)) { box.value = null; zoneName = null; return; } const c = await nearestTown(a, o); if (!c || lat.value === '' || +lat.value !== a || +lon.value !== o) return; box.value = { label: c.km < 25 ? cityLabel(c) : `Near ${cityLabel(c)}`, lat: a, lon: o }; zoneName = c.km < 60 ? c.timeZone : null; };
     name(); for (const e of [lat, lon]) e.addEventListener('change', () => { if (document.activeElement === e) name(); });
     lat.addEventListener('wb:sync', name); place?.addEventListener('change', () => setTimeout(name));
     for (const e of [date, time]) e?.addEventListener('change', () => { if (clock()) fire([off]); }, true);
