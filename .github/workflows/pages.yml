@@ -378,7 +378,10 @@ jobs:
                 if (!readingLab.ok || !readingLabHTML.includes('id="rl-app"') || !readingLabHTML.includes('reading-lab.js')) throw new Error('Published Reading Lab is unavailable.');
                 const astrocartography = await fetch(new URL('pages/astrocartography.html', base), { signal: AbortSignal.timeout(10000) });
                 const astrocartographyHTML = await astrocartography.text();
-                if (!astrocartography.ok || !astrocartographyHTML.includes('id="ag-app"') || !astrocartographyHTML.includes('astrocartography.js')) throw new Error('Published Astrocartography atlas is unavailable.');
+                if (!astrocartography.ok || !astrocartographyHTML.includes('astrocartography.js')) throw new Error('Published Astrocartography globe is unavailable.');
+                const astroPlaces = await fetch(new URL('pages/astro-places.html', base), { signal: AbortSignal.timeout(10000) });
+                const astroPlacesHTML = await astroPlaces.text();
+                if (!astroPlaces.ok || !astroPlacesHTML.includes('id="ag-app"') || !astroPlacesHTML.includes('astro-places.js')) throw new Error('Published Astrocartography places atlas is unavailable.');
                 const studio = await fetch(new URL('pages/studio.html', base), { signal: AbortSignal.timeout(10000) });
                 const studioHTML = await studio.text();
                 if (!studio.ok || !studioHTML.includes('Live Symbol Studio') || !studioHTML.includes('sessionJournal')) throw new Error('Published Studio/session journal is unavailable.');
