@@ -99,6 +99,11 @@ try {
     assert.ok(body.length > 100, 'nonempty calculation export');
     return body;
   }
+  // Opens each closed disclosure round a control, outermost first, by its own summary.
+  async function reveal(page, selector) {
+    const folds = page.locator(selector).locator('xpath=ancestor::details[not(@open)]');
+    while (await folds.count()) await folds.first().locator(':scope > summary').click();
+  }
   async function usable(page, selector) {
     const target = page.locator(selector);
     await target.scrollIntoViewIfNeeded();
@@ -294,7 +299,7 @@ try {
         await accessibility(page);
         await birthDetails.locator(':scope > summary').click();
       }
-      await page.locator('#wb-mp-zonemode').selectOption('iana');
+      await reveal(page, '#wb-mp-zonemode'); await page.locator('#wb-mp-zonemode').selectOption('iana');
       await page.locator('#wb-mp-zone').fill('America/New_York');
       await page.locator('#wb-mp-date').fill('2024-11-03');
       await page.locator('#wb-mp-time').fill('01:30');
@@ -330,7 +335,7 @@ try {
       assert.equal(await page.locator('#wb-mp-zone').inputValue(), 'America/New_York');
       assert.equal(await page.locator('#wb-mp-fold').inputValue(), 'later');
       assert.equal(await page.locator('#wb-lots-sect').isChecked(), true);
-      await page.locator('#wb-mp-zone').fill('Not/A_Zone');
+      await reveal(page, '#wb-mp-zone'); await page.locator('#wb-mp-zone').fill('Not/A_Zone');
       await page.locator('#wb-mp-zone').blur();
       await page.waitForFunction(() => document.querySelector('#wb-json')?.disabled === true);
       assert.equal(await page.locator('#wb-actionbar .action-bar').isHidden(), true, 'invalid draft cannot export a stale precise result');
