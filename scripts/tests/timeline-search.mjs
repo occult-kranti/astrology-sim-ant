@@ -4,7 +4,7 @@ import { normalizeTimelineSearchRequest, buildTimelineSearch, buildTimelineSearc
 import { createTimelineSearchWorkerController } from '../../assets/js/workers/timeline-search-worker.js';
 import { compareMoment } from '../../assets/js/core/calendar-observatory.js';
 import { buildDayGuidance } from '../../assets/js/core/day-guidance.js';
-import { getAstrocartographyBodyPositions, lineGeometryForBody, distanceToAstrocartographyLine } from '../../assets/js/core/astrocartography.js';
+import { getAstrocartographyBodyPositions, lineGeometryForBody, distanceToAstrocartographyLine } from '../../assets/js/core/astro-places.js';
 
 const timeline={startDate:'2026-10-30',endDate:'2026-11-05',time:'12:00',timeZone:'Europe/London',lat:51.5074,lon:-.1278,system:'whole',disambiguation:'reject'};
 const request={timeline,criteria:[{kind:'lunar',field:'tithi',values:[1,2,3,4,5]},{kind:'rule',ruleId:'DG-W-LIGHT',classifications:['favorable']},{kind:'calendar',calendar:'chinese',field:'month',values:['Tenth Month']}],map:{mode:'transit',bodyIds:['Moon','Sun'],angleIds:['ASC','MC'],maxDistanceKm:500,minimumLines:1}};

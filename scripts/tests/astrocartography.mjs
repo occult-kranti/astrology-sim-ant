@@ -5,7 +5,7 @@ import {
   getAstrocartographyBodyPositions, lineGeometryForBody, distanceToAstrocartographyLine,
   intersectAstrocartographyLines, buildAstrocartography, inspectAstrocartographyPlace,
   exportAstrocartography, exportAstrocartographyPlace,
-} from '../../assets/js/core/astrocartography.js';
+} from '../../assets/js/core/astro-places.js';
 import { ASTROCARTOGRAPHY_CITIES, ASTROCARTOGRAPHY_PURPOSES } from '../../assets/js/core/data/astrocartography-data.js';
 
 let assertions=0;

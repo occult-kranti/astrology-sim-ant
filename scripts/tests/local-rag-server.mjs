@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createRagServer,loadConfig,auditModelReply,parseCompletedResponseSSE,projectAstrocartographyChat} from '../../local-rag/server.mjs';
 import {buildWorkbenchEvidence} from '../../assets/js/core/workbench-rag.js';
 import {workbenchPromptProfile} from '../../local-rag/model-prompt.mjs';
-import {exportAstrocartography,exportAstrocartographyPlace} from '../../assets/js/core/astrocartography.js';
+import {exportAstrocartography,exportAstrocartographyPlace} from '../../assets/js/core/astro-places.js';
 import {ASTROCARTOGRAPHY_CITIES} from '../../assets/js/core/data/astrocartography-data.js';
 let checks=0;const ok=(value,label)=>{assert.ok(value,label);checks++;};
 const throws=(fn,label)=>{assert.throws(fn,undefined,label);checks++;};

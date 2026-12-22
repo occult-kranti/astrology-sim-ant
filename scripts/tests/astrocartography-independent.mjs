@@ -9,7 +9,7 @@ import {createHash} from 'node:crypto';
 import {
  getAstrocartographyBodyPositions,lineGeometryForBody,distanceToAstrocartographyLine,
  intersectAstrocartographyLines,ASTROCARTOGRAPHY_EARTH_RADIUS_KM,
-} from '../../assets/js/core/astrocartography.js';
+} from '../../assets/js/core/astro-places.js';
 const fixtureBytes=await readFile(new URL('../../research/astrocartography/independent-fixtures.json',import.meta.url));
 const fixture=JSON.parse(fixtureBytes),D=Math.PI/180,R=6371.0088;
 let checks=0;const groups={ephemeris:0,renderGeometry:0,distance:0,crossings:0,singularities:0};

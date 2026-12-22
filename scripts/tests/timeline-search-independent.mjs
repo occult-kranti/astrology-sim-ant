@@ -7,13 +7,13 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {finiteGridExceedance,midranks,spearmanCorrelation,binaryCooccurrence,holmAdjust,analyzeTimelineStatistics} from '../../assets/js/core/timeline-statistics.js';
 import {normalizeTimelineSearchRequest,buildTimelineSearch,buildTimelineSearchDate,getTimelineSearchDate,serializeTimelineSearchJSON,serializeTimelineSearchCSV} from '../../assets/js/core/timeline-search.js';
-import {lineGeometryForBody,distanceToAstrocartographyLine,getAstrocartographyBodyPositions} from '../../assets/js/core/astrocartography.js';
+import {lineGeometryForBody,distanceToAstrocartographyLine,getAstrocartographyBodyPositions} from '../../assets/js/core/astro-places.js';
 import {createTimelineSearchWorkerController} from '../../assets/js/workers/timeline-search-worker.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const fixturePath='research/timeline-search/independent-fixtures.json',fixtureBytes=readFileSync(resolve(root,fixturePath)),fixture=JSON.parse(fixtureBytes);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const sourcePaths=[fixturePath,'scripts/tests/timeline-search-independent.mjs','assets/js/core/timeline-search.js','assets/js/core/timeline-statistics.js','assets/js/core/calendar-search.js','assets/js/core/calendar-timeline.js','assets/js/core/cultural-calendars.js','assets/js/core/calendar-observatory.js','assets/js/core/time.js','assets/js/core/astrocartography.js','assets/js/workers/timeline-search-worker.js'];
+const sourcePaths=[fixturePath,'scripts/tests/timeline-search-independent.mjs','assets/js/core/timeline-search.js','assets/js/core/timeline-statistics.js','assets/js/core/calendar-search.js','assets/js/core/calendar-timeline.js','assets/js/core/cultural-calendars.js','assets/js/core/calendar-observatory.js','assets/js/core/time.js','assets/js/core/astro-places.js','assets/js/workers/timeline-search-worker.js'];
 const sourceManifest=()=>Object.fromEntries(sourcePaths.map(path=>[path,sha(readFileSync(resolve(root,path)))]));
 const dateGrid=n=>Array.from({length:n},(_,i)=>new Date(Date.UTC(2026,0,1)+i*86400000).toISOString());
 const series=(id,values,kind='continuous')=>({id,label:id,kind,dependencyGroup:'independent-fixture',values});

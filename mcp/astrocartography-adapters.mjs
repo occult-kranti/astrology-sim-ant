@@ -1,6 +1,6 @@
 // Canonical, bounded astrocartography summaries. No saved profiles, provider
 // calls, geometry upload, browser control or automatic relocation action.
-import { exportAstrocartography, exportAstrocartographyPlace, ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS } from '../assets/js/core/astrocartography.js';
+import { exportAstrocartography, exportAstrocartographyPlace, ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS } from '../assets/js/core/astro-places.js';
 import { ASTROCARTOGRAPHY_CITIES, ASTROCARTOGRAPHY_PURPOSES } from '../assets/js/core/data/astrocartography-data.js';
 import { validateWorkbenchContract } from './workbench-rag-adapters.mjs';
 

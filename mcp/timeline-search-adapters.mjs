@@ -2,7 +2,7 @@
 // Typed filter arrays avoid an untyped string/number union in the MCP schema.
 import { normalizeTimelineSearchRequest, buildTimelineSearch, buildTimelineSearchDate } from '../assets/js/core/timeline-search.js';
 import { SEARCH_CRITERIA_CATALOG } from '../assets/js/core/calendar-search.js';
-import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS } from '../assets/js/core/astrocartography.js';
+import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS } from '../assets/js/core/astro-places.js';
 import { HOUSE_SYSTEMS } from '../assets/js/core/instant-boundary.js';
 import { PRAYER_METHODS } from '../assets/js/core/cultural-calendars.js';
 import { validateWorkbenchContract } from './workbench-rag-adapters.mjs';

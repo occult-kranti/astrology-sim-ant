@@ -11,7 +11,7 @@ import { buildTimelineSearch } from '../assets/js/core/timeline-search.js';
 
 const sourceFiles = ['scripts/test-timeline-search-protocol.mjs', 'mcp/timeline-search-adapters.mjs', 'mcp/toolkit.mjs',
   'assets/js/core/timeline-search.js', 'assets/js/core/timeline-statistics.js', 'assets/js/core/calendar-search.js',
-  'assets/js/core/astrocartography.js', 'assets/js/core/cultural-calendars.js'];
+  'assets/js/core/astro-places.js', 'assets/js/core/cultural-calendars.js'];
 const sourceManifest = () => Object.fromEntries(sourceFiles.map(path => [path, createHash('sha256').update(readFileSync(new URL('../' + path, import.meta.url))).digest('hex')]));
 const before = sourceManifest();
 
