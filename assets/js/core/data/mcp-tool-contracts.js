@@ -2564,7 +2564,10 @@ export const MCP_TOOL_CONTRACTS = {
               "signs",
               "sphere",
               "today",
-              "year-tunnel"
+              "year-tunnel",
+              "my-chart",
+              "solar-system",
+              "timeline"
             ]
           }
         },

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": "Explicit public-repository allowlist; existing reference notes, project-document prose, page explanations, book catalogues and tool metadata.",
   "categories": {
-    "charts": 893,
+    "charts": 898,
     "calendars": 175,
     "timing": 52,
     "vedic": 193,
@@ -10,13 +10,13 @@
     "books": 1011,
     "research": 274,
     "software": 194,
-    "tools": 148,
+    "tools": 151,
     "sources": 472
   },
   "readingDepth": {
     "full-text": 432,
-    "reference-note": 2879,
-    "metadata": 253
+    "reference-note": 2884,
+    "metadata": 256
   },
   "definition": {
     "full-text": "Project-document prose only, not full underlying books; code blocks omitted.",
@@ -32,12 +32,12 @@
     "Full scripture translations: only existing metadata and original study notes are indexed in this corpus"
   ],
   "inventories": {
-    "pageCount": 149,
+    "pageCount": 152,
     "documentationCount": 33,
     "dataModuleCount": 26,
-    "sourceFileCount": 208,
-    "chunkCount": 3564,
-    "retrievalUnitCount": 252
+    "sourceFileCount": 211,
+    "chunkCount": 3572,
+    "retrievalUnitCount": 255
   },
   "retrievalGrouping": "Reading Lab cases, source records and method notes have separate retrieval units; continuation chunks share their unit. Other files retain file-level grouping. Units sharing bibliography are not independent evidence.",
   "sourceFiles": [
@@ -73,9 +73,9 @@
     },
     {
       "file": "assets/js/core/data/desktop-tools.js",
-      "bytes": 56340,
-      "sha256": "33bbcce7eed6ca9b7ce83126c4a7f99eb970764ee3b78894f77420b6cea20df5",
-      "chunks": 148
+      "bytes": 56773,
+      "sha256": "418f6917225a5a54340ba16ada72ab43304871dafd2783403e4d61a06a61a097",
+      "chunks": 151
     },
     {
       "file": "assets/js/core/data/eschatology-comparisons.js",
@@ -978,6 +978,12 @@
       "chunks": 8
     },
     {
+      "file": "pages/my-chart.html",
+      "bytes": 1930,
+      "sha256": "8759ab7fa2379eb446738fdb08c7a8878b771c70ae12a41f5a0bcbd5d49da634",
+      "chunks": 1
+    },
+    {
       "file": "pages/newton-chronology.html",
       "bytes": 15288,
       "sha256": "116091721ce1e2785dbe6beb788831fb27b77055374614d25b5959c2a3b333ff",
@@ -1116,6 +1122,12 @@
       "chunks": 2
     },
     {
+      "file": "pages/solar-system.html",
+      "bytes": 4411,
+      "sha256": "70d7886147c9c3a97b6f41db2201fa1a6fe8a08b2f6f55c0bf1a00ea41353ca7",
+      "chunks": 3
+    },
+    {
       "file": "pages/sphere.html",
       "bytes": 5048,
       "sha256": "ecbc02213cf3a7f3a4526ecd34acf2a751bad74e329e93e5978588808c4309b1",
@@ -1162,6 +1174,12 @@
       "bytes": 9429,
       "sha256": "1df22a480f453b0d10729ad383196bf8c92f16dbcf578219fe121be715ada0ee",
       "chunks": 5
+    },
+    {
+      "file": "pages/timeline.html",
+      "bytes": 3153,
+      "sha256": "4b5b6aed196cc2a1a1874b28b9280ad0f4006b318bdd81fb3716f6e781a37d02",
+      "chunks": 1
     },
     {
       "file": "pages/timelords.html",

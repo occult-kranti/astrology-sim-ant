@@ -34,7 +34,7 @@ export const DESKTOP_TOOLS = Object.freeze([
     "id": "index",
     "title": "Observatory home",
     "category": "Help & navigation",
-    "description": "A scientifically-honest study and calculation edition of the whole tradition: Western astrology (Lilly's Christian Astrology, 1647, and the Picatrix's astral magic), the Indian systems (Jyotiṣa, praśna,…",
+    "description": "This week and next, with the Moon and the name every calendar gives each day.",
     "href": "../index.html"
   },
   {
@@ -1042,7 +1042,7 @@ export const DESKTOP_TOOLS = Object.freeze([
     "id": "today",
     "title": "Your fortnight",
     "category": "Calendars & astronomy",
-    "description": "A scientifically-honest study and calculation edition of the whole tradition: Western astrology (Lilly's Christian Astrology, 1647, and the Picatrix's astral magic), the Indian systems (Jyotiṣa, praśn",
+    "description": "This week and next, with the Moon and the name every calendar gives each day.",
     "href": "today.html"
   },
   {
@@ -1051,5 +1051,26 @@ export const DESKTOP_TOOLS = Object.freeze([
     "category": "Calendars & astronomy",
     "description": "A year of planets you can fly through, with every sign change, station, eclipse and Moon.",
     "href": "year-tunnel.html"
+  },
+  {
+    "id": "my-chart",
+    "title": "My chart",
+    "category": "Charts & interpretation",
+    "description": "Your birth chart in plain words, kept in this browser only.",
+    "href": "my-chart.html"
+  },
+  {
+    "id": "solar-system",
+    "title": "The solar system",
+    "category": "Calendars & astronomy",
+    "description": "The planets on a layered paper model for any day, with each world up close.",
+    "href": "solar-system.html"
+  },
+  {
+    "id": "timeline",
+    "title": "The timeline",
+    "category": "Timing & events",
+    "description": "The year ahead as paper hills, one for each planet, and a road back through four thousand years.",
+    "href": "timeline.html"
   }
 ].map(Object.freeze));
