@@ -46,6 +46,12 @@ async function context(width){
     };
   });
   const page=await c.newPage();page.setDefaultTimeout(20000);
+  // The shared menu and town search load a moment after the page. Let them finish before
+  // leaving, so an aborted request below always means a fault and not a page left early.
+  const open=new Set();let quietSince=Date.now();
+  page.on('request',r=>open.add(r));for(const end of ['requestfinished','requestfailed'])page.on(end,r=>{open.delete(r);quietSince=Date.now();});
+  const settled=async()=>{const limit=Date.now()+10000;while(Date.now()<limit&&(open.size||Date.now()-quietSince<400))await new Promise(r=>setTimeout(r,50));};
+  for(const [owner,move] of [[page,'goto'],[page,'reload'],[c,'close']]){const go=owner[move].bind(owner);owner[move]=async(...a)=>{await settled();return go(...a);};}
   page.on('requestfailed',r=>receipt.requestFailures.push({width,url:r.url(),error:r.failure()?.errorText}));
   page.on('pageerror',e=>receipt.errors.push({width,url:page.url(),message:e.message}));
   page.on('console',m=>{if(m.type()==='error')receipt.errors.push({width,url:page.url(),message:m.text(),kind:'console'});});
