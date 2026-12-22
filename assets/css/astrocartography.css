@@ -64,7 +64,7 @@ body.observatory-shell .ac-page { max-width: 1320px; padding-bottom: 3rem; color
 .ac-method-grid li + li { margin-top: .65rem; }
 @media(max-width: 760px) {
   .ac-workspace, .ac-method-grid { grid-template-columns: 1fr; }
-  .ac-page .ac-mobile-jump { display: inline-flex; font-weight:600; }
+  .ac-page .ac-mobile-jump { display: inline-flex; align-items: center; min-height: 44px; font-weight:600; }
   .ac-intro { gap: .35rem; margin-bottom: .7rem; }
 }
 @media(max-width: 480px) { .ac-page .ac-layers { grid-template-columns: repeat(2,minmax(0,1fr)); } }
