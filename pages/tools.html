@@ -15,11 +15,14 @@
 <link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
 <link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
 <link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
 </head>
 <body data-page-family="observatory">
 <main class="wrap">
+  <div class="plate-head"><div class="ph-text">
   <p class="crumb"><a href="../index.html">Home</a> › <a href="about/index.html">Reference</a> › Tools</p>
   <h1>Tools &amp; Calculators</h1>
+  </div></div>
   <p><a href="desktop.html">Open the desktop chart studio</a> — a private chart library, comparison wheels, exact positions and the complete tool collection.</p>
   <p><a href="astrocartography.html">Explore the global Astrocartography map</a> — planetary angular lines, crossings, declared place comparisons and local calendar readings.</p>
   <p class="lede">Working calculators, gathered in one place: astronomical positions, traditional chart methods and cultural calendars. Each tool names its method and assumptions.
@@ -33,9 +36,9 @@
 
   <section class="callout" aria-labelledby="tool-filter-title"><h2 id="tool-filter-title">Find a tool</h2><div class="tool-filter-row"><div class="field"><label for="toolsTask">Your task</label><select id="toolsTask"><option value="all">All tasks</option><option value="chart">Cast or compare a chart</option><option value="timing">Explore timing &amp; cycles</option><option value="symbol">Study symbols &amp; arithmetic</option><option value="study">Read methods &amp; traditions</option></select></div><div class="field"><label for="toolsTradition">Tradition</label><select id="toolsTradition"><option value="all">All traditions</option><option value="western">Western astrology &amp; Hermetic</option><option value="vedic">Jyotiṣa &amp; Indian</option><option value="hebrew">Hebrew letter systems</option><option value="other">Other / comparative study</option></select></div><button id="toolsReset" type="button" class="btn-secondary">Show all tools</button></div><p id="toolsFilterStatus" class="small muted" role="status">All tool cards shown. Calendar links, source references and comparison tables remain available below.</p></section>
 
-  <div class="callout science"><span class="label">Honest note</span>
+  <details class="callout science"><summary>Honest note</summary><div>
     The mathematics is real and reproducible. The <em>interpretations</em> are Lilly's, presented for historical
-    study — astrology has no demonstrated predictive validity. See <a href="about/index.html">Sources &amp; Science</a>.</div>
+    study — astrology has no demonstrated predictive validity. See <a href="about/index.html">Sources &amp; Science</a>.</div></details>
 
   <div class="callout"><span class="label">New here?</span>
     Every calculation is explained in plain English — its meaning, the step-by-step method, and a worked example —

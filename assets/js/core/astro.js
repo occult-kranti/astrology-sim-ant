@@ -68,8 +68,11 @@ export function formatLon(lon, withSeconds = false) {
 // Geocentric apparent ecliptic longitude in the TRUE equinox of date (the
 // tropical zodiac astrologers use). Returns {lon, lat, speed} in degrees;
 // speed is degrees/day (negative ⇒ retrograde).
-export function bodyPosition(name, date) {
-  const body = BODY[name];
+export function bodyPosition(name, date) { return positionOf(BODY[name], date); }
+// The three planets Lilly never knew. Kept apart so no traditional rule picks them up.
+export const MODERN_GLYPHS = { Uranus: '♅', Neptune: '♆', Pluto: '♇' };
+export function skyPosition(name, date) { return positionOf(BODY[name] || (MODERN_GLYPHS[name] ? Astronomy.Body[name] : null), date); }
+function positionOf(body, date) {
   if (!body || !(date instanceof Date) || !Number.isFinite(date.getTime())) throw new RangeError('Choose a supported planet and valid UTC instant.');
   const lon = eclLonOfDate(body, date);
   // numerical speed: central difference over ±6 hours

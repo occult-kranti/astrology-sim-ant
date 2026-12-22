@@ -43,79 +43,17 @@ body {
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.2rem; }
 
 /* ---- Header / nav ---- */
-header.site {
-  background: linear-gradient(180deg, var(--night), var(--night-2));
-  color: #e9e3d2; border-bottom: 3px solid var(--gold);
-  position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 14px rgba(0,0,0,.25);
-}
-header.site .wrap { display: flex; align-items: center; gap: 1rem; padding: .55rem 1.2rem; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: #f3ecd8; font-weight: 600; }
-.brand .mark { font-size: 1.5rem; color: var(--gold-2); }
-.brand b { font-family: var(--serif); font-size: 1.12rem; letter-spacing: .02em; }
-.brand small { display: block; font-family: var(--sans); font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; color: #b9b29a; }
 /* ---- Mega-menu: five group buttons, each opening a dropdown panel ---------
    Desktop layout below; the mobile drawer overrides it in the max-width query.
    Open state is the `.open` class (JS-toggled) + aria-expanded — one mechanism
    for both the desktop dropdown and the mobile accordion. */
-nav.main { margin-left: auto; display: flex; gap: .1rem; align-items: stretch; font-family: var(--sans); font-size: .82rem; }
-.nav-group { position: relative; display: flex; align-items: stretch; }
-.nav-group-btn { font: inherit; color: #d8d0bb; background: transparent; border: 0; cursor: pointer;
-  padding: .4rem .6rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
-.nav-group-btn:hover, .nav-group.open > .nav-group-btn { background: rgba(217,177,90,.18); color: #fff; }
-.nav-group.has-current > .nav-group-btn { color: #fff; box-shadow: inset 0 -2px 0 var(--gold-2); }
-.nav-caret { font-size: .62em; opacity: .7; transition: transform .18s ease; }
-.nav-group.open .nav-caret { transform: rotate(180deg); }
-
-.nav-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 60; display: none;
-  min-width: 232px; max-width: min(300px, calc(100vw - 1.5rem)); padding: .35rem;
-  background: linear-gradient(180deg, var(--night), var(--night-2));
-  border: 1px solid rgba(217,177,90,.5); border-radius: 10px; box-shadow: 0 12px 34px rgba(0,0,0,.45);
-  max-height: 78vh; overflow-y: auto; }
-.nav-group.open > .nav-menu { display: block; }
-.nav-group.open > .nav-menu.wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .25rem;
-  min-width: 452px; max-width: min(452px, calc(100vw - 1.5rem)); }
 /* Panels near the right edge open leftwards so they never spill off-screen. */
-.nav-group[data-group="cast"] > .nav-menu,
-.nav-group[data-group="traditions"] > .nav-menu,
-.nav-group[data-group="oracles"] > .nav-menu,
-.nav-group[data-group="reference"] > .nav-menu { left: auto; right: 0; }
-.nav-menu a { display: block; color: #d8d0bb; text-decoration: none; padding: .42rem .6rem;
-  border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nav-menu a:hover { background: rgba(217,177,90,.18); color: #fff; }
-.nav-menu a.active { background: rgba(217,177,90,.3); color: #fff; }
 
 /* Hamburger toggle — hidden on the desktop layout, shown below the breakpoint */
-.nav-toggle { display: none; margin-left: auto; background: transparent; border: 1px solid rgba(217,177,90,.45);
-  border-radius: 7px; padding: .45rem .6rem; cursor: pointer; line-height: 0; }
-.nav-toggle:hover { background: rgba(217,177,90,.18); }
-.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after { display: block; width: 22px; height: 2px;
-  background: var(--gold-2); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
-.nav-toggle-bars { position: relative; }
-.nav-toggle-bars::before, .nav-toggle-bars::after { content: ''; position: absolute; left: 0; }
-.nav-toggle-bars::before { top: -7px; }
-.nav-toggle-bars::after { top: 7px; }
-.nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
-.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(7px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-7px) rotate(-45deg); }
 
 @media (max-width: 880px) {
-  header.site .wrap { gap: .6rem; }
-  .nav-toggle { display: inline-flex; align-items: center; }
   /* The whole mega-menu collapses into a scrollable hamburger drawer. Each group
      button becomes an accordion header; its panel drops in below, single column. */
-  nav.main { margin-left: 0; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch;
-    gap: 0; display: none; max-height: 78vh; overflow-y: auto; }
-  nav.main.open { display: flex; }
-  .nav-group { position: static; flex-direction: column; align-items: stretch; }
-  .nav-group-btn { width: 100%; justify-content: space-between; padding: .72rem .5rem; border-radius: 0;
-    border-bottom: 1px solid rgba(255,255,255,.09); font-size: .66rem; letter-spacing: .14em;
-    text-transform: uppercase; color: #cbc19a; }
-  .nav-group.has-current > .nav-group-btn { box-shadow: none; color: #f0e6c6; }
-  .nav-menu, .nav-menu.wide { position: static; min-width: 0; max-width: none; padding: 0; border: 0;
-    border-radius: 0; box-shadow: none; background: rgba(0,0,0,.22); max-height: none; }
-  .nav-group.open > .nav-menu, .nav-group.open > .nav-menu.wide { display: block; grid-template-columns: 1fr; }
-  .nav-menu a { padding: .6rem .5rem .6rem 1.1rem; border-radius: 0; white-space: normal; overflow: visible;
-    border-bottom: 1px solid rgba(255,255,255,.06); }
 }
 
 /* ---- AI assistant conversation -------------------------------------------
@@ -269,15 +207,9 @@ fieldset .field { min-width: 0; }
 @media (max-width: 820px) { .chart-layout { grid-template-columns: 1fr; } }
 
 /* ---- Footer ---- */
-footer.site { background: var(--night); color: #c5bda6; padding: 2rem 0; border-top: 3px solid var(--gold);
-  font-size: .88rem; }
-footer.site a { color: var(--gold-2); }
-footer.site .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.4rem; }
 footer .disclaimer { grid-column: 1/-1; border-top: 1px solid #2c3358; padding-top: 1rem; color: #9a937e; font-style: italic; }
 
 /* ---- Breadcrumb ---- */
-.crumb { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin: 0 0 .6rem; }
-.crumb a { color: var(--link); text-decoration: none; }
 
 /* ---- Misc ---- */
 .pill { display:inline-block; font-family:var(--sans); font-size:.7rem; padding:.12rem .5rem; border-radius:99px;
@@ -340,8 +272,7 @@ table.data td.l small { color: #6b6450; }
 
 /* ---- Print stylesheet (Phase 3): clean printouts of recipes/readings ---- */
 @media print {
-  header.site, footer.site, nav.main, form.calc, .btn, .geo-btn, .geo-status,
-  .no-print { display: none !important; }
+  form.calc, .btn, .geo-btn, .geo-status, .no-print { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
   main.wrap { max-width: none; margin: 0; padding: 0; }
   .card, section.card { border: 1px solid #999 !important; box-shadow: none !important;
@@ -367,7 +298,6 @@ select:focus-visible, input:focus-visible, textarea:focus-visible,
   outline: 2px solid var(--gold-2); outline-offset: 2px; border-radius: 4px;
 }
 /* On the dark header the gilt ring needs a touch more contrast */
-header.site a:focus-visible, header.site button:focus-visible { outline-color: #f0d28a; }
 
 /* Responsive coordinate/offset inputs — fixed widths that collapse on phones */
 .w-coord { width: 7rem; max-width: 100%; }
@@ -820,8 +750,6 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 
 /* -- Footer diet hook (plan §4.5). The footer TEMPLATE change is shared.js (WP4);
       WP1 only ships the class so WP4 can slim the ~35-link column. -- */
-footer.site.footer-diet .footer-overflow { display: none !important; }
-footer.site.footer-diet .wrap { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 
 /* ---------- MOTION: reduced-motion inversion (plan §1.5 / Quick Win 3) --------
    Default = no motion. This retro-covers the un-gated glosshi keyframe, the nav
@@ -1040,11 +968,6 @@ html { scroll-padding-bottom: 64px; }
 
 /* -- the header command-palette button (shared.js; flow §2.6, D10). Sits just
       after the brand at every width — the discoverable path to Ctrl-K. -- */
-.cmdk-btn { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem;
-  background: transparent; border: 1px solid rgba(217,177,90,.45); border-radius: var(--rad-2);
-  color: #e9e3d2; cursor: pointer; }
-.cmdk-btn:hover { background: rgba(217,177,90,.18); color: #fff; }
-.cmdk-btn .icon { width: 1.15em; height: 1.15em; margin: 0; }
 
 /* -- the home three doors (flow §3.1) -- */
 .doors .door { border-top: var(--door-rule) solid var(--accent); }
@@ -1056,15 +979,8 @@ html { scroll-padding-bottom: 64px; }
 .door .door-whisper { font-family: var(--font-sans); font-size: var(--fs--1); color: var(--text-faint); }
 
 /* -- "where next" band (flow §3.3) -- */
-.next-up { border-top: 1px solid var(--border); margin-top: var(--sp-6); padding-top: var(--sp-5); }
-.next-up-kicker { display: block; font: 700 var(--fs-label) var(--font-sans);
-  letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--sp-3); }
 
 /* -- mega-menu Cast-panel kickers (flow §4; CSS-only grouping) -- */
-.nav-menu-kicker { display: block; font-family: var(--font-sans); font-size: .64rem;
-  font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2);
-  opacity: .8; padding: .5rem .7rem .15rem; margin: 0; }
-.nav-menu-kicker:first-child { padding-top: .1rem; }
 
 /* =========================================================================
    DS3 · ART LAYER — The Illuminated Observatory (art §2–§8; cuts C3 folio,
@@ -1111,7 +1027,7 @@ body {
 }
 
 /* -- Dome dust + vignette (art §3.2) -- */
-.hero, .casting-stage, footer.site { background-blend-mode: normal; }
+.hero, .casting-stage { background-blend-mode: normal; }
 .casting-stage::before, .hero::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background-image: var(--tx-vignette-night), var(--tx-stardust); border-radius: inherit; }
@@ -1328,12 +1244,6 @@ th.is-hot { background: var(--accent-wash); }
 .cmdk-empty { padding: 1rem; text-align: center; color: var(--text-muted); font-family: var(--font-sans); }
 
 /* -- B1 next-up sub-structure (manifest-b1 §2) -- */
-.next-up-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: var(--sp-3); }
-.next-up-card { display: block; padding: var(--sp-3); border: 1px solid var(--border);
-  border-radius: var(--rad-2); background: var(--surface-card); color: var(--text);
-  text-decoration: none; }
-.next-up-card:hover { border-color: var(--accent); }
 
 /* -- B1 dial SVG element class (manifest-b1 §2; set via setAttribute) -- */
 .dial-svg { display: block; }

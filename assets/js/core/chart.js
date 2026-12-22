@@ -132,6 +132,7 @@ function fanDisplayLongitudes(entries, { gap = 7, step = 6, minFan = 7 } = {}) {
   return map;
 }
 
+export const CHARTS = new Map(); let chartCount = 0;
 // chart: object from castChart(). aspects: array from allAspects(). options.
 export function renderChart(container, chart, aspects = [], opts = {}) {
   const size = opts.size || 560;
@@ -370,6 +371,9 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
     warning.textContent = chart.requestedSystem !== chart.system ? `${chart.system} houses · ${chart.requestedSystem} unavailable` : `${chart.system} houses · polar geometry`;
     const title = el('title'); title.textContent = chart.houseWarning; warning.appendChild(title); svg.appendChild(warning);
   }
+  // the 3D twin (app/dim.js) looks the numbers up by this id, which survives
+  // being copied as text into a figure
+  const cid = String(++chartCount); svg.setAttribute('data-cid', cid); CHARTS.set(cid, { chart, aspects }); if (CHARTS.size > 40) CHARTS.delete(CHARTS.keys().next().value);
   container.appendChild(svg);
   return svg;
 }

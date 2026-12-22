@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>The year tunnel | The Astrologer's Workbench</title>
+<meta name="description" content="A year of planets you can fly through, with every sign change, station, eclipse and Moon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/instruments.css">
+</head>
+<body data-page-family="observatory">
+<main class="wrap">
+<div class="plate-head"><div class="ph-text">
+  <h1>The year tunnel</h1>
+  <p class="lede">Time runs away in front of you. Each planet is a strand on the wall of the zodiac, swinging wide when Lilly would call it strong and hugging the middle when he would not.</p>
+</div></div>
+<div class="yt-top"><div class="view-switch"><button type="button" id="yt-roll" aria-pressed="true">The next 12 months</button></div><label class="field yt-y"><span>or a year</span><input id="yt-year" type="number" min="1600" max="2199" step="1" inputmode="numeric" placeholder="1647"></label><div class="view-switch" role="group" aria-label="View"><button type="button" id="yt-3d" aria-pressed="true">Tunnel</button><button type="button" id="yt-2d" aria-pressed="false">Flat</button></div><button type="button" class="btn-secondary" id="yt-today">Today</button><p id="yt-say" role="status" class="muted"></p></div>
+<div class="yt-grid"><div class="yt-main"><div id="yt-stage" class="stage yt-stage"></div>
+<div class="stage-bar is-under" id="yt-tools"><button type="button" id="yt-play" aria-pressed="false">Fly</button><button type="button" id="yt-out" aria-pressed="false">See it from outside</button></div>
+<div class="yt-move"><button type="button" class="btn-secondary" id="yt-prev">Last event</button><input id="yt-scrub" type="range" min="0" max="364" value="0" aria-label="Day of the year"><button type="button" class="btn-secondary" id="yt-next">Next event</button></div>
+<div id="yt-leg" class="yt-leg" role="group" aria-label="Show or hide a planet"></div></div>
+<aside class="yt-card" aria-live="off"><div class="yt-day"><h2 id="yt-date">…</h2><div id="yt-moon"></div></div><ul id="yt-ev" class="yt-ev"></ul><ul id="yt-list" class="yt-list"></ul><div id="yt-links"></div></aside></div>
+<div id="yt-strip-wrap"><h2>The same year, laid flat</h2><p>Each band is a planet. It is wide where the planet has dignity and thin where it has none. A dashed underline means it is moving backward. The circles below are new and full Moons.</p><div id="yt-strip" class="yt-strip" tabindex="0" role="region" aria-label="The year as a strip, scrolls sideways"></div></div>
+<div class="sp-lower"><div><h2>How to read it</h2><p>The wall is the zodiac, so the side a strand is on tells you its sign. The Sun goes round once. Saturn barely turns. When a planet goes backward its strand unwinds for a while, and the bright knots are the days it stops.</p><p>Distance from the middle is William Lilly’s own score for a planet in that place. Wide is strong. Uranus, Neptune and Pluto have no score, because nobody had seen them in 1647.</p></div>
+<div><h2>Add a birth</h2><p>Put in a birth date and its planets run down the wall as straight rails. When a strand touches a rail, that planet is passing over a birth place.</p><label class="field"><span>Birth date</span><input id="yt-birth" type="date" min="1800-01-01" max="2199-12-31"></label><p id="yt-birth-say" role="status"></p><p class="muted">The date stays in this page and is forgotten when you close it. Without a time of day the Moon can’t be placed, so it is left out.</p></div></div>
+<h2>Every date in the year</h2><div id="yt-dates" class="yt-dates"></div>
+<noscript><p>This page needs JavaScript. Every written page is listed in the <a href="../pages/contents.html">master index</a>.</p></noscript>
+</main>
+<script type="module" src="../assets/js/app/tunnel-page.js"></script>
+</body>
+</html>

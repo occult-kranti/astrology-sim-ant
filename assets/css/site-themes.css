@@ -2,36 +2,36 @@
    named meanings; a theme is presentation, never a recalculated judgement. */
 html[data-ui-theme="parchment"] {
   color-scheme: light;
-  --ui-canvas: #f7f5ee; --ui-surface: #fffefa; --ui-surface-2: #eeeee5;
-  --ui-ink: #25332f; --ui-muted: #55625b; --ui-border: #cbd0c3;
-  --ui-accent: #91472f; --ui-accent-ink: #793923; --ui-accent-wash: #f4e9df;
-  --ui-action: #2e4940; --ui-on-action: #ffffff; --ui-focus: #166987;
+  --ui-canvas: #ffffff; --ui-surface: #ffffff; --ui-surface-2: #f1f2f4;
+  --ui-ink: #1b1d27; --ui-muted: #565a6a; --ui-border: #c5c9d4;
+  --ui-accent: #b23a22; --ui-accent-ink: #952c17; --ui-accent-wash: #fcebe6;
+  --ui-action: #b23a22; --ui-on-action: #ffffff; --ui-focus: #14629c;
   --ui-success: #286044; --ui-success-wash: #e3eee3;
   --ui-warning: #815511; --ui-warning-wash: #f7edcf;
   --ui-danger: #a0392d; --ui-danger-wash: #f7e4df;
   --ui-info: #265e88; --ui-info-wash: #e5eef6;
-  --ui-night: #192a23; --ui-night-2: #263c31;
+  --ui-night: #1b1d27; --ui-night-2: #2a2d3b;
   --ui-shadow: 0 18px 60px #25332f29;
 }
 :root, html[data-ui-theme="midnight"] {
   color-scheme: dark;
-  --ui-canvas: #000000; --ui-surface: #080808; --ui-surface-2: #101010;
-  --ui-ink: #f0f1f4; --ui-muted: #b2b6be; --ui-border: #626262;
-  --ui-accent: #f3cc83; --ui-accent-ink: #f5d69e; --ui-accent-wash: #211a10;
-  --ui-action: #efd7a8; --ui-on-action: #080808; --ui-focus: #8fddff;
-  --ui-success: #8ce2b4; --ui-success-wash: #10231a;
-  --ui-warning: #f5cc7f; --ui-warning-wash: #281e0d;
-  --ui-danger: #ffab9e; --ui-danger-wash: #2c1412;
-  --ui-info: #9ed4ff; --ui-info-wash: #101f2b;
-  --ui-night: #000000; --ui-night-2: #080808;
-  --ui-shadow: 0 20px 64px #000d;
+  --ui-canvas: #08090f; --ui-surface: #10121b; --ui-surface-2: #181b27;
+  --ui-ink: #f3ecdf; --ui-muted: #b6b2b4; --ui-border: #3a4055;
+  --ui-accent: #f2765a; --ui-accent-ink: #ffa28c; --ui-accent-wash: #2a1514;
+  --ui-action: #f2765a; --ui-on-action: #1a0905; --ui-focus: #8fd0ff;
+  --ui-success: #7fd0a8; --ui-success-wash: #10251c;
+  --ui-warning: #e9bd62; --ui-warning-wash: #28200f;
+  --ui-danger: #ff8f87; --ui-danger-wash: #2e1414;
+  --ui-info: #8fbdf0; --ui-info-wash: #111e2e;
+  --ui-night: #08090f; --ui-night-2: #10121b;
+  --ui-shadow: 0 24px 70px #000c;
 }
 html[data-ui-theme="mineral"] {
   color-scheme: light;
-  --ui-canvas: #eef3f5; --ui-surface: #fcfefe; --ui-surface-2: #e1eaee;
-  --ui-ink: #233944; --ui-muted: #526773; --ui-border: #bbcbd3;
-  --ui-accent: #285f7e; --ui-accent-ink: #1c516e; --ui-accent-wash: #e0edf4;
-  --ui-action: #285f7e; --ui-on-action: #ffffff; --ui-focus: #7b3e8e;
+  --ui-canvas: #e9f1ef; --ui-surface: #f8fcfb; --ui-surface-2: #dbe8e5;
+  --ui-ink: #16302e; --ui-muted: #486361; --ui-border: #adc4c0;
+  --ui-accent: #0f6a63; --ui-accent-ink: #0b5750; --ui-accent-wash: #d5ebe7;
+  --ui-action: #0f6a63; --ui-on-action: #ffffff; --ui-focus: #7b3e8e;
   --ui-success: #286044; --ui-success-wash: #e1eee7;
   --ui-warning: #815511; --ui-warning-wash: #f7edcf;
   --ui-danger: #a0392d; --ui-danger-wash: #f7e4df;
@@ -43,9 +43,9 @@ html[data-ui-theme="mineral"] {
 /* Chart paints identify bodies, methods and geometry. They carry no outcome
    ranking. Light palettes retain the original engraved-paper vocabulary. */
 html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
-  --chart-bg: #f6f1e7; --chart-surface: #fffdf6; --chart-sector-fill: #eee7d9;
-  --chart-ink: #263b36; --chart-muted: #56615b; --chart-grid: #c8c5b6;
-  --chart-line: #c8c5b6; --chart-strong: #8a6a2a; --chart-accent: #9a482e;
+  --chart-bg: #fbfbfa; --chart-surface: #ffffff; --chart-sector-fill: #f0f1f4;
+  --chart-ink: #1b1d27; --chart-muted: #565a6a; --chart-grid: #c5c9d4;
+  --chart-line: #a9afc0; --chart-strong: #8a5a12; --chart-accent: #b23a22;
   --chart-selection: #263b36; --chart-selection-fill: #f6f1e7;
   --chart-star: #56615b; --chart-focus: #246a8b;
   --chart-body-sun: #9a482e; --chart-body-moon: #263b36;
@@ -68,24 +68,24 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
   --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: var(--chart-bg);
 }
 :root, html[data-ui-theme="midnight"] {
-  --chart-bg: #000000; --chart-surface: #000000; --chart-sector-fill: #060606;
-  --chart-ink: #eef6ff; --chart-muted: #abb9c9; --chart-grid: #626d7b;
-  --chart-line: #626d7b; --chart-strong: #b1d1e0; --chart-accent: #ffe070;
-  --chart-selection: #ffffff; --chart-selection-fill: #0d0d0d;
-  --chart-star: #d8efff; --chart-focus: #35e9ff;
-  --chart-body-sun: #ffe45e; --chart-body-moon: #e8f4ff;
-  --chart-body-mercury: #26ffe1; --chart-body-venus: #ff79db;
-  --chart-body-mars: #ff625b; --chart-body-jupiter: #c79cff;
-  --chart-body-saturn: #f2c46d; --chart-body-uranus: #39d8ff;
-  --chart-body-neptune: #8296ff; --chart-body-pluto: #d873ff;
+  --chart-bg: #08090f; --chart-surface: #0b0d15; --chart-sector-fill: #10131d;
+  --chart-ink: #f6efe2; --chart-muted: #b9bccb; --chart-grid: #434a63;
+  --chart-line: #5a627e; --chart-strong: #e9bd62; --chart-accent: #ffd35c;
+  --chart-selection: #ffffff; --chart-selection-fill: #1a1e2c;
+  --chart-star: #d8e4ff; --chart-focus: #8fd0ff;
+  --chart-body-sun: #ffd35c; --chart-body-moon: #eef2ff;
+  --chart-body-mercury: #5fe0c8; --chart-body-venus: #ff9ac2;
+  --chart-body-mars: #ff6a55; --chart-body-jupiter: #b69bff;
+  --chart-body-saturn: #d9b072; --chart-body-uranus: #62cfff;
+  --chart-body-neptune: #7f94ff; --chart-body-pluto: #c07be8;
   --chart-body-rahu: #8eff88; --chart-body-ketu: #ffab56; --chart-body-earth: #67f0a7;
-  --chart-aspect-conjunction: #35e9ff; --chart-aspect-sextile: #41ffc0;
-  --chart-aspect-square: #ffad42; --chart-aspect-trine: #63a6ff;
-  --chart-aspect-opposition: #ff68cd; --chart-aspect-reception: #c792ff;
+  --chart-aspect-conjunction: #7fe3f0; --chart-aspect-sextile: #5fd6a5;
+  --chart-aspect-square: #ffae5a; --chart-aspect-trine: #6fb0ff;
+  --chart-aspect-opposition: #ff6f91; --chart-aspect-reception: #c792ff;
   --chart-aspect-drishti: #67f5e5;
-  --chart-ring-1: #35e9ff; --chart-ring-2: #ff68cd; --chart-ring-3: #ffad42;
-  --chart-ring-4: #63a6ff; --chart-ring-5: #41ffc0; --chart-ring-6: #ffc382;
-  --chart-ring-7: #c792ff; --chart-ring-8: #67f5e5;
+  --chart-ring-1: #7fe3f0; --chart-ring-2: #ff6f91; --chart-ring-3: #ffae5a;
+  --chart-ring-4: #6fb0ff; --chart-ring-5: #5fd6a5; --chart-ring-6: #e9bd62;
+  --chart-ring-7: #b69bff; --chart-ring-8: #8fd0ff;
   --chart-record-claim: #41ffc0; --chart-record-source: #ffad42;
   --chart-record-person: #b5a0ff; --chart-record-tradition: #ffe070; --chart-record-entity: #35e9ff;
   --chart-glow-opacity: .22; --chart-aspect-opacity-boost: .18; --chart-depth-opacity: .25; --chart-depth-color: #16304a;
@@ -103,12 +103,12 @@ html[data-ui-theme="midnight"] body.observatory-shell {
   --dg-strong: var(--chart-strong); --dg-label: var(--chart-muted);
   --dg-ink: var(--chart-ink); --dg-tick: var(--chart-line);
   --dg-sel: var(--chart-selection); --dg-hot: var(--chart-accent);
-  --sky-disc: #000000; --sky-lit: #f0f1f4; --sky-halo: #f3cc8333;
+  --sky-disc: #1a1e2c; --sky-lit: #eef2ff; --sky-halo: #ffd35c33;
   --sky-star: var(--chart-star); --lum: var(--chart-body-sun);
   --benefic: #8ce2b4; --malefic: #ffab9e; --neutral: #c6b3f3;
   --asp-conj: var(--chart-aspect-conjunction);
   --fire: #ff8978; --earth: #aed77e; --air: #88d5ff; --water: #aaaaff;
-  --gold: #f3cc83; --gold-2: #f9dfaf;
+  --gold: #e9bd62; --gold-2: #f3d58f;
 }
 
 /* Explicit legacy aliases are required because the older shell and each
@@ -161,11 +161,7 @@ html[data-ui-theme] :is(.calendar-atlas,.sky-explorer,.calendar-search,.calendar
 
 /* Neutral surfaces and labels had literal colours in the early page styles.
    These overrides avoid applying a destructive colour inversion to artwork. */
-html[data-ui-theme] .observatory-shell :is(.lede,.nav-group-btn,.home-local-note,.small,.muted,.hint,.help) { color: var(--ui-muted); }
-html[data-ui-theme] .observatory-shell :is(.home-context,.callout,.acc,.mp,.home-day:hover,.nav-group-btn:hover,.cmdk-btn:hover,.nav-toggle:hover,.home-day[aria-current="date"]) { background-color: var(--ui-surface-2); }
-html[data-ui-theme] .observatory-shell :is(.nav-menu,.cmdk-panel,.action-bar,.ob-mobile-nav,.results-rail,.workrail) { background: var(--ui-surface); color: var(--ui-ink); border-color: var(--ui-border); }
 html[data-ui-theme] .observatory-shell :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select,textarea) { background-color: var(--ui-surface); color: var(--ui-ink); border-color: var(--ui-border); }
-html[data-ui-theme] .observatory-shell :is(.atlas-primary,.ob-header-compare) { background: var(--ui-action); color: var(--ui-on-action); border-color: var(--ui-action); }
 html[data-ui-theme="midnight"] .calendar-atlas .sky-toolbar #sky-overlay[aria-expanded="true"] { background: var(--chart-selection-fill); color: var(--chart-focus); border-color: var(--chart-focus); }
 html[data-ui-theme] .observatory-shell button[type="submit"]:not(.ghost) { background: var(--ui-action); color: var(--ui-on-action); border-color: var(--ui-action); }
 html[data-ui-theme] .observatory-shell button[type="submit"]:not(.ghost):hover:not(:disabled) { background: var(--ui-action); color: var(--ui-on-action); box-shadow: 0 0 0 3px var(--ui-accent-wash); }
@@ -210,7 +206,6 @@ html[data-ui-theme] .observatory-shell :is(.ch-unavailable,.standards-status,.we
 html[data-ui-theme] .observatory-shell :is(.sg-sheet-header,.sg-caption) { color: var(--ui-muted); }
 html[data-ui-theme] .country-history .ch-calendar-status { background: var(--ui-success-wash); color: var(--ui-success); }
 html[data-ui-theme] .country-history .ch-calendar-status[data-status="unavailable"] { background: var(--ui-surface-2); color: var(--ui-muted); }
-html[data-ui-theme] .observatory-shell :is(.hero,.wing-hero,.next-up) { background: var(--ui-surface-2); }
 html[data-ui-theme] .observatory-shell :is(.field label,legend) { color: var(--ui-muted); }
 
 /* The instrument, its controls and its plotted interior share one black field.

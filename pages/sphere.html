@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>The celestial sphere | The Astrologer's Workbench</title>
+<meta name="description" content="Cast any moment as a globe you can turn, stand under, or lay flat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/instruments.css">
+</head>
+<body data-page-family="western">
+<main class="wrap">
+<div class="plate-head"><div class="ph-text">
+  <h1>The celestial sphere</h1>
+  <p class="lede">A chart is a flat drawing of something round. Here is the round thing. Drag it to turn it, or stand under it and look up.</p>
+</div></div>
+<div class="sp-grid">
+<div class="sp-main">
+  <div class="sp-head"><h2 id="sp-title" aria-live="polite">Casting…</h2><div class="view-switch" role="group" aria-label="View"><button type="button" id="sp-3d" aria-pressed="true">Globe</button><button type="button" id="sp-2d" aria-pressed="false">Flat</button></div></div>
+  <div id="sp-stage" class="stage sp-stage"></div><div id="sp-flat" class="sp-flat" hidden></div>
+  <div class="stage-bar is-under"><button type="button" id="sp-run">Run the day</button><button type="button" id="sp-inside" aria-pressed="false">Stand under it</button></div>
+  <label class="sp-scrub"><span id="sp-clock">At your moment</span><input id="sp-scrub" type="range" min="0" max="1440" step="5" value="0" aria-label="Move the sky forward, up to a day"></label>
+  <div id="sp-tog" class="view-switch sp-tog" role="group" aria-label="Show"></div>
+</div>
+<div class="sp-side"><form id="sp-form" class="calc">
+  <div class="field" id="sp-who-wrap" hidden><label for="sp-who">Saved births</label><select id="sp-who"></select></div>
+  <div class="sp-two"><div class="field"><label for="sp-date">Date</label><input id="sp-date" type="date" required></div><div class="field"><label for="sp-time">Clock time there</label><input id="sp-time" type="time" required></div></div>
+  <div class="field"><label for="sp-city">Place</label><select id="sp-city"></select></div>
+  <details><summary>Exact place, clock and houses</summary><div class="sp-two"><div class="field"><label for="sp-lat">Latitude, north is plus</label><input id="sp-lat" type="number" step="any" value="51.48"></div><div class="field"><label for="sp-lon">Longitude, east is plus</label><input id="sp-lon" type="number" step="any" value="0"></div><div class="field"><label for="sp-off">Hours from UTC, with summer time</label><input id="sp-off" type="number" step="0.25" value="0"></div><div class="field"><label for="sp-sys">Houses</label><select id="sp-sys"><option value="regiomontanus">Regiomontanus, as Lilly</option><option value="placidus">Placidus</option><option value="whole">Whole sign</option><option value="equal">Equal</option></select></div></div></details>
+  <p class="sp-act"><button type="submit" class="btn">Cast it</button> <button type="button" class="btn ghost" id="sp-now">Now</button> <button type="button" class="btn-quiet" id="sp-save">Save the flat chart</button></p><p id="sp-err" role="alert" class="muted"></p>
+</form></div></div>
+<h2>The seven in this sky</h2><p>Tap a planet, here or on the globe, for its strength, next dates and lessons.</p><div class="table-scroll"><table class="data" id="sp-planets"></table></div>
+<div class="sp-lower"><div><h2>Who is speaking to whom</h2><ul id="sp-aspects" class="sp-aspects"></ul></div><div><h2>How to read the globe</h2><p>You are the small green ball. The faint green circle is your horizon, so whatever is above it is up. The colored ring is the zodiac lying in the Sun’s yearly path, and it tilts because the Earth does. The coral lines mark what is rising and what is highest.</p><p>The stars behind are where they really are. The sign Aries and the stars of Aries parted company about two thousand years ago, and turning on Names shows how far.</p></div></div>
+<h2>Take this moment further</h2><div id="sp-links" class="sheet-links"></div>
+<noscript><p>This page needs JavaScript. Every written page is listed in the <a href="../pages/contents.html">master index</a>.</p></noscript>
+</main>
+<script type="module" src="../assets/js/app/sphere-page.js"></script>
+</body>
+</html>

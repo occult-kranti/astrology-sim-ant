@@ -2,9 +2,9 @@
 // calculator input/change events, and it owns only one bounded storage record.
 const KEY = 'wb:appearance:v1';
 const THEMES = Object.freeze([
-  { id: 'parchment', name: 'Parchment', detail: 'Warm paper · copper ink' },
-  { id: 'midnight', name: 'Black', detail: 'True black · luminous charts' },
-  { id: 'mineral', name: 'Mineral', detail: 'Cool paper · blue ink' },
+  { id: 'parchment', name: 'Paper', detail: 'White page, dark ink' },
+  { id: 'midnight', name: 'Night', detail: 'Dark, with glowing charts' },
+  { id: 'mineral', name: 'Verdigris', detail: 'Soft green, easy on the eyes' },
 ]);
 const valid = theme => THEMES.some(item => item.id === theme);
 
@@ -26,7 +26,7 @@ export function initAppearance(options = {}) {
   dialog.dataset.uiAppearance = 'true';
   dialog.setAttribute('aria-labelledby', 'appearance-title');
   dialog.setAttribute('aria-describedby', 'appearance-description');
-  dialog.innerHTML = '<div class="appearance-heading"><div><p class="appearance-kicker">YOUR READING DESK</p><h2 id="appearance-title">Make yourself at home.</h2></div><button type="button" class="appearance-close" aria-label="Close appearance settings">✕</button></div><p id="appearance-description">Choose the light for your workspace. Your calculations stay exactly as they are.</p><div class="appearance-options" role="group" aria-label="Color theme"></div><p class="appearance-note" role="status" aria-live="polite"></p>';
+  dialog.innerHTML = '<div class="appearance-heading"><div><h2 id="appearance-title">Colors</h2></div><button type="button" class="appearance-close" aria-label="Close appearance settings">✕</button></div><p id="appearance-description">Choose the light for your workspace. Your calculations stay exactly as they are.</p><div class="appearance-options" role="group" aria-label="Color theme"></div><p class="appearance-note" role="status" aria-live="polite"></p>';
   document.body.append(dialog);
   // Keep the search/menu controls in their existing relative order.
   const nav = mount.querySelector('nav.main');
@@ -57,7 +57,7 @@ export function initAppearance(options = {}) {
     }
     trigger.title = `Appearance · ${THEMES.find(item => item.id === selected).name}`;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = selected === 'midnight' ? '#000000' : selected === 'mineral' ? '#eef3f5' : '#f7f5ee';
+    if (meta) meta.content = selected === 'midnight' ? '#08090f' : selected === 'mineral' ? '#e9f1ef' : '#ffffff';
   }
   apply(document.documentElement.dataset.uiTheme);
 

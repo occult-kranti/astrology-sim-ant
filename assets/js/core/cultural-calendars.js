@@ -1,5 +1,6 @@
 // Calendar/date-only arithmetic stays separate from an observer's UTC instant.
 import { gregorianToJDN, julianToJDN, jdnToGregorian, jdnToJulian, utcDate, isoDate } from './calendar.js';
+import { chineseDate, yearName, MONTHS as CHINESE_MONTHS } from './chinese-calendar.js';
 import { Coordinates, CalculationMethod, PrayerTimes, Madhab, HighLatitudeRule, PolarCircleResolution } from '../../vendor/adhan/Adhan.js';
 
 export const CALENDARS = [
@@ -89,9 +90,21 @@ export function calendarAtInstant(date, id, timeZone = 'UTC') {
   const yearFormatter = cachedIntl(formatterCache, JSON.stringify(['local-year', zone]), () => new Intl.DateTimeFormat('en-u-ca-gregory-nu-latn', { timeZone: zone, year: 'numeric' }));
   const localYear = Number(yearFormatter.formatToParts(date).find(part => part.type === 'year').value);
   if (localYear < 1900 || localYear > 2100) throw new RangeError('The observer-zone civil date must also be within 1900–2100.');
+  if (id === 'chinese') return chineseAtInstant(date, zone);
   if (!calendarSupported(id)) return { supported: false, id, text: 'This browser does not support this calendar.' };
   const formatter = cachedIntl(formatterCache, JSON.stringify(['calendar', id, zone]), () => new Intl.DateTimeFormat('en', { calendar: id, timeZone: zone, year: 'numeric', month: 'long', day: 'numeric', era: 'short' }));
   return { supported: true, id, text: formatter.format(date), parts: formatter.formatToParts(date), timeZone: zone, boundary: 'civil-midnight' };
+}
+// The browser's own Chinese table is a day out whenever a new Moon falls close to
+// midnight in Beijing (30 days of 2027, 30 of 2030 and others), so this one is
+// worked out from the Sun and Moon. The wording matches what Intl printed.
+function chineseAtInstant(date, zone) {
+  const f = cachedIntl(formatterCache, JSON.stringify(['civil', zone]), () => new Intl.DateTimeFormat('en-u-ca-gregory-nu-latn', { timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric' })), v = {};
+  for (const p of f.formatToParts(date)) v[p.type] = +p.value;
+  const c = chineseDate({ y: v.year, m: v.month, d: v.day }), month = CHINESE_MONTHS[c.month - 1] + (c.leap ? 'bis' : ''), parts = [
+    { type: 'month', value: month }, { type: 'literal', value: ' ' }, { type: 'day', value: String(c.day) }, { type: 'literal', value: ', ' },
+    { type: 'relatedYear', value: String(c.relatedYear) }, { type: 'literal', value: '(' }, { type: 'yearName', value: yearName(c.relatedYear) }, { type: 'literal', value: ')' }];
+  return { supported: true, id: 'chinese', text: parts.map(p => p.value).join(''), parts, timeZone: zone, boundary: 'civil-midnight' };
 }
 // Gregorian computus (Meeus/Jones/Butcher). Ecclesiastical, not an observed Moon.
 export function easter(year, method = 'gregorian') {

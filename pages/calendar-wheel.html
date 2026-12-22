@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>The calendar wheel | The Astrologer's Workbench</title>
+<meta name="description" content="Eight calendars as brass rings round the same year. Turn it to any day from 1900 to 2100.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/instruments.css">
+</head>
+<body data-page-family="observatory">
+<main class="wrap">
+<div class="plate-head"><div class="ph-text">
+  <h1>The calendar wheel</h1>
+  <p class="lede">In 1540 Peter Apian built paper wheels into a book so an emperor could look up the sky with one finger. This one names a day in eight calendars at once.</p>
+</div></div>
+<div class="yt-top"><label class="field"><span>Day</span><input id="cw-date" type="date" min="1900-07-02" max="2100-06-30"></label><button type="button" class="btn-secondary" id="cw-today">Today</button><div class="view-switch" role="group" aria-label="View"><button type="button" id="cw-3d" aria-pressed="true">Wheel</button><button type="button" id="cw-2d" aria-pressed="false">Flat</button></div></div>
+<div class="yt-grid cw-grid"><div><div id="cw-stage" class="stage cw-stage"></div><div id="cw-flat" class="cw-flat" hidden><i aria-hidden="true"></i></div>
+<div class="stage-bar is-under"><button type="button" data-n="-30">30 back</button><button type="button" data-n="-1">Day before</button><button type="button" data-n="1">Day after</button><button type="button" data-n="30">30 on</button></div>
+<p class="muted">Drag sideways to turn it. The red rule marks the day. A thick red line is a new year.</p></div>
+<div><h2 id="cw-day" aria-live="polite">…</h2><div id="cw-sky" class="cw-sky"></div><ul id="cw-list" class="cw-list"></ul></div></div>
+<div id="cw-links" class="sheet-links"></div>
+<div class="sp-lower"><div><h2>The next new years</h2><ul id="cw-new" class="hm-dates cw-new"></ul></div><div><h2>Reading the rings</h2><p>Every ring covers the same 365 days, so you can lay a finger along the red rule and read one day in every tongue. Outermost is the zodiac sign the Sun is in. Innermost, one dot a night, is the Moon filling and emptying.</p><p>Watch where the rings’ months line up. The Hebrew, Chinese and Islamic months all begin near a new Moon, so their edges fall together. The others follow the Sun and take no notice.</p><p>These are the calendars’ civil dates, worked out by rule. A community may keep a feast a day away from here because someone looked for the Moon and did not see it.</p></div></div>
+<noscript><p>This page needs JavaScript. Every written page is listed in the <a href="../pages/contents.html">master index</a>.</p></noscript>
+</main>
+<script type="module" src="../assets/js/app/calendar-wheel.js"></script>
+</body>
+</html>

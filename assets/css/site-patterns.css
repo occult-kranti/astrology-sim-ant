@@ -29,12 +29,6 @@ html[data-ui-theme="midnight"] body[data-page-family="connections"] { --ui-famil
 
 /* The breadcrumb, heading and small section bars repeat the family identity.
    Text supplies the category; the thin colored rule is a redundant cue. */
-body[data-page-family] main > .crumb {
-  border-inline-start: 3px solid var(--ui-family-accent);
-  padding-inline-start: .75rem;
-  margin-block: 1.1rem 1.5rem;
-  line-height: 1.65;
-}
 body[data-page-family] main > h1,
 body[data-page-family] main > .wing-hero h1 {
   font-size: clamp(2rem, 1.55rem + 2.1vw, 3.65rem);
@@ -405,7 +399,6 @@ body[data-page-family="vedic"] :is(.stat-num, .stat-value) {
 .tool-card .what { line-height: 1.7; }
 
 @media (max-width: 760px) {
-  body[data-page-family] main > .crumb { margin-block: .9rem 1rem; }
   body[data-page-family] main > h1,
   body[data-page-family] main > .wing-hero h1 {
     font-size: clamp(2rem, 1.7rem + 1.7vw, 2.75rem);

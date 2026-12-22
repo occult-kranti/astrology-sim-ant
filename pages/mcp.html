@@ -12,12 +12,15 @@
 <link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
 <link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
 <link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
 </head>
 <body data-page-family="connections">
 <main class="wrap mcp-connection" id="content">
+  <div class="plate-head"><div class="ph-text">
   <p class="crumb"><a href="../index.html">Home</a> › <a href="tools.html">Tools</a> › Connect MCP</p>
   <p class="eyebrow">Your workbench, in your client</p><h1>Connect the calculation tools</h1>
   <p class="lede">Use the same charts, symbolic diagrams and calendar methods from a compatible MCP client. Or keep working locally in <a href="studio.html">Live Symbol Studio</a>.</p>
+  </div></div>
   <section aria-labelledby="connect-title"><h2 id="connect-title">Private remote connection</h2>
     <p>A separately published backend requires your OAuth sign-in. This branch adds sky positions, a calculated timeline, calendar alignment, source interpretations, local reference retrieval and adapters for supported calculators. These are local backend capabilities; check <code>tools/list</code> before using them on the hosted service. This page runs on GitHub Pages; the MCP server runs separately because Pages cannot execute server code.</p>
     <div class="mcp-endpoint"><label for="mcpEndpoint"><strong>MCP server endpoint</strong></label><input id="mcpEndpoint" readonly value="https://astrologers-workbench-mcp.whatswrong-inc.chatgpt.site/mcp" aria-describedby="mcpEndpointHelp"><p id="mcpEndpointHelp" class="small muted">Streamable HTTP · authenticated requests · remote version requires a client check</p><div class="mcp-actions"><button class="btn" id="mcpCopyEndpoint" type="button">Copy endpoint</button><a class="btn-secondary" href="https://astrologers-workbench-mcp.whatswrong-inc.chatgpt.site">Open private backend</a></div></div>
