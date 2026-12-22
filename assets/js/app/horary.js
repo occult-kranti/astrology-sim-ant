@@ -53,7 +53,6 @@ async function mountEnhancers() {
   const load = async p => { try { return await import(p); } catch { return null; } };
   ENH.mp = await load('./moment-picker.js'); ENH.ab = await load('./action-bar.js');
   ENH.fig = await load('./viz/figure.js'); ENH.wi = await load('./viz/wheel-interact.js');
-  ENH.wr = await load('./wheel-rotate.js');
   try { const insp = await load('./viz/inspect.js'); insp && insp.initInspect && insp.initInspect(); } catch { /* */ }
 
   const ids = { lat: 'h-lat', lon: 'h-lon', date: 'h-date', time: 'h-time', offset: 'h-offset' };
@@ -124,7 +123,7 @@ function compute() {
   const isDay = chart.isDay;
   try { if (!vedicUpdate) vedicUpdate = attachVedicPanel(); vedicUpdate(chart); } catch { /* non-fatal */ }
 
-  // --- chart wheel (through mountFigure + wireWheel + attachWheelRotate) ---
+  // --- chart wheel (through mountFigure + wireWheel) ---
   const bodies = {}; for (const p of PLANETS7) bodies[p] = chart.planets[p];
   const asps = allAspects(bodies);
   lastChart = chart; lastAsps = asps;
@@ -281,7 +280,6 @@ function renderWheel(container, chart, asps) {
       ENH.fig.mountFigure(container, { svg: svgEl.outerHTML, ariaLabel: 'Horary chart wheel — planets are buttons', caption: '' });
       const mounted = container.querySelector('svg');
       try { ENH.wi && ENH.wi.wireWheel && ENH.wi.wireWheel(mounted, chart, asps); } catch { /* */ }
-      try { ENH.wr && ENH.wr.attachWheelRotate && ENH.wr.attachWheelRotate(container, chart); } catch { /* */ }
       return;
     } catch { /* fall through */ }
   }

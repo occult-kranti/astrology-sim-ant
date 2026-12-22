@@ -5,7 +5,7 @@
   "mcpTools": 87,
   "capabilitiesWithNamedAdapters": 84,
   "guideOnlyCapabilities": 19,
-  "localGuideRoutes": 97,
+  "localGuideRoutes": 98,
   "hostedMCP": "Not established by local source coverage; verify tools/list on the deployed revision.",
   "note": "A named adapter can expose a documented subset. Output paths and scope distinguish it from the full local page or every function option. Source validation and numerical consistency are separate.",
   "rows": [
@@ -11751,6 +11751,7 @@
       "title": "Measured daily and hourly rule explanations",
       "pages": [
         "index.html",
+        "pages/today.html",
         "pages/calendar-compare.html"
       ],
       "localFunctionInputs": [
@@ -11825,7 +11826,8 @@
       "id": "calendar-outlook",
       "title": "Calculated weekly calendar outlook",
       "pages": [
-        "index.html"
+        "index.html",
+        "pages/today.html"
       ],
       "localFunctionInputs": [
         {

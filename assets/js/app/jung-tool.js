@@ -28,7 +28,7 @@ const ENH = {}; let jbar = null;
 
 async function mountJungEnh() {
   const L = async p => { try { return await import(p); } catch { return null; } };
-  ENH.fig = await L('./viz/figure.js'); ENH.wi = await L('./viz/wheel-interact.js'); ENH.wr = await L('./wheel-rotate.js'); ENH.ab = await L('./action-bar.js');
+  ENH.fig = await L('./viz/figure.js'); ENH.wi = await L('./viz/wheel-interact.js'); ENH.ab = await L('./action-bar.js');
   try { const i = await L('./viz/inspect.js'); i && i.initInspect && i.initInspect(); } catch { /* */ }
   if (ENH.ab && ENH.ab.mountActionBar && $('jt-actionbar')) {
     try { jbar = ENH.ab.mountActionBar($('jt-actionbar'), { variant: 'tool', exports: [], askAI: () => { const a = $('dv-assistant'); if (a) { a.scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto' }); const t = a.querySelector('textarea, input'); t && t.focus(); } }, summary: () => ({ verdict: '', text: 'Psychological horoscope computed.' }) }); } catch { jbar = null; }
@@ -42,7 +42,6 @@ function renderJungWheel(container, chart, asps) {
   renderChart(container, chart, asps, { size: 340 });
   const m = container.querySelector('svg');
   try { ENH.wi && ENH.wi.wireWheel && ENH.wi.wireWheel(m, chart, asps); } catch { /* */ }
-  try { ENH.wr && ENH.wr.attachWheelRotate && ENH.wr.attachWheelRotate(container, chart); } catch { /* */ }
 }
 const G = p => PLANET_GLYPHS[p] || '';
 

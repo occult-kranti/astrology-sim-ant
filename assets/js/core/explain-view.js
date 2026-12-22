@@ -1,0 +1,37 @@
+// explain-view.js — turns the short label of anything drawn on this site
+// ("Jupiter 26° Leo retrograde, house 7") into a note a person can read.
+import { MEANS, WAY, AREA, ORD, LINK, SEASON, RULER, NEWER, POINTS, CALENDARS } from './plain-meanings.js';
+const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+const GLYPH = { '☉': 'Sun', '☽': 'Moon', '☾': 'Moon', '☿': 'Mercury', '♀': 'Venus', '♂': 'Mars', '♃': 'Jupiter', '♄': 'Saturn', '♅': 'Uranus', '♆': 'Neptune', '♇': 'Pluto', '☊': 'North Node', '☋': 'South Node', '⊕': 'Fortune', '🜨': 'Earth', '♁': 'Earth' };
+'♈♉♊♋♌♍♎♏♐♑♒♓'.split('').forEach((g, i) => { GLYPH[g] = SIGNS[i]; });
+const BODY = [...Object.keys(MEANS).filter(n => n !== 'Rising'), ...Object.keys(NEWER)], ASPECT = { conjunct: 'Conjunction', conjunction: 'Conjunction', trine: 'Trine', sextile: 'Sextile', square: 'Square', opposition: 'Opposition', opposite: 'Opposition' };
+const POINT = [[/^(asc(endant)?|rising)\b/i, 'Rising'], [/^(mc|midheaven|medium)\b/i, 'Midheaven'], [/^(dsc?|descendant|setting)\b/i, 'Setting'], [/^(ic|imum)\b/i, 'Lowest'], [/north ?node|rahu/i, 'North Node'], [/south ?node|ketu/i, 'South Node'], [/fortun/i, 'Fortune']];
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, the = n => n === 'Sun' || n === 'Moon' ? 'the ' + n : n;
+const PHASE = [[/new moon/i, 'The Moon stands between us and the Sun, so its lit side faces away. Many calendars start a month here.'], [/full moon/i, 'The Moon stands across from the Sun, and we see all of its lit side.'], [/(first|last)[ -]quarter/i, 'Half of the Moon’s face is lit. The Sun and Moon stand a quarter circle apart.'], [/waxing/i, 'The lit part of the Moon is growing, toward full.'], [/waning/i, 'The lit part of the Moon is shrinking, toward new.'], [/eclipse/i, 'The Sun, Moon and Earth line up closely enough for one to shadow another.'], [/equinox/i, 'Day and night are close to equal everywhere.'], [/solstice/i, 'The longest day in one half of the world, and the shortest in the other.']];
+export const aboutSign = i => `${cap(WAY[i])}, in the old books. The Sun is here from about ${SEASON[i]}. Its ruler is ${RULER[i]}.`;
+export const aboutHouse = n => `The ${ORD[n]} house stands for ${AREA[n]}.`;
+export const aboutBody = n => MEANS[n] ? `${cap(the(n))} stands for ${MEANS[n]}, in the old books.` : NEWER[n] ? `${n} was found too late for the old books. Modern astrologers read it as ${NEWER[n]}.` : '';
+const short = n => `${cap(the(n))} stands for ${MEANS[n] || NEWER[n]}.`, signIn = t => SIGNS.findIndex(s => new RegExp(`\\b${s}\\b`, 'i').test(t));
+
+// → { title, text, open: { planet | sign | house }, }
+export function explain(raw, extra = '') {
+  let t = String(raw || '').replace(/[\uFE0E\uFE0F]/g, '').replace(/^\s*(inspect|open|select|show|read about)\s+/i, '').replace(/\s*[—-]\s*(entity|claim|source IDs?|curated|catalogue)[:\w -].*$/i, '').replace(/\s+/g, ' ').trim();
+  if (!t) return null; for (const g in GLYPH) if (t.includes(g)) t = t.replace(g, GLYPH[g]);
+  if (/^[NESW]$/.test(t)) return { title: { N: 'North', E: 'East', S: 'South', W: 'West' }[t], text: `The ${{ N: 'north', E: 'east', S: 'south', W: 'west' }[t]} point of the horizon.${t === 'E' ? ' The sky comes up on this side.' : t === 'W' ? ' The sky goes down on this side.' : ''}`, open: {} };
+  const claim = t.match(/^(claim|person|document \/ source|record|source|place|event|date)\s*:\s*(.+)$/i); if (claim) return { title: claim[2].slice(0, 110), text: cap(claim[1].toLowerCase().replace('document / source', 'a document or source').replace(/^claim$/, 'a claim someone made, not a proven fact').replace(/^person$/, 'a person in this story')) + '.', open: {} };
+  const tree = t.match(/^(Path \d+|.+ \(\d+\)|Daath)\s*[:,]\s*(.+)$/); if (tree && !/house/i.test(t)) return { title: tree[1], text: tree[2] + '. ' + (/^Path/.test(tree[1]) ? 'A path joins two of the ten spheres, and carries a letter and a tarot card.' : 'One of the ten spheres of the Tree of Life.'), open: {} };
+  const ph = PHASE.find(([re]) => re.test(t)); if (ph) return { title: cap(t.split(/ · | — |: /)[0].replace(/ vicinity/i, ', or close to it')), text: ph[1] + (extra ? ' ' + extra : ''), open: {} };
+  const bodies = BODY.filter(b => new RegExp(`\\b${b}\\b`).test(t)).sort((a, b) => t.indexOf(a) - t.indexOf(b)), asp = Object.keys(ASPECT).find(a => new RegExp(`\\b${a}\\b`, 'i').test(t)), s = signIn(t), h = +(t.match(/\bhouse\s*(\d{1,2})\b/i)?.[1] || t.match(/\bcusp[- ](\d{1,2})\b/i)?.[1] || 0);
+  const back = /retrograde|℞|backward/i.test(t), say = [];
+  if (bodies.length >= 2 && asp) { const [a, b] = bodies, L = LINK[ASPECT[asp]], orb = t.match(/orb\s*([\d.]+)/i)?.[1]; return { title: `${cap(the(a))} ${L[0]} ${the(b)}`, text: `${L[1]} ${short(a)} ${short(b)}${orb ? ` They are ${(+orb).toFixed(1).replace(/\.0$/, '')}° from exact.` : ''}`, open: { planet: a } }; }
+  if (bodies.length) { const b = bodies[0], angle = POINT.slice(0, 4).find(([re]) => t.split(/[·,]\s*/).slice(1).some(x => re.test(x.trim())));
+    if (angle && s < 0) return { title: `${cap(the(b))}, ${{ Rising: 'rising', Setting: 'setting', Midheaven: 'at the top of the sky', Lowest: 'under the Earth' }[angle[1]]}`, text: `Along this line ${the(b)} was ${{ Rising: 'coming up over the horizon', Setting: 'going down', Midheaven: 'at its highest', Lowest: 'at its lowest, under the ground' }[angle[1]]} at that moment. ${aboutBody(b)}`, open: { planet: b } };
+    say.push(aboutBody(b)); if (s >= 0) say.push(`${SIGNS[s]} makes that ${WAY[s]}.`); if (h) say.push(aboutHouse(h)); if (back) say.push('It looks as if it is moving backward, which the old books take as delay or going back over things.');
+    const deg = t.match(/(\d{1,2})\s*°/)?.[1]; return { title: cap(the(b)) + (s >= 0 ? ` in ${SIGNS[s]}` + (deg !== undefined && +deg < 30 ? `, ${+deg}°` : '') : ''), text: say.join(' '), open: { planet: b } }; }
+  for (const [re, k] of POINT) if (re.test(t)) return { title: { Rising: 'The rising degree', Setting: 'The setting degree', Midheaven: 'The top of the sky', Lowest: 'The bottom of the sky', Fortune: 'The Part of Fortune' }[k] || 'The Moon’s ' + k.toLowerCase(), text: POINTS[k] + (s >= 0 ? ` Here it is in ${SIGNS[s]}.` : ''), open: {} };
+  if (h && h <= 12) { const rest = t.replace(/\bhouse\s*\d+\s*[,:]?/i, '').replace(/cusp-\d+/i, '').trim().replace(/^[,:–—-]\s*/, ''); return { title: `House ${h}${s < 0 && rest ? ': ' + rest.replace(/:.*$/, '').trim() : ''}`, text: aboutHouse(h) + (s >= 0 ? ` ${SIGNS[s]} is on it here.` : ''), open: { house: h } }; }
+  if (s >= 0 && t.length < 40) return { title: SIGNS[s], text: aboutSign(s), open: { sign: s } };
+  const cal = Object.keys(CALENDARS).find(c => new RegExp(c, 'i').test(t)); if (cal) return { title: t.split(/ · | — /)[0].slice(0, 70), text: (extra ? extra + ' ' : '') + CALENDARS[cal], open: {} };
+  if (/catalogue (model|star)/i.test(t)) { const d = t.match(/([\d.]+)°/)?.[1]; return { title: t.split(' · ')[0].replace(/^catalogue star /i, ''), text: `A fixed star.${d ? ` It lies ${Math.round(+d % 30)}° into ${SIGNS[Math.floor(+d / 30) % 12]}.` : ''} The old books read a bright star only when a planet stands close to it.`, open: {} }; }
+  const cut = t.search(/ — |: | · |, /); return cut > 0 && cut < 60 ? { title: t.slice(0, cut), text: cap(t.slice(cut).replace(/^( — |: | · |, )/, '')) + (extra ? '. ' + extra : ''), open: {} } : { title: t.slice(0, 80), text: extra, open: {} };
+}

@@ -28,3 +28,7 @@ export function about(name, date) {
   const s = name === 'Earth' ? skyPosition('Sun', date) : name === 'Halley' ? { lon: lonOf(geo(name, date)), speed: 0 } : skyPosition(name, date), h = helio(name, date), h2 = helio(name, new Date(+date + 864e5)), g = geo(name, date);
   return { sign: signOf(s.lon).name, lon: s.lon, back: s.speed < 0, sun: far(h), earth: far(g), speed: far(h2.map((x, i) => x - h[i])) * 149597870.7 / 86400, light: far(g) * 499.004784 / 60, helio: lonOf(h) };
 }
+
+// one line for each world
+export const SAY = {
+  Sun: 'The lamp in the middle. It holds 99.8 percent of everything here.', Moon: 'Always shows us the same face. The dark seas are old lava.', Mercury: 'The quickest. Three of its days last exactly two of its years.', Venus: 'It turns backward, so slowly that its day is longer than its year.', Earth: 'The one we stand on. In a chart it sits in the middle and isn’t drawn.', Mars: 'Half the width of the Earth, with the tallest volcano known.', Jupiter: 'Heavier than all the other planets together. The red spot is a storm.', Saturn: 'The last planet the ancients knew, so they gave it time, age and limits.', Uranus: 'Found by William Herschel in 1781. It rolls along on its side.', Neptune: 'Found in 1846 where the mathematics said to look.', Pluto: 'Found in 1930, and called a dwarf planet since 2006. The heart is real.', Halley: 'Back in 2061. Its road here is a simple ellipse, so treat the place as rough.' };

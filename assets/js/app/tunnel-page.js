@@ -24,7 +24,7 @@ async function show() {
   if (flat) { api?.destroy(); api = null; setDay(day); return; }
   try {
     const [{ buildTunnel }, s] = await Promise.all([import('./three/tunnel.js'), import('./three/stage.js')]); if (!s.hasWebGL()) throw 0; api?.destroy();
-    api = buildTunnel($('yt-stage'), m, { onDay: d => { day = d; card(); }, onPick: b => pick(b) }); for (const b of off) api.show(b, false); api.onStop = api.onEnd = () => playing(false); api.go(day, true); rails(); api.view(true); $('yt-out').setAttribute('aria-pressed', 'true'); $('yt-out').textContent = 'Go inside';
+    api = buildTunnel($('yt-stage'), m, { onDay: d => { day = d; card(); }, onPick: b => pick(b) }); for (const b of off) api.show(b, false); api.onStop = api.onEnd = () => playing(false); api.go(day, true); rails(); api.stand(true); $('yt-out').setAttribute('aria-pressed', 'true'); $('yt-out').textContent = 'Go inside';
   } catch { flat = true; $('yt-say').textContent = 'This browser can’t draw in 3D, so here is the flat year.'; show(); }
 }
 const pick = b => openPlanet(b, { date: m.dates[day], isDay: true, planets: { [b]: skyPosition(b, m.dates[day]) } });
@@ -59,8 +59,8 @@ function strip() {
 $('yt-strip').onclick = e => { const r = $('yt-strip').querySelector('svg').getBoundingClientRect(); setDay((e.clientX - r.left - L) / PX); };
 $('yt-dates').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; setDay(+b.dataset.d); (flat ? $('yt-strip') : $('yt-stage')).scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 const playing = on => { $('yt-play').setAttribute('aria-pressed', String(on)); $('yt-play').textContent = on ? 'Pause' : 'Fly'; };
-$('yt-play').onclick = () => { const on = $('yt-play').getAttribute('aria-pressed') !== 'true'; if (on && api?.outside) { api.view(false); $('yt-out').setAttribute('aria-pressed', 'false'); $('yt-out').textContent = 'See it from outside'; } if (on && day >= m.n - 2) api.go(0, true); api?.play(on ? 11 : 0); playing(on); };
-$('yt-out').onclick = e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', String(on)); e.target.textContent = on ? 'Go inside' : 'See it from outside'; api?.play(0); playing(false); api?.view(on); };
+$('yt-play').onclick = () => { const on = $('yt-play').getAttribute('aria-pressed') !== 'true'; if (on && api?.outside) { api.stand(false); $('yt-out').setAttribute('aria-pressed', 'false'); $('yt-out').textContent = 'See it from outside'; } if (on && day >= m.n - 2) api.go(0, true); api?.play(on ? 11 : 0); playing(on); };
+$('yt-out').onclick = e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', String(on)); e.target.textContent = on ? 'Go inside' : 'See it from outside'; api?.play(0); playing(false); api?.stand(on); };
 $('yt-prev').onclick = () => near(-1); $('yt-next').onclick = () => near(1); $('yt-scrub').oninput = e => { api?.play(0); playing(false); setDay(+e.target.value); };
 $('yt-today').onclick = () => { if (+NOW < m.t0 || +NOW > m.t0 + m.n * 864e5) { $('yt-year').value = ''; load(); } else setDay(dayIndex(m, NOW)); };
 $('yt-roll').onclick = () => { $('yt-year').value = ''; load(); };

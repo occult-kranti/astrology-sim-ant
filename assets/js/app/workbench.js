@@ -175,7 +175,6 @@ async function mountEnhancers() {
   ENH.ab = await load('./action-bar.js');
   ENH.fig = await load('./viz/figure.js');
   ENH.wi = await load('./viz/wheel-interact.js');
-  ENH.wr = await load('./wheel-rotate.js');
   ENH.sb = await load('../core/viz/score-bar.js');
   ENH.dg = await load('../core/dignities.js');
   try { const insp = await load('./viz/inspect.js'); insp && insp.initInspect && insp.initInspect(); } catch { /* non-fatal */ }
@@ -323,7 +322,7 @@ function publishContext(context, { persist = true } = {}) {
   lastContext = context; lastReading = reading; lastChart = chart; lastBirthChart = birthChart;
   try { if (!vedicUpdate) vedicUpdate = attachVedicPanel({ before: '#wb-horary-card' }); vedicUpdate(birthChart || chart, { currentDate: new Date(context.inputs.referenceDateISO), precomputedVedic: context.vedic, chartSource: birthChart ? 'birth' : 'moment' }); } catch { /* non-fatal */ }
 
-  // chart wheel — through mountFigure + wireWheel + attachWheelRotate (with a plain fallback)
+  // chart wheel — through mountFigure + wireWheel (with a plain fallback)
   try {
     const bodies = {}; for (const p of PLANETS7) bodies[p] = chart.planets[p];
     renderWheel($('wb-wheel'), chart, allAspects(bodies), reading);
@@ -366,7 +365,7 @@ function publishContext(context, { persist = true } = {}) {
 
 // Render the wheel through B2's figure/interaction pipeline; fall back to the plain
 // DOM renderer when those modules aren't present. The wheel modules (wireWheel /
-// attachWheelRotate) consume the RAW chart shape ({asc, planets, aspects[]}) exactly
+// view-tools.js) consume the RAW chart shape ({asc, planets, aspects[]}) exactly
 // as horary does — never the fullReading. We hand them a small adapter that carries
 // the raw chart, the drawn aspects ARRAY (so aspect-line hover's `.find` works, and
 // the rotor's `chart.asc` is a number, not NaN), and a per-planet essential-dignity
@@ -391,7 +390,6 @@ function renderWheel(container, chart, aspects, reading) {
       const mounted = container.querySelector('svg');
       wheelSvg = mounted;
       try { ENH.wi && ENH.wi.wireWheel && ENH.wi.wireWheel(mounted, rd, aspects); } catch { /* non-fatal */ }
-      try { ENH.wr && ENH.wr.attachWheelRotate && ENH.wr.attachWheelRotate(container, rd); } catch { /* non-fatal */ }
       return;
     } catch { /* fall through */ }
   }

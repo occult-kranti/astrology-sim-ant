@@ -3,6 +3,7 @@
 // the twelve light tints; every calendar inside it has one tint of its own.
 import { signColor, INK, mix } from '../../core/hue.js';
 import { cssColor } from './stage.js';
+import { ringDate } from '../../core/calendar-rings.js';
 const FACE = '"Title Page", "Marcellus", Georgia, serif', look = () => ({ page: cssColor('--ui-canvas', '#efe3c8'), ink: cssColor('--ui-ink', '#17171a') });
 export const TURN = 2 * Math.PI / 365, R0 = 1, SUNBAND = [.905, 1], RING = [.3, .9], MOON = [.23, .29];
 export function paint(size, m) {
@@ -46,5 +47,15 @@ export async function buildDisc(host, m, { onDay }) {
   st.onFrame = (t, dt) => { const e = off - shown; if (Math.abs(e) < .002) { shown = off; } else shown += e * (1 - Math.exp(-dt / 80)); wheel.rotation.y = shown * TURN; return Math.abs(e) >= .002; };
   let acc = 0; st.onDrag = (dx, dy) => { if (Math.abs(dx) >= Math.abs(dy) * .8) { acc += dx * -.22; const n = Math.trunc(acc); acc -= n; off += n; if (n) onDay(n); st.poke(); return true; } return false; };
   st.onKey = e => { const n = { ArrowLeft: -1, ArrowRight: 1, PageUp: 30, PageDown: -30 }[e.key]; if (!n) return false; off += n; onDay(n); st.poke(); return true; };
+  // turning the wheel is turning the year, a day to a degree; each ring can be read under the pointer
+  let part = 0; const p = new THREE.Vector3(); Object.defineProperties(st.view, Object.getOwnPropertyDescriptors({
+    turn(d, now) { part += d * 365 / 360; const n = Math.trunc(part); part -= n; if (n) { off += n; if (now) shown = off; onDay(n); st.poke(); } },
+    list() { const f = this.frame(); return ringNotes(m, Math.round(off), r => { p.set(0, topY, -r).project(st.camera); return { x: f.left + (p.x * .5 + .5) * f.w, y: f.top + (-p.y * .5 + .5) * f.h, w: 22, h: 22 }; }); },
+    focus(l) { const f = this.frame(); return { x: f.cx, y: f.top, best: l[1] }; }, bring: () => false, under: () => null, get moved() { return Math.abs(st.goal.dist - st0(host)) > .02 || Math.abs(st.goal.pitch - 1.12) > .01; }, reset() { st.look({ dist: st0(host), pitch: 1.12, yaw: 0 }); } }));
   return api;
+}
+// what stands under the pointer, ring by ring; at(r) says where a ring is on the screen
+export function ringNotes(m, i, at) {
+  const day = new Date(+m.centre + i * 864e5), w = (RING[1] - RING[0]) / m.rings.length, sun = m.sun.find(s => i >= s.from && i < s.to);
+  return [...(sun ? [{ t: 'Sun in ' + sun.name, ...at((SUNBAND[0] + 1) / 2) }] : []), ...m.rings.map((r, k) => { const q = ringDate(r.id, day); return { t: r.name, title: `${r.name}: ${q.day} ${q.month}${q.year ? ' ' + q.year : ''}`, text: r.line + (r.starts === 'sunset' ? ' The day starts at the sunset before.' : ''), open: { href: new URL('../../../../' + r.page, import.meta.url).href }, ...at(RING[1] - (k + .5) * w) }; })];
 }

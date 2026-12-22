@@ -1,0 +1,28 @@
+// view-notes.js — the first thing the (i) says about each kind of drawing:
+// [where it is, its name, how to read it, and what to add for a planet in it]. The first match wins.
+export const ABOUT = [
+  ['#hm-solar, #so-stage', 'The solar system', 'The real places of the planets on this day, with the Sun in the middle. The little flags on the rim show where each one appears from the Earth. Distances are squeezed so that everything fits.'],
+  ['#hm-hills, #tl-stage', 'The timeline', 'Each ridge is a planet, and it climbs where William Lilly’s table of 1647 calls the planet strong. Tags hang below the days when something changes. Drag to move through time.'],
+  ['#yt-stage', 'The year tunnel', 'Time runs along the tube and the twelve signs run round it, so each planet winds along as it moves. Dark rings are eclipses.'],
+  ['#yt-strip', 'The year, laid flat', 'Time runs from left to right and the twelve signs from bottom to top. A line that dips back is a planet that looks as if it is moving backward.'],
+  ['#cw-stage, #cw-flat', 'The calendar wheel', 'Eight calendars round the same year. The day you chose is under the pointer, so read straight down it to see that day in each calendar.'],
+  ['#wc-stage, #wc-flat', 'The net', 'Every line is a link that an old book makes between two things, like a planet and its metal. Pick a point to see only its own links.'],
+  ['#sp-stage, .dim-stage', 'The sky as a globe', 'The Earth is in the middle and the sky is a ball around it. The colored band is the zodiac, and the flat disc is your horizon: planets above it were up, and planets below it had set.'],
+  ['#sp-flat, svg.chart-wheel, .dw-chart', 'The chart wheel', 'The sky at one moment, with the Earth in the middle. The outer ring is the zodiac. The line across is the horizon: planets above it were up. Solid lines are easy angles and red broken lines are hard ones.'],
+  ['#sky-chart', 'The sky in layers', 'The planets on their real places in the zodiac, with bright stars on the outer ring. Lines join planets that stand at one of the old angles.'],
+  ['#ct-tropical', 'The western sky', 'The planets on this day, measured from the spring equinox, as western astrology does.'],
+  ['#ct-sidereal', 'The Indian sky', 'The same day, measured from the fixed stars, as Indian astrology does. The two differ by about 24°.'],
+  ['.rasi-chart', 'The Indian chart', 'Twelve houses in fixed places. The number in each is its sign, and the planets sit in the house where they were at that moment.'],
+  ['#hs-map', 'The twelve houses', 'The square chart that Lilly drew. Each part of the sky stands for one part of life.'],
+  ['.ag-map-stage, .ac-figure', 'Planet lines on the Earth', 'Each line joins the places where a planet was rising, setting, highest or lowest at that moment. The astronomy is real. What a line means for a place is a modern belief.'],
+  ['.sa-dial', 'The planetary hours', 'Day and night are each cut into twelve parts, and each part belongs to a planet. The hand shows the hour you are in.', 'Its hours were thought good for the things it stands for.'],
+  ['#kb-tree', 'The Tree of Life', 'Ten spheres and twenty-two paths, as Athanasius Kircher drew them in 1652. Each path carries a Hebrew letter.'],
+  ['#km-square', 'The magic square', 'Every row, column and diagonal adds up to the same number. Agrippa printed one square for each planet in 1533.'],
+  ['#bq-table', 'The table of twelve dishes', 'From Petronius, about AD 60: a dinner where every dish stands for a sign. The planets sit where they are today.'],
+  ['#ea-graph', 'Who said what', 'Each box is a person, a document or a claim, and each line shows what the claim rests on.'],
+  ['#eh-chart', 'Every day, scored', 'Each step is a day, and its height is the score the chosen rules give it. The rules are old conventions, not a forecast.'],
+  ['#og-svg-host', 'How the work fits together', 'Each box is a step in making this site, and each line is a step that waits for another.'],
+  ['#sg-preview', 'The sigil', 'The letters of your words, joined into one drawing.'],
+  ['#weekThis, #weekNext', 'The fortnight', 'Each entry is a day, with the Moon’s light, its sign and the name that other calendars give the day.'],
+  ['.ct-calendar-grid, #atlas-matrix, #nw-calendars', 'One day in many calendars', 'Every line is the same day under another calendar. Point at one to read how it counts.'],
+];

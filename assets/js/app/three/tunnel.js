@@ -24,7 +24,7 @@ export function buildTunnel(host, m, { onDay, onPick, hidden = new Set() } = {})
   const wall = []; for (let s = 0; s < 12; s++) for (let i = 0; i < m.n; i += 12) { const a = at(s * 30, 2.25, z(i)), b = at(s * 30, 2.25, z(Math.min(m.n, i + 12))); wall.push(a.x, a.y, a.z, b.x, b.y, b.z); }
   for (const { i } of m.months) { for (let a = 0; a < 360; a += 6) { const p = at(a, 2.25, z(i)), q = at(a + 6, 2.25, z(i)); wall.push(p.x, p.y, p.z, q.x, q.y, q.z); } }
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wall, 3)); scene.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: ink, transparent: true, opacity: .62 })));
-  m.months.forEach(({ i, mid }, k) => st.label({ html: `<small>${mid.toLocaleDateString(undefined, { month: 'short', ...(mid.getUTCMonth() === 0 ? { year: 'numeric' } : {}), timeZone: 'UTC' })}</small>`, cls: 'is-month', pos: v => { const d = st.state.tz - z(i); return (st.outside || d > -1.2 && d < 9) ? v.set(0, 2.42, z(i)) : null; }, onClick: () => api.go(i) }));
+  m.months.forEach(({ i, mid }, k) => st.label({ html: `<small>${mid.toLocaleDateString(undefined, { month: 'short', ...(mid.getUTCMonth() === 0 ? { year: 'numeric' } : {}), timeZone: 'UTC' })}</small>`, cls: 'is-month', note: () => { const a = m.dates[Math.min(m.n - 1, i)], b = m.months[k + 1] ? m.dates[m.months[k + 1].i] : m.dates[m.n - 1], ev = m.events.filter(e => e.date >= a && e.date < b && e.type !== 'phase').map(e => `${e.body && e.type !== 'eclipse' ? e.body + ' ' : ''}${e.text}`); return { title: mid.toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }), text: ev.length ? `${ev.slice(0, 4).join('. ')}${ev.length > 4 ? `, and ${ev.length - 4} more` : ''}.` : 'No planet changes sign or turns this month.' }; }, pos: v => { const d = st.state.tz - z(i); return (st.outside || d > -1.2 && d < 9) ? v.set(0, 2.42, z(i)) : null; }, onClick: () => api.go(i) }));
   for (let s = 0; s < 12; s++) st.label({ html: SIGN_GLYPHS[s], cls: 'is-sign', color: ink, title: SIGNS[s], pos: v => st.outside ? null : at(s * 30 + 15, 2.12, st.state.tz - 2.3, v) });
   // strands
   const tube = (pts, cols, r) => { // a light three-sided tube
@@ -55,7 +55,7 @@ export function buildTunnel(host, m, { onDay, onPick, hidden = new Set() } = {})
     get day() { return day; },
     show(b, on) { strands[b].on = on; strands[b].g.visible = on; st.poke(2); },
     play(v) { play = v; st.poke(); },
-    view(out) { st.outside = out; scene.scale.z = out ? SQ : 1; scene.fog.density = out ? .004 : .17; st.wall.material.opacity = out ? .3 : .8; for (const b in strands) { const k = out ? 1.7 : 1; strands[b].bead.scale.set(k, k, out ? k / SQ : 1); }
+    stand(out) { st.outside = out; scene.scale.z = out ? SQ : 1; scene.fog.density = out ? .004 : .17; st.wall.material.opacity = out ? .3 : .8; for (const b in strands) { const k = out ? 1.7 : 1; strands[b].bead.scale.set(k, k, out ? k / SQ : 1); }
       const mid = z(m.n * .47) * SQ; st.camera.fov = out ? 38 : 68; st.camera.updateProjectionMatrix(); if (out) st.look(st.camera.aspect < 1 ? { yaw: .42, pitch: .8, dist: 20, tz: mid } : { yaw: .98, pitch: .34, dist: 15.5, tz: mid }); else st.look({ yaw: 0, pitch: .04, dist: 1.5, tz: z(day) }); st.poke(4); },
     setRails(list) { rails.clear(); for (const l of railLabels) l.b.remove(); railLabels.length = 0; for (const [b, lon] of list || []) { const color = ink; rails.add(lineFrom([at(lon, 2.2, 0), at(lon, 2.2, z(m.n))], color, .95)); railLabels.push(st.label({ html: `<small>your ${GL[b]}</small>`, color, cls: 'is-house is-rail', pos: v => st.outside ? null : at(lon, 1.98, st.state.tz - 1.7, v) })); } st.poke(3); },
   });
@@ -69,5 +69,5 @@ export function buildTunnel(host, m, { onDay, onPick, hidden = new Set() } = {})
   st.onWheel = e => { if (st.outside) return false; move(e.deltaY * .06); return true; };
   st.onDrag = (dx, dy) => { if (st.outside) return false; if (Math.abs(dy) > Math.abs(dx)) { move(-dy * .16); return true; } return false; };
   st.onKey = e => { const k = { ArrowUp: 1, ArrowDown: -1, PageUp: 30, PageDown: -30, Home: -999, End: 999 }[e.key]; if (!k || st.outside) return false; move(k); return true; };
-  st.spin(0); return api;
+  st.view.reset = () => api.stand(!!st.outside); st.spin(0); return api;
 }

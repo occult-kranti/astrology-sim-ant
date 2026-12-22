@@ -1,7 +1,7 @@
 // road.js — the long road: pictures from four thousand years of sky-watching,
 // standing beside a road like the scenes of a pop-up book. Walk it, or lay it
 // out in parallel. The spacing is even; the dates are cut on the milestones.
-import { Plate, D, TAU, lerp, clamp, seeded, palette, path, line, fill, ticks, say, rule, handle, letters, TITLE, BOOK } from './engine.js';
+import { Plate, D, TAU, lerp, clamp, seeded, palette, path, line, fill, ticks, say, rule, handle, letters, TITLE, BOOK, read } from './engine.js';
 export const VIEW = { flat: { pitch: 8, persp: 0, yaw: 0, line: 1 }, half: { pitch: 34, persp: 0, yaw: -9, line: 1 }, deep: { pitch: 11, persp: 1, yaw: 0, line: 0 } };
 const STEP = 1.5;
 export function roadScene(host, list, o = {}) {
@@ -51,5 +51,7 @@ export function roadScene(host, list, o = {}) {
   const slide = v => { plate.at = cap(plate.at + v); plate.move = null; const n = Math.round(plate.at); if (n !== now) { now = n; for (let k = -2; k < 7; k++) pic(n + k); o.onAt?.(n); } plate.ask(); };
   handle(plate, { drag: (dx, dy) => { speed = plate.line > .5 ? -dx / plate.cam.zoom / STEP : (-dx * .7 + dy) / plate.h * 2.4; slide(speed); }, end: () => go(plate.at + clamp(speed * 7, -2, 2), 500), zoom: k => { plate.near = clamp(plate.near * k, .75, 2.5); plate.ask(); }, tap: (x, y) => { for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (x > h.x0 && x < h.x1 && y > h.y0 && y < h.y1) { if (h.i === now) o.onPick?.(h.i); else go(h.i); return; } } } });
   letters().then(() => plate.ask()); go(now, 0);
+  read(plate, { zoom: k => { plate.near = clamp(plate.near * k, .75, 2.5); plate.ask(); }, turn(d, now) { if (now) { plate.move = null; plate.cam.yaw += d; plate.ask(); } else plate.glide({ yaw: plate.cam.yaw + d }, 450); }, moved: () => Math.abs(plate.near - 1) > .02 || Math.abs(Math.sin((plate.cam.yaw - VIEW[stance].yaw) * D / 2)) > .01, reset() { const y = VIEW[stance].yaw; plate.glide({ near: 1, yaw: y + Math.round((plate.cam.yaw - y) / 360) * 360 }, 700); },
+    bring(i) { go(i.stop); return true; }, items: () => hits.map(h => { const s = list[h.i]; return { t: 'stop ' + h.i, title: `${s.short}, ${s.year}`, text: s.say, open: s.to ? { href: new URL('../../../../' + s.to[0], import.meta.url).href } : {}, stop: h.i, x: (h.x0 + h.x1) / 2, y: (h.y0 + h.y1) / 2, r: 24, rank: h.i === now ? .2 : 1.5 }; }) });
   return { plate, go, get at() { return now; }, stand(k) { stance = k; const s = VIEW[k]; plate.glide({ pitch: s.pitch, persp: s.persp, yaw: s.yaw, line: s.line, near: 1 }, 1000); }, nearer(k) { plate.near = clamp(plate.near * k, .75, 2.5); plate.ask(); }, theme() { pal = palette(); plate.ask(); }, kill() { plate.kill(); } };
 }

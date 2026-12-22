@@ -5,7 +5,8 @@ import { eraLegis } from '../core/thelemic.js';
 import { signOf, skyPosition } from '../core/astro.js';
 import { moonPhase, nextPhases, fmtDay } from '../core/sky-facts.js';
 import { esc, R, store, moonSVG, phaseName } from './chrome.js';
-import { paint, TURN } from './three/calendar-disc.js';
+import { paint, TURN, ringNotes } from './three/calendar-disc.js';
+import { registerView } from './view-registry.js';
 mountChrome('calendarwheel');
 const $ = id => document.getElementById(id), DAY = 864e5; let day, m, api, flat = store.get('wb:dim') === 'flat', dragged = 0;
 { const n = new Date(); day = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), 12)); }
@@ -23,7 +24,10 @@ function rebase() { m = ringSpans(day); if (api) { api.skin(m); } if (flat) draw
 let t = 0; const settle = () => { clearTimeout(t); t = setTimeout(() => { if (Math.abs(+day - +m.centre) > 45 * DAY) rebase(); }, 260); };
 function set(d) { const old = +day; day = clamp(noon(d)); read(); const n = Math.round((+day - old) / DAY); if (Math.abs(+day - +m.centre) > 150 * DAY) rebase(); else { api?.to(api.off + n); turnFlat(); settle(); } }
 let cv = null; function drawFlat() { const h = $('cw-flat'); cv = paint(1600, m); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Eight calendars as rings round the same year. The chosen day is at the top.'); h.querySelector('canvas')?.remove(); h.prepend(cv); turnFlat(); }
-const turnFlat = () => { if (cv && flat) cv.style.rotate = `${-(+day - +m.centre) / DAY * TURN}rad`; };
+let near = 1, part = 0; const flatView = { get el() { return $('cw-flat'); }, canTurn: true, turn(d) { part += d * 365 / 360; const n = Math.trunc(part); part -= n; if (n) { spin(n); turnFlat(); settle(); } }, zoom(f) { near = Math.max(1, Math.min(4, near * f)); if (near < 1.05) near = 1; turnFlat(); }, get moved() { return near !== 1; }, reset() { near = 1; turnFlat(); },
+  frame() { const r = $('cw-flat').getBoundingClientRect(); return { left: r.left, top: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }, list() { const f = this.frame(), R0 = cv.offsetWidth / 2 * .985 * near, up = cv.offsetTop + cv.offsetHeight / 2 + (near - 1) * cv.offsetHeight * .42; return ringNotes(m, Math.round((+day - +m.centre) / DAY), r => ({ x: f.cx, y: f.top + up - r * R0, w: 22, h: 22 })); }, focus(l) { const f = this.frame(); return { x: f.cx, y: f.top, best: l[1] }; }, bring: () => false, under: () => null };
+registerView($('cw-flat'), flatView);
+const turnFlat = () => { flatView.onMove?.(); if (cv) { cv.style.scale = near === 1 ? '' : near; cv.style.translate = near === 1 ? '' : `0 ${(near - 1) * 42}%`; } if (cv && flat) cv.style.rotate = `${-(+day - +m.centre) / DAY * TURN}rad`; };
 async function show() {
   $('cw-3d').setAttribute('aria-pressed', String(!flat)); $('cw-2d').setAttribute('aria-pressed', String(flat)); $('cw-stage').hidden = flat; $('cw-flat').hidden = !flat;
   if (flat) { api?.destroy(); api = null; m = ringSpans(day); return drawFlat(); }

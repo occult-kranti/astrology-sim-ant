@@ -4,7 +4,7 @@
 //  SVG root; planet groups, aspect lines and cusp hit-strokes all become
 //  inspectable through the ONE grammar in inspect.js. [dataviz §4.4]
 //  OWNERSHIP: Builder 2. DOM only; ships NO CSS. No rAF, no motion dependency
-//  (rotation physics lives in app/wheel-rotate.js).
+//  (rotation physics lives in app/view-tools.js).
 // ============================================================================
 import { registerFigure } from './inspect.js';
 import { wheelInspectModel, wheelLegendModel } from '../../core/viz/wheel-model.js';

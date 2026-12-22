@@ -46,7 +46,7 @@ export async function initNativity() {
 async function mountEnh() {
   const L = async p => { try { return await import(p); } catch { return null; } };
   ENH.mp = await L('./moment-picker.js'); ENH.ab = await L('./action-bar.js');
-  ENH.fig = await L('./viz/figure.js'); ENH.wi = await L('./viz/wheel-interact.js'); ENH.wr = await L('./wheel-rotate.js');
+  ENH.fig = await L('./viz/figure.js'); ENH.wi = await L('./viz/wheel-interact.js');
   try { const i = await L('./viz/inspect.js'); i && i.initInspect && i.initInspect(); } catch { /* */ }
   const ids = { lat: 'n-lat', lon: 'n-lon', date: 'n-date', time: 'n-time', offset: 'n-offset' };
   if (ENH.mp && ENH.mp.mountMomentPicker) { try { picker = ENH.mp.mountMomentPicker($('n-picker'), { mode: 'birth', label: 'Birth moment & place', persist: 'wb', ids, onChange: () => compute() }); } catch { pickerFallback('n-picker', ids); } } else pickerFallback('n-picker', ids);
@@ -204,7 +204,6 @@ function renderWheel(container, chart, asps) {
       ENH.fig.mountFigure(container, { svg: svgEl.outerHTML, ariaLabel: 'Nativity chart wheel — planets are buttons', caption: '' });
       const m = container.querySelector('svg');
       try { ENH.wi && ENH.wi.wireWheel && ENH.wi.wireWheel(m, chart, asps); } catch { /* */ }
-      try { ENH.wr && ENH.wr.attachWheelRotate && ENH.wr.attachWheelRotate(container, chart); } catch { /* */ }
       return;
     } catch { /* fall through */ }
   }

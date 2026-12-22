@@ -2,9 +2,9 @@
 // ways to stand: flat from above; 2.5D, a stepped tower of discs, one for each
 // planet; 2.75D, a stage in perspective with every orbit at its own tilt, the
 // planets on posts, and the zodiac's real stars on a paper wall behind.
-import { Plate, D, TAU, lerp, clamp, seeded, palette, path, ring, line, fill, ticks, lay, arcText, say, rule, handle, letters, TITLE, BOOK, GLYPH } from './engine.js';
+import { Plate, D, TAU, lerp, clamp, seeded, palette, path, ring, line, fill, ticks, lay, arcText, say, rule, handle, letters, TITLE, BOOK, GLYPH, read } from './engine.js';
 import { stamp, rays, rings, thinRing, loadLand, TINT, AXIS } from './planets.js';
-import { WORLDS, helio, geo, orbit, loops, lonOf, far, jupiterMoons, ringTilt, FACTS } from '../../core/solar.js';
+import { WORLDS, helio, geo, orbit, loops, lonOf, far, jupiterMoons, ringTilt, FACTS, about, SAY } from '../../core/solar.js';
 import { PLANET_GLYPHS, MODERN_GLYPHS, SIGN_GLYPHS, SIGNS, skyPosition } from '../../core/astro.js';
 import { moonPhase, moonLit } from '../../core/sky-facts.js';
 import { STARS, FIGURES } from '../../core/data/star-field.js';
@@ -137,6 +137,9 @@ export function solarScene(host, o = {}) {
   // go close to one world and keep it in the middle
   function visit(n) { st.pick = n; walks(); if (!n) { plate.glide({ near: 1, panX: 0, panY: 0 }, 700); return; } if (st.centre === 'Earth') { plate.glide({ near: 1.15, panX: 0, panY: 0 }, 700); return; } const z = st.all ? 5.2 : 3.6, k = n === 'Sun' ? 2.4 : n === 'Jupiter' || n === 'Saturn' ? z * .85 : z * 1.25, f0 = { near: plate.near, panX: plate.panX, panY: plate.panY }; plate.near = k; plate.panX = plate.panY = 0; plate.cam.aim(); draw(plate.g, plate.cam, plate); const h = hits.find(q => q.n === n && !q.flag); const to = { near: k, panX: h ? plate.w / 2 - h.x : 0, panY: h ? plate.h * .48 - h.y : 0 }; Object.assign(plate, f0); plate.glide(to, 900); }
   handle(plate, { drag: (dx, dy, kind) => { if (plate.near > 1.25) { plate.panX += dx; plate.panY += dy; } else { plate.cam.yaw += st.stance === 'flat' ? -dx * .3 : dx * .28; if (st.stance !== 'flat' && kind !== 'touch') plate.cam.pitch = clamp(plate.cam.pitch + dy * .16, 16, 82); } plate.move = null; plate.ask(); }, zoom: nearer, tap: (x, y) => { let b = null, d = 1e9; for (const h of hits) { const q = Math.hypot(h.x - x, h.y - y) - (h.flag ? 2 : 0); if (q < h.r && q < d) { d = q; b = h; } } if (b) o.onPick?.(b.n); } });
+  const yaw0 = plate.cam.yaw; read(plate, { zoom: nearer, turn(d, now) { if (now) { plate.move = null; plate.cam.yaw += d; plate.ask(); } else plate.glide({ yaw: plate.cam.yaw + d }, 350); },
+    moved: () => Math.abs(plate.near - 1) > .02 || Math.abs(Math.sin((plate.cam.yaw - yaw0) * D / 2)) > .01, reset() { st.pick = null; o.onPick?.(null); plate.glide({ near: 1, panX: 0, panY: 0, yaw: yaw0 + Math.round((plate.cam.yaw - yaw0) / 360) * 360 }, 700); },
+    items: () => hits.map(h => ({ t: h.flag ? h.n + ' in the zodiac' : h.n, title: h.flag ? `${h.n} in ${about(h.n, st.date).sign}` : h.n === 'Halley' ? 'Halley’s comet' : h.n === 'Sun' || h.n === 'Moon' ? 'The ' + h.n : h.n, text: h.flag ? `Seen from the Earth, this is the part of the sky where ${h.n === 'Sun' || h.n === 'Moon' ? 'the ' + h.n : h.n} stands on this day.` : SAY[h.n] || '', open: h.n === 'Earth' || h.n === 'Halley' ? {} : { planet: h.n }, x: h.x, y: h.y, r: Math.min(40, h.r), rank: h.flag ? 1.6 : 1 })) });
   loadLand().then(() => plate.ask()); letters().then(() => plate.ask()); set();
   return { plate, st, stand, nearer, visit, setDate(d) { st.date = d; clearTimeout(busy); set(); }, centre(c) { st.centre = c; cal = null; trail = {}; set(); }, all(v) { st.all = v; set(); }, turn(a) { plate.glide({ yaw: plate.cam.yaw + a }, 350); }, theme() { pal = palette(); plate.ask(); }, kill() { plate.kill(); }, get hits() { return hits; } };
 }

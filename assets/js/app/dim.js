@@ -17,7 +17,7 @@ async function open(host, svg, btn) {
   let api; const close = () => { api?.destroy(); box.nextElementSibling?.classList.contains('stage-bar') && box.nextElementSibling.remove(); box.remove(); svg.style.display = ''; btn.textContent = '3D'; btn.setAttribute('aria-pressed', 'false'); if (current?.box === box) current = null; };
   current = { box, close };
   try { api = buildSphere(box, chart, aspects?.length ? aspects : allAspects(chart.planets), { onPick: pick, onSign: sign, stars: true }); api.onDestroy = () => { if (current?.box === box) close(); }; } catch (e) { console.warn('3D chart:', e.message); close(); return false; }
-  const bar = document.createElement('div'); bar.className = 'stage-bar is-under'; bar.innerHTML = '<button type="button" data-a="in" aria-label="Closer">+</button><button type="button" data-a="out" aria-label="Further">−</button><button type="button" data-a="look" aria-pressed="false">Stand inside</button>'; box.after(bar);
+  const bar = document.createElement('div'); bar.className = 'stage-bar is-under'; bar.innerHTML = '<button type="button" data-a="look" aria-pressed="false">Stand inside</button>'; box.after(bar);
   bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'look') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); api.inside(on); } else api.zoom(b.dataset.a === 'in' ? 1.25 : .8); };
   return true;
 }

@@ -31,6 +31,7 @@ export function mountChrome(activeKey = '') {
   const { top: header, main: mainEl } = mountFrame();
   initAppearance({ mount: header.querySelector('.wrap') });
   if (mainEl) import('./dim.js').then(m => m.watchCharts(mainEl)).catch(() => { /* the flat wheel remains */ });
+  if (mainEl) import('./view-tools.js').then(m => m.watchViews(mainEl)).catch(e => console.warn('view tools:', e.message));
   if (mainEl) import('./easy-place.js').then(m => (m.openInvalid(mainEl), document.readyState === 'complete' ? m.watchPlaces(mainEl) : addEventListener('load', () => m.watchPlaces(mainEl)))).catch(() => { /* the plain boxes remain */ });
   // Per-tool assistance is discovery-only until the visitor prepares a prompt.
   // It never scrapes chart results, persisted births or provider configuration.

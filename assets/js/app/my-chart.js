@@ -13,14 +13,10 @@ import { getMe, birthForm, birthInstant, openMe } from './me.js';
 import { sheet } from './sky-now.js';
 import { listPersons, downloadSVG } from './state.js';
 import { openPlanet, strengthWord } from './planet-card.js';
+import { MEANS, WAY, AREA, ORD, LINK } from '../core/plain-meanings.js';
 
 mountChrome('mychart');
 const $ = id => document.getElementById(id), SEVEN = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
-const MEANS = { Sun: 'your life and your standing', Moon: 'your body, your habits and your moods', Mercury: 'how you think and talk', Venus: 'love, taste and pleasure', Mars: 'drive, effort and quarrels', Jupiter: 'luck, belief and growth', Saturn: 'limits, patience and age', Rising: 'how you come across, and your body' };
-const WAY = ['quick and hot', 'steady and down to earth', 'curious and changeable', 'tender and home-loving', 'proud and warm', 'careful and exact', 'fair and sociable', 'deep and stubborn', 'open and restless', 'patient and ambitious', 'independent, and loyal to ideas', 'gentle and easily moved'];
-const AREA = ['', 'you yourself', 'money and belongings', 'brothers, sisters, neighbors and letters', 'home, parents and land', 'children and pleasure', 'illness and daily work', 'marriage, partners and rivals', 'loss, wills and other people’s money', 'travel, study and belief', 'work and reputation', 'friends and hopes', 'solitude and hidden troubles'];
-const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
-const LINK = { Conjunction: ['stands with', 'They act as one.'], Trine: ['is at an easy angle to', 'They help each other without being asked.'], Sextile: ['is at a friendly angle to', 'They help each other when asked.'], Square: ['is at a hard angle to', 'They pull against each other.'], Opposition: ['stands across from', 'They face each other, and want opposite things.'] };
 const the = n => n === 'Sun' || n === 'Moon' ? 'the ' + n : n, The = n => the(n).replace(/^t/, 'T'), cap = s => s[0].toUpperCase() + s.slice(1);
 let me = getMe(), mine = true;
 

@@ -1,9 +1,10 @@
 // hills.js — a year of planets as a paper landscape. Time runs along the road.
 // Each planet is a ridge cut from card, slowest at the back, as in the old order
 // of the spheres; the ridge climbs where Lilly's table calls the planet strong.
-import { Plate, D, TAU, lerp, clamp, palette, path, line, fill, ticks, lay, say, handle, letters, TITLE, BOOK, GLYPH } from './engine.js';
+import { Plate, D, TAU, lerp, clamp, palette, path, line, fill, ticks, lay, say, handle, letters, TITLE, BOOK, GLYPH, read } from './engine.js';
 import { stamp, TINT } from './planets.js';
-import { PLANET_GLYPHS, SIGN_GLYPHS } from '../../core/astro.js';
+import { PLANET_GLYPHS, SIGN_GLYPHS, SIGNS } from '../../core/astro.js';
+import { explain } from '../../core/explain-view.js';
 import { signColor } from '../../core/hue.js';
 import { moonPhase, moonLit } from '../../core/sky-facts.js';
 export const ROWS = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury'], DAY = 1 / 26, GAP = .5;
@@ -23,7 +24,7 @@ export function hillScene(host, m, o = {}) {
     // moons on a thread behind the last ridge
     const my = depth(0) + .2, mz = i => deck ? lerp(.98, low(0) + .66, deck) : .98 + .05 * Math.cos((i % 29.53) / 29.53 * TAU); { const p = []; for (let i = i0; i <= i1; i += 1) p.push([x(i), my, mz(i) + .14]); g.setLineDash([1, 3]); line(g, cam, p, .8, ink); g.setLineDash([]); for (const [i, a, lit] of moons) { if (i < i0 || i > i1) continue; const q = cam.p(x(i), my, mz(i)), t = cam.p(x(i), my, mz(i) + .14), r = clamp(.033 * u * q[3], 2.2, 13), big = lit > .985 || lit < .012; g.strokeStyle = ink; g.lineWidth = .5; g.beginPath(); g.moveTo(t[0], t[1]); g.lineTo(q[0], q[1] - r); g.stroke(); moon(g, q[0], q[1], big ? r * 1.35 : r, a); if (big && (lit > .5)) { g.lineWidth = .8; g.beginPath(); for (let k = 0; k < 12; k++) { const c = Math.cos(k * TAU / 12), s = Math.sin(k * TAU / 12); g.moveTo(q[0] + c * r * 1.7, q[1] + s * r * 1.7); g.lineTo(q[0] + c * r * 2.15, q[1] + s * r * 2.15); } g.stroke(); } } }
     // ridges, back to front
-    ROWS.forEach((b, k) => ridge(g, cam, P, b, k, i0, i1, low(k), u, small));
+    { const o = ROWS.map((b, k) => k); if (cam.cs < 0) o.reverse(); for (const k of o) ridge(g, cam, P, ROWS[k], k, i0, i1, low(k), u, small); }
     // the day you stand on
     if (day >= i0 && day <= i1) line(g, cam, deck > .5 ? [[x(day), front, z0], [x(day), front, low(0) + .6]] : [[x(day), front, 0], [x(day), depth(5), 0]], 1.7, red); const q = cam.p(x(day), front, deck > .5 ? z0 : 0); g.fillStyle = red; g.beginPath(); g.moveTo(q[0], q[1] + 9); g.lineTo(q[0] - 6, q[1] - 2); g.lineTo(q[0] + 6, q[1] - 2); g.fill();
     signposts(g, cam, P, i0, i1, front, z0, u, small);
@@ -60,9 +61,13 @@ export function hillScene(host, m, o = {}) {
     void small;
   }
   const clampAt = v => clamp(v, 0, (m.n - 1) * DAY); let fling = 0;
-  handle(plate, { drag: dx => { const k = dx / plate.cam.zoom / Math.max(.6, Math.cos(plate.cam.yaw * D)); plate.at = clampAt(plate.at - k); fling = -k; plate.move = null; day = clamp(Math.round(plate.at / DAY), 0, m.n - 1); o.onDay?.(day); plate.ask(); }, end: () => { if (Math.abs(fling) > .02) plate.glide({ at: clampAt(plate.at + fling * 9) }, 500, () => { day = Math.round(plate.at / DAY); o.onDay?.(day); plate.ask(); }); fling = 0; }, zoom: k => { plate.near = clamp(plate.near * k, .7, 4); plate.ask(); }, tap: (X, Y) => { let b = null, q = 1e9; for (const h of hits) { const d = Math.hypot(h.x - X, h.y - Y); if (d < h.r && d < q) { q = d; b = h; } } if (b?.n) o.onPick?.(b.n); else if (b?.ev) { go(Math.round(b.i)); o.onDay?.(day); } } });
+  handle(plate, { drag: dx => { const k = dx / plate.cam.zoom / (Math.cos(plate.cam.yaw * D) < 0 ? -1 : 1) / Math.max(.6, Math.abs(Math.cos(plate.cam.yaw * D))); plate.at = clampAt(plate.at - k); fling = -k; plate.move = null; day = clamp(Math.round(plate.at / DAY), 0, m.n - 1); o.onDay?.(day); plate.ask(); }, end: () => { if (Math.abs(fling) > .02) plate.glide({ at: clampAt(plate.at + fling * 9) }, 500, () => { day = Math.round(plate.at / DAY); o.onDay?.(day); plate.ask(); }); fling = 0; }, zoom: k => { plate.near = clamp(plate.near * k, .7, 4); plate.ask(); }, tap: (X, Y) => { let b = null, q = 1e9; for (const h of hits) { const d = Math.hypot(h.x - X, h.y - Y); if (d < h.r && d < q) { q = d; b = h; } } if (b?.n) o.onPick?.(b.n); else if (b?.ev) { go(Math.round(b.i)); o.onDay?.(day); } } });
   function go(i, ms = 600) { day = clamp(Math.round(i), 0, m.n - 1); if (ms) plate.glide({ at: day * DAY }, ms); else { plate.at = day * DAY; plate.move = null; plate.ask(); } }
   letters().then(() => plate.ask());
+  const when = i => m.dates[clamp(Math.round(i), 0, m.n - 1)].toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), nearer = k => { plate.near = clamp(plate.near * k, .7, 4); plate.ask(); };
+  read(plate, { zoom: nearer, turn(d, now) { if (now) { plate.move = null; plate.cam.yaw += d; plate.ask(); } else plate.glide({ yaw: plate.cam.yaw + d }, 450); }, moved: () => Math.abs(plate.near - 1) > .02 || Math.abs(Math.sin((plate.cam.yaw - VIEW[stance].yaw) * D / 2)) > .01, reset() { const y = VIEW[stance].yaw; plate.glide({ near: 1, yaw: y + Math.round((plate.cam.yaw - y) / 360) * 360 }, 700); },
+    at: () => [plate.cam.cx, plate.h * .62], bring(i) { if (i.day === undefined) return false; go(i.day); o.onDay?.(day); return true; },
+    items: () => hits.map(h => { if (h.ev) { const w = `${h.ev.body && h.ev.type !== 'eclipse' ? h.ev.body + ' ' : ''}${h.ev.text || h.ev.type}`, e = explain(w) || {}; return { t: `${w} ${+h.ev.date}`, title: w[0].toUpperCase() + w.slice(1), text: `${when(h.i)}. ${e.text || ''}`, open: h.ev.body ? { planet: h.ev.body } : {}, day: Math.round(h.i), x: h.x, y: h.y, r: h.r, rank: 1 }; } const d = clamp(day, 0, m.n - 1), q = m.bodies[h.n], v = q.smooth[d]; return { t: h.n, title: `${h.n === 'Sun' ? 'The Sun' : h.n} in ${SIGNS[Math.floor(q.lon[d] / 30)]}`, text: `${explain(`${h.n} in ${SIGNS[Math.floor(q.lon[d] / 30)]}${q.speed[d] < 0 ? ' retrograde' : ''}`).text} The ridge is ${v >= 4 ? 'high, so the planet is strong here' : v <= -3 ? 'low, so the planet is weak here' : 'in between, neither strong nor weak'}.`, open: { planet: h.n }, x: h.x, y: h.y, r: h.r, rank: 1.1 }; }) });
   return { plate, go, get day() { return day; }, stand(k) { stance = k; const s = VIEW[k]; plate.glide({ pitch: s.pitch, persp: s.persp, yaw: s.yaw, deck: s.deck, near: 1 }, 900); }, nearer(k) { plate.near = clamp(plate.near * k, .7, 4); plate.ask(); }, theme() { pal = palette(); plate.ask(); }, kill() { plate.kill(); }, get hits() { return hits; } };
 }
 

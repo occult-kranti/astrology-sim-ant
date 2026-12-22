@@ -5,6 +5,7 @@
 // while it is off screen. Labels are real buttons, so they can be tapped,
 // read aloud and reached from a keyboard.
 import * as THREE from '../../lib/three.module.min.js';
+import { registerView } from '../view-registry.js';
 export { THREE };
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const phone = () => Math.min(screen.width, screen.height) < 620 || matchMedia('(pointer: coarse)').matches;
@@ -31,14 +32,23 @@ export function createStage(host, { fov = 42, dist = 5, min = 2.2, max = 12, yaw
     poke(n = 2) { need = Math.max(need, n); if (!raf && !dead) raf = requestAnimationFrame(tick); },
     look(o, now = false) { Object.assign(goal, o); if (now || reduced()) Object.assign(S, o); moved = performance.now(); api.poke(); },
     spin(x) { spin = reduced() ? 0 : x; api.poke(); },
-    label({ html, pos, color = '#fff', cls = '', title = '', onClick = null, facing = null, dim = null }) {
+    label({ html, pos, color = '#fff', cls = '', title = '', note = null, onClick = null, facing = null, dim = null }) {
       const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.style.setProperty('--c', color); if (title) b.setAttribute('aria-label', title);
       if (onClick) b.onclick = e => { e.stopPropagation(); onClick(e); }; else b.tabIndex = -1;
-      layer.append(b); const l = { b, pos, facing, dim, w: 0, h: 0, on: true }; labels.push(l); api.poke(); return l;
+      layer.append(b); const l = { b, pos, facing, dim, note, title: title || b.textContent, w: 0, h: 0, on: true }; labels.push(l); api.poke(); return l;
     },
     clearLabels() { labels.length = 0; layer.textContent = ''; },
-    destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); scene.traverse(o => { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { m.map?.dispose(); m.dispose(); } }); renderer.dispose(); renderer.forceContextLoss?.(); canvas.remove(); layer.remove(); if (live === api) live = null; api.onDestroy?.(); },
+    destroy() { if (dead) return; dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); scene.traverse(o => { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { m.map?.dispose(); m.dispose(); } }); renderer.dispose(); renderer.forceContextLoss?.(); canvas.remove(); layer.remove(); if (live === api) live = null; gone?.(); api.onDestroy?.(); },
   };
+  // what view-tools.js needs to know to turn it, bring it closer and read it
+  let gone = null; const start = { ...S }, D = Math.PI / 180, box = () => host.getBoundingClientRect(), world = new THREE.Vector3();
+  const item = l => { const r = l.b.getBoundingClientRect(), n = l.b.classList.contains('is-house') && /^\d+$/.test(l.title) ? `House ${l.title}` : l.title; return { ...(typeof l.note === 'function' ? l.note() : l.note || {}), t: n, l, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, rank: l.b.classList.contains('is-planet') ? 1 : 1.35 }; };
+  api.view = { get el() { return host; }, canTurn: true, turn(d, now) { goal.yaw += d * D; if (now || reduced()) S.yaw = goal.yaw; moved = performance.now(); spin = 0; api.poke(); }, zoom: f => zoom(f), reset() { api.look({ yaw: start.yaw, pitch: start.pitch, dist: start.dist, tx: start.tx, ty: start.ty, tz: start.tz }); },
+    get moved() { return Math.abs(goal.dist - start.dist) > .02 || Math.abs(Math.sin((goal.yaw - start.yaw) / 2)) > .01 || Math.abs(goal.pitch - start.pitch) > .01; },
+    frame() { const r = box(); return { left: r.left, top: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }, list: () => labels.filter(l => l.shown === 1 && l.o !== .28 && l.title).map(item),
+    focus(list) { const f = this.frame(); let best = null, d = 1e9; for (const i of list) { const q = Math.hypot((i.x - f.cx) * .8, i.y - f.cy) * i.rank; if (q < d) { d = q; best = i; } } return { x: f.cx, y: f.cy, best }; },
+    bring(i) { if (S.inside || api.outside !== undefined || !i.l) return false; const p = i.l.pos(world); if (!p) return false; const to = Math.atan2(p.x - S.tx, p.z - S.tz); api.look({ yaw: goal.yaw + ((to - goal.yaw + Math.PI * 3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI }); return true; },
+    under(e) { const b = e.target.closest?.('.stage-lb button'), l = b && labels.find(q => q.b === b); return l ? item(l) : null; } };
   const size = () => { const r = host.getBoundingClientRect(); W = Math.max(2, r.width); H = Math.max(2, r.height); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); for (const l of labels) l.w = 0; api.poke(); };
   const place = () => {
     if (S.inside) { camera.position.set(0, 0, 0); v.set(Math.sin(S.yaw) * Math.cos(S.pitch), Math.sin(S.pitch), -Math.cos(S.yaw) * Math.cos(S.pitch)); camera.lookAt(v); }
@@ -68,6 +78,7 @@ export function createStage(host, { fov = 42, dist = 5, min = 2.2, max = 12, yaw
     if (onFrame?.(t, dt, api) || api.onFrame?.(t, dt, api)) busy = true;
     place(); draw(); frames++;
     if (busy && dt > 45 && dt < 100 && frames > 10) { if (++slow > 14 && ratio > .8) { ratio = Math.max(.75, ratio * .8); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); slow = 0; } } else slow = Math.max(0, slow - 1);
+    if (busy) api.view.onMove?.();
     need--; if (busy || need > 0 || spin) raf = requestAnimationFrame(tick); else last = 0;
   }
   // turning by hand: one finger or mouse turns, two fingers or the buttons zoom
@@ -87,7 +98,7 @@ export function createStage(host, { fov = 42, dist = 5, min = 2.2, max = 12, yaw
   const io = new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) api.poke(); }, { rootMargin: '60px' }); io.observe(host);
   const ro = new ResizeObserver(size); ro.observe(host);
   const vis = () => { if (!document.hidden) { last = 0; api.poke(); } }; document.addEventListener('visibilitychange', vis);
-  size(); live = api; api.poke(); return api;
+  size(); live = api; api.poke(); gone = registerView(host, api.view); return api;
 }
 
 // ---- shared pieces -------------------------------------------------------
