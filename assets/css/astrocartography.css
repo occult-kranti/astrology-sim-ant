@@ -91,6 +91,7 @@ body.observatory-shell .ac-page { max-width: 1320px; padding-bottom: 3rem; color
 .ac-align-panel { border-top:1px solid var(--ui-border); }
 .ac-align-panel form fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; min-width:0; border:0; padding:.3rem 0; margin:0; }
 .ac-align-panel form legend { font-weight:600; }
+.ac-align-panel fieldset > .ep { grid-column: 1 / -1; }
 .ac-align-panel form label { min-width:0; color:var(--ui-muted); font-size:.96rem; }
 .ac-page .ac-align-panel input { min-height:44px; width:100%; min-width:0; box-sizing:border-box; font-size:1rem; background:var(--ui-surface); color:var(--ui-ink); border:1px solid var(--ui-border); border-radius: 2px; padding:.4rem .55rem; }
 @media(max-width:760px){.ac-research-grid{grid-template-columns:1fr}}

@@ -19,7 +19,9 @@ export function easyPlaces(root) {
     let zoneName = null;
     const clock = () => { if (off && zoneName && date?.value && time?.value) try { const h = resolveZonedTime(date.value, time.value, zoneName, { disambiguation: 'earlier' }).offsetHours; if (+off.value !== h) { off.value = h; return true; } } catch { /* a skipped hour: the offset stays */ } return false; };
     let fold = lat.closest('details');
-    const anchor = fold && !(place && !place.closest('details')) ? fold : wrap(first); anchor.before(host);
+    // a fold that holds the whole form is not a fold for coordinates: the town goes inside it, above the numbers
+    const pair = fold?.querySelector('form') ? wrap(lat).parentElement : null;
+    const anchor = pair ? (pair.tagName !== 'FIELDSET' && pair.contains(lon) && pair.querySelectorAll('input,select').length === 2 ? pair : wrap(lat)) : fold && !(place && !place.closest('details')) ? fold : wrap(first); anchor.before(host);
     const box = cityField(host, { label: 'Town or city', onPick: c => { lat.value = c.lat; lon.value = c.lon; zoneName = c.timeZone; if (zone) { if (zone.tagName === 'SELECT' && ![...zone.options].some(o => o.value === zoneName)) zone.add(new Option(zoneName, zoneName)); zone.value = zoneName; } clock(); if (place) { const o = [...place.options].find(x => /other|custom|manual|preset|^$|—/i.test(x.value + x.textContent)); if (o) place.value = o.value; } fire([lat, lon, off, zone]); } });
     if (!fold) { fold = document.createElement('details'); fold.className = 'ep-fold'; fold.innerHTML = '<summary>Exact coordinates and time zone</summary><div class="field-row"></div>'; const row = host.closest('.field-row, .grid, form, .calc') || host.parentElement; (row === host.parentElement && !row.matches('form,.calc') ? row : host).after(fold); }
     const inner = fold.querySelector('.field-row, .atlas-fields') || fold;

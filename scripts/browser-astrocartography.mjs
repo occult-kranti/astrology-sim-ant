@@ -62,6 +62,11 @@ async function download(page,selector,label){
   receipt.downloads.push({label,filename,bytes:bytes.length,sha256:sha(bytes)});return bytes;
 }
 async function exported(page,label){return JSON.parse((await download(page,'#ag-export-json',label)).toString());}
+// Picking a town fills these; the exact numbers and the zone of the place sit in a fold beside it.
+async function openFold(page,selector){
+  const fold=page.locator('details.ep-fold',{has:page.locator(selector)});await fold.waitFor();
+  if(!await fold.evaluate(x=>x.open))await fold.locator('summary').click();
+}
 async function profile(page,values){
   for(const [key,value]of Object.entries(values)){
     const input=page.locator('#ag-'+key);
@@ -70,6 +75,7 @@ async function profile(page,values){
   }
 }
 async function place(page,values){
+  await openFold(page,'#ag-place-lat');
   for(const [key,value]of Object.entries(values))await page.locator('#ag-place-'+key).fill(String(value));
   await page.locator('#ag-inspect-place').click();
   await page.waitForFunction(()=>!document.querySelector('#ag-bookmark').disabled);
@@ -94,7 +100,7 @@ async function run(name,width,callback){
   page.on('pageerror',e=>receipt.errors.push({journey:name,message:e.message}));
   page.on('console',m=>{if(m.type()==='error')receipt.errors.push({journey:name,message:m.text(),url:m.location().url});});
   context.on('request',r=>{const u=r.url();if(!u.startsWith(origin)&&!u.startsWith('data:')&&!u.startsWith('blob:'))receipt.externalRequests.push({journey:name,url:u});});
-  try{await page.goto(base+'pages/astrocartography.html',{waitUntil:'networkidle'});await ready(page);await callback(page,context);}
+  try{await page.goto(base+'pages/astro-places.html',{waitUntil:'networkidle'});await ready(page);await callback(page,context);}
   catch(error){receipt.failures.push({journey:name,message:error.message,stack:error.stack});await shot(page,'failure').catch(()=>{});console.error(name+': '+error.message);}
   finally{await context.close();}
 }
