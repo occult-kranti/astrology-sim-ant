@@ -165,7 +165,7 @@ function studyEvent(event, studyDate) {
     const host = $('we-study-context'); host.replaceChildren();
     host.append(node('p', event.title), node('p', currentStudy.caution, 'we-study-warning'));
     const c = currentStudy.comparison.context;
-    host.append(node('p', `Chosen study sample: ${currentStudy.selectedStudyDate}, 12:00 noon in ${c.timeZone} · UTC ${c.dateISO} · observer ${c.lat}° N, ${c.lon}° E.`, 'we-study-context'));
+    host.append(node('p', `Chosen study sample: ${currentStudy.selectedStudyDate}, 12:00 noon in ${c.timeZone} · ${c.dateISO} · observer ${c.lat}° N, ${c.lon}° E.`, 'we-study-context'));
     const a = node('a', 'Open this exact sample in the full calendar comparison →'), url = new URL('pages/calendar-compare.html', ROOT);
     url.search = new URLSearchParams({ at: c.dateISO, lat: String(c.lat), lon: String(c.lon), zone: c.timeZone, system: c.system }); a.href = url.href; host.append(a);
     guidance.update(currentStudy.comparison); assistant.update(currentStudy.comparison); $('we-study').hidden = false;

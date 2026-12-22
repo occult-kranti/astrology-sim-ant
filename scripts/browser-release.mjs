@@ -61,7 +61,7 @@ try {
   }
   async function accessibility(page) {
     assert.equal(await page.locator('main').count(), 1, 'one main landmark');
-    assert.ok(await page.locator('nav.main[aria-label]').count(), 'primary navigation labelled');
+    assert.ok(await page.locator('#site-nav nav[aria-label="Primary"] a[href]').count(), 'primary navigation labelled');
     assert.ok(await page.evaluate(() => {
       const link = document.querySelector('a.skip-link');
       return link && document.querySelector(link.getAttribute('href'));
@@ -98,6 +98,11 @@ try {
     downloadEvidence.push({ label, filename: item.suggestedFilename(), bytes: body.length });
     assert.ok(body.length > 100, 'nonempty calculation export');
     return body;
+  }
+  // Opens each closed disclosure round a control, outermost first, by its own summary.
+  async function reveal(page, selector) {
+    const folds = page.locator(selector).locator('xpath=ancestor::details[not(@open)]');
+    while (await folds.count()) await folds.first().locator(':scope > summary').click();
   }
   async function usable(page, selector) {
     const target = page.locator(selector);
@@ -165,7 +170,7 @@ try {
       await page.locator('#wb-mp-off').selectOption('0');
       await submit(page, '#n-form');
       await page.locator('#n-wheel svg').waitFor();
-      await textIncludes(page, '#n-method', '2000-01-01T12:00');
+      await textIncludes(page, '#n-method', '1 Jan 2000, 12:00 UTC');
       await page.locator('#n-certainty').selectOption('unknown');
       await textIncludes(page, '#n-summary', 'Birth time unknown');
       assert.equal(await page.locator('#n-wheel svg').count(), 0, 'unknown birth time does not display a precise wheel');
@@ -191,10 +196,10 @@ try {
       assert.match(await page.locator('#wb-mp-error').textContent(), /ambiguous|repeated|twice/i, 'DST fold requires a choice');
       await page.locator('#wb-mp-fold').selectOption('earlier');
       await submit(page, '#n-form');
-      await textIncludes(page, '#n-method', '2024-11-03T05:30');
+      await textIncludes(page, '#n-method', '3 Nov 2024, 05:30 UTC');
       await page.locator('#wb-mp-fold').selectOption('later');
       await submit(page, '#n-form');
-      await textIncludes(page, '#n-method', '2024-11-03T06:30');
+      await textIncludes(page, '#n-method', '3 Nov 2024, 06:30 UTC');
       await accessibility(page);
       completed.push(label + ': known/unknown natal precision and real New York DST gap/fold workflow');
 
@@ -215,11 +220,19 @@ try {
       await submit(page, '#easter-form');
       await textIncludes(page, '#easter-result', '2026-04-05');
       await textIncludes(page, '#easter-result', '2026-04-12');
+      await page.locator('#prayer-form details:has(#prayer-place) > summary').click();
       await page.locator('#prayer-place').selectOption('london');
       await page.locator('#prayer-date').fill('2026-10-03');
       await submit(page, '#prayer-form');
       await textIncludes(page, '#prayer-results', 'Fajr');
       await textIncludes(page, '#qibla-result', '119.0');
+      const placeFold = page.locator('#prayer-form details:has(#prayer-place)');
+      await page.locator('#prayer-lat').fill('999');
+      await placeFold.locator(':scope > summary').click();
+      assert.equal(await placeFold.evaluate(el => el.open), false);
+      await submit(page, '#prayer-form');
+      await page.waitForFunction(() => document.activeElement?.id === 'prayer-lat');
+      assert.equal(await placeFold.evaluate(el => el.open), true, 'a rejected value inside a closed fold is opened and focused, not a dead button');
       await page.locator('#prayer-place').selectOption('tromso');
       await page.locator('#prayer-date').fill('2026-06-21');
       await submit(page, '#prayer-form');
@@ -286,7 +299,7 @@ try {
         await accessibility(page);
         await birthDetails.locator(':scope > summary').click();
       }
-      await page.locator('#wb-mp-zonemode').selectOption('iana');
+      await reveal(page, '#wb-mp-zonemode'); await page.locator('#wb-mp-zonemode').selectOption('iana');
       await page.locator('#wb-mp-zone').fill('America/New_York');
       await page.locator('#wb-mp-date').fill('2024-11-03');
       await page.locator('#wb-mp-time').fill('01:30');
@@ -322,7 +335,7 @@ try {
       assert.equal(await page.locator('#wb-mp-zone').inputValue(), 'America/New_York');
       assert.equal(await page.locator('#wb-mp-fold').inputValue(), 'later');
       assert.equal(await page.locator('#wb-lots-sect').isChecked(), true);
-      await page.locator('#wb-mp-zone').fill('Not/A_Zone');
+      await reveal(page, '#wb-mp-zone'); await page.locator('#wb-mp-zone').fill('Not/A_Zone');
       await page.locator('#wb-mp-zone').blur();
       await page.waitForFunction(() => document.querySelector('#wb-json')?.disabled === true);
       assert.equal(await page.locator('#wb-actionbar .action-bar').isHidden(), true, 'invalid draft cannot export a stale precise result');
@@ -694,7 +707,7 @@ try {
       }
       await page.locator('header.site').waitFor({ timeout: 10000 });
       assert.equal(await page.locator('main').count(), 1, 'one main landmark');
-      assert.ok(await page.locator('nav.main[aria-label]').count(), 'labelled navigation');
+      assert.ok(await page.locator('#site-nav nav[aria-label="Primary"] a[href]').count(), 'labelled navigation');
       assert.ok(await page.evaluate(() => {
         const link = document.querySelector('a.skip-link');
         return link && document.querySelector(link.getAttribute('href'));

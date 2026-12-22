@@ -26,6 +26,8 @@ const check=(ok,label,details)=>{report.checks.push({label,pass:!!ok,...(details
 const selected=name=>phase==='all'||phase===name;
 async function includes(page,selector,text){await page.waitForFunction(({selector,text})=>document.querySelector(selector)?.textContent?.includes(text),{selector,text});}
 async function context(width){const c=await browser.newContext({viewport:{width,height:900},locale:'en-US',reducedMotion:'reduce',serviceWorkers:'block',acceptDownloads:true});await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===origin||['data:','blob:'].includes(u.protocol))return r.continue();report.externalRequests.push(u.href);return r.abort('blockedbyclient');});await c.addInitScript(()=>{window.__ensemblePermissions={location:0,camera:0};Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition:(_ok,no)=>{window.__ensemblePermissions.location++;no({code:1,message:'Fixture denies'});}}});});const page=await c.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.errors.push({url:page.url(),message:e.message}));page.on('console',m=>{if(m.type()==='error')report.errors.push({url:page.url(),message:m.text(),kind:'console'});});page.on('response',r=>{if(r.status()>=400)report.missing.push({url:r.url(),status:r.status()});});return{c,page};}
+// Opens each closed disclosure round a control, outermost first, by its own summary.
+async function reveal(page,selector){const folds=page.locator(selector).locator('xpath=ancestor::details[not(@open)]');while(await folds.count())await folds.first().locator(':scope > summary').click();}
 async function layout(page,label){const info=await page.evaluate(()=>{const main=document.querySelector('main'),a=document.querySelector('.skip-link');let skip=false;try{skip=!!a&&!!document.querySelector(a.getAttribute('href'));}catch{}return{viewport:innerWidth,scroll:document.documentElement.scrollWidth,main:document.querySelectorAll('main').length,header:!!document.querySelector('header.site'),skip};});check(info.scroll<=info.viewport+1&&info.main===1&&info.header&&info.skip,label+' reflow and landmarks',info);}
 async function shot(page,label,selector){if(selector)await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));else await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));const file=label+'.png';await page.screenshot({path:resolve(output,file)});report.screenshots.push(file);}
 async function download(page,selector,label){const pending=page.waitForEvent('download');await page.locator(selector).click();const item=await pending;check(await item.failure()===null,label+' download completed');const body=await readFile(await item.path());report.downloads.push({label,filename:item.suggestedFilename(),bytes:body.length,sha256:sha(body)});check(body.length>50,label+' nonempty artifact');return body;}
@@ -38,7 +40,9 @@ async function standards(width){
   await page.locator('#standards-at').fill('1800-01-01T12:00:00Z');await page.locator('#standards-check').click();await includes(page,'#standards-context-status','Check these inputs:');
   check(await page.locator('#standards-at').getAttribute('aria-invalid')==='true','unsupported UTC year is rejected and field identified '+width);
   check(await page.locator('#standards-at').evaluate(el=>document.activeElement===el),'explicit invalid-context check focuses the field '+width);
-  await page.locator('#standards-at').fill('1900-01-01T00:30:00Z');await page.locator('#standards-zone').fill('Pacific/Honolulu');await page.locator('#standards-check').click();await includes(page,'#standards-context-status','civil date');
+  const zoneFold=page.locator('details:has(#standards-zone)');await page.locator('#standards-at').fill('2026-10-29T12:00:00Z');await zoneFold.locator(':scope > summary').click();await page.locator('#standards-lat').fill('91');await zoneFold.locator(':scope > summary').click();await page.locator('#standards-check').click();await includes(page,'#standards-context-status','latitude');
+  check(await page.locator('#standards-lat').evaluate(el=>document.activeElement===el&&el.closest('details').open),'a rejected value in the closed fold is opened and focused '+width);
+  await page.locator('#standards-lat').fill('51.5074');await page.locator('#standards-at').fill('1900-01-01T00:30:00Z');await page.locator('#standards-zone').fill('Pacific/Honolulu');await page.locator('#standards-check').click();await includes(page,'#standards-context-status','civil date');
   check((await page.locator('#standards-context-status').innerText()).startsWith('Check these inputs:'),'observer-local year boundary is rejected '+width);
   await page.locator('a[href="#standards-specialists-heading"]').click();
   check(await page.locator('#standards-specialists-heading').evaluate(el=>document.activeElement===el),'direct specialist link moves keyboard focus '+width);
@@ -88,9 +92,9 @@ async function connections(width){
   await page.locator('#obs-date').fill('2026-10-30');
   check(await host.locator('.ce-frame').count()===0&&await page.locator('#obs-json').isDisabled(),'edited context clears dependency evidence and disables export '+width);
   await page.locator('#obs-update').click();await host.locator('.ce-frame').first().waitFor();
-  check((await host.locator('.ce-context').innerText()).includes('2026-10-30'),'updated dependency evidence reflects new moment '+width);
+  check((await host.locator('.ce-context').innerText()).includes('30 Oct 2026'),'updated dependency evidence reflects new moment '+width);
   await page.clock.install({time:new Date('2026-10-29T12:00:00Z')});
-  await page.goto(base);await page.waitForFunction(()=>document.querySelectorAll('#weekThis .home-day').length===7);
+  await page.goto(base+'pages/today.html');await page.waitForFunction(()=>document.querySelectorAll('#weekThis .home-day').length===7);
   check(await page.locator('#homeComparisonEvidence .ce-frame').count()===0,'home connection calculations remain lazy '+width);
   await page.locator('#homeConnections > summary').click();await page.locator('#homeComparisonEvidence .ce-frame').first().waitFor();
   const homeSummary=page.locator('#homeComparisonEvidence [data-ce-key="map"] > summary');
@@ -98,7 +102,7 @@ async function connections(width){
   await page.clock.fastForward(61000);
   await page.waitForFunction(old=>document.querySelector('#homeComparisonEvidence .ce-context')?.textContent!==old,previousContext);
   check(await homeSummary.evaluate(el=>document.activeElement===el)&&await page.locator('#homeComparisonEvidence [data-ce-key="map"]').getAttribute('open')!==null,'live minute refresh preserves disclosure and keyboard focus '+width);
-  await page.locator('#homeDate').fill('2026-11-02');
+  await page.locator('#homeChange').click();await page.locator('#homeDate').fill('2026-11-02');
   check(await page.locator('#homeComparisonEvidence .ce-frame').count()===0,'home context edit clears open connection evidence '+width);
   await page.locator('#homeRefresh').click();await page.locator('#homeComparisonEvidence .ce-frame').first().waitFor();
   await layout(page,'home connection inspector '+width);
@@ -157,7 +161,7 @@ async function ai(width){
   check(disclosed.guidance.rules.length===11&&disclosed.guidance.temporalHoursIncluded&&disclosed.facts.some(f=>f.kind==='observer-input'&&f.value.latitude===51.5074),'explicit location disclosure includes chosen observer and eleventh rule '+width);
   check(await host.getByRole('link',{name:'Open ChatGPT',exact:true}).getAttribute('href')==='https://chatgpt.com/','ChatGPT handoff remains plain manual link '+width);
   await layout(page,'AI rule disclosure '+width);if(width===390)await shot(page,'ai-rules-390','#obs-assistant .ca-local');
-  await page.locator('#obs-lat').fill('52');
+  await reveal(page,'#obs-lat');await page.locator('#obs-lat').fill('52');
   check(await preview.inputValue()===''&&await prepare.isDisabled()&&await page.locator(exportSelector).isDisabled(),'edited chart invalidates AI packet and preparation '+width);
  }finally{await c.close();}
 }
@@ -169,7 +173,7 @@ async function events(width){
   await page.locator('#we-pair-a').selectOption('bg-presidential-runoff-2026:2026-11-01');await page.locator('#we-pair-b').selectOption('us-congressional-general-2026:2026-11-03');
   await page.locator('#we-pair-run').click();
   check(await page.locator('#we-pair-json').isDisabled()&&await page.locator('#we-sample-ack').evaluate(el=>document.activeElement===el),'unacknowledged pair is blocked with focus on assumption '+width);
-  await page.locator('#we-place').selectOption('newyork');await page.locator('#we-sample-ack').check();await page.locator('#we-pair-run').click();await page.waitForFunction(()=>!document.querySelector('#we-pair-json').disabled);
+  await reveal(page,'#we-place');await page.locator('#we-place').selectOption('newyork');await page.locator('#we-sample-ack').check();await page.locator('#we-pair-run').click();await page.waitForFunction(()=>!document.querySelector('#we-pair-json').disabled);
   const pair=JSON.parse(await download(page,'#we-pair-json','two-event comparison '+width));
   check(pair.kind==='two-event-study-sample-comparison'&&pair.samples.length===2&&pair.calendars.length===13&&pair.observer.timeZone==='America/New_York','pair export keeps both samples, observer and thirteen calendar rows '+width);
   check(pair.elapsedHours===48&&pair.samples.every(s=>s.event.precision==='date-only'&&s.event.sources.length>0),'elapsed UTC time and original event date precision retained '+width);
