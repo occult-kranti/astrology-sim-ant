@@ -8,8 +8,8 @@ import { explain } from '../core/explain-view.js';
 import { ABOUT } from '../core/data/view-notes.js';
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = () => innerWidth < 700, D = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const el = (tag, cls, html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
-const ico = d => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const I = { left: ico('<path d="M5 12a7.5 7.5 0 1 1 2.6 5.7"/><path d="M4.2 7.6 5 12l4.3-1.2"/>'), right: ico('<path d="M19 12a7.5 7.5 0 1 0-2.6 5.7"/><path d="M19.8 7.6 19 12l-4.3-1.2"/>'), out: ico('<path d="M6 12h12"/>'), in: ico('<path d="M6 12h12M12 6v12"/>'), full: ico('<path d="M5 9.5V5h4.500M19 9.500V5h-4.500M5 14.500V19h4.500M19 14.500V19h-4.500"/>'), back: ico('<path d="M9.500 5v4.500H5M14.500 5v4.500H19M9.500 19v-4.500H5M14.500 19v-4.500H19"/>'), home: ico('<circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/>'), info: '<i aria-hidden="true">i</i>' };
+// drawn as masks, so that a chart's box still holds one drawing and no more
+const I = Object.fromEntries(['left', 'right', 'out', 'in', 'full', 'back', 'home'].map(k => [k, `<i class="vt-g is-${k}" aria-hidden="true"></i>`])); I.info = '<i class="vt-letter" aria-hidden="true">i</i>';
 const ITEM = 'title,[aria-label],[data-el],[data-tip]', labelOf = e => e.localName === 'title' ? e.textContent : e.getAttribute('aria-label') || e.getAttribute('data-tip') || (e.querySelector(':scope > title')?.textContent) || e.getAttribute('data-el');
 
 // ---- a flat chart: turned and enlarged about its own middle ------------------

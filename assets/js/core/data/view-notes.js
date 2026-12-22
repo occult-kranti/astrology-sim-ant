@@ -4,7 +4,7 @@ export const ABOUT = [
   ['#hm-solar, #so-stage', 'The solar system', 'The real places of the planets on this day, with the Sun in the middle. The little flags on the rim show where each one appears from the Earth. Distances are squeezed so that everything fits.'],
   ['#hm-hills, #tl-stage', 'The timeline', 'Each ridge is a planet, and it climbs where William Lilly’s table of 1647 calls the planet strong. Tags hang below the days when something changes. Drag to move through time.'],
   ['#yt-stage', 'The year tunnel', 'Time runs along the tube and the twelve signs run round it, so each planet winds along as it moves. Dark rings are eclipses.'],
-  ['#yt-strip', 'The year, laid flat', 'Time runs from left to right and the twelve signs from bottom to top. A line that dips back is a planet that looks as if it is moving backward.'],
+  ['#yt-strip', 'The year, laid flat', 'Each row is a planet, and time runs from left to right. The band is wide where the planet is strong, and its color shows the sign it is in. Dots under a row mark the weeks when it looks as if it is moving backward. Red lines are eclipses.'],
   ['#cw-stage, #cw-flat', 'The calendar wheel', 'Eight calendars round the same year. The day you chose is under the pointer, so read straight down it to see that day in each calendar.'],
   ['#wc-stage, #wc-flat', 'The net', 'Every line is a link that an old book makes between two things, like a planet and its metal. Pick a point to see only its own links.'],
   ['#sp-stage, .dim-stage', 'The sky as a globe', 'The Earth is in the middle and the sky is a ball around it. The colored band is the zodiac, and the flat disc is your horizon: planets above it were up, and planets below it had set.'],
