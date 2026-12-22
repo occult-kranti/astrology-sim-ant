@@ -35,6 +35,12 @@ async function openLegacyPlate(page){
  if(await view.count())await view.click();
  await page.locator('#atlas-dial svg').waitFor({state:'visible'});
 }
+// Exact coordinates and the time zone sit in a fold under the town box. Open it the way a reader does.
+async function openExactPlace(page,selector){
+ const fold=page.locator('details.ep-fold').filter({has:page.locator(selector)});await fold.waitFor();
+ if(!await fold.evaluate(el=>el.open))await fold.locator(':scope > summary').click();
+ await page.locator(selector).waitFor({state:'visible'});
+}
 async function context(width){const c=await browser.newContext({viewport:{width,height:900},locale:'en-US',reducedMotion:'reduce',serviceWorkers:'block',acceptDownloads:true});await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===origin||['data:','blob:'].includes(u.protocol))return r.continue();report.externalRequests.push(u.href);return r.abort('blockedbyclient');});await c.addInitScript(()=>{window.__atlasPermissions={location:0,camera:0};Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition:(_ok,no)=>{window.__atlasPermissions.location++;no({code:1,message:'Fixture denies'});}}});});const page=await c.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.errors.push({url:page.url(),message:e.message}));page.on('console',m=>{if(m.type()==='error')report.errors.push({url:page.url(),message:m.text(),kind:'console'});});page.on('response',r=>{if(r.status()>=400)report.missing.push({url:r.url(),status:r.status()});});return{c,page};}
 async function layout(page,label){const info=await page.evaluate(()=>{const main=document.querySelector('main'),a=document.querySelector('.skip-link');let skip=false;try{skip=!!a&&!!document.querySelector(a.getAttribute('href'));}catch{}return{viewport:innerWidth,scroll:document.documentElement.scrollWidth,main:document.querySelectorAll('main').length,header:!!document.querySelector('header.site'),skip};});check(info.scroll<=info.viewport+1&&info.main===1&&info.header&&info.skip,label+' reflow and landmarks',info);}
 async function shot(page,label,selector,block='center'){if(selector)await page.locator(selector).evaluate((el,position)=>el.scrollIntoView({block:position,behavior:'instant'}),block);else await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));const file=label+'.png';await page.screenshot({path:resolve(output,file)});report.screenshots.push(file);}
@@ -141,7 +147,7 @@ async function personal(width){
   await field('timeKnown').check();await field('time').fill('01:30:00');await field('lat').fill('40.7128');await field('lon').fill('-74.006');await action('apply').click();await host.locator('[data-pc="error"]:not([hidden])').waitFor();
   check(await host.locator('.pc-context').count()===0,'ambiguous birth clock is rejected without a chosen fold '+width);
   await field('disambiguation').selectOption('later');await action('apply').click();await host.locator('.pc-context').waitFor();
-  check((await host.locator('.pc-context').innerText()).includes('2024-11-03T06:30:00.000Z'),'explicit later birth clock resolves the recorded UTC instant '+width);
+  check((await host.locator('.pc-context').innerText()).includes('3 Nov 2024, 06:30 UTC')&&await host.locator('.pc-context[data-exact-time~="2024-11-03T06:30:00.000Z"]').count()>0,'explicit later birth clock resolves the recorded UTC instant '+width);
   if(!(await host.locator('.pc-export').getAttribute('open')!==null))await host.locator('.pc-export > summary').click();
   await field('includeBirth').check();await action('prepare').click();const known=JSON.parse(await download(page,'#atlas-personal [data-pc-action="download"]','disclosed known-time study '+width));
   check(known.certainty==='recorded-time'&&known.birthContext.instantUTC==='2024-11-03T06:30:00.000Z'&&Number.isFinite(known.western.ascendantDegrees),'known-time output includes only explicitly supplied birth context '+width);
@@ -164,7 +170,7 @@ async function personal(width){
 async function search(width){
  const {c,page}=await context(width);
  try{
-  await page.goto(base+'pages/calendar-search.html');await page.waitForFunction(()=>document.querySelector('#cs-criterion-kind').options.length>3);
+  await page.goto(base+'pages/calendar-search.html');await page.waitForFunction(()=>document.querySelector('#cs-criterion-kind').options.length>3);await openExactPlace(page,'#cs-zone');
   await page.locator('#cs-start').fill('2024-11-01');await page.locator('#cs-end').fill('2024-11-07');await page.locator('#cs-time').fill('01:30:00');await page.locator('#cs-zone').fill('America/New_York');
   await page.locator('#cs-criterion-kind').selectOption('weekday');await page.locator('#cs-values').fill('1');await page.locator('#cs-add').click();await page.locator('#cs-mode').selectOption('benchmark');await page.locator('#cs-run').click();await page.waitForFunction(()=>!document.querySelector('#cs-json').disabled,{},{timeout:60000});
   const benchmark=JSON.parse(await download(page,'#cs-json','actual strategy comparison '+width)),r=benchmark.result.optimized;
@@ -198,7 +204,7 @@ async function search(width){
 async function research(width){
  const {c,page}=await context(width);
  try{
-  await page.goto(base+'pages/calendar-search.html');await page.waitForFunction(()=>document.querySelector('#cs-criterion-kind').options.length>3);
+  await page.goto(base+'pages/calendar-search.html');await page.waitForFunction(()=>document.querySelector('#cs-criterion-kind').options.length>3);await openExactPlace(page,'#cs-zone');
   await page.locator('#cs-start').fill('2024-11-04');await page.locator('#cs-end').fill('2024-11-04');await page.locator('#cs-time').fill('12:00:00');await page.locator('#cs-zone').fill('Europe/London');
   const injectedTitle='=1+1 <img src=x onerror="window.__atlasInjected=true">';
   const imported=[{id:'plain-text',title:injectedTitle,date:'2024-11-04',sourceUrl:'https://example.invalid/date-record',sourceStatus:'VERIFIED_PRIMARY_SENTINEL',privateBirth:{sentinel:'PRIVATE_SENTINEL'}},{id:'skipped',title:'Skipped Apia civil date',date:'2011-12-30'}];
