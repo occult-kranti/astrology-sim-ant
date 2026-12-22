@@ -297,6 +297,7 @@ body.atlas main :is(.calendar-nav, .atlas-nav, nav) a[aria-current] { border-rad
 html[data-ui-theme] body.atlas main .sky-toolbar { border: 0; gap: .5rem; } html[data-ui-theme] body.atlas main .sky-toolbar button { border: 0; border-radius: 2px; min-height: 44px; padding: 0 1.1rem; background: var(--ui-surface-2); color: var(--ui-ink); font: 400 1.05rem var(--sans); } html[data-ui-theme] body.atlas main .sky-toolbar button[aria-pressed="true"] { background: var(--ui-ink); color: var(--ui-surface); }
 body.atlas .dw-app, body.atlas .dw-app :is(p, span, small, label, button, td, th, div) { font-size: 1rem; text-transform: none; letter-spacing: 0; } body.atlas .dw-app :is(.dw-local, .dw-section-label > span, .dw-panel-head > span) { display: none; }
 body.atlas .dw-app button { white-space: nowrap; padding-inline: .9rem; }
+body.atlas .dw-app .dw-inspection > * { min-width: 0; } body.atlas .dw-app :is(.dw-export-grid button, .dw-aspect-item) { white-space: normal; } body.atlas .dw-app .dw-viewbar { flex-wrap: wrap; }
 .printed, body.atlas .sky-printed-moment { font-family: var(--sans) !important; }
 body.atlas .dw-legend span { color: var(--ui-muted); }
 body.atlas main h1 span[class*="edition"] { display: none; } .dw-library-actions, .dw-library > div:has(> button + button) { display: flex; flex-wrap: wrap; gap: .5rem; }

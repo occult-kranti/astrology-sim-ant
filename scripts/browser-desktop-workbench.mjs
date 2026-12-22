@@ -42,7 +42,7 @@ async function run(name,width,fn,{workers='block',init}={}){journey=name;const c
 
 async function functionalJourney(page){
   check(await page.locator('main').count()===1&&await page.locator('header.site').count()===1,'Workbench preserves one main and shared site header');
-  check(await page.locator('nav.main[aria-label]').count()>0,'Shared navigation retains accessible name');
+  check(await page.locator('#site-nav nav[aria-label] a[aria-current="page"][href$="pages/desktop.html"]').count()>0,'Shared navigation retains accessible name');
   check(await page.evaluate(()=>{const a=document.querySelector('a.skip-link');return !!a&&!!document.querySelector(a.getAttribute('href'));}),'Skip link points to the actual main region');
   check(await page.evaluate(key=>localStorage.getItem(key)===null,libraryKey),'Opening the workbench does not save a profile');
   await applyProfile(page,'primary',fixture);
@@ -232,7 +232,11 @@ async function layoutJourney(page,context,controls,width){
   check(!await page.locator('#dw-profile-dialog').evaluate(e=>e.open),'Escape closes native profile dialog');
   check(await page.locator('#dw-edit-primary').evaluate(e=>e===document.activeElement),'Closing dialog restores trigger focus');
   for(const view of ['positions','aspects','wheel']){await page.locator('[data-dw-view="'+view+'"]').click();await reflow(page,view+' '+width+'px');}
-  await page.setViewportSize({width:640,height:1000});await page.evaluate(()=>document.documentElement.style.zoom='2');await reflow(page,'200% CSS zoom proxy');await page.locator('#dw-cast').focus();check(await page.locator('#dw-cast').evaluate(e=>e===document.activeElement),'Primary calculate action remains keyboard focusable at zoom');await shot(page,'zoom-proxy');
+  await page.setViewportSize({width:640,height:1000});await page.evaluate(()=>document.documentElement.style.zoom='2');
+  // The narrow layout is in force once the side menu has left the page; the clipped page edge must not hide a control either.
+  await page.waitForFunction(()=>parseFloat(getComputedStyle(document.body).paddingLeft)===0);await reflow(page,'200% CSS zoom proxy');
+  const cut=await page.locator('#dw-app :is(button,input,select,a)').evaluateAll(es=>es.filter(e=>{if(!e.checkVisibility())return false;for(let p=e.parentElement;p&&p.id!=='dw-app';p=p.parentElement)if(/auto|scroll/.test(getComputedStyle(p).overflowX))return false;return e.getBoundingClientRect().right>innerWidth+2;}).map(e=>e.id||e.textContent.trim().slice(0,40)));check(!cut.length,'200% CSS zoom proxy keeps every control on the page',cut);
+  await page.locator('#dw-cast').focus();check(await page.locator('#dw-cast').evaluate(e=>e===document.activeElement),'Primary calculate action remains keyboard focusable at zoom');await shot(page,'zoom-proxy');
 }
 
 try{
