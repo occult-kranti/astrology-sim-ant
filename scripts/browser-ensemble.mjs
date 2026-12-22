@@ -92,7 +92,7 @@ async function connections(width){
   await page.locator('#obs-date').fill('2026-10-30');
   check(await host.locator('.ce-frame').count()===0&&await page.locator('#obs-json').isDisabled(),'edited context clears dependency evidence and disables export '+width);
   await page.locator('#obs-update').click();await host.locator('.ce-frame').first().waitFor();
-  check((await host.locator('.ce-context').innerText()).includes('2026-10-30'),'updated dependency evidence reflects new moment '+width);
+  check((await host.locator('.ce-context').innerText()).includes('30 Oct 2026'),'updated dependency evidence reflects new moment '+width);
   await page.clock.install({time:new Date('2026-10-29T12:00:00Z')});
   await page.goto(base+'pages/today.html');await page.waitForFunction(()=>document.querySelectorAll('#weekThis .home-day').length===7);
   check(await page.locator('#homeComparisonEvidence .ce-frame').count()===0,'home connection calculations remain lazy '+width);
@@ -161,7 +161,7 @@ async function ai(width){
   check(disclosed.guidance.rules.length===11&&disclosed.guidance.temporalHoursIncluded&&disclosed.facts.some(f=>f.kind==='observer-input'&&f.value.latitude===51.5074),'explicit location disclosure includes chosen observer and eleventh rule '+width);
   check(await host.getByRole('link',{name:'Open ChatGPT',exact:true}).getAttribute('href')==='https://chatgpt.com/','ChatGPT handoff remains plain manual link '+width);
   await layout(page,'AI rule disclosure '+width);if(width===390)await shot(page,'ai-rules-390','#obs-assistant .ca-local');
-  await page.locator('#obs-lat').fill('52');
+  await reveal(page,'#obs-lat');await page.locator('#obs-lat').fill('52');
   check(await preview.inputValue()===''&&await prepare.isDisabled()&&await page.locator(exportSelector).isDisabled(),'edited chart invalidates AI packet and preparation '+width);
  }finally{await c.close();}
 }

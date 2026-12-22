@@ -67,6 +67,8 @@ try{
  // User journeys test actual rendered values, stale-state boundaries and exports.
  if(phase==='journeys'||phase==='all'){
   async function readyHome(page){await page.waitForFunction(()=>document.querySelectorAll('#homeSummary .home-fact').length===3&&document.querySelectorAll('#weekThis .home-day').length===7&&document.querySelectorAll('#weekNext .home-day').length===7&&!document.querySelector('#homeDownload').disabled);}
+  // Opens each closed disclosure round a control, outermost first, by its own summary.
+  async function reveal(page,selector){const folds=page.locator(selector).locator('xpath=ancestor::details[not(@open)]');while(await folds.count())await folds.first().locator(':scope > summary').click();}
   async function pickTown(page,name){const box=page.locator('#homeTown input');await box.fill(name);await page.locator('#homeTown [role="option"]').first().waitFor();await box.press('Enter');await page.waitForFunction(()=>document.querySelectorAll('#homeTown [role="option"]').length===0||document.querySelector('#homeTown [role="listbox"]').hidden);}
   async function includes(page,selector,text){await page.waitForFunction(({selector,text})=>document.querySelector(selector)?.textContent?.includes(text),{selector,text});}
   async function jsonDownload(page,selector){const pending=page.waitForEvent('download');await page.locator(selector).click();const file=await pending;check(await file.failure()===null,'download succeeds: '+selector);return JSON.parse(await readFile(await file.path(),'utf8'));}
@@ -111,7 +113,7 @@ try{
    await assistant.getByRole('button',{name:'Copy prompt',exact:true}).click();await includes(page,'#obs-assistant .ca-status','Clipboard access is unavailable');
    check(await preview.evaluate(el=>document.activeElement===el&&el.selectionStart===0&&el.selectionEnd===el.value.length),'clipboard failure provides selected manual-copy text '+width);
    await assistant.locator('textarea:not([readonly])').fill('A changed question');check(await preview.inputValue()==='','question edit clears copied preview '+width);
-   await page.locator('#obs-lat').fill('41');check(await page.locator('#obs-json').isDisabled()&&await page.locator('#obs-tool-links a').count()===0,'edited comparison disables stale exports and links '+width);
+   await reveal(page,'#obs-lat');await page.locator('#obs-lat').fill('41');check(await page.locator('#obs-json').isDisabled()&&await page.locator('#obs-tool-links a').count()===0,'edited comparison disables stale exports and links '+width);
    await page.locator('#obs-time').fill('01:30:00');await page.locator('#obs-date').fill('2024-11-03');await page.locator('.obs-method-options > summary').click();await page.locator('#obs-fold').selectOption('reject');await page.locator('#obs-update').click();await includes(page,'#obs-error','occurs twice');
    check(await page.locator('#obs-fold').getAttribute('aria-invalid')==='true','ambiguous fold error associated with choice '+width);
    await page.locator('#obs-fold').selectOption('earlier');await page.locator('#obs-update').click();await includes(page,'#obs-status','3 Nov 2024, 05:30 UTC');
