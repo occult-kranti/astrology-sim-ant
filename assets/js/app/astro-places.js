@@ -3,7 +3,7 @@
 import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS, ASTROCARTOGRAPHY_DEMO_PROFILE, normalizeAstrocartographyInputs, buildAstrocartography, inspectAstrocartographyPlace } from '../core/astro-places.js';
 import {mix} from '../core/hue.js';
 // On paper the planets' line colors are inked darker, so they stay readable.
-const tone=c=>document.documentElement.dataset.uiTheme==='midnight'?c:mix(c,'#24170e',.52);
+const tone=c=>document.documentElement.dataset.uiTheme==='midnight'?c:mix(c,'#24170e',.62);
 import { ASTROCARTOGRAPHY_CITIES, ASTROCARTOGRAPHY_PLANET_NOTES, ASTROCARTOGRAPHY_ANGLE_NOTES, ASTROCARTOGRAPHY_PURPOSES, ASTROCARTOGRAPHY_SOURCES } from '../core/data/astrocartography-data.js';
 import { READING_SOURCES } from '../core/data/reading-cases.js';
 import { DESKTOP_SOURCES } from '../core/desktop-workbench.js';
