@@ -13,7 +13,7 @@ html[data-ui-theme="parchment"] {
   --ui-night: #1b1d27; --ui-night-2: #2a2d3b;
   --ui-shadow: 0 18px 60px #25332f29;
 }
-:root, html[data-ui-theme="midnight"] {
+:root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
   color-scheme: dark;
   --ui-canvas: #08090f; --ui-surface: #10121b; --ui-surface-2: #181b27;
   --ui-ink: #f3ecdf; --ui-muted: #b6b2b4; --ui-border: #3a4055;
@@ -67,7 +67,7 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
   --chart-planet-core: #14191f; --chart-planet-highlight: #ffffff; --chart-planet-detail-opacity: .7;
   --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: var(--chart-bg);
 }
-:root, html[data-ui-theme="midnight"] {
+:root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
   --chart-bg: #08090f; --chart-surface: #0b0d15; --chart-sector-fill: #10131d;
   --chart-ink: #f6efe2; --chart-muted: #b9bccb; --chart-grid: #434a63;
   --chart-line: #5a627e; --chart-strong: #e9bd62; --chart-accent: #ffd35c;
@@ -97,7 +97,7 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
 html { background: var(--ui-canvas); color: var(--ui-ink); }
 body { background: var(--ui-canvas); color: var(--ui-ink); }
 html[data-ui-theme="midnight"] :is(h1,h2,h3,h4) { color: var(--ui-ink); }
-html[data-ui-theme="midnight"] body.observatory-shell {
+html[data-ui-theme="midnight"] body.observatory-shell, html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
   --dg-fill: var(--chart-bg); --dg-fill-2: var(--chart-sector-fill);
   --dg-frame: var(--chart-line); --dg-grid: var(--chart-grid);
   --dg-strong: var(--chart-strong); --dg-label: var(--chart-muted);
@@ -111,9 +111,11 @@ html[data-ui-theme="midnight"] body.observatory-shell {
   --gold: #e9bd62; --gold-2: #f3d58f;
 }
 
+/* A few panels stay dark in every palette: the casting table, the lit world
+   map, the day-and-night bar. Inside them the night colours apply again. */
 /* Explicit legacy aliases are required because the older shell and each
    specialist page declared their own local palette. */
-html[data-ui-theme] body.observatory-shell {
+html[data-ui-theme] body.observatory-shell, html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
   --ob-paper: var(--ui-canvas); --ob-sheet: var(--ui-surface);
   --ob-ink: var(--ui-ink); --ob-soft: var(--ui-muted); --ob-line: var(--ui-border);
   --ob-rust: var(--ui-accent); --ob-rust-wash: var(--ui-accent-wash);
@@ -141,8 +143,10 @@ html[data-ui-theme] body.observatory-shell {
   --ep-disp: var(--ui-info); --ep-disp-ink: var(--ui-info); --ep-disp-wash: var(--ui-info-wash);
   --ep-deb: var(--ui-danger); --ep-deb-ink: var(--ui-danger); --ep-deb-wash: var(--ui-danger-wash);
   --ep-con: var(--ui-warning); --ep-con-ink: var(--ui-warning); --ep-con-wash: var(--ui-warning-wash);
-  background: var(--ui-canvas); color: var(--ui-ink);
+  color: var(--ui-ink);
 }
+html[data-ui-theme] body.observatory-shell { background: var(--ui-canvas); }
+html:is([data-ui-theme="parchment"],[data-ui-theme="mineral"]) body.observatory-shell { --gold: #7d5a12; --gold-2: #8f6a1c; --earth: #56622a; --lum: #7d5a12; --gold-500: #7d5a12; --dg-sel: #7d5a12; --dg-label: var(--ui-muted); }
 html[data-ui-theme] :is(.calendar-atlas,.sky-explorer,.calendar-search,.calendar-timeline,.country-history,.event-horizon,.newton-workbench,.evidence-atlas,.observatory-home,.observatory-compare,.comparison-evidence,.world-events,.date-nav) {
   --atlas-paper: var(--ui-canvas); --atlas-ink: var(--ui-ink); --atlas-copper: var(--ui-accent); --atlas-muted: var(--ui-muted); --atlas-line: var(--ui-border); --atlas-pale: var(--ui-surface-2);
   --sky-paper: var(--ui-canvas); --sky-ink: var(--ui-ink); --sky-copper: var(--ui-accent); --sky-line: var(--ui-border);

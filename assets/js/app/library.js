@@ -87,13 +87,13 @@ function methodBlock(p) {
 
 function flagBlock(p) {
   if (!p.flags || !p.flags.length) return '';
-  return p.flags.map(f => `<p class="small" style="margin:.25rem 0;color:#7a5a06">⚑ ${esc(f)}</p>`).join('');
+  return p.flags.map(f => `<p class="small" style="margin:.25rem 0;color:var(--ui-warning)">⚑ ${esc(f)}</p>`).join('');
 }
 
 function card(p) {
   const id = `x-${slug(p.name)}`;
   const years = p.years ? `<span class="muted">${esc(p.years)}</span>` : '';
-  const tierNote = p.tierNote ? `<p class="small" style="margin:.15rem 0;color:#5a5340"><i>${esc(p.tierNote)}</i></p>` : '';
+  const tierNote = p.tierNote ? `<p class="small" style="margin:.15rem 0;color:var(--ui-muted)"><i>${esc(p.tierNote)}</i></p>` : '';
   const papers = p.papers && p.papers.length
     ? `<p class="small" style="margin:.4rem 0 .1rem"><b>Papers</b></p><ul class="clean small">${p.papers.map(paperLine).join('')}</ul>` : '';
   return `<article class="record" id="${id}">

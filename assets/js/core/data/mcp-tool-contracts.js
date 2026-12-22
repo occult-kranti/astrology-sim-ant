@@ -2552,7 +2552,19 @@ export const MCP_TOOL_CONTRACTS = {
               "yoga-pada3",
               "yoga-pada4",
               "yoga-sources",
-              "yoga-theory"
+              "yoga-theory",
+              "astro-places",
+              "astrocartography-method",
+              "banquet",
+              "calendar-wheel",
+              "connections",
+              "gallery",
+              "houses",
+              "planets",
+              "signs",
+              "sphere",
+              "today",
+              "year-tunnel"
             ]
           }
         },

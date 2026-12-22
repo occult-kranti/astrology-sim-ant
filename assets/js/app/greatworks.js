@@ -62,26 +62,26 @@ details.gw-work > summary::before { content:"▸"; color:var(--gold); margin-rig
 details.gw-work[open] > summary::before { content:"▾"; }
 .gw-sub { font-family:var(--sans); font-weight:400; font-size:.8rem; color:var(--muted); }
 .gw-badge { display:inline-block; font-family:var(--sans); font-size:.62rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:.12rem .45rem; border-radius:99px; margin-left:.4rem; vertical-align:middle; }
-.gw-badge.quote { background:#d8efd6; color:#1f5e1d; }
-.gw-badge.cite { background:#f6dcd6; color:#8a2f1c; }
-.gw-badge.spurious { background:#f3d2b0; color:#7a3d06; }
-.gw-pd { border-left:4px solid var(--air); background:#eef5fa; padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.5rem 0; font-size:.9rem; }
-.gw-pd.cite { border-color:#b5482f; background:#fbefec; }
-.gw-flag { border-left:4px solid var(--gold); background:#fbf4e2; padding:.4rem .7rem; border-radius:0 8px 8px 0; margin:.35rem 0; font-size:.86rem; }
-.gw-flag.crit { border-color:#b5482f; background:#fbefec; }
-.gw-magic { border-left:4px solid #7a5cad; background:#f3effa; padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.6rem 0; font-size:.88rem; }
-.gw-magic .gw-mlabel { font-family:var(--sans); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:#5a3f8a; display:block; margin-bottom:.2rem; }
-.gw-chip { display:inline-block; font-family:var(--sans); font-size:.68rem; font-weight:600; padding:.14rem .5rem; margin:.12rem .18rem .12rem 0; border-radius:6px; background:#e7eef7; color:#2b4a6b; text-decoration:none; border:1px solid #cfdcec; }
-a.gw-chip:hover { background:#d6e6f6; border-color:#2b4a6b; }
+.gw-badge.quote { background:color-mix(in srgb, #4cb143 16%, var(--ui-surface)); color:color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
+.gw-badge.cite { background:color-mix(in srgb, #c9492c 16%, var(--ui-surface)); color:color-mix(in srgb, #cc4529 45%, var(--ui-ink)); }
+.gw-badge.spurious { background:color-mix(in srgb, #d57c20 16%, var(--ui-surface)); color:color-mix(in srgb, #d6761f 45%, var(--ui-ink)); }
+.gw-pd { border-left:4px solid var(--air); background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.5rem 0; font-size:.9rem; }
+.gw-pd.cite { border-color:#b5482f; background:var(--ui-surface-2); }
+.gw-flag { border-left:4px solid var(--gold); background:color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); padding:.4rem .7rem; border-radius:0 8px 8px 0; margin:.35rem 0; font-size:.86rem; }
+.gw-flag.crit { border-color:#b5482f; background:var(--ui-surface-2); }
+.gw-magic { border-left:4px solid #7a5cad; background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.6rem 0; font-size:.88rem; }
+.gw-magic .gw-mlabel { font-family:var(--sans); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, #6b43b1 45%, var(--ui-ink)); display:block; margin-bottom:.2rem; }
+.gw-chip { display:inline-block; font-family:var(--sans); font-size:.68rem; font-weight:600; padding:.14rem .5rem; margin:.12rem .18rem .12rem 0; border-radius:6px; background:var(--ui-surface-2); color:color-mix(in srgb, #4379b1 45%, var(--ui-ink)); text-decoration:none; border:1px solid var(--ui-border); }
+a.gw-chip:hover { background:color-mix(in srgb, #2c7ac9 16%, var(--ui-surface)); border-color:#2b4a6b; }
 .gw-tools { font-size:.82rem; color:var(--muted); margin-top:.2rem; }
-.gw-cflag { font-size:.82rem; color:#7a5a06; margin-top:.2rem; }
+.gw-cflag { font-size:.82rem; color:var(--ui-warning); margin-top:.2rem; }
 .gw-src { font-size:.86rem; margin:.15rem 0; }
 .gw-path { margin-top:.7rem; }
 .gw-path ol { padding-left:1.3rem; }
 .gw-path li { margin:.55rem 0; }
 .gw-steptools { margin-top:.2rem; }
 .gw-hidden { display:none !important; }
-tr.gw-gap td { background:#f4ecd6 !important; color:#6b6450; font-style:italic; }
+tr.gw-gap td { background:color-mix(in srgb, #c19b34 16%, var(--ui-surface)) !important; color:var(--ui-muted); font-style:italic; }
 `;
 
 export function injectCss() {

@@ -967,5 +967,89 @@ export const DESKTOP_TOOLS = Object.freeze([
     "category": "Books & traditions",
     "description": "The theory of the Yoga Sūtras: the eight-limb (aṣṭāṅga) map of II.29 limb-by-limb with linked sūtra spans; the yamas and niyamas; the āsana honesty layer — the sūtras name NO postures, the Vyāsa-bhāṣya…",
     "href": "yoga/theory.html"
+  },
+  {
+    "id": "astro-places",
+    "title": "Astrocartography atlas",
+    "category": "Charts & interpretation",
+    "description": "An offline global map of planetary angular lines. Compare declared places, inspect crossings and relocated charts, and keep geometric calculations distinct from traditional interpretations.",
+    "href": "astro-places.html"
+  },
+  {
+    "id": "astrocartography-method",
+    "title": "How the angular map works",
+    "category": "Charts & interpretation",
+    "description": "The coordinate frame, horizon equations and practical limits behind the Astrocartography map.",
+    "href": "astrocartography-method.html"
+  },
+  {
+    "id": "banquet",
+    "title": "Lilly’s Christmas table",
+    "category": "Books & traditions",
+    "description": "The Star-gazers Feast of 1653: a dish for every sign, with the planets sitting where they are today.",
+    "href": "banquet.html"
+  },
+  {
+    "id": "calendar-wheel",
+    "title": "The calendar wheel",
+    "category": "Calendars & astronomy",
+    "description": "Eight calendars as brass rings round the same year. Turn it to any day from 1900 to 2100.",
+    "href": "calendar-wheel.html"
+  },
+  {
+    "id": "connections",
+    "title": "The web of connections",
+    "category": "Books & traditions",
+    "description": "Planets, signs, houses, metals, stones, letters, cards and figures in one net, each thread naming who tied it.",
+    "href": "connections.html"
+  },
+  {
+    "id": "gallery",
+    "title": "The picture room",
+    "category": "Books & traditions",
+    "description": "Every historical picture on the site, with its story, holder, license and source.",
+    "href": "gallery.html"
+  },
+  {
+    "id": "houses",
+    "title": "The twelve houses",
+    "category": "Books & traditions",
+    "description": "The square chart as a map: tap a house to see what belongs in it.",
+    "href": "houses.html"
+  },
+  {
+    "id": "planets",
+    "title": "The seven planets",
+    "category": "Books & traditions",
+    "description": "Where each planet is today, how strong, its next dates, and what Lilly wrote about it.",
+    "href": "planets.html"
+  },
+  {
+    "id": "signs",
+    "title": "The twelve signs",
+    "category": "Books & traditions",
+    "description": "Each sign with its star card, ruler, terms, faces, and who is in it today.",
+    "href": "signs.html"
+  },
+  {
+    "id": "sphere",
+    "title": "The celestial sphere",
+    "category": "Charts & interpretation",
+    "description": "Cast any moment as a globe you can turn, stand under, or lay flat.",
+    "href": "sphere.html"
+  },
+  {
+    "id": "today",
+    "title": "Your fortnight",
+    "category": "Calendars & astronomy",
+    "description": "A scientifically-honest study and calculation edition of the whole tradition: Western astrology (Lilly's Christian Astrology, 1647, and the Picatrix's astral magic), the Indian systems (Jyotiṣa, praśn",
+    "href": "today.html"
+  },
+  {
+    "id": "year-tunnel",
+    "title": "The year tunnel",
+    "category": "Calendars & astronomy",
+    "description": "A year of planets you can fly through, with every sign change, station, eclipse and Moon.",
+    "href": "year-tunnel.html"
   }
 ].map(Object.freeze));

@@ -99,8 +99,8 @@ function runSimulation() {
       <line x1="${jungX.toFixed(1)}" y1="${PAD / 2}" x2="${jungX.toFixed(1)}" y2="${H - PAD}" stroke="var(--bad, #b23b2e)" stroke-width="2"/>
       <text x="${jungX.toFixed(1)}" y="${H - PAD + 14}" font-size="11" text-anchor="middle" fill="var(--bad, #b23b2e)">Jung's best batch ${jungMax}%</text>
       <line x1="${PAD}" y1="${H - PAD}" x2="${W - PAD}" y2="${H - PAD}" stroke="var(--dg-grid, #c2b48f)"/>
-      <text x="${PAD}" y="${H - PAD + 14}" font-size="11" fill="var(--dg-label, #9b8e6e)">${lo.toFixed(0)}%</text>
-      <text x="${W - PAD}" y="${H - PAD + 14}" font-size="11" text-anchor="end" fill="var(--dg-label, #9b8e6e)">${hi.toFixed(0)}%</text>
+      <text x="${PAD}" y="${H - PAD + 14}" font-size="11" fill="var(--dg-label, #6d6247)">${lo.toFixed(0)}%</text>
+      <text x="${W - PAD}" y="${H - PAD + 14}" font-size="11" text-anchor="end" fill="var(--dg-label, #6d6247)">${hi.toFixed(0)}%</text>
     </svg>
     <p class="small"><b>Result:</b> the median chance batch's best aspect scored <b>${median.toFixed(1)}%</b>, and
       <b>${pct}%</b> of pure-chance batches reached a best of <b>${jungMax}% or more</b> — Jung's strongest observation.

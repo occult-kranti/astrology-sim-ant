@@ -37,7 +37,7 @@ body.observatory-shell {
 .observatory-shell h1 { font-size: clamp(2.1rem, 5.3vw, 3.9rem); line-height: 1.07; letter-spacing: -.035em; margin-block: .25rem 1.1rem; }
 .observatory-shell h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.022em; margin-top: 2.2rem; padding-bottom: .6rem; }
 .observatory-shell h3 { font-size: 1.35rem; }
-.observatory-shell .lede { font-size: clamp(1.04rem, 2vw, 1.2rem); color: #4b564e; max-width: 76ch; line-height: 1.7; }
+.observatory-shell .lede { font-size: clamp(1.04rem, 2vw, 1.2rem); color: var(--ui-muted); max-width: 76ch; line-height: 1.7; }
 .observatory-shell a { text-underline-offset: .19em; }
 .observatory-shell :is(button, input, select, textarea, a) { scroll-margin-top: 6rem; scroll-margin-bottom: 6rem; }
 .observatory-shell :focus-visible { outline: 3px solid var(--ob-focus); outline-offset: 3px; }
@@ -55,10 +55,10 @@ body.observatory-shell {
 .observatory-shell .glyph-badge { color: var(--ob-rust); }
 .observatory-shell .panel { margin-block: 1.25rem; }
 .observatory-shell .panel-title { font-family: var(--serif); }
-.observatory-shell .callout { background: #eeede4; border-left: 3px solid #a18956; padding: 1.1rem 1.2rem; }
+.observatory-shell .callout { background: var(--ui-surface-2); border-left: 3px solid #a18956; padding: 1.1rem 1.2rem; }
 .observatory-shell .callout h2 { margin-top: 0; }
-.observatory-shell .callout.science { background: #edf1ed; border-left-color: var(--ob-green); }
-.observatory-shell .callout.lilly { background: #f3e7dd; }
+.observatory-shell .callout.science { background: var(--ui-surface-2); border-left-color: var(--ob-green); }
+.observatory-shell .callout.lilly { background: var(--ui-surface-2); }
 .observatory-shell :is(.btn, .btn-primary, button[type="submit"]) {
   background: var(--ob-rust); color: #fffefa; border: 1px solid var(--ob-rust);
   min-height: 44px; border-radius: 4px; padding: .7rem 1.1rem; font-size: .9rem;
@@ -66,26 +66,26 @@ body.observatory-shell {
 }
 .observatory-shell :is(.btn, .btn-primary, button[type="submit"]):hover { background: #71331f; color: #fffefa; transform: none; }
 .observatory-shell :is(.btn-secondary, .btn.ghost) { color: var(--ob-ink); background: transparent; border: 1px solid #7b8974; border-radius: 4px; min-height: 44px; padding: .65rem 1rem; font-size: .9rem; }
-.observatory-shell :is(.btn-secondary, .btn.ghost):hover { color: var(--ob-ink); background: #eeede4; }
+.observatory-shell :is(.btn-secondary, .btn.ghost):hover { color: var(--ob-ink); background: var(--ui-surface-2); }
 .observatory-shell :is(button, .btn, input, select, textarea):disabled { opacity: .6; cursor: not-allowed; }
 .observatory-shell :is(input, select, textarea) { max-width: 100%; font-size: 1rem; min-height: 44px; color: var(--ob-ink); border: 1px solid #84917e; border-radius: 4px; background: var(--ob-sheet); padding: .6rem .65rem; }
 .observatory-shell :is(input[type="checkbox"], input[type="radio"]) { min-height: auto; padding: 0; accent-color: var(--ob-rust); }
-.observatory-shell :is(.field label, legend) { color: #46524b; font-family: var(--sans); font-size: .77rem; letter-spacing: .035em; }
+.observatory-shell :is(.field label, legend) { color: var(--ui-muted); font-family: var(--sans); font-size: .77rem; letter-spacing: .035em; }
 .observatory-shell :is(.field, fieldset, .field-row, .grid, .panel, .card, .calc, main, main > *) { min-width: 0; }
 .observatory-shell .field input, .observatory-shell .field select { font-size: 1rem; min-height: 44px; }
 .observatory-shell details > summary { padding-block: .65rem; min-height: 44px; cursor: pointer; color: var(--ob-ink); }
 .observatory-shell table.data { font-size: .87rem; border-color: var(--ob-line); }
 .observatory-shell table.data :is(td, th) { padding: .65rem .75rem; border-color: var(--ob-line); }
-.observatory-shell table.data th { color: #46524b; background: #eeede4; font-size: .72rem; }
-.observatory-shell table.data tr:nth-child(even) td { background: #f7f6ef; }
+.observatory-shell table.data th { color: var(--ui-muted); background: var(--ui-surface-2); font-size: .72rem; }
+.observatory-shell table.data tr:nth-child(even) td { background: var(--ui-surface-2); }
 .observatory-shell pre { max-width: 100%; overflow-x: auto; }
-.observatory-shell .hero { background: #eeede4; border-bottom: 1px solid var(--ob-line); padding-block: clamp(2rem, 5vw, 4.3rem); color: var(--ob-ink); }
+.observatory-shell .hero { background: var(--ui-surface-2); border-bottom: 1px solid var(--ob-line); padding-block: clamp(2rem, 5vw, 4.3rem); color: var(--ob-ink); }
 .observatory-shell .hero::after { display: none; }
 .observatory-shell .hero :is(h1, h2, h3, p, .sub) { color: var(--ob-ink); }
 .observatory-shell .hero h1 { font-size: clamp(2.25rem, 6vw, 4.4rem); }
 .observatory-shell .hero .sub { color: var(--ob-soft); }
 .observatory-shell .hero .btn.ghost { color: var(--ob-ink); }
-.observatory-shell .wing-hero { background: #eeede4; border-block-color: var(--ob-line); border-radius: var(--ob-radius); padding: 1.5rem; }
+.observatory-shell .wing-hero { background: var(--ui-surface-2); border-block-color: var(--ob-line); border-radius: var(--ob-radius); padding: 1.5rem; }
 .observatory-shell .wing-hero :is(h1,h2,p,.lede) { color: var(--ob-ink); }
 .observatory-shell .cmdk { border: 1px solid var(--ob-line); border-radius: 6px; background: var(--ob-sheet); }
 .observatory-shell .cmdk-row { min-height: 48px; }
@@ -129,7 +129,7 @@ body.observatory-shell {
 }
 .observatory-shell table.tbl { border-collapse: collapse; width: 100%; font-size: .88rem; }
 .observatory-shell table.tbl :is(th,td) { border-bottom: 1px solid var(--ob-line); padding: .65rem .75rem; text-align: start; }
-.observatory-shell table.tbl th { background: #eeede4; color: #46524b; }
+.observatory-shell table.tbl th { background: var(--ui-surface-2); color: var(--ui-muted); }
 @media (max-width: 880px) {
   .observatory-shell main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .observatory-shell .person-picker > span { display: flex; flex-wrap: wrap; gap: .5rem; white-space: normal !important; margin-inline: 0 !important; margin-block: .5rem; }

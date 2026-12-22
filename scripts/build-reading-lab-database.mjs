@@ -14,7 +14,7 @@ export const READING_MIGRATION_PATH = 'supabase/migrations/202611040002_reading_
 export const READING_DATABASE_INPUTS = Object.freeze([
   'assets/js/core/aspects.js', 'assets/js/core/astro.js', 'assets/js/core/calendar-observatory.js',
   'assets/js/core/calendar.js', 'assets/js/core/chart-from-positions.js', 'assets/js/core/considerations.js',
-  'assets/js/core/cultural-calendars.js', 'assets/js/core/data/dignities-data.js',
+  'assets/js/core/cultural-calendars.js','assets/js/core/chinese-calendar.js', 'assets/js/core/data/dignities-data.js',
   'assets/js/core/data/jung-astrology.js', 'assets/js/core/data/muhurta-data.js',
   'assets/js/core/data/reading-cases.js', 'assets/js/core/data/sky-reading-sources.js',
   'assets/js/core/data/vedic-data.js', 'assets/js/core/data/vedic-remedies.js',

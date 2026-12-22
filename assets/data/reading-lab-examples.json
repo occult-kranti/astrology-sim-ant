@@ -11,8 +11,8 @@
     },
     {
       "file": "assets/js/core/astro.js",
-      "bytes": 14873,
-      "sha256": "d8a57e6cd5e463a07fafbfecba1466ab516b82f2acf513fdf0d4c7517fdde2ab"
+      "bytes": 15221,
+      "sha256": "948cb05838b3fa972bb485903713687dda1ef9bcf67e66a9e76cf9e434573d72"
     },
     {
       "file": "assets/js/core/calendar-observatory.js",
@@ -30,19 +30,24 @@
       "sha256": "ac6bcae7a3227ed7ddd3e27bd56421cbf4fef852b0c37478173b262f51bf7b33"
     },
     {
+      "file": "assets/js/core/chinese-calendar.js",
+      "bytes": 3374,
+      "sha256": "e79d2b7a3064b6c662dd15047b8010266c9b91c0fe2431ef30c0346b88f776f2"
+    },
+    {
       "file": "assets/js/core/considerations.js",
-      "bytes": 4911,
-      "sha256": "3ba3a4a7d83574ac475de691d833d45be12d7d4f84ccb32f86e55f54ea56a19e"
+      "bytes": 6525,
+      "sha256": "bf20fe130ed4a65efa29ee9a9d5c0e4ee424d8d7f738d46018ea692da42da3bc"
     },
     {
       "file": "assets/js/core/cultural-calendars.js",
-      "bytes": 12454,
-      "sha256": "5508ea3738f9e561e48c351b3aa363fd956ff8e785a898a2fd970d0de7f66795"
+      "bytes": 13750,
+      "sha256": "9fc5efe2f2faee0e39af0063200ed7738251ca79d905036565fd26a50ccb0152"
     },
     {
       "file": "assets/js/core/data/dignities-data.js",
-      "bytes": 9676,
-      "sha256": "dd0b0931fdaab1f58ad49a1bbbedc4eed978792af153fc00dd247e4c2c7aa191"
+      "bytes": 10074,
+      "sha256": "f72096a63e655753b58d2b606c51c8875105464fa2b55f21f5a342e4b810174a"
     },
     {
       "file": "assets/js/core/data/jung-astrology.js",
@@ -86,8 +91,8 @@
     },
     {
       "file": "assets/js/core/dignities.js",
-      "bytes": 6960,
-      "sha256": "618cb3436f16a67f9886fa6f6f66f60d98e3159b64c5305411611205f3e5e35f"
+      "bytes": 9469,
+      "sha256": "adae63d9c4626143c613fbd69c1171c8c15c400ce5a4e7bdb4398b57e0a27f82"
     },
     {
       "file": "assets/js/core/instant-boundary.js",
@@ -106,8 +111,8 @@
     },
     {
       "file": "assets/js/core/planetary-hours.js",
-      "bytes": 5327,
-      "sha256": "ca46d1a4ff21914211d278c1b65564cfc78579fb93e451cd05a772cc8eda8db4"
+      "bytes": 5556,
+      "sha256": "20b1dfdf92d461d43f02f66e5f7a470b8a1f159455c22e62ee1d660c731ce8c5"
     },
     {
       "file": "assets/js/core/reading-lab.js",
@@ -236,8 +241,8 @@
     },
     {
       "file": "scripts/build-reading-lab-database.mjs",
-      "bytes": 13929,
-      "sha256": "3af43a36762ee0093f87df6b95ec7b047e04ceb62f060fe26ca0d74bdd188080"
+      "bytes": 13966,
+      "sha256": "7dcd2052db2c818c342017070da535f570a5e5c11eebf8be0aadb0b119f9bd55"
     },
     {
       "file": "supabase/migrations/202611040002_reading_lab.sql",
@@ -245,7 +250,7 @@
       "sha256": "83e3e03741f88c773e8d665debc1d5de54ec27c52d126acdc8590fd920b79fed"
     }
   ],
-  "sourceGraphSHA256": "429f325fa5fe1b2034ffab7e18d0886b7194384775b272f52df7c83d670e2947",
+  "sourceGraphSHA256": "2a7d3ce7b2d2d891c0b9996977cb7eee10b521aa9bd202ffdd4d7d0ae86ff3d0",
   "runtimeNote": "Civil labels use the supported JavaScript Intl calendar implementation. Check mode compares actual output as well as source hashes; runtime-specific label changes require review.",
   "frameworks": [
     {
@@ -2523,5 +2528,5 @@
       "contentSHA256": "abfba26491f63897cdcabd8109dc47ef9a60e85e4cf69c88fe50f55b4176d4be"
     }
   ],
-  "contentSHA256": "dd2e5a1bdc6ed9cb035ac654038c0cc4e8066c4aca29c28d1e8aa6157545e3db"
+  "contentSHA256": "a7d8c0ca48c645e2e877b753a30964d3e2a2b7cdc2e08d71723f7c873a629c36"
 }

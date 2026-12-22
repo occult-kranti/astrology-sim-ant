@@ -1,12 +1,22 @@
 {
   "schemaVersion": 1,
-  "version": "e1411791fad04b6480b79bf5afd35c4365e041e283e8c81fbe07880068a7c01d",
-  "totalBytes": 53778065,
+  "version": "d0ef6140fa2a7437759d1c39089c7725778b9699bbd4acbbb9d925e1dfbf720a",
+  "totalBytes": 69514983,
   "files": [
+    {
+      "path": "assets/css/astro-places.css",
+      "bytes": 28853,
+      "sha256": "b0a4a541d98936ea4321cc65e08ae834f46a731e65da09e3089410c8af060f57"
+    },
     {
       "path": "assets/css/astrocartography.css",
       "bytes": 9449,
       "sha256": "1de120917f2892dca8546a4893f2465016e510999de32fdab301da3f54f10bdd"
+    },
+    {
+      "path": "assets/css/atlas.css",
+      "bytes": 28048,
+      "sha256": "40e490ef90fccb6e068d0d2e4d75dea3e5e54793c14440a4f9acbcd0236d84dd"
     },
     {
       "path": "assets/css/birth-chart-console.css",
@@ -25,23 +35,23 @@
     },
     {
       "path": "assets/css/calendar-atlas.css",
-      "bytes": 14218,
-      "sha256": "db18869aad00154674be4e7fb2d3f42a5b1637f3c5b4d6091371433d06efa0b6"
+      "bytes": 14432,
+      "sha256": "7083f831199957b0629c9bdb3def33d846a7ae5c5f11dfda2edc4dc14c068677"
     },
     {
       "path": "assets/css/calendar-observatory.css",
-      "bytes": 7428,
-      "sha256": "886e13c9035fb002a931b56470ce3a2e84865ab702896dd064042d6d4f9eec65"
+      "bytes": 7564,
+      "sha256": "ecd41efb315fd5bf6d7bb8590ba58d9137f1b23a3087ae9dc1ca7673f1c616dd"
     },
     {
       "path": "assets/css/calendar-search.css",
-      "bytes": 7757,
-      "sha256": "f9ceed3e6d60d62601b7263f30dd1b6fc520474bb24e84c892c6ec096ba8e0e1"
+      "bytes": 7818,
+      "sha256": "81a6382bb29ffaaa9aad1d3fdbb36ee468036b2d6892460b277a6bb7ee432d21"
     },
     {
       "path": "assets/css/calendar-timeline.css",
-      "bytes": 18463,
-      "sha256": "d891a73069c312848e1aa975c3a7b91a9f718a071f54fa2c6149a18489803796"
+      "bytes": 20549,
+      "sha256": "3aa00450220fe990da25449ceffcb9269e84e8170e466935eff32c7d25ff7dc4"
     },
     {
       "path": "assets/css/calendars.css",
@@ -50,8 +60,8 @@
     },
     {
       "path": "assets/css/chart-relationships.css",
-      "bytes": 13872,
-      "sha256": "3c1c02d61fa6d6720a99f655647a70fde412dfa6eb96f7557698e1fd7cb8b419"
+      "bytes": 13956,
+      "sha256": "b15f0c59e67003a9ef53b72f9ef1eb519d4dfbb6c3f89b6624fd82648b6b1aa3"
     },
     {
       "path": "assets/css/compare.css",
@@ -60,53 +70,68 @@
     },
     {
       "path": "assets/css/comparison-evidence.css",
-      "bytes": 3232,
-      "sha256": "e6dc67baa00d678d9a7fe2bedc73e4253d6fe2e36849cf57ebef3890f5f4c6b7"
+      "bytes": 3307,
+      "sha256": "151cc104668b9f086759eedeacff88e7824b86f6080ac9f0462114ad68d13165"
     },
     {
       "path": "assets/css/confluence.css",
       "bytes": 35676,
-      "sha256": "36ecb3f62e1cd991d14be9ebfe4cfb54eb1d872bb0e9b6e651ec60fcdc290354"
+      "sha256": "2728b24290aeba64f11590b757da6bd178dc6ca0dcb1f3775eb81df3e4ff6f29"
     },
     {
       "path": "assets/css/country-calendars.css",
-      "bytes": 20346,
-      "sha256": "342805e507fa4b7a2c9d0c3bed35272f301e91268bc713a5e61a67af69a48683"
+      "bytes": 20703,
+      "sha256": "e8f5e93a58a1188c6b1e549d64e3ba82f5c6fb3cba70a47f0dc4a21b1d814284"
     },
     {
       "path": "assets/css/date-wayfinding.css",
-      "bytes": 25166,
-      "sha256": "d5c795d39cd7f8635550c67aac9d94877989c81821a6d8b77ca1c6f8c04edf86"
+      "bytes": 25206,
+      "sha256": "9cd20fccaf95a27361c704820418d36e89ed5d6ca5942f614b481d4b469cfc8d"
     },
     {
       "path": "assets/css/day-guidance.css",
-      "bytes": 2975,
-      "sha256": "840131b72666a94534dd02833135def47b2415f8d6634c24c0a0ee69bed46aea"
+      "bytes": 3163,
+      "sha256": "70fcd306ff38c4cb73573deb5faff71f3ea8279e3d71f3ba272f5f6580483dfd"
+    },
+    {
+      "path": "assets/css/desktop-workbench.css",
+      "bytes": 25692,
+      "sha256": "a9716e183e5735cb8e93d6d26b9487e0cec8bf65917b72b67dad004f790c600a"
     },
     {
       "path": "assets/css/eschatology-atlas.css",
-      "bytes": 14868,
-      "sha256": "a09f36a70e502d99a26eb14d1d71510c629e4eabb4f66efbf144631eaeba70fe"
+      "bytes": 15198,
+      "sha256": "498973f69035fea1a82493c4ccb78f70b99d50703ce9082c023c7ee7560d5bdc"
     },
     {
       "path": "assets/css/event-horizon.css",
-      "bytes": 12795,
-      "sha256": "2fe776f11996c6a72b8726faeb49f374f92e5699da84a2cba6edb1879c641af7"
+      "bytes": 12967,
+      "sha256": "5432d28377ba652cb11ec017637fc30388708c253accc9bf1b01f60b3e339664"
+    },
+    {
+      "path": "assets/css/fonts.css",
+      "bytes": 5307,
+      "sha256": "652e591a35cfae7411a657e387df84396816c1172479c230845602c0ebeb3cd4"
+    },
+    {
+      "path": "assets/css/instruments.css",
+      "bytes": 19212,
+      "sha256": "8fa724e2b0a8d0f1480df1ff69e8b0046106d72f3daddbf5f3d4d587d47d2ddf"
     },
     {
       "path": "assets/css/newton-chronology.css",
-      "bytes": 17966,
-      "sha256": "7baa42d53f9f3cba48cb3cf1e9df0de830208e9a635f92b706b0341f2a6df644"
+      "bytes": 18108,
+      "sha256": "bb6796934152be57410838caa644bde56dc7fc1be1d3abd555c49a408164ba5e"
     },
     {
       "path": "assets/css/observatory-home.css",
-      "bytes": 7968,
-      "sha256": "a108c01b5da3ab30fb528a0e72740e05bb115fb041632ae794201f8d7a9c9fdb"
+      "bytes": 8055,
+      "sha256": "4a93934059f32ad2e155cec861cddaf4c23384f92210455cce3c93d2c63572e8"
     },
     {
       "path": "assets/css/observatory.css",
-      "bytes": 19026,
-      "sha256": "a798d1045754d20c2875623ad5e123b021658ecd029fca4ed10479662252e56b"
+      "bytes": 11176,
+      "sha256": "bff26a25798e6900345257ed49d7437e4f1be9dd06874214708ef86e87764ed2"
     },
     {
       "path": "assets/css/offline-library.css",
@@ -120,8 +145,8 @@
     },
     {
       "path": "assets/css/orbital-space.css",
-      "bytes": 15370,
-      "sha256": "b82ab359ca7ced1577d96b3293098b1b55a7be076eae56d4e363b67593dc038d"
+      "bytes": 15413,
+      "sha256": "ce7def7f17052bc6fd5c68bc0ec177a4632590fc087b5d5c408d5f7202fd1fb9"
     },
     {
       "path": "assets/css/personal-calendar.css",
@@ -134,9 +159,14 @@
       "sha256": "53fdd5fad0fda9a17d58f940e7e3868124d19d173d1591dc91f69323edddad74"
     },
     {
+      "path": "assets/css/reading-lab.css",
+      "bytes": 21441,
+      "sha256": "a35c4b27ef9cd0b894ae7a26d6f0c3529f5917e6815e0ae990726b4c9789c5e0"
+    },
+    {
       "path": "assets/css/sigil-studio.css",
-      "bytes": 8977,
-      "sha256": "a3075d4b40d17bda2e21fb3d01622f930c2bafdada1dd90d9da25638a0e1946a"
+      "bytes": 9224,
+      "sha256": "abb3889fa059defc96b8d47b9d0e53a8f22d0471f963ba591101151464ac745b"
     },
     {
       "path": "assets/css/site-components.css",
@@ -145,23 +175,23 @@
     },
     {
       "path": "assets/css/site-patterns.css",
-      "bytes": 17205,
-      "sha256": "bf9f519dc5df46a7aa4dee7f458651bc486292d702de30c73507da53bf8198d3"
+      "bytes": 16953,
+      "sha256": "8fccf33ba1ec0806688a5e3ce0908f887bba63ff8c48098b7a8bf9e547f4017c"
     },
     {
       "path": "assets/css/site-themes.css",
-      "bytes": 33920,
-      "sha256": "e96d5f09380fe15bb82c6890fd54db01782bdcdf61ec0e88abd52f3eaf8cf408"
+      "bytes": 34028,
+      "sha256": "5673ca7e626751b4870b3d64657556e273370171d458e69b03f253572c429e93"
     },
     {
       "path": "assets/css/sky-explorer.css",
-      "bytes": 16577,
-      "sha256": "48e368f331361f96115ac32f0fe52b41d53c17730474e2d0a93fef3d198e7515"
+      "bytes": 16679,
+      "sha256": "8eaea1e02dd5280cc0abf51773a6cb309ba041126dfebe44be9dec5a16aa5a79"
     },
     {
       "path": "assets/css/standards.css",
-      "bytes": 3990,
-      "sha256": "3a36eb7691ed3993d1e431f9d774640816f22573568a9a1a30b9de504e1af871"
+      "bytes": 4078,
+      "sha256": "352733512c1aa11f7637353f6d7a65e4ded4a887690b217cdcefc564e69bfa60"
     },
     {
       "path": "assets/css/studio.css",
@@ -170,8 +200,8 @@
     },
     {
       "path": "assets/css/style.css",
-      "bytes": 92245,
-      "sha256": "81643ae77e9a0994114646f5623728288678281560965c0ae37f78c8a7fb75cb"
+      "bytes": 87188,
+      "sha256": "7a28196801b86d4e997a6de2edf049b8dcc747d3de821fe203cc9704b7bd1bba"
     },
     {
       "path": "assets/css/thelemic.css",
@@ -179,19 +209,34 @@
       "sha256": "8541bba91288b41fdcd5288dd30f93d3c2898fae1887f8af269616a632df7689"
     },
     {
+      "path": "assets/css/timeline-search.css",
+      "bytes": 12481,
+      "sha256": "3d35dca85d10d50770045fdf9856b5ab951b0b352122ecefbbeb8d197e7d70c5"
+    },
+    {
       "path": "assets/css/vedic-tools.css",
       "bytes": 13884,
       "sha256": "79ef453dfae848f4d9fc2e0027aeaba78cf4aa51a400a395e2519747f85eee2c"
     },
     {
+      "path": "assets/css/workbench-chat.css",
+      "bytes": 5368,
+      "sha256": "0866552458fa0c34e1fc0cedad08785cb066de05d0e6bef2eaf2a56d0b8b021a"
+    },
+    {
       "path": "assets/css/world-events.css",
-      "bytes": 7084,
-      "sha256": "6225706a5e0776727a88be99f7b2461a83f0fcfecdfbdc2348d38d9720503201"
+      "bytes": 7275,
+      "sha256": "7608ab23e21c4bb76a2f92618c4b8e9b0146ccdbd1d5fe46d60c42f1935b62ad"
     },
     {
       "path": "assets/css/yoga.css",
-      "bytes": 5381,
-      "sha256": "0ec560c95177f280bf264edbd51a4a7d012df2e450eac68c4eb387360d91ecc0"
+      "bytes": 5405,
+      "sha256": "1ca7739a8c49c912d2a78555aa97184c06ffcd4840de3741cba2bac76710b961"
+    },
+    {
+      "path": "assets/data/astrocartography-land.json",
+      "bytes": 133429,
+      "sha256": "6feaad0a8d2d6c2c44d74d3c86d4832a5f3abd34315bfd920555b2750ebe52ac"
     },
     {
       "path": "assets/data/country-events/generate.mjs",
@@ -250,8 +295,8 @@
     },
     {
       "path": "assets/data/horizon-2031-manifest.json",
-      "bytes": 141307,
-      "sha256": "37bd6b10ccc864c0939291f1e54f03353cbb4300230c9e33362721a81598ff3a"
+      "bytes": 141451,
+      "sha256": "955af19e1295bb6aec9a2811ad1a3a2175ca6a256f47d0b085f62c6eebfcb950"
     },
     {
       "path": "assets/data/horizon-2031/astronomy.json",
@@ -260,28 +305,398 @@
     },
     {
       "path": "assets/data/horizon-2031/case-delhi.json",
-      "bytes": 9711317,
-      "sha256": "4a72a692f49b498a281708b18161aed0bcde194913a630c210eb01b900231953"
+      "bytes": 9711277,
+      "sha256": "ea420d0cb8e449be139ed93ec9344fc821e932a95f0160d441999032b523da4f"
     },
     {
       "path": "assets/data/horizon-2031/case-london.json",
-      "bytes": 9701600,
-      "sha256": "44e8c33704bb2110b55a3e890a498bde2526f8b9cf4fc53b699987b2b67e9c71"
+      "bytes": 9701560,
+      "sha256": "541ed885b569e4664cd798ca2cb1fc21b815d42ae6c3c9835cc97a0930cc4911"
     },
     {
       "path": "assets/data/horizon-2031/case-new-york.json",
-      "bytes": 9724490,
-      "sha256": "7dcb16a28df4eded6f1a9d47a0c6d62e6189eaf69e108781f2e8a109dc6c6832"
+      "bytes": 9724450,
+      "sha256": "ca9ae1587335e3b261f856bf0fe2f76bf1c5a1aeb902974b7f135e0663c799ae"
     },
     {
       "path": "assets/data/mcp-catalogue.json",
-      "bytes": 165652,
-      "sha256": "030123e8fd663fc35948ae14645d9bdccb38ee5e27b40b0dbb17168c0f74ed7a"
+      "bytes": 232616,
+      "sha256": "f48cced8128eb68d6cff36fb57e620ae34b107b21bd403f8d0bc17d77240d812"
+    },
+    {
+      "path": "assets/data/reading-lab-examples.json",
+      "bytes": 119572,
+      "sha256": "82007b91aad29097449061aef8aa2be21b13f6c10158a6a4fa3332a5d23e80d7"
     },
     {
       "path": "assets/data/world-events.json",
       "bytes": 51657,
       "sha256": "182e0780a7711bc3b178081194337cfd864afefc1f64c57224d72b58de8be4fc"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-400-italic.woff2",
+      "bytes": 24380,
+      "sha256": "5dd7c3e61cb1b6539d2c51ae3bea8898b60dd45cad07dcfbcd82dad4602747f1"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-400-normal.woff2",
+      "bytes": 23708,
+      "sha256": "b2a5a35a2563a2f9bf9fb91939fc6ea6c115e9811cda5c4a37d02f623c7c4dbe"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-500-normal.woff2",
+      "bytes": 23928,
+      "sha256": "55b61d22cc7afd0bca94d17a84f0e92963b8f5216dbfbde56b2f6cf530c9b2dd"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-700-italic.woff2",
+      "bytes": 24792,
+      "sha256": "1824c26f24ca3d09c8c5585995c29a5a570dce41fad2790a9f4dd6334edac61f"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-700-normal.woff2",
+      "bytes": 23976,
+      "sha256": "5acd19a588614d23e52b741a21dd8555178ab4932c3195c6d8fb4b296f84acae"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-ext-400-italic.woff2",
+      "bytes": 21900,
+      "sha256": "9e6a08b69e2ab9c36aae4017863466f555d6b7f512ebfbff9fb66f655a925113"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-ext-400-normal.woff2",
+      "bytes": 21276,
+      "sha256": "c76008bc2a70ed1bdfd00cf5639e6a7163b7f1a095e50aac94d8c8dcd5eab337"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-ext-500-normal.woff2",
+      "bytes": 21500,
+      "sha256": "578e5203186650ae0a335692f1ecc71b0591f569f3bbeae7bfcf55874e199514"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-ext-700-italic.woff2",
+      "bytes": 22040,
+      "sha256": "5bcac146db8554772c388859f0032af13f592d33fbb9e07f137c046a38b20f91"
+    },
+    {
+      "path": "assets/fonts/alegreya-sans-latin-ext-700-normal.woff2",
+      "bytes": 21868,
+      "sha256": "8f289f338a955d3a9d51cd59a0a99e96627fe54d3c54859f4eeeacb9f24b80bc"
+    },
+    {
+      "path": "assets/fonts/astro-a.woff2",
+      "bytes": 14260,
+      "sha256": "892db277be76848eb80c41f16d9f7d7470bafc689ffed0f2c98386ca85f21063"
+    },
+    {
+      "path": "assets/fonts/astro-b.woff2",
+      "bytes": 3368,
+      "sha256": "8b5977c88bd4c4fb27cefeacbdd2cdad8f46af98a5bceb8f339394ba3f7e0d14"
+    },
+    {
+      "path": "assets/fonts/eb-garamond-latin-400-normal.woff2",
+      "bytes": 23820,
+      "sha256": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+    },
+    {
+      "path": "assets/fonts/eb-garamond-latin-500-normal.woff2",
+      "bytes": 25264,
+      "sha256": "7b252686ba2797f0a376a4ce7e56534dfc2007fba8b50546bb11b24f9279b5c7"
+    },
+    {
+      "path": "assets/fonts/eb-garamond-latin-ext-400-normal.woff2",
+      "bytes": 56964,
+      "sha256": "9a1335bd850842fd21a977a8e8a1249e20b3ed7cd405f18ba1d2177044e9a8ea"
+    },
+    {
+      "path": "assets/fonts/eb-garamond-latin-ext-500-normal.woff2",
+      "bytes": 64076,
+      "sha256": "6ba629125d8ae9a45af67a0daa6cb4c45974ab964ddae187efe01dafb012aa6f"
+    },
+    {
+      "path": "assets/fonts/im-fell-english-latin-400-italic.woff2",
+      "bytes": 57808,
+      "sha256": "8fc678575e83868f82ce5aa6e023f056ea68d480e16dd108b3e14bc375c8fdea"
+    },
+    {
+      "path": "assets/fonts/im-fell-english-latin-400-normal.woff2",
+      "bytes": 59880,
+      "sha256": "248300df1647bec49155a5cada1d65f719ae633ef48564d1f19b135a8a5b7f5f"
+    },
+    {
+      "path": "assets/img/art/agrippa-man.webp",
+      "bytes": 90278,
+      "sha256": "eb190def497e59e86cc77e7dbdaf7747f373367a0a2096c541d0b8f1eb38fd10"
+    },
+    {
+      "path": "assets/img/art/apian-eclipse.webp",
+      "bytes": 139228,
+      "sha256": "ccab2ef920aa75ebedceeba7d5abc156dcc10baa8bc0bf3c813d9fac07016d90"
+    },
+    {
+      "path": "assets/img/art/apian-stars.webp",
+      "bytes": 185568,
+      "sha256": "acf3c77584a253a356b2c34fb62e0a282d03fc98a7f92a5864d2b52d2378de25"
+    },
+    {
+      "path": "assets/img/art/apian-volvelle.webp",
+      "bytes": 179516,
+      "sha256": "8bd375af4e663d8b50ea120398e0ecb26d022b5f5100914f017dc3a2bc61208d"
+    },
+    {
+      "path": "assets/img/art/armillary-sphere.webp",
+      "bytes": 163668,
+      "sha256": "3dcc4cab7b6c9956c51ef409838fff4021ef205afa32cacb34c10db3ca461edf"
+    },
+    {
+      "path": "assets/img/art/bayer-cetus.webp",
+      "bytes": 112198,
+      "sha256": "40a7caf30e705835576e166830c5d364c78cec0a101d123599d6548ebd25759e"
+    },
+    {
+      "path": "assets/img/art/bulhan-leo.webp",
+      "bytes": 140118,
+      "sha256": "3e63c159e2e3d5d1f6bc1afc2517127ff50d02b7299fbe4c26a52fc6d013616b"
+    },
+    {
+      "path": "assets/img/art/cellarius-aspects.webp",
+      "bytes": 176394,
+      "sha256": "42958acce2e94c9ab376a69553fe8f9ea1ab9b94e651fde482ffe79e890fd316"
+    },
+    {
+      "path": "assets/img/art/cellarius-copernican.webp",
+      "bytes": 191216,
+      "sha256": "1fd852f623bb14ec9e9e835744f1544a5edda6810fb43dcfb4d2f3636ecc5b14"
+    },
+    {
+      "path": "assets/img/art/cellarius-northern-stars.webp",
+      "bytes": 213010,
+      "sha256": "58aa8e2f6428fc03ed04662aa52824606104281a68c673f8903059711ad89737"
+    },
+    {
+      "path": "assets/img/art/cellarius-ptolemaic.webp",
+      "bytes": 202022,
+      "sha256": "f091be1616f615c9174c83975a1f9549b3f26c2f29dd0c16163c77e532a738f6"
+    },
+    {
+      "path": "assets/img/art/chinese-zodiac.webp",
+      "bytes": 30516,
+      "sha256": "9b0bff25cbed724a5a0613867a761e1913d7e2c502f935287b798a9698f4536e"
+    },
+    {
+      "path": "assets/img/art/codex-runicus.webp",
+      "bytes": 146770,
+      "sha256": "2381fe04f6cae436ce3b63e1d6fcaca33e95d40412e6392d5659b7dc54f7554c"
+    },
+    {
+      "path": "assets/img/art/comet-1300.webp",
+      "bytes": 95380,
+      "sha256": "6d6d16bfb0b9d0fc6dc45f3eba00cea665eab60c3a6a864fba9443bdadfd429a"
+    },
+    {
+      "path": "assets/img/art/dendera.webp",
+      "bytes": 211052,
+      "sha256": "11dab0f5bad2bf4f8a13d8aa79a355592d6e34cbf1a439386ccfc0bc6757ebc8"
+    },
+    {
+      "path": "assets/img/art/dunhuang.webp",
+      "bytes": 127624,
+      "sha256": "f2e55de21e350e7923e2b6e2a8a366a7aa2e8019286c0585eb27573b675346e4"
+    },
+    {
+      "path": "assets/img/art/durer-north.webp",
+      "bytes": 309970,
+      "sha256": "c4326fa0eea425ce38fe5f7abbb22752dae5c1d8bfb56f8a0bf2711c36e92ad0"
+    },
+    {
+      "path": "assets/img/art/flammarion.webp",
+      "bytes": 298940,
+      "sha256": "6fcde362bed8639e911e32e1a816317bffe3aee0c53a06e8f59a776f72b65a16"
+    },
+    {
+      "path": "assets/img/art/fludd-cosmos.webp",
+      "bytes": 222186,
+      "sha256": "3e16370a0515ba56d126f2eceff39e6f128b536ad75a17b422a990fe59d71811"
+    },
+    {
+      "path": "assets/img/art/four-planets.webp",
+      "bytes": 109994,
+      "sha256": "bab275e07a64e6426c09b09847010e627fe4bb3d9be318362aff5adb0eb2603a"
+    },
+    {
+      "path": "assets/img/art/geomancy.webp",
+      "bytes": 260796,
+      "sha256": "9e440788b242ba4f01b2c22ec603a5bc723e02f8e1debc525b70bd27649fc1b0"
+    },
+    {
+      "path": "assets/img/art/iching-leibniz.webp",
+      "bytes": 151468,
+      "sha256": "383451c78fb47141bb9670573fd40878304c1f5c70b24128a24ab9d1d8feb6a8"
+    },
+    {
+      "path": "assets/img/art/john-dee.webp",
+      "bytes": 131924,
+      "sha256": "b79fed6152b7fe32c1b651cdee68790a15db3f5c06a07ae7c7af8459c69de30d"
+    },
+    {
+      "path": "assets/img/art/lilly-chart.webp",
+      "bytes": 124572,
+      "sha256": "b45cb2685442223c658b242966c76e9f4145be2752a5bcde4bbc9a906a13b7f6"
+    },
+    {
+      "path": "assets/img/art/lilly-nativity.webp",
+      "bytes": 127918,
+      "sha256": "c4b066af10d7b58812d428a9d07199f5e4754519355eb3d60d7fc1abf5ad67d3"
+    },
+    {
+      "path": "assets/img/art/lilly-portrait.webp",
+      "bytes": 260912,
+      "sha256": "2e7ebfa9865188a27e45d7870ad003bddc0fa2607553b4e852978e1429f44fd1"
+    },
+    {
+      "path": "assets/img/art/newton.webp",
+      "bytes": 83146,
+      "sha256": "3e99103837698a13d6670646a5f01fd4b551e8218d20d0e2781668449aa98d4c"
+    },
+    {
+      "path": "assets/img/art/picatrix.webp",
+      "bytes": 95718,
+      "sha256": "b129bf70bd9ce784fe07961a2f53a8cf7dba5472df5b77fce9e1e8067ffa346c"
+    },
+    {
+      "path": "assets/img/art/planet-jupiter.webp",
+      "bytes": 241908,
+      "sha256": "52f8778b3209a60124ec91e3095a3fc8fc2fe755ba56e85b1283f8c47b2b7b33"
+    },
+    {
+      "path": "assets/img/art/planet-mars.webp",
+      "bytes": 241608,
+      "sha256": "cd723ddb644ce4a921a5de873681da70266ca193ac8a2f9fdc6c4619d47323b9"
+    },
+    {
+      "path": "assets/img/art/planet-mercury.webp",
+      "bytes": 241408,
+      "sha256": "76e68215ade1e8ea5ff396062d63ce55a8c3dfdd15970586e527c9ee189454d4"
+    },
+    {
+      "path": "assets/img/art/planet-moon.webp",
+      "bytes": 230136,
+      "sha256": "1942de0cdbd9f8c0e581a7f13aa88fb8f341cc8e35ff2dce7558a2b14d3ed3a4"
+    },
+    {
+      "path": "assets/img/art/planet-saturn.webp",
+      "bytes": 229272,
+      "sha256": "3db0dd8c5728f4c71573cb586e31444d8bf1cd6df138935aa06591fffeca4660"
+    },
+    {
+      "path": "assets/img/art/planet-sun.webp",
+      "bytes": 249746,
+      "sha256": "5e41aedc5527794658db7e47af8e3bad1299fff5b692235190b08bb0d8d7da8b"
+    },
+    {
+      "path": "assets/img/art/planet-venus.webp",
+      "bytes": 247912,
+      "sha256": "3acea9547a6417d90d73df58ae14f462fca7af497ae9049131c860058fed8182"
+    },
+    {
+      "path": "assets/img/art/portae-lucis.webp",
+      "bytes": 279936,
+      "sha256": "083e11d9bcf8e4fdf99ac1284215203f3fc4e19a4f2311ebe8798d6331ac9bd5"
+    },
+    {
+      "path": "assets/img/art/senenmut.webp",
+      "bytes": 187998,
+      "sha256": "ca549c490b2214162739217b15874428a08a42f2e4f1b3e244640c521462a8e4"
+    },
+    {
+      "path": "assets/img/art/sign-aquarius.webp",
+      "bytes": 109688,
+      "sha256": "5f57e84bf7609851474d37c56c57e11022dee5dacfe8656811846ee830012eff"
+    },
+    {
+      "path": "assets/img/art/sign-aries.webp",
+      "bytes": 92564,
+      "sha256": "ae0d183613b0edcfbc6745e360c862c18d35551c0b4f59223257ff26b0e4896d"
+    },
+    {
+      "path": "assets/img/art/sign-cancer.webp",
+      "bytes": 113830,
+      "sha256": "cb5f8e3cf9dabd763622c6fa2cbf349260c9f58670974438c9ee77c45f4c08bd"
+    },
+    {
+      "path": "assets/img/art/sign-capricorn.webp",
+      "bytes": 109766,
+      "sha256": "60ea787aee39de47c9f0dadc131f235b40ff185558a80cc7859ec9514569b070"
+    },
+    {
+      "path": "assets/img/art/sign-gemini.webp",
+      "bytes": 80104,
+      "sha256": "5ba92945d3ba4e394733d409beb6a4cded31e49bf2b3f857515764fbb74f5bdb"
+    },
+    {
+      "path": "assets/img/art/sign-leo.webp",
+      "bytes": 118126,
+      "sha256": "f60ab1dbc44596e197e19c2ce09337fc96067ee520094881de8b44fd936dccd7"
+    },
+    {
+      "path": "assets/img/art/sign-libra.webp",
+      "bytes": 92030,
+      "sha256": "c2b8e109d1f22094bcff09ff7ef2abe3968ab9604399c7a3c139ab7a211f0b5e"
+    },
+    {
+      "path": "assets/img/art/sign-pisces.webp",
+      "bytes": 73560,
+      "sha256": "0949d98780fa8e2199036348ff5cb6757e84381a4944332841a491664664e275"
+    },
+    {
+      "path": "assets/img/art/sign-sagittarius.webp",
+      "bytes": 75120,
+      "sha256": "36406681e7a2edbbf76fc4a1c368c76fee1c433d17ad5a5bdb466c8fb26eea88"
+    },
+    {
+      "path": "assets/img/art/sign-scorpio.webp",
+      "bytes": 79454,
+      "sha256": "edeb22e339605ec013d17b00fa39b0a76bcc5e1fe3b6f0c06284852e2930f1dd"
+    },
+    {
+      "path": "assets/img/art/sign-taurus.webp",
+      "bytes": 102046,
+      "sha256": "591ee85dda9cceadbab49442fd129a459a65b74471ce9a00328f879e263dfa21"
+    },
+    {
+      "path": "assets/img/art/sign-virgo.webp",
+      "bytes": 134184,
+      "sha256": "8ddf97a3eb828b6814e6af9fdb144961c291c23dabaa5a40dfa73be26db53dad"
+    },
+    {
+      "path": "assets/img/art/splendor-solis.webp",
+      "bytes": 64098,
+      "sha256": "1305a0229b692525a8f69e5835d736d5f8d300de7628d3c7b60a5d1260715b7e"
+    },
+    {
+      "path": "assets/img/art/tarot-moon.webp",
+      "bytes": 140396,
+      "sha256": "323e240c603ef274b2963a92f4ffa0010a8662aed67a689d2aa7843506df9779"
+    },
+    {
+      "path": "assets/img/art/tarot-star.webp",
+      "bytes": 140590,
+      "sha256": "bb7305d9c347f3fd5517a678b8dc6f8ee0f58af0e2ff7e13e6ab70f26b038175"
+    },
+    {
+      "path": "assets/img/art/tarot-sun.webp",
+      "bytes": 171918,
+      "sha256": "71284f93f0113a5586294af21ac88dbb6a8cca8a8f4d37a1f905c437045c0984"
+    },
+    {
+      "path": "assets/img/art/wheel-of-life.webp",
+      "bytes": 195058,
+      "sha256": "1a384c14fab93b1b6f3517c58dcff9ed6f22399e8a99070b3105d42ea620fe99"
+    },
+    {
+      "path": "assets/img/art/zodiac-man.webp",
+      "bytes": 205652,
+      "sha256": "b3f19663b25a9039fd362d948af0f14d0d50c9108b76442ae5232f4988c19e2e"
     },
     {
       "path": "assets/img/studio/PROVENANCE.json",
@@ -300,8 +715,8 @@
     },
     {
       "path": "assets/js/app/action-bar.js",
-      "bytes": 8023,
-      "sha256": "81440ab4bf049bc67e68958227444d23f610c89b165bed705cd738fa1532f4e4"
+      "bytes": 8228,
+      "sha256": "7e46222b17be88fef2074137cd06970a380338968a8d650fb37b4d46e0016986"
     },
     {
       "path": "assets/js/app/appearance-boot.js",
@@ -310,8 +725,8 @@
     },
     {
       "path": "assets/js/app/appearance.js",
-      "bytes": 5546,
-      "sha256": "af0f191ad5786f3cc8401981480bad209a2148426181736e1f3bca4c09f91cf5"
+      "bytes": 5476,
+      "sha256": "c9fce72cf7beaf2b903efbfbf5c91eac06db02581d33ce37e5628049bf740bc4"
     },
     {
       "path": "assets/js/app/art/adopt.js",
@@ -334,9 +749,19 @@
       "sha256": "54ce2e2bf9ae49c5ed5e6bb3c693f50c4106afde4c293747f15489c6603258d9"
     },
     {
+      "path": "assets/js/app/astro-places.js",
+      "bytes": 51231,
+      "sha256": "fa7b91d185bf7c36e6c633b80b25724cd64432ddd395dbb434a773d1b5577ea3"
+    },
+    {
       "path": "assets/js/app/astrocartography-globe.js",
       "bytes": 6343,
       "sha256": "3afb4c20459be9db32a5aa2efe476e49981481a16d4e50187a3e44369671bac6"
+    },
+    {
+      "path": "assets/js/app/astrocartography-handoff.js",
+      "bytes": 5891,
+      "sha256": "f1fd9db600130e071190965c8d18801919c3bbcf30d177f6f807a1e59c2b1fab"
     },
     {
       "path": "assets/js/app/astrocartography.js",
@@ -352,6 +777,11 @@
       "path": "assets/js/app/autopilot.js",
       "bytes": 14551,
       "sha256": "9932ee9b4d14a0a82183e0364b6d37ea21a5cb3e71c42e7ca8bd9e94b933d0e5"
+    },
+    {
+      "path": "assets/js/app/banquet.js",
+      "bytes": 5812,
+      "sha256": "b0d3f9a110c44a90100eab7f5402886c2bd2f2653851989133278378f658305b"
     },
     {
       "path": "assets/js/app/birth-chart-console.js",
@@ -410,8 +840,13 @@
     },
     {
       "path": "assets/js/app/calendar-timeline.js",
-      "bytes": 55908,
-      "sha256": "2c08a87c5f38b46d15d04a9afe4011a63fa5d932670c7e6f514aac8dddc02792"
+      "bytes": 56943,
+      "sha256": "7729b9ef9772dc5debd22892a909913aa225d2d6871c8f892c8205f6de3c5be0"
+    },
+    {
+      "path": "assets/js/app/calendar-wheel.js",
+      "bytes": 5878,
+      "sha256": "0a6ba496b6fe994ec2ad154422aad73db9a535897448c6eab002240e8da2f528"
     },
     {
       "path": "assets/js/app/cast-hour.js",
@@ -422,6 +857,11 @@
       "path": "assets/js/app/chart-relationships.js",
       "bytes": 31762,
       "sha256": "3d4bfc4067ce5064c38af8a1ec443c6c136797fae898b2300d5ee4e230d4eaa0"
+    },
+    {
+      "path": "assets/js/app/chrome.js",
+      "bytes": 15036,
+      "sha256": "f1f8e9efca1fdbdf6e28fb9eae6a1500a274388f91927ed07af91d173801bd0c"
     },
     {
       "path": "assets/js/app/chronology.js",
@@ -449,6 +889,11 @@
       "sha256": "43780578843a530089e5a0389524aab7428d155e7c6583e1d5bfa37223a33421"
     },
     {
+      "path": "assets/js/app/connections.js",
+      "bytes": 5761,
+      "sha256": "53b650dc7da0aa09c42bfc956c92a0fa12b5f35041e9d6dc8b6e5692ba8a1702"
+    },
+    {
       "path": "assets/js/app/country-calendars.js",
       "bytes": 60097,
       "sha256": "65d26df1a1c58d7c25218a74ca727fb70c8ef0738d41444db3d28cc19a41eaf6"
@@ -474,9 +919,29 @@
       "sha256": "50acbb444e6488b92bad2a1175b6d49da62c5d885bedf588e89aea50eb9e026e"
     },
     {
+      "path": "assets/js/app/desktop-library.js",
+      "bytes": 7734,
+      "sha256": "537d4a503e583503634f44692e7f576dbc88404ce4e48f031fb2ad803f6cc234"
+    },
+    {
+      "path": "assets/js/app/desktop-wheel.js",
+      "bytes": 16277,
+      "sha256": "6c89ac08c37092a4fa5fbd308657255f71e383787b1e52b54424f39ab40ff3d7"
+    },
+    {
+      "path": "assets/js/app/desktop-workbench.js",
+      "bytes": 25746,
+      "sha256": "cd308fa04d046fe1c3270403519603fbcc6b905cb5c18241c9042b00b4399ac1"
+    },
+    {
       "path": "assets/js/app/dial.js",
       "bytes": 9111,
       "sha256": "c71d428e77a8745fc19053bcf50207f2cb8f036ceca762348dfda0786111ada1"
+    },
+    {
+      "path": "assets/js/app/dim.js",
+      "bytes": 3648,
+      "sha256": "194dfc906adfdfad6d83cc2314c0cd6750f176534543f8310ebc18704e0f1cd6"
     },
     {
       "path": "assets/js/app/divination-assistant.js",
@@ -514,6 +979,11 @@
       "sha256": "0e740bf9123e04a3a179eddaa11b215ee42b4843be768851081708534a3bd9e9"
     },
     {
+      "path": "assets/js/app/gallery.js",
+      "bytes": 1685,
+      "sha256": "dda5f9711c630c711405fbcf4c903e14d54ee125aea4ee0a03b7f25058aa3fac"
+    },
+    {
       "path": "assets/js/app/geomancy.js",
       "bytes": 16458,
       "sha256": "c47c241c6be608b4b836e2ab7d29bf66058a6f6f4d39ffb0004b28989db7bb10"
@@ -530,13 +1000,18 @@
     },
     {
       "path": "assets/js/app/greatworks.js",
-      "bytes": 17931,
-      "sha256": "f88f54bab6c120c03b50c1b68fe958b66fa9e5dfc11df6c9c7af4e2ef32ce84a"
+      "bytes": 18471,
+      "sha256": "b23f5a95a743bd6f6d61f3f4333c777f2db9579f53a48ecdc33e1bca8e930948"
     },
     {
       "path": "assets/js/app/handcalc.js",
       "bytes": 22102,
       "sha256": "036748572cc5e3d393cd6efcfcfcf5572affee0bf1e6012dd7dd9ae32e6eb2cc"
+    },
+    {
+      "path": "assets/js/app/home.js",
+      "bytes": 6835,
+      "sha256": "f8bed4de0119c2635cac7e0e6d3ae229b960988cabc317fe26d9ec77daab0684"
     },
     {
       "path": "assets/js/app/horary-houses.js",
@@ -547,6 +1022,11 @@
       "path": "assets/js/app/horary.js",
       "bytes": 19661,
       "sha256": "000c986eecd370fb7863239bbd114172a8bb438b2a7c5b3605f5196642596e41"
+    },
+    {
+      "path": "assets/js/app/houses-page.js",
+      "bytes": 3912,
+      "sha256": "66548286d54f8287a0344cc2c600e94e0b0765264e1fdf361958633d64f78b4d"
     },
     {
       "path": "assets/js/app/iching.js",
@@ -566,7 +1046,7 @@
     {
       "path": "assets/js/app/jung.js",
       "bytes": 7706,
-      "sha256": "addde7be9c82f519ca270c7b677919deae01ee9bb3fa363a42c3f599158573e2"
+      "sha256": "a4e9f1faf64e04ffd6a95c63abc225def96cf660ec122248a5f2464811d5e282"
     },
     {
       "path": "assets/js/app/kabbalah.js",
@@ -590,8 +1070,8 @@
     },
     {
       "path": "assets/js/app/library.js",
-      "bytes": 9130,
-      "sha256": "96d65fddef80341ca8486eb94ffd03fb9cc82169f0e9bb844b8e44a27168e1fe"
+      "bytes": 9148,
+      "sha256": "f0073bca9a13cc17cc0bf3a18c8d5a0120303c8e5a4d61bdb2cbb814a5f2c1f9"
     },
     {
       "path": "assets/js/app/live-clock.js",
@@ -704,6 +1184,16 @@
       "sha256": "b20f628bf6a6f69c7d5d159189bb6ad484846d5aa778b4678f09c8eac8c181c1"
     },
     {
+      "path": "assets/js/app/planet-card.js",
+      "bytes": 4286,
+      "sha256": "79be036765bade064e5663fb1f63b4ee8ca470ddfa9cc2d9a67ef7e211f408d8"
+    },
+    {
+      "path": "assets/js/app/planets-page.js",
+      "bytes": 3640,
+      "sha256": "d7b20aa507db26a578f29211d7ccc8aab625fe64efb16a7818133f86da4c9c7a"
+    },
+    {
       "path": "assets/js/app/practices-art.js",
       "bytes": 11753,
       "sha256": "16f035ed37b02a1242f370a7b58c520b48ec1fff0761e5c0ab61ae797e259dc9"
@@ -729,6 +1219,11 @@
       "sha256": "5c350f59f1646f538f94eaf022a266802e07b1d2fb15c5b7e3486f81ed591129"
     },
     {
+      "path": "assets/js/app/reading-lab.js",
+      "bytes": 27559,
+      "sha256": "dd863218adde403c3a8c32da21e304e9d162bec6e9dc6c39c5f849f0ca2fc982"
+    },
+    {
       "path": "assets/js/app/runes.js",
       "bytes": 18715,
       "sha256": "497f439574442374ba91c284f3099e0b0cc6863ff39c0fa11cdb050a4a49d91c"
@@ -740,13 +1235,23 @@
     },
     {
       "path": "assets/js/app/shared.js",
-      "bytes": 46702,
-      "sha256": "9e8641bd0ee5f8949ec4cea539d09983330ba4a5de125a19212c261cab5e136d"
+      "bytes": 17786,
+      "sha256": "dc4ed0a07fdfc7ed781eb160b80de5e2fe47c8194103c9599248327291405c52"
     },
     {
       "path": "assets/js/app/sigil-studio.js",
       "bytes": 19950,
       "sha256": "680f4052ab5a1e871eb846f7ae072a5a69f9d6de6e24244b4b22440fcc9485ee"
+    },
+    {
+      "path": "assets/js/app/sign-card.js",
+      "bytes": 1653,
+      "sha256": "548be86f96731612a6f1aaeb8b847b3bd96dc3791c1000ee41a85247a4a61ee8"
+    },
+    {
+      "path": "assets/js/app/signs-page.js",
+      "bytes": 3607,
+      "sha256": "20861f2b97d02c5a30d9db7f60ead94ea619a946a51ba4aa503d7521595e9a56"
     },
     {
       "path": "assets/js/app/sky-assistant.js",
@@ -762,6 +1267,16 @@
       "path": "assets/js/app/sky-explorer.js",
       "bytes": 72893,
       "sha256": "bd48b47ee33043a823702e48b13714c397c1bd203e0a948b90c35053872ca5ce"
+    },
+    {
+      "path": "assets/js/app/sky-now.js",
+      "bytes": 5582,
+      "sha256": "1276bcf2b920e2ae4020185d69745f09a0fc1f71a2c27e93f6ca31f145f952e9"
+    },
+    {
+      "path": "assets/js/app/sphere-page.js",
+      "bytes": 8193,
+      "sha256": "4eb08c0a023a7e2551a324d9a059fc3f524ed37afac6f779d73ea8dc78a55a31"
     },
     {
       "path": "assets/js/app/standards.js",
@@ -814,6 +1329,41 @@
       "sha256": "45ca8e6788e6367ea3391ae3996c4cbd2abde253c8b9a1d7ae11dea9228af7f7"
     },
     {
+      "path": "assets/js/app/three/calendar-disc.js",
+      "bytes": 7806,
+      "sha256": "0dc1c283388703064ba8d9701d27197749ff03136ec3c49fe062390817c19f09"
+    },
+    {
+      "path": "assets/js/app/three/ink.js",
+      "bytes": 101,
+      "sha256": "0aea4ca2e9355265318625fb5a1e7d978afa93b3f2e6718a9042f97eee528c3e"
+    },
+    {
+      "path": "assets/js/app/three/sphere.js",
+      "bytes": 15150,
+      "sha256": "f45cc44c39bf2d65f35cd88946fca9898c2e1fce7806a64faabafd4c7552dc3b"
+    },
+    {
+      "path": "assets/js/app/three/stage.js",
+      "bytes": 12374,
+      "sha256": "f5de5c2be536f4bd238167c88ab2a06d9cf54140dd7d96e69b14bce3fc0c3f2f"
+    },
+    {
+      "path": "assets/js/app/three/tunnel.js",
+      "bytes": 8612,
+      "sha256": "105833ce6713b101e43286c6550486fb0d7abfa8b709a5ccffb9c2db497be8be"
+    },
+    {
+      "path": "assets/js/app/three/web.js",
+      "bytes": 6612,
+      "sha256": "8a9b481220793574ff4c564652023a34a3a290abc12038fb66f3163421897a2f"
+    },
+    {
+      "path": "assets/js/app/timeline-search.js",
+      "bytes": 38651,
+      "sha256": "0771232c4cf620179920a4cedc1fdffb9cd42139e315c4e92f4403d026c16b0c"
+    },
+    {
       "path": "assets/js/app/timelords.js",
       "bytes": 22047,
       "sha256": "c381d8d43ac11aa42e868d1383940b8a32be4d65a240c560540b9159b82c701d"
@@ -837,6 +1387,11 @@
       "path": "assets/js/app/transits.js",
       "bytes": 23551,
       "sha256": "6ae1655484ef96722e5365216a7343d0c20b9b1401e0f99b272abf9d11f2c514"
+    },
+    {
+      "path": "assets/js/app/tunnel-page.js",
+      "bytes": 10997,
+      "sha256": "a6e08593c7e1599a56ff5d9f8a4cef9406f8c4a9e7a5222bbb55668439de5c9b"
     },
     {
       "path": "assets/js/app/vedic-course.js",
@@ -889,14 +1444,24 @@
       "sha256": "1c1474191ffc4c1bdc46eb2c8e484b0b698d92baa77552eda80e619f1185850e"
     },
     {
+      "path": "assets/js/app/workbench-chat.js",
+      "bytes": 27544,
+      "sha256": "f8d1be795c4f7b7ca15d170ee516950ab695167243d03bee38f1b38d0c9876c3"
+    },
+    {
+      "path": "assets/js/app/workbench-supabase.js",
+      "bytes": 7434,
+      "sha256": "915db6894a2712f48d42553295e0b1d5b363d22cdcd0416e9b6bb8038dc77828"
+    },
+    {
       "path": "assets/js/app/workbench.js",
       "bytes": 54670,
       "sha256": "072267bdc3a35b8d2234032491cb75e558590f13ee7f43b082e1211e8dd7d8b0"
     },
     {
       "path": "assets/js/app/worked-charts.js",
-      "bytes": 6565,
-      "sha256": "e0d52a61ad42ccaeb397ca74b1380ca0ee46f603bdebe12ff961a84e45bf8ae3"
+      "bytes": 7979,
+      "sha256": "8f5f9d0e15b5ac7666efa776c7148e251e87da9fc1c12e2934bf794b642e835e"
     },
     {
       "path": "assets/js/app/world-events.js",
@@ -929,14 +1494,24 @@
       "sha256": "ef02fe3af5c82afc345fe664123b1b45a214d58275b8be6328e7d83051a09e82"
     },
     {
+      "path": "assets/js/core/astro-places.js",
+      "bytes": 29387,
+      "sha256": "3a27088ab30d5964180ef2b8c2abe35bcd1f739c11a8c5b6a349a75dc2ba8847"
+    },
+    {
       "path": "assets/js/core/astro.js",
-      "bytes": 14873,
-      "sha256": "d8a57e6cd5e463a07fafbfecba1466ab516b82f2acf513fdf0d4c7517fdde2ab"
+      "bytes": 15221,
+      "sha256": "948cb05838b3fa972bb485903713687dda1ef9bcf67e66a9e76cf9e434573d72"
     },
     {
       "path": "assets/js/core/astrocartography.js",
       "bytes": 2477,
       "sha256": "57253ed3ec28a4aa8ca53467a8735b2c144e49fcc061bd36cd8ba95b4da571da"
+    },
+    {
+      "path": "assets/js/core/banquet.js",
+      "bytes": 5984,
+      "sha256": "5d4a0f520d6245e49c030c37ab168df9083d1d7f91f306b6929e534906abb2da"
     },
     {
       "path": "assets/js/core/birth-reading.js",
@@ -969,9 +1544,14 @@
       "sha256": "a3b181262b66c33360a405a599ae627d2fa859aef268595ba4d8dae7065346e9"
     },
     {
+      "path": "assets/js/core/calendar-rings.js",
+      "bytes": 4820,
+      "sha256": "99bc2de9b97a1a83240c7d3f7fec7e8ec7ba1db597a342583e69ebb2c6d2c157"
+    },
+    {
       "path": "assets/js/core/calendar-search.js",
-      "bytes": 33328,
-      "sha256": "a4799ab46d4265aaec962db9748c12f3206f6ae91f989968084a9b20c3acc7ae"
+      "bytes": 34325,
+      "sha256": "06438615a5bd12f1d93bda8754eb801cac8afb6fb5e7e923d26f08b013ee01f4"
     },
     {
       "path": "assets/js/core/calendar-study-packet.js",
@@ -1010,8 +1590,13 @@
     },
     {
       "path": "assets/js/core/chart.js",
-      "bytes": 20760,
-      "sha256": "ce2a6005e6db546944e48a562c30e5110098fe4d77990bc0573fdf2986bb6d78"
+      "bytes": 21104,
+      "sha256": "5399dc3849b0ab9987aeec3a3c333fd3ba4d41a794a3b09633f52040f27ee866"
+    },
+    {
+      "path": "assets/js/core/chinese-calendar.js",
+      "bytes": 3374,
+      "sha256": "e79d2b7a3064b6c662dd15047b8010266c9b91c0fe2431ef30c0346b88f776f2"
     },
     {
       "path": "assets/js/core/comparison-evidence.js",
@@ -1025,8 +1610,8 @@
     },
     {
       "path": "assets/js/core/considerations.js",
-      "bytes": 4911,
-      "sha256": "3ba3a4a7d83574ac475de691d833d45be12d7d4f84ccb32f86e55f54ea56a19e"
+      "bytes": 6525,
+      "sha256": "bf20fe130ed4a65efa29ee9a9d5c0e4ee424d8d7f738d46018ea692da42da3bc"
     },
     {
       "path": "assets/js/core/country-history.js",
@@ -1035,8 +1620,8 @@
     },
     {
       "path": "assets/js/core/cultural-calendars.js",
-      "bytes": 11265,
-      "sha256": "819804fe10ac53afee33dbf65ff2cc8bea1841c32870d9c421b77481caf0cf55"
+      "bytes": 13750,
+      "sha256": "9fc5efe2f2faee0e39af0063200ed7738251ca79d905036565fd26a50ccb0152"
     },
     {
       "path": "assets/js/core/cycles.js",
@@ -1047,6 +1632,21 @@
       "path": "assets/js/core/data/abhichara-data.js",
       "bytes": 45617,
       "sha256": "5f4c56bc8c7a7dac97b4369124477795c506f7909a2efcf68041caae1d26bcdd"
+    },
+    {
+      "path": "assets/js/core/data/art-credits.js",
+      "bytes": 37931,
+      "sha256": "0454b5c7d46a8098996e3bfeb3330d39435731751dc85df83f927cd3b7316ae1"
+    },
+    {
+      "path": "assets/js/core/data/astrocartography-data.js",
+      "bytes": 51460,
+      "sha256": "7efcbc1c7944452f2b02b2bd1677c65aecfff863b4e2226b81f93783872ef954"
+    },
+    {
+      "path": "assets/js/core/data/atlas-map.js",
+      "bytes": 19311,
+      "sha256": "9f6fbf36981dc45c6efc658211ce8d585430ff948bc5c4f2fad7c240086bcf1e"
     },
     {
       "path": "assets/js/core/data/behenian-stars.js",
@@ -1154,9 +1754,14 @@
       "sha256": "f22d6f61440b73523a192b2382a84538407dbe906f75a4d038c99acc57eaf77d"
     },
     {
+      "path": "assets/js/core/data/desktop-tools.js",
+      "bytes": 56340,
+      "sha256": "33bbcce7eed6ca9b7ce83126c4a7f99eb970764ee3b78894f77420b6cea20df5"
+    },
+    {
       "path": "assets/js/core/data/dignities-data.js",
-      "bytes": 9676,
-      "sha256": "dd0b0931fdaab1f58ad49a1bbbedc4eed978792af153fc00dd247e4c2c7aa191"
+      "bytes": 10074,
+      "sha256": "f72096a63e655753b58d2b606c51c8875105464fa2b55f21f5a342e4b810174a"
     },
     {
       "path": "assets/js/core/data/eschatology-comparisons.js",
@@ -1211,12 +1816,12 @@
     {
       "path": "assets/js/core/data/horizon-preset-version.js",
       "bytes": 492,
-      "sha256": "aaf05151ae4b172f43bd53a7f1c2d985e367f1efc51cbc52a30a408495f92826"
+      "sha256": "b9a81c34e7dbac4a0967bd3c39282d36929973d798a4e7b84aa6b9df79009884"
     },
     {
       "path": "assets/js/core/data/horizon-tool-coverage.js",
-      "bytes": 11633,
-      "sha256": "ed85776c95234d42722c3d776d591ac29becd32c408f5d2d4f76ad81d35289ff"
+      "bytes": 13602,
+      "sha256": "bf15c2412adf537711d8c2fdae8eeb54bb22f015854e119aa6e17acc02d190e7"
     },
     {
       "path": "assets/js/core/data/horizon-traditions.js",
@@ -1270,13 +1875,13 @@
     },
     {
       "path": "assets/js/core/data/mcp-adapter-coverage.js",
-      "bytes": 15385,
-      "sha256": "6135ad08a18a482e4f023e81f02996dc7b5f0406e43a6e120a46bf1619f2a746"
+      "bytes": 18125,
+      "sha256": "06f2bbe54b664ff7d99f17876a9bc80243dd0f2456dc4fc846407462b1dc051f"
     },
     {
       "path": "assets/js/core/data/mcp-tool-contracts.js",
-      "bytes": 114802,
-      "sha256": "476fe7a8467404268afd7a32a9fa0c20e1ef7f3143b74587767e35efe1120cf9"
+      "bytes": 168592,
+      "sha256": "47f8bdb5adecd6323bf657db1ddbeef77b9d50fc022a4b6e9a8c90bf661a672a"
     },
     {
       "path": "assets/js/core/data/muhurta-data.js",
@@ -1339,6 +1944,11 @@
       "sha256": "5448cd39df238376df337cda3592ae55d2a18362799129d5dfe53b1b726541de"
     },
     {
+      "path": "assets/js/core/data/reading-cases.js",
+      "bytes": 65072,
+      "sha256": "fe3925ca2827f06aeac5d16e78df137474c49632bafd4276bbd9d7ffb17bda79"
+    },
+    {
       "path": "assets/js/core/data/runes-data.js",
       "bytes": 32331,
       "sha256": "0cbf82eed2951d4c6ed33c28f53f1169fbff3a8d0f4580e84edaf3e316b3409d"
@@ -1352,6 +1962,11 @@
       "path": "assets/js/core/data/sky-reading-sources.js",
       "bytes": 23514,
       "sha256": "7ed19e1ed50c93da6b26c4e42cae1201c03ed54657f6ab8bda19068fe89bb33e"
+    },
+    {
+      "path": "assets/js/core/data/star-field.js",
+      "bytes": 32486,
+      "sha256": "a0e8d1f7404899286605db8fb5c1ee58db7877bf2dd80a5796d1147615ea0b9c"
     },
     {
       "path": "assets/js/core/data/study-lenses.js",
@@ -1389,9 +2004,14 @@
       "sha256": "29056fa5597f82184f349fead9c6fe37acc8a7f9ba312d96e125f5fa2f8c205f"
     },
     {
+      "path": "assets/js/core/data/workbench-rag-corpus.js",
+      "bytes": 4970863,
+      "sha256": "7681ad7a6c907cfcda02328f13d64e7d74d2019b203242b0d9326dfddcece815"
+    },
+    {
       "path": "assets/js/core/data/worked-charts.js",
-      "bytes": 16802,
-      "sha256": "99fd92f05926a5d0314c2945be323226960cbaaf7c90d291dff2e2b13813cbb8"
+      "bytes": 18075,
+      "sha256": "e77729ec60b72f2fdab3038dff85e0333d9a6fdbaf29625fa615febc4c981161"
     },
     {
       "path": "assets/js/core/data/yoga-rules.js",
@@ -1429,9 +2049,14 @@
       "sha256": "452800185b54ffe64d337b767279af5f726d5d0df64981c599cc563d8f71e00b"
     },
     {
+      "path": "assets/js/core/desktop-workbench.js",
+      "bytes": 15644,
+      "sha256": "6e46dffc61633f60b0353074a4fa4b10054706d25de03b9502e5e1c91a8d8ced"
+    },
+    {
       "path": "assets/js/core/dignities.js",
-      "bytes": 6960,
-      "sha256": "618cb3436f16a67f9886fa6f6f66f60d98e3159b64c5305411611205f3e5e35f"
+      "bytes": 9469,
+      "sha256": "adae63d9c4626143c613fbd69c1171c8c15c400ce5a4e7bdb4398b57e0a27f82"
     },
     {
       "path": "assets/js/core/directions.js",
@@ -1619,9 +2244,14 @@
       "sha256": "d62a58bd6609e42b43e93155b96e21c28f25b3e268fc058cfa12441a5a456280"
     },
     {
+      "path": "assets/js/core/planet-figures.js",
+      "bytes": 6177,
+      "sha256": "73a00d1eefd1ed88169812ebae192114f2d526bf8043ecb47b3c70b0f8b0ae8b"
+    },
+    {
       "path": "assets/js/core/planetary-hours.js",
-      "bytes": 5327,
-      "sha256": "ca46d1a4ff21914211d278c1b65564cfc78579fb93e451cd05a772cc8eda8db4"
+      "bytes": 5556,
+      "sha256": "20b1dfdf92d461d43f02f66e5f7a470b8a1f159455c22e62ee1d660c731ce8c5"
     },
     {
       "path": "assets/js/core/practices.js",
@@ -1644,6 +2274,11 @@
       "sha256": "ecebec1aed8ad21e2a2aa3947f51c00385fd3640133db47db17137286cbf4547"
     },
     {
+      "path": "assets/js/core/reading-lab.js",
+      "bytes": 29867,
+      "sha256": "9450c8fd7da73c8fc2f6282a1910ce1278750e840e13953d1609d2910611c13b"
+    },
+    {
       "path": "assets/js/core/reading.js",
       "bytes": 16591,
       "sha256": "85ee807015b2fa8e48809e54efadd94162f36c5dc0a97a044d0891d79a01566b"
@@ -1655,8 +2290,8 @@
     },
     {
       "path": "assets/js/core/registry.js",
-      "bytes": 147323,
-      "sha256": "23989786d223746d0646310dcd0eb36d03012d5e027893e73dcd84d40e378b1b"
+      "bytes": 151697,
+      "sha256": "01aaf78717d0e1bb8986f55079bc16d4632e26b45f5eff1bce73227cf71af0f1"
     },
     {
       "path": "assets/js/core/releasing.js",
@@ -1687,6 +2322,11 @@
       "path": "assets/js/core/sky-dynamics.js",
       "bytes": 20788,
       "sha256": "d23fac77f7083fcf61da386a9c4d5f7534a99c1bb9feb7b21e930bc20d3804c3"
+    },
+    {
+      "path": "assets/js/core/sky-facts.js",
+      "bytes": 5060,
+      "sha256": "c8b6b11bd394bfa9ef12b074212f49dbd84537eb3d051c5cecddbe74106a5a76"
     },
     {
       "path": "assets/js/core/sky-handoff.js",
@@ -1759,6 +2399,16 @@
       "sha256": "8d5fff923145380d5ea19054b59e3a3411bd6cd5a79d78111585e490287ca579"
     },
     {
+      "path": "assets/js/core/timeline-search.js",
+      "bytes": 21607,
+      "sha256": "627f1ff258435dab03ccb2c83ea46b0887b8067bde8f8dee7f34091172182b93"
+    },
+    {
+      "path": "assets/js/core/timeline-statistics.js",
+      "bytes": 22687,
+      "sha256": "b7b169caedca445472a5450d29254b4e6908d4a2da7ce52ce3acb3a825f420b8"
+    },
+    {
       "path": "assets/js/core/tithi-pravesha.js",
       "bytes": 17854,
       "sha256": "0a30206801a8c75d9d96a1f3beec2a6c4381e7bae88694ccefd62a964eeff218"
@@ -1790,8 +2440,8 @@
     },
     {
       "path": "assets/js/core/vedic.js",
-      "bytes": 42168,
-      "sha256": "dc7df61f864d6853497267f7a1bb04bc7a7b80ed2d7f5130a4ccccaf35532278"
+      "bytes": 42880,
+      "sha256": "93fae27b6cdcc91aab89e27c251a4b56c4412d27d6974ae3dceb6537644cae35"
     },
     {
       "path": "assets/js/core/viz/chart-palette.js",
@@ -1839,6 +2489,21 @@
       "sha256": "c304fd709fdc0142c68483195a29f4de58f4691f15140411c7705f8f7b3bd6d7"
     },
     {
+      "path": "assets/js/core/web-graph.js",
+      "bytes": 4787,
+      "sha256": "f19707f8f2dc9d1889514e467b06411fbca4ff90944c5f7110c827427107f969"
+    },
+    {
+      "path": "assets/js/core/workbench-chat-actions.js",
+      "bytes": 14017,
+      "sha256": "51478f5fb44bedd1340d6a08cab86aee57b808f86ad4da016b39f81e1be9b1c0"
+    },
+    {
+      "path": "assets/js/core/workbench-rag.js",
+      "bytes": 11032,
+      "sha256": "f46bce589dfe66bc09af396ec5ac3a2050fe3f7a8fc4fb38685d9d1416812ef1"
+    },
+    {
       "path": "assets/js/core/world-events.js",
       "bytes": 19521,
       "sha256": "80ddeadec1c64ddeced6795d537dfa9a39c3b64581ab6354a6d8f44054582c81"
@@ -1847,6 +2512,11 @@
       "path": "assets/js/core/yantra.js",
       "bytes": 15510,
       "sha256": "9864ddfc26bda1d07f3203d31cc9c63ef3a3571257b7f01d8df265a2cae78f94"
+    },
+    {
+      "path": "assets/js/core/year-model.js",
+      "bytes": 1974,
+      "sha256": "2e5701c5e7cfc0c546f0f3edc6d1856aaba199ade4c214e77c153d19aa70ef38"
     },
     {
       "path": "assets/js/core/yogas.js",
@@ -1894,9 +2564,14 @@
       "sha256": "dc6fbbce1a6e13da985ea2e360dbdf9aa7c150254b3ef11aa0857cf0754c78ad"
     },
     {
+      "path": "assets/js/workers/timeline-search-worker.js",
+      "bytes": 2973,
+      "sha256": "963f5bacec8de0a489c892c26f33d30264afc71c1f812d9824f992084dca2d1d"
+    },
+    {
       "path": "assets/search-index.json",
-      "bytes": 301038,
-      "sha256": "9cefc3befa63109ea2de6809b08126686afff6c42c6b557d1b850da035ad60d7"
+      "bytes": 315454,
+      "sha256": "73eb3e8e2e589bb4c656f885e0aeef90fd825c6eb5795c985ddf68f7c34026ac"
     },
     {
       "path": "assets/vendor/adhan/Adhan.js",
@@ -2010,688 +2685,753 @@
     },
     {
       "path": "index.html",
-      "bytes": 26500,
-      "sha256": "d86ede0ba68af1c012ab395553f1750e7586825fef4cff9dc51d0505cd5c7d09"
+      "bytes": 3206,
+      "sha256": "559ef7dddb27f2fd1c6680b9042d1caeead6a793b3824a137ed8440ec2bb054c"
     },
     {
       "path": "manifest.webmanifest",
-      "bytes": 1770,
-      "sha256": "239e6b21db57aff795c5d3854140bee25de7868ffe4a27ad5ae0ce26a82a69ff"
+      "bytes": 2219,
+      "sha256": "4d9490ef3d4b51357fa4c95504034939a3b280e2a43d96dc38ff0834325e49d4"
     },
     {
       "path": "pages/abhichara/atharvan.html",
-      "bytes": 11976,
-      "sha256": "e06f236465eefdeb2b1da3e583f197b68237499f707f6ce01e374ec37a176dac"
+      "bytes": 12153,
+      "sha256": "5f13560902247dee30fc76890f52d32ca7fedbf368cff82a5551335ccc4258c0"
     },
     {
       "path": "pages/abhichara/index.html",
-      "bytes": 11007,
-      "sha256": "ca3bf7246d0dd40f19e140e562043d01af6e79f03cd311d13028c2ebad1e724c"
+      "bytes": 11193,
+      "sha256": "bba2052be142e5994d221883397ea1eeb566405c4e370ee1ea3c5cae686df064"
     },
     {
       "path": "pages/abhichara/six-acts.html",
-      "bytes": 29537,
-      "sha256": "53c8a43db2fff611d3f669283e894557336b748daf427aad22f5202bea0d79cb"
+      "bytes": 29716,
+      "sha256": "2c26dd6fb33fec597ec6faa8be3c87dfccb00cc92b5a54a196d3fb567bb09fe7"
     },
     {
       "path": "pages/abhichara/sources.html",
-      "bytes": 10380,
-      "sha256": "7d43f2cc44656d277971edb6579d0b85835dad5e637164ee1be1a9b45dfaa396"
+      "bytes": 10526,
+      "sha256": "ed4e6490ea674483e4d80a25ebebd5a5ef0e7e51ddd38d42113a2b0e625b7f57"
     },
     {
       "path": "pages/about/index.html",
-      "bytes": 35051,
-      "sha256": "be93bc0b60a916326b156f225f14e2395901fb8ef3ffa1620b44ef31ebd8f1bb"
+      "bytes": 35208,
+      "sha256": "67d5b7fcd62ddae5c15646a2bc7fc68a3621721914d6ac8a8721ef0887acbb1f"
+    },
+    {
+      "path": "pages/astro-places.html",
+      "bytes": 16723,
+      "sha256": "9272b4e9a27f5b3c72b11b8eddcda43d2c8999924eaf24bc6f86a77609e0c20e"
     },
     {
       "path": "pages/astrocartography-method.html",
-      "bytes": 3816,
-      "sha256": "81bdafd2e9970a13034d8d671eaaec1ed1bbc238bf54abc40a28f5c9fc09396c"
+      "bytes": 3959,
+      "sha256": "98800bc123354ebb0407a6cb3d4992f5d1fe540f1968c1807e33797d285ef33d"
     },
     {
       "path": "pages/astrocartography.html",
-      "bytes": 9907,
-      "sha256": "6afd213f2979586bc1ade1cbdd27db915213e1cf725c65d8638ef34d3f5c1b3d"
+      "bytes": 10060,
+      "sha256": "61825fd6b175ee4d091a9c0d551f10c4ae04e80e6c1750630b28504b5298cde1"
     },
     {
       "path": "pages/autopilot.html",
-      "bytes": 8262,
-      "sha256": "8782f8c10352d9414e34da1d9cae605a4c21c0b2c3a975ae6b2549a30fb39e53"
+      "bytes": 8411,
+      "sha256": "cc18f9663fc997fc8afc3df3c49acaf58c94b4ba1024b01ba1c0477c9ed6e757"
+    },
+    {
+      "path": "pages/banquet.html",
+      "bytes": 3225,
+      "sha256": "0a94fb7f8065768d0ecc6f8249dbacccb43e3153b24eb6a1466f1827b9c3a3df"
     },
     {
       "path": "pages/basics.html",
-      "bytes": 20690,
-      "sha256": "8a8e095eac2313f1780d61bbc96155d15101d40d06ca92c849af13b0729bee61"
+      "bytes": 20816,
+      "sha256": "77488d6a24fd03f3d5baad791b45d4a2c76b0ff45bf22653009928009d878528"
     },
     {
       "path": "pages/birth-reading.html",
-      "bytes": 11401,
-      "sha256": "010cb69cc36729a14891dc86abae4a8d94e38515585070f9e3a291e2739f2d0c"
+      "bytes": 11584,
+      "sha256": "c0248f3cab40c6c98ef55b67c3f76856a1de3b5cb75e267186dc16df3b143fe7"
     },
     {
       "path": "pages/book1/degrees.html",
-      "bytes": 5718,
-      "sha256": "bc7b02daa9e436f520714a31a6d6fbeae49e7ad6b8bbead4b608e9106e90ee6a"
+      "bytes": 5864,
+      "sha256": "95feaa79290dc8537cd21e642c358fe02148286c4e8d65b89d9fed860dd33380"
     },
     {
       "path": "pages/book1/dignities.html",
-      "bytes": 6209,
-      "sha256": "6c95e5092172594debb1d0994303ebac0f6fa1be73d8e26393fd20ebe91e7b25"
+      "bytes": 6512,
+      "sha256": "ed923ea0ca8bd53f09265bfcf43aeaca5aa43fdf082bf11a4177b4cefda0707e"
     },
     {
       "path": "pages/book1/index.html",
-      "bytes": 10125,
-      "sha256": "4ffb107300e004aa9a8d1f395dffaf0f5c26d0ea8f713218cf9eaf934bad03c7"
+      "bytes": 10312,
+      "sha256": "f58fece09714bdf642f10b7515b030d531ae6cff113d6ff69980b9fc789f5f58"
     },
     {
       "path": "pages/book1/master.html",
-      "bytes": 6720,
-      "sha256": "5df4dd877819ca7f8000f412b4ff8011dfdc4e01b60d2916f40ece6a5de255b6"
+      "bytes": 6903,
+      "sha256": "9ca2fac1d3c6e3233114ead51a9f4a83a8c5e1f18d34fb8d821f256ef094e4ef"
     },
     {
       "path": "pages/book1/planetary-hours.html",
-      "bytes": 3856,
-      "sha256": "be89b0064fe561bd2709646fffcaa4c3e73215f693422bf503151f908ec3ff3f"
+      "bytes": 4002,
+      "sha256": "0bff19d7bddfc975126f9a26d648558fedfe7971aef1f433b14cbca2b9b5e6b5"
     },
     {
       "path": "pages/book1/reference.html",
-      "bytes": 2721,
-      "sha256": "99e24262742c2700dad20d8410adf35373e46502dfc2958530277485bd985933"
+      "bytes": 2867,
+      "sha256": "678a7807170e033f98b676382cbac64dc8835adfe950509d7552a0f1ead3b458"
     },
     {
       "path": "pages/book2/considerations.html",
-      "bytes": 4634,
-      "sha256": "d913b308c63c4c626bf24ad1b1fc33eaf081fccc405e1c4adf381f24213b5c5e"
+      "bytes": 4780,
+      "sha256": "352c0f0c3ca28c71dd8bbcaf4880c66ce2d4cf31a9aba050697ed5cba3954506"
     },
     {
       "path": "pages/book2/examples.html",
-      "bytes": 3506,
-      "sha256": "6efd64ead1c9c3f7a972f502f17077da2602557595f8d7c64f29d45faca3f7ef"
+      "bytes": 3683,
+      "sha256": "4580e6dc7eeb60875e92c6c9c442e7efd291e7545d94e30c8c88371c919f8ff6"
     },
     {
       "path": "pages/book2/horary.html",
-      "bytes": 6225,
-      "sha256": "1b4c1f4bd059a24bd39a757744db0a91dc5454270769e8bb4d30a748a3cf9845"
+      "bytes": 6382,
+      "sha256": "76837a71740c108a36e8a6bb8753de65b7ea3eab493cea5fc74bad0266230c89"
     },
     {
       "path": "pages/book2/houses.html",
-      "bytes": 4297,
-      "sha256": "521a4986f2be5b8ca3bee56761494eb2bcab7a46b2d30cb6ca0289ff4474b7e2"
+      "bytes": 4443,
+      "sha256": "37d5cc0189b87e42b2695a624847a4997ec7e0cfbd864e629375380e15f05bcf"
     },
     {
       "path": "pages/book2/index.html",
-      "bytes": 7566,
-      "sha256": "dafa309f3d2d9310fe48dc049d5d91ecf5cec242863020af8ec2b9fd027dc448"
+      "bytes": 7753,
+      "sha256": "bd780f2de9dff1667ba630961d644fef0ae45a2902c64e9119399ceac38614ad"
     },
     {
       "path": "pages/book3/index.html",
-      "bytes": 6286,
-      "sha256": "290af99b3677f64b63807318dc7d2affb82f54aee8a881e1fcb93b6327cfd743"
+      "bytes": 6473,
+      "sha256": "11cb3a92f8565f345cb00e9a8d5cb55086bf163105db390107f39dce642735b1"
     },
     {
       "path": "pages/book3/master.html",
-      "bytes": 9352,
-      "sha256": "ac8a05ff36583f1e3fc92fc8bf0f76bd685cb41b885cfd89df3e54825790dc46"
+      "bytes": 9529,
+      "sha256": "a6c8ccec39e4649d063935cbbbc669b4d8656b89006167d60540ca7f1ddda0a5"
     },
     {
       "path": "pages/book3/nativity.html",
-      "bytes": 4740,
-      "sha256": "a70a115942b11d077dcdb0f3f9c968c2ead9c930188dc1accebd93737b79fe87"
+      "bytes": 4897,
+      "sha256": "24ace3e9167228f28d8f263e75ba322b1bf13c1158a218b4bebfad27d3124a8e"
     },
     {
       "path": "pages/buddhist/dhammapada.html",
-      "bytes": 6086,
-      "sha256": "a0a3d182e755cc84119847554ae8992da3eaac9a6180243fbbede178d7b98ccf"
+      "bytes": 6243,
+      "sha256": "e1461ef8f45c57228db0dd315833cfd37e8d4a3b1a7d783af5515d4bb9da7f50"
     },
     {
       "path": "pages/buddhist/heart.html",
-      "bytes": 4192,
-      "sha256": "51752c12c1bc837faf3e7888c6daa971cfe356c217a88bb7356361b338576dc4"
+      "bytes": 4358,
+      "sha256": "825c60d8c4890070546e5634811826a00855ea7da00f673ac0e9c157e658e943"
     },
     {
       "path": "pages/buddhist/index.html",
-      "bytes": 11096,
-      "sha256": "87cb57a6d355305603dafdc99563232f80a2e81ce796c56821cbc9763966f0f4"
+      "bytes": 11267,
+      "sha256": "f106f9fe2b91de58fa0e0ff71c68afcea14262393007906677b17a47508b17f4"
     },
     {
       "path": "pages/buddhist/metta.html",
-      "bytes": 3944,
-      "sha256": "0b49997fe7d8fdcf2838c34611380c1a81a06d9d35dc0197b41492e15354a2f1"
+      "bytes": 4101,
+      "sha256": "c26cfd68238bee664f542435a4d94f983b00d51b283016dfcf41b165867d7951"
     },
     {
       "path": "pages/buddhist/mn118.html",
-      "bytes": 5013,
-      "sha256": "11171a167a0f1370e1eff7e893619527815d2c49d86b1340e8c1056f0d1d2e2e"
+      "bytes": 5179,
+      "sha256": "41a5eddea2675addf010f5ac49895bf6349fe605dd8a003e361601b64a956129"
     },
     {
       "path": "pages/buddhist/sources.html",
-      "bytes": 12292,
-      "sha256": "7407b7516d6c99da7278e061bcba3f9820d606551172261d7cebf39ff886ed9c"
+      "bytes": 12449,
+      "sha256": "aaf6183d593e686506341cc4b225c9f5916416bb60af3a11b4a969acce3bd167"
     },
     {
       "path": "pages/calendar-atlas.html",
-      "bytes": 12247,
-      "sha256": "521fd94a407c8490356925650ffd7500412f3e5ca2cf0e02078a1e263038b012"
+      "bytes": 12435,
+      "sha256": "bdadb27ebd7720ee57997cfb4ac80c49c55818c05775c9caf2e352ed21a17fd1"
     },
     {
       "path": "pages/calendar-compare.html",
-      "bytes": 11052,
-      "sha256": "2946ff073f5fbadaf84691b75dd8c28c3fb46ceb552e32d05d60e589fb6193a4"
+      "bytes": 11229,
+      "sha256": "02e9f428c874599ec651ef7e0983a0eefc22a60ee4d46604086c5ab4ae010756"
     },
     {
       "path": "pages/calendar-search.html",
-      "bytes": 11934,
-      "sha256": "aeb1ffd69dcb57c40fd002d7ff02b23b007df915edc8bf1da5a19d29b5ae655b"
+      "bytes": 12066,
+      "sha256": "47f96ea3103ba7e2fa79b768d23530a7305ca50f2494caeba988b4900acf487a"
     },
     {
       "path": "pages/calendar-timeline.html",
-      "bytes": 14952,
-      "sha256": "21d5b255c82fe4d97e4c7620221f9c31a1c4ab7b6a559df21f52d272503bc91f"
+      "bytes": 15382,
+      "sha256": "dde89f1a57df8759e9635d2062e063fcd31fe74341431bd3fc1d63ac71bcdaa0"
+    },
+    {
+      "path": "pages/calendar-wheel.html",
+      "bytes": 3579,
+      "sha256": "6ca6d2ccb392bace34e79281738c33e841b85b5fb8331e23318568eef1c73279"
     },
     {
       "path": "pages/calendars.html",
-      "bytes": 11861,
-      "sha256": "17b372afb18f687af1d6d587433781fddac4761d10148b2a4d118eead2bb6123"
+      "bytes": 12004,
+      "sha256": "0c55b04c1c8e8f0c3b9b7a51a14e029dad4db695d0ae2b4b99350a5a5a46d16f"
     },
     {
       "path": "pages/calendars/chinese.html",
-      "bytes": 12335,
-      "sha256": "c6d3ce40b0bd516c1acaa942d2e486c278f39b5c236155d672b8c358cce61b4d"
+      "bytes": 12491,
+      "sha256": "6908a1d1b2c434631de013f955bb1a59501228b94a5038fa181dbaeb8da01b4b"
     },
     {
       "path": "pages/calendars/egyptian.html",
-      "bytes": 12274,
-      "sha256": "ebc1587daf19f66945bef5274f9e53acb0e5fd98ff8d3b032451030467dab09e"
+      "bytes": 12430,
+      "sha256": "cb09acf7c92bc5625bf82eb4ab4f0a5a9746a84e51d40bc48e65732f10a33e93"
     },
     {
       "path": "pages/calendars/hebrew.html",
-      "bytes": 12320,
-      "sha256": "b3771a52ef39e802005bb509673f675ce8de13426ac3a5c7ffb7070cbe3ddd96"
+      "bytes": 12476,
+      "sha256": "0e7fe658fe28d1949f8f33f24f2a7153d3420cb30b5d87964eaf7fd976801068"
     },
     {
       "path": "pages/calendars/vedic.html",
-      "bytes": 12314,
-      "sha256": "1f63f9d081ba5cca2114bd85f661162930ad1638f72f28cdd7f63b01f4b84690"
+      "bytes": 12470,
+      "sha256": "91f6a7fbcde1a35e6a24c367a3a1b9466444ddc17b251a931d61adbd6c9cc3e3"
     },
     {
       "path": "pages/calendars/western.html",
-      "bytes": 12303,
-      "sha256": "d946ab7fbb2804a59051762ea6b08ec5ce295ce30e0c841d6de8c03355b48d0d"
+      "bytes": 12459,
+      "sha256": "d798145c911da52f2628f019dddec3ab0c00450757c05b030ecf726eba6c856d"
     },
     {
       "path": "pages/chronology/alchemy.html",
-      "bytes": 11722,
-      "sha256": "4fd16f7c43b885a3191354431184bc79f52e4e96c8ad09cd7e1afda56c33bcad"
+      "bytes": 11890,
+      "sha256": "98d67522325c3ce611ad6041d90d9961a8fb42934044706880666e484c89b9c6"
     },
     {
       "path": "pages/chronology/field-guide.html",
-      "bytes": 13332,
-      "sha256": "802ea4b542be2e452c202065e1186ea98cc143e81794ae931a70f5767313d91d"
+      "bytes": 13500,
+      "sha256": "8ad874d249f8a56907ef2acf7c7683275abddaf2847162c3043081b32714b2d0"
     },
     {
       "path": "pages/chronology/hermetica.html",
-      "bytes": 14782,
-      "sha256": "f5066a1c6b2e9ba33f3b87a85ec514b130910a7a9ea2eb1dc827580202aca593"
+      "bytes": 14950,
+      "sha256": "1c96f1f9ab1ff2182d163e64e75776a9f4247ccf5cdfc79daf380fb659d8f4ef"
     },
     {
       "path": "pages/chronology/index.html",
-      "bytes": 10584,
-      "sha256": "4f90d0875be0f6025e0a5d3dd702047d432a52d2fceac94cf2164d59bed1f964"
+      "bytes": 10766,
+      "sha256": "b9150dee17f405a3d227dfb5d7a6ec5046a1670017e14e7b5466d6c98405cab0"
     },
     {
       "path": "pages/chronology/library.html",
-      "bytes": 10432,
-      "sha256": "da4dd3f8765573c41c4b3e2c9037ad90fffd86f2055316e7d584b5477dcbc54b"
+      "bytes": 10600,
+      "sha256": "dd757ddb62bbb4b2ec444f0fa26737f4590896263365897234e791725479d62e"
     },
     {
       "path": "pages/chronology/rituals.html",
-      "bytes": 8587,
-      "sha256": "ea9cfe0fa757bd00339fbcf44b67d0bc886e0911649551d7677e038c157a59b1"
+      "bytes": 8755,
+      "sha256": "66b703fde146527e25983043d9c21985ffda695a12e23229dec1bc083eec4cd1"
     },
     {
       "path": "pages/compare.html",
-      "bytes": 9012,
-      "sha256": "08407b721ef5b4b97a35e70ddbd25b9b3644e2129380e51d2ba80d8475c2a231"
+      "bytes": 9166,
+      "sha256": "9864a52d1703ccd5c9599993be4260149f0d6e1272924919e73a996f1b65351a"
     },
     {
       "path": "pages/confluence.html",
-      "bytes": 13493,
-      "sha256": "c4ce0f5795d337ea46ce87d649c2a23f9a986d05e92d14bad8dbe9dd0a4ebb30"
+      "bytes": 13672,
+      "sha256": "98c12d1311709f0169220ee9a980915c7d96fbe2eb6aac027c2a7ed4e94ecb6a"
+    },
+    {
+      "path": "pages/connections.html",
+      "bytes": 2963,
+      "sha256": "ea025c6d67edc6108001535a5d107daea3657cbcd65997617db1dd28d0b08acc"
     },
     {
       "path": "pages/contents.html",
-      "bytes": 21809,
-      "sha256": "07d0628600e17bda270004b571b9c1b306b371483cc6514261d465987a28e32e"
+      "bytes": 21952,
+      "sha256": "a00e0ee859e94b10a320e97e2e34a2ce28e5a5487c9601ddfc7f007f7dfda900"
     },
     {
       "path": "pages/country-calendars.html",
-      "bytes": 18904,
-      "sha256": "2d75e99cd1aa2560808715df5e19c78fade5f7686482aa0e28e3814e80edc1a7"
+      "bytes": 19022,
+      "sha256": "c29bbf7735c26135573b33bdbe0d6a7fc467d44a22c1c9fd001f06e0759d84f7"
     },
     {
       "path": "pages/cycles.html",
-      "bytes": 12852,
-      "sha256": "23ba13863be26f4b2e3f43bcbdcf68a1fe95fe442063626b11e7528b3b582a96"
+      "bytes": 13074,
+      "sha256": "24edebe74f49befa7e8cb6c4972dfb25b5429054ec8016d08ad68133bbbbe0ac"
+    },
+    {
+      "path": "pages/desktop.html",
+      "bytes": 14179,
+      "sha256": "c0e5bf679131406a1a78647432432d0e2dda8136f6d206bf2b89306d9d810f41"
     },
     {
       "path": "pages/eschatology-atlas.html",
-      "bytes": 15087,
-      "sha256": "3d9c5a3cb47262fbc787b56bc24135ee800c01c76a2b1b86ff6b36f396d5b266"
+      "bytes": 15263,
+      "sha256": "949ff99ceae2112ed1ecca2fe0c92eaadbb25580f010af44a3deb161db6f26c1"
     },
     {
       "path": "pages/event-horizon.html",
-      "bytes": 14158,
-      "sha256": "e70556bd135d7ba6539d41a2de8c246a1f69ab872a06741f419b1358944870da"
+      "bytes": 14311,
+      "sha256": "ac50e180e1ae7bbc5bdea7fef782937ce746c8a37da22fc844810dad964b046f"
     },
     {
       "path": "pages/experiment.html",
-      "bytes": 4488,
-      "sha256": "cf8fbba1696661311c53e277cbf978b1a2cd509d6317338a8ca1ab41c3ba65f9"
+      "bytes": 4662,
+      "sha256": "5dbe034754e769fb89d063c97977853e2589172076a07e598d69f28869d1dd74"
+    },
+    {
+      "path": "pages/gallery.html",
+      "bytes": 1759,
+      "sha256": "7308f42b87993a1d3ae374c166d5af3a94d7ca5a86b17d8c6f8f1c6c2878b221"
     },
     {
       "path": "pages/geomancy.html",
-      "bytes": 11190,
-      "sha256": "459543c34ff074df67e02b7f6dbd12c0ece65ec0ca3d7d067230fd3819bc61ff"
+      "bytes": 11359,
+      "sha256": "a93e8986400201afa5e1ce0705396086dd7524c1c09e8ddb10256882775d9897"
     },
     {
       "path": "pages/glossary.html",
-      "bytes": 4691,
-      "sha256": "1eb3a23bb03bfbae75fd7f0d114bc9c7921537692508498647dd7a41d2b6915a"
+      "bytes": 4845,
+      "sha256": "dcf0123a5f9373c5f0b2aa602193d007336af474ad7cc97a7f7c01ae6ae4ef17"
     },
     {
       "path": "pages/greatworks/agrippa.html",
-      "bytes": 2739,
-      "sha256": "a122695fcc872efac2ab5aad7091694a11d1f406e82b05f9fb6c5864abb7118d"
+      "bytes": 2905,
+      "sha256": "0bfae67fb2d833dc5556e24bb5019fafaf3543953f6e2c3274f503893a6d6ffd"
     },
     {
       "path": "pages/greatworks/crowley.html",
-      "bytes": 2671,
-      "sha256": "191c22cb4426f952486b0223dbe8cc2f71bfb74e78e3a32aaac8ee6630f3067e"
+      "bytes": 2837,
+      "sha256": "abf8f6d38c6c34073f1bae6a557512cbf426a8e1ee4fd835b1adf51233c67f42"
     },
     {
       "path": "pages/greatworks/dee.html",
-      "bytes": 2717,
-      "sha256": "6b1820fd38869fb07685f02c264f0c04788235164c8e3fa466a04f3f8c612b8e"
+      "bytes": 2883,
+      "sha256": "bc3e12c223445501d261bc4a2446230644af14102bffee14589ff9f45e7f1206"
     },
     {
       "path": "pages/greatworks/east.html",
-      "bytes": 3520,
-      "sha256": "95953928e8e24bbea4b19c21f0953fa16cf2e65165743acc14d7142c71fe8950"
+      "bytes": 3696,
+      "sha256": "0cb128acab2717c04c3fa6f9093a2da9a829d58a91e4e1b106daecca77425a85"
     },
     {
       "path": "pages/greatworks/hall.html",
-      "bytes": 2581,
-      "sha256": "a80fc79ec4c642b02e874802338aed2114c085e19b6720e270f20f83a8c9be10"
+      "bytes": 2747,
+      "sha256": "01275004d751192e2fe83c0fedfd78ce35afcd6dcbd046bf7c280da00e032789"
     },
     {
       "path": "pages/greatworks/hermetica.html",
-      "bytes": 2645,
-      "sha256": "d511978b2de64284ef8fbf2e2ad108477b49564e82b2ec1e09ec5fa783d5d5a2"
+      "bytes": 2811,
+      "sha256": "eb3448ed301c03d3b040bdc7b8287256806cc8e720de44b3082f5076256105d3"
     },
     {
       "path": "pages/greatworks/index.html",
-      "bytes": 4309,
-      "sha256": "2265dfa274fb796a25bc6555c3486e6e5bd68afe681f1844e2f8b3bf3a48cac0"
+      "bytes": 4485,
+      "sha256": "a6a4beb59875eb5158f7c597ae2a1a8c02474499623f4835a762a9d23c478fd3"
     },
     {
       "path": "pages/greatworks/kin.html",
-      "bytes": 2809,
-      "sha256": "47278a77e2b2e3d8d208d65fee74d7453f6dd4167e1976c05c96c96aee2196f4"
+      "bytes": 2975,
+      "sha256": "10a3dcc1e1c64c123990cee6788060f149029e5d6f245e0f63bc58dc89b02f5a"
     },
     {
       "path": "pages/greatworks/varahamihira.html",
-      "bytes": 3849,
-      "sha256": "0212cda4ff560d6b30a64be14fa3b5636440b1a501b97ffa6f34b7a75e1c5b80"
+      "bytes": 4024,
+      "sha256": "bc54e88fe5cff8045620222f1f51204240063a673ac882cd266b54c438082f8f"
     },
     {
       "path": "pages/greatworks/vivekananda.html",
-      "bytes": 4458,
-      "sha256": "84e3b39c98cf4fa60ff96258552662b986d0beb5c9eb7ffb83c69df5450d869d"
+      "bytes": 4624,
+      "sha256": "07b2249ad676309444102a8a34a813b006c30dbdaaa4573cd0adcf09ad0c9ac0"
     },
     {
       "path": "pages/greatworks/yogananda.html",
-      "bytes": 5595,
-      "sha256": "921d93cc9f1f469b2a2c18286d4901f527df2c44332a6dddb2ca948a367d7603"
+      "bytes": 5772,
+      "sha256": "68efb79f4ef122030e2a848f16118f075da38f4158952cfafcae9963b8315996"
     },
     {
       "path": "pages/handcalc.html",
-      "bytes": 16842,
-      "sha256": "4229f4f3df2c17b9d68ef94f4358bb5747599d50583ad6179544e680069a0471"
+      "bytes": 17011,
+      "sha256": "6b5c00830c810616234bb6d0c216edae94b181ff024a009fda74279e3c437bf4"
+    },
+    {
+      "path": "pages/houses.html",
+      "bytes": 2192,
+      "sha256": "241ec6e3c83cc404d6e855666e61cf852c1e763ab3a223700652fe10bb88c596"
     },
     {
       "path": "pages/how-it-works.html",
-      "bytes": 88375,
-      "sha256": "4dbe1b1c09189541bfa1af52a97b0d6a8ea0d6c8baec7c39d52f59f97b24e748"
+      "bytes": 88549,
+      "sha256": "4085499da64d76fc58c541e88855f110c1f0c7ccd7a372f3adf2602c831e5294"
     },
     {
       "path": "pages/iching.html",
-      "bytes": 9187,
-      "sha256": "b581af37587485b7496b4d16241d75a9956f8d63ed6dc61a8f92f6708e2cd85c"
+      "bytes": 9356,
+      "sha256": "1336ae0f16ac8cb46c1194d23a39e621961cf1589eea51f520a4f64858a8649b"
     },
     {
       "path": "pages/incense.html",
-      "bytes": 6044,
-      "sha256": "d92f34b616bed1ad7802f5145307a4770a8dc98d5d8074d4c2f00a6f912d06ae"
+      "bytes": 6187,
+      "sha256": "619559d950462e81168b8487a7ada3f0e17477b4a2970495fc8706ac5c6d2c8e"
     },
     {
       "path": "pages/interpret.html",
-      "bytes": 11102,
-      "sha256": "01e364ead934608d54a616791e56c684c225c58be1e0bfe0fda8e7a874ed2db3"
+      "bytes": 11276,
+      "sha256": "136a86aeb94556db954afb711805005bd2d1d67865081e43f671ba1348b5f0af"
     },
     {
       "path": "pages/jung/experiment.html",
-      "bytes": 5388,
-      "sha256": "999bab70c0b9e30f9d6b28ee8e4edda3a7630c74fadfdabf28282836d61f7bfa"
+      "bytes": 5576,
+      "sha256": "b15d3c573d6b35db0225fb994a80cb555d2c7bf33b6245bac0e58ffefce576ea"
     },
     {
       "path": "pages/jung/index.html",
-      "bytes": 6877,
-      "sha256": "db45e7167a3c4bee4c96715d6ee9f5c4a7f012285a414aeccb3973ff1b6bdddd"
+      "bytes": 7048,
+      "sha256": "c47c1ca6c8f80b2280ecb3200868c438674ce35cdd25564dbe1208f4345b29f3"
     },
     {
       "path": "pages/jung/sources.html",
-      "bytes": 9637,
-      "sha256": "9dc9ad0da3125bf3419243809074847208922c367aa3a4f505b2573599904c5d"
+      "bytes": 9814,
+      "sha256": "372ec3dd47d0507c75a158fca5473a973535395a8ee6cfaa9bc2cdd9584a7879"
     },
     {
       "path": "pages/jung/theory.html",
-      "bytes": 12703,
-      "sha256": "507b95d5b236b2df512337046fef94cb1aa957e8f2ce7ec9e141ce8690e5ccf5"
+      "bytes": 12891,
+      "sha256": "20336b84bbeebeb3fee06f3b765e9a4415719194d1c422e914900e560c064e74"
     },
     {
       "path": "pages/jung/timeline.html",
-      "bytes": 3773,
-      "sha256": "4e2443d1a14f0c57808fc07a547c77a589642ccb593207ff4e6b45088dddd944"
+      "bytes": 3950,
+      "sha256": "d1ebff15f835cb5f07e9b6dc5d979a730a87fa9168549548d597b7a37dbf0711"
     },
     {
       "path": "pages/jung/tool.html",
-      "bytes": 7911,
-      "sha256": "4f42718a57bdbc524aa1df4d20d41eb5fac86970acdf9fcf556bd8cb5e36e869"
+      "bytes": 8083,
+      "sha256": "df250f5226fa58fab7f699d944c9a5f7e1f2092369d0ef073d3a881b3da82ae2"
     },
     {
       "path": "pages/kabbalah.html",
-      "bytes": 10860,
-      "sha256": "408878a816764845cd4c8d852e2d69270fffbd09a8f86fed83fae172cb4e498a"
+      "bytes": 11029,
+      "sha256": "69c1cadff30d6984d141dc72fa5e7dbbf19d2569ad15065cc6171f6a80876691"
     },
     {
       "path": "pages/kuta.html",
-      "bytes": 12270,
-      "sha256": "c8e0f013f5cf3982e36d230baa1b1dc92f3e63403cb6516467c84028efb1f9e3"
+      "bytes": 12464,
+      "sha256": "1f4b256a574bb17999bbb7e366982090f63698d1536d48ec8f7b618cf676c86a"
     },
     {
       "path": "pages/learn.html",
-      "bytes": 76300,
-      "sha256": "55f765f858ed5eb2f30996ced08feae84d801d84c678519df7fd6ad184d15b7d"
+      "bytes": 76789,
+      "sha256": "fa79e5e4ebfa9ba2c56b0a96e976223f9dba196d02273dd4f496cb3583f41a3c"
     },
     {
       "path": "pages/library/esoteric.html",
-      "bytes": 4071,
-      "sha256": "ebd8a711a6703a9fee93572d630e9fdc40c43bd25a17f893dc6bd343d893b857"
+      "bytes": 4248,
+      "sha256": "9077fd285634c5de1591908d4cd5d05f4c7e9f47cd3d3211bc78d306e21efe8d"
     },
     {
       "path": "pages/library/index.html",
-      "bytes": 8666,
-      "sha256": "e5269950ba41efd176bfe40959c1390776a40b30bfac302241ef8f7d3429bb83"
+      "bytes": 8828,
+      "sha256": "a4182ea0e06e6308a179977dcc6394bd0b0fe0f4372acf375c26b55f7429187c"
     },
     {
       "path": "pages/library/indian.html",
-      "bytes": 4158,
-      "sha256": "c227aab35647a3d5cefda727edd3ea72e3623d35e7aa8006db08563f4784f5c5"
+      "bytes": 4344,
+      "sha256": "822a45f6499cde146ed1f4ac07a71f9a7d531006323cf5449f68e54882400361"
     },
     {
       "path": "pages/library/western.html",
-      "bytes": 3895,
-      "sha256": "201e29780303646c7f47da4a7c3e3287d24568925d7cce3616752697127d4c67"
+      "bytes": 4072,
+      "sha256": "9ecafe5569c9b399c0509fc6775b660a6b70d7126006efe7c693d9052c97bd76"
     },
     {
       "path": "pages/master.html",
-      "bytes": 2338,
-      "sha256": "6f27a82108dcb370defef4347b01d16e86f17547c78150a68c7530ad16047ebb"
+      "bytes": 2418,
+      "sha256": "da957abe62120753c3607b99598e7362aad1618142d5d3d6db07e287eb0a233e"
     },
     {
       "path": "pages/mcp.html",
-      "bytes": 7356,
-      "sha256": "f34d91ef9c9d054f61f92add93364a6ba6d5c7e93bfbcdf33df35f2c9639d539"
+      "bytes": 7493,
+      "sha256": "488c2b6849fe1426d9a3c858dd70f146003642ba0674a72e2885624c4ac8654f"
     },
     {
       "path": "pages/moments.html",
-      "bytes": 11517,
-      "sha256": "84174326ee0e45cfb1d4a04737c328b9f0ba1212b87c5f88f5faad34d9941f33"
+      "bytes": 11686,
+      "sha256": "56a491aa42e052a5b779b4593dc516c961ddb52810d0c7665ebb64a19d099df6"
     },
     {
       "path": "pages/muhurta.html",
-      "bytes": 11206,
-      "sha256": "bfbe5bf18e1252ef07c4e223b8a1e52b9140a33e4a3b6177055ed6c59f784e85"
+      "bytes": 11384,
+      "sha256": "4ccc29b347f4ba5c423b8396d97274254bee8868abace42a2930db879409eaf5"
     },
     {
       "path": "pages/newton-chronology.html",
-      "bytes": 15076,
-      "sha256": "d297f3b63fc10ab2ba89628b192cdadbe06f2d2b5487b6bdc25548b4cb1abc93"
+      "bytes": 15236,
+      "sha256": "ee882e7f18d6367f1e4942fac1dd5bbda9c8118359a67ef7757260dde54eed96"
     },
     {
       "path": "pages/now.html",
-      "bytes": 4255,
-      "sha256": "2827aca98208f9ff79f03fa15250a34fe6aa61fa822f1dea7434ba9616aea557"
+      "bytes": 4429,
+      "sha256": "c5af4f182ef0a5749d032a3d953c2fdb40a268317c6d7098114fe1a0f842c91c"
     },
     {
       "path": "pages/opgraph.html",
-      "bytes": 17837,
-      "sha256": "02b7cb3495a7ef1a568582157d0639601b5d48f5c782e3dba67f904706af7b99"
+      "bytes": 18016,
+      "sha256": "c0789aa814bf4768bff9ff1530ca4ab78a08cf6b95487bd3acc56bd7213c0212"
     },
     {
       "path": "pages/picatrix/correspondences.html",
-      "bytes": 7997,
-      "sha256": "a57cb89a720fac21c7aea3e2a597d0be130347c1129b2e055f311ffd40f60246"
+      "bytes": 8174,
+      "sha256": "c538e22b03c7db27236a5ae35804ff6320bb820b7a9fcf52bd217d166bff3e08"
     },
     {
       "path": "pages/picatrix/election.html",
-      "bytes": 6309,
-      "sha256": "c1e10654f0f9912c413624d63877f57a226a9302a88c2354a132906d856b3e6e"
+      "bytes": 6503,
+      "sha256": "2f22a9bd4017283339428689facc790a546ede4782c247405a8c384b20dd836d"
     },
     {
       "path": "pages/picatrix/faces.html",
-      "bytes": 5931,
-      "sha256": "322a58be94cda1bdb943f180e1248bba67da4b0e87cffcaefe65237229ba58b5"
+      "bytes": 6088,
+      "sha256": "db34543ca305601b8c9bba100424391be95122baa59e7af869001d2c1c9fcd73"
     },
     {
       "path": "pages/picatrix/index.html",
-      "bytes": 11365,
-      "sha256": "4daed64395020b3915b9643baf6893b9803881f129216db68db54ca92a3d8f78"
+      "bytes": 11552,
+      "sha256": "160063605a99c0e61f1b456aac450f916d1e39d7242109aa0c4f31deee6feecc"
     },
     {
       "path": "pages/picatrix/kameas.html",
-      "bytes": 7127,
-      "sha256": "f962da73073d404ef07779b1dd552afbf4708d2e0c6c51019dc29c30a2037ce4"
+      "bytes": 7299,
+      "sha256": "e2ac9d0bdbabc44cc03c8e54a99d57b62ce0383b2ce91c36b386af3b629767d0"
     },
     {
       "path": "pages/picatrix/mansions.html",
-      "bytes": 5985,
-      "sha256": "ada89b6951579010f1d56ab09384bcb98044a150c6ce37722ce46815a51323b0"
+      "bytes": 6142,
+      "sha256": "b257a61c139b702899567dd3e12b4f85df4e7c2dba566b0329ee8d4dad3bb526"
     },
     {
       "path": "pages/picatrix/prayers.html",
-      "bytes": 2639,
-      "sha256": "e5afe567bdf42d22f454faeaf735e1da16093f279a098867556952b992ae6d3b"
+      "bytes": 2805,
+      "sha256": "a09243542440a87425c8d69962a08f13aa70c6f3b63d6c99efb923bcf2cbf58f"
     },
     {
       "path": "pages/picatrix/stars.html",
-      "bytes": 8464,
-      "sha256": "fdefbb16aea8855efb32cdf38b03a00fa216e60d299d1d3239f26dec87c05400"
+      "bytes": 8621,
+      "sha256": "0d3340ba77da116c4e3fa70ed11e4342fcf379e9bbbd5c5a2188427a79830e89"
     },
     {
       "path": "pages/picatrix/talisman.html",
-      "bytes": 6128,
-      "sha256": "ea5460402f05aca85f1a40c98dd4e5b7eb3403fa07c8c3eda44a66fbf152b338"
+      "bytes": 6285,
+      "sha256": "6a50abd652abbb4a55e23188bf5dec29aa4de0d3aa6d5f65722b057c61e14a19"
+    },
+    {
+      "path": "pages/planets.html",
+      "bytes": 2042,
+      "sha256": "f8a7514010e184950c3eed93a86b70231deea95626415466a706d0116def672a"
     },
     {
       "path": "pages/practices/index.html",
-      "bytes": 8263,
-      "sha256": "3325c5fb8dde1c84c84a52003993fe290c4ff42badcddc43c30fb9186dc44fb2"
+      "bytes": 8434,
+      "sha256": "6719119d580af93d7d450cb56fed62fbda6bdaee312ff1b2514d1139ea8bca95"
     },
     {
       "path": "pages/practices/mudras.html",
-      "bytes": 5930,
-      "sha256": "d314adbddd610d28b85350cb044b038ccd787a4db45f14f3fc51dfb2d93cd517"
+      "bytes": 6096,
+      "sha256": "f913824707204791867642927eda832740daa9216c983b2be3e77afe249f9946"
     },
     {
       "path": "pages/prasna.html",
-      "bytes": 13173,
-      "sha256": "67e3a811dc6a47b9dbd546388cc65ec5ffe52e45e6352a400db80cdd999119e4"
+      "bytes": 13351,
+      "sha256": "04a93eedaf03012427c5d383c2f93d08c0f367f6a726a6dceae80e6c0f5460f6"
     },
     {
       "path": "pages/rasa.html",
-      "bytes": 18006,
-      "sha256": "8e07ec2a8f2e68225ce6d94f38ba693fa1eeec60c0a478e95af7648c944faa4d"
+      "bytes": 18184,
+      "sha256": "71c3e1b204c85bd6249171c5242858f4e490f7491b47e10710502c62ae083489"
     },
     {
       "path": "pages/read.html",
-      "bytes": 7788,
-      "sha256": "f0dbef5227cc91aaf80ad721bcd8e4b8feb359a9ec621d352dedf3befdd5310c"
+      "bytes": 7962,
+      "sha256": "e7ce2dce79d3a1686cf8bef475221b959cc7e707c4428960c2ea823729ec2f6c"
+    },
+    {
+      "path": "pages/reading-lab.html",
+      "bytes": 11055,
+      "sha256": "ee66eaf89015a74a0b018b7998854e227087d694000291b1bcf230bb565022da"
     },
     {
       "path": "pages/roadmap.html",
-      "bytes": 16657,
-      "sha256": "b90dd7b09348a5ec6180eb7c911fdffaad3bcad0f3ff0a7be61f091df796b518"
+      "bytes": 16831,
+      "sha256": "7582a7ef0ef7b001b56786f2ed22bd929bdb4ea35eb411f8647f252c9c3d75eb"
     },
     {
       "path": "pages/runes.html",
-      "bytes": 10219,
-      "sha256": "c7341225576d422744539249ba15de93728c70876bb48e7781051ef5cb3cab26"
+      "bytes": 10388,
+      "sha256": "65c1cc25b7c32a600da036f18b2b87c5b9e06e5d3fcc09805d13629c6e3850ef"
     },
     {
       "path": "pages/sigil-studio.html",
-      "bytes": 15285,
-      "sha256": "4850b808107f068389c794c7de426ea432b2fd39dfa4b5aeb7aa59320c54e24a"
+      "bytes": 15418,
+      "sha256": "2038c02e58eb11403f3a6ee4b44b86337fb82bb4c0267c10ff891602e2c17f80"
+    },
+    {
+      "path": "pages/signs.html",
+      "bytes": 2148,
+      "sha256": "6a6ca6e7cbdb5688134b525f5fd954d793e3cbb94470d5c76d07c30f0db5d694"
+    },
+    {
+      "path": "pages/sphere.html",
+      "bytes": 4993,
+      "sha256": "9d0bdcc983644da94056b62977aefc6f068b5babd98fa57b249e13d02b3589fe"
     },
     {
       "path": "pages/standards.html",
-      "bytes": 8641,
-      "sha256": "b4c9a0ccfddce0188ccfc29fb73a4bfa44598a524cac06789193e9e8c4a366ec"
+      "bytes": 8765,
+      "sha256": "6aad7a7c9e10b2906ae217988ebd1a71378b769f0d7fab8251d6065475ea18b8"
     },
     {
       "path": "pages/structure.html",
-      "bytes": 3070,
-      "sha256": "db63338e717cd064adc52acddf933734507c53e56e23090fba475bf719406545"
+      "bytes": 3244,
+      "sha256": "627913f847528f3e2541e38338a30c22b12db400cf4e4ab3eacafd360487e90e"
     },
     {
       "path": "pages/studio.html",
-      "bytes": 17422,
-      "sha256": "9b5dfcfaa37c1ad3993065def9cef9eb78030c200937c22bafcfac62ffae714b"
+      "bytes": 17575,
+      "sha256": "d049eefb2c5268733d54279ba5fe71506b5226213f35c2f104fbd7802d07d742"
     },
     {
       "path": "pages/synastry.html",
-      "bytes": 11426,
-      "sha256": "d66952b0b33d419a6a48826709cdde07199c9d051a2149136d2d22a03f4ecd65"
+      "bytes": 11595,
+      "sha256": "b62f4c45f022e0ef264ae64f0190b7dfa6bf576ab65cae9f439d2e72f43a92ce"
     },
     {
       "path": "pages/tajika.html",
-      "bytes": 14966,
-      "sha256": "7ee5d25e3549773f7f62876fdee2742e490522018675a44a36fcb5fe6578e9d8"
+      "bytes": 15144,
+      "sha256": "b533bb92e3cf3cf236ad8b72e76b9cc02b12695e39bb0a3d7eb43cb7584eb809"
     },
     {
       "path": "pages/tarot.html",
-      "bytes": 8708,
-      "sha256": "f56525f266562e0e5542c1bd64d7378f2154e1cb0eef3e3a3c0a995df2898048"
+      "bytes": 8857,
+      "sha256": "5a89e7d6cccaa78786a5c9715a2a4574c4646a3784ebf81d290c5a3e135b3941"
     },
     {
       "path": "pages/thelemic-times.html",
-      "bytes": 9260,
-      "sha256": "c7c600aeaedcb540306aeb2ef6450d976cfcb3cb6ba9dc8de67b2124762788a7"
+      "bytes": 9429,
+      "sha256": "1df22a480f453b0d10729ad383196bf8c92f16dbcf578219fe121be715ada0ee"
     },
     {
       "path": "pages/timelords.html",
-      "bytes": 12322,
-      "sha256": "2cdba48550287b8c999621fe1fffe15bb3ad7c4f15eb155024a460607f61a045"
+      "bytes": 12480,
+      "sha256": "c8ed964a9995b9a9f462461a410f5d72db352e623e8cd62ef311762dbe2ccd6c"
     },
     {
       "path": "pages/tithi-pravesha.html",
-      "bytes": 11696,
-      "sha256": "b1d8e9ab5df622259251fcaf1c28b280c0f8fade5a949a857607d1b565f28747"
+      "bytes": 11874,
+      "sha256": "263acdf284374f693e29228b06c9d5068843bfa98b514e6d1f08939404a7f5cf"
+    },
+    {
+      "path": "pages/today.html",
+      "bytes": 23215,
+      "sha256": "85202362e14aae38cffc922350ed87d33bfbf29acd5f57c7103e83930349f86e"
     },
     {
       "path": "pages/tools.html",
-      "bytes": 53540,
-      "sha256": "48c32b5d0f7dee08900f60cda600cddcebb02a3a03a954af21b0e440a55289be"
+      "bytes": 54039,
+      "sha256": "30739af0384298d51816d4e80dff6c92c810fe6023d4af243d10a6006765cd2c"
     },
     {
       "path": "pages/trajectory.html",
-      "bytes": 7758,
-      "sha256": "b2a492ba52c56354791cbff42ff48e6341c32fc3fc04b01deb529d63d5354645"
+      "bytes": 7927,
+      "sha256": "0e5e353ef5cffef9880190c9f2464a930d9474122ed7a943e549dd410ccb1e34"
     },
     {
       "path": "pages/transits.html",
-      "bytes": 12012,
-      "sha256": "d3d5f5ac8169721aa84f1c0d83a447b3e5098b15f1619bd643c07f259c1f6afc"
+      "bytes": 12161,
+      "sha256": "e4eb9507c9a7e329659123b20319f49035eb589f48379be2327777a224e7b38d"
     },
     {
       "path": "pages/vedic/course.html",
-      "bytes": 32224,
-      "sha256": "7e27c57b2ab949f0ba564482ce204ab03e178a819317808d1c4244518cdba1f3"
+      "bytes": 32415,
+      "sha256": "b5cc14d68732a3a4704a17b8124782847ff9c1049c97ef27c762e365c58aa8cb"
     },
     {
       "path": "pages/vedic/delineation.html",
-      "bytes": 7635,
-      "sha256": "08f8778f9c5aba996134d7037848f090f7b2e4f2f7c6939ce937993ce3f4b103"
+      "bytes": 7826,
+      "sha256": "06c4139ac2b7ef661b7b1024b874a233664f97202949e9c1c30f0ca8097015cc"
     },
     {
       "path": "pages/vedic/index.html",
-      "bytes": 13832,
-      "sha256": "7b146579fef932349d6a11b2e8c1d3a978ab3c735d192846796fa7386da9e1f7"
+      "bytes": 13988,
+      "sha256": "a1cb293a4f3cde6f049d28ca26b62dc80c0a2fbf20717182e131b063b4bd3244"
     },
     {
       "path": "pages/vedic/yogas.html",
-      "bytes": 7915,
-      "sha256": "42f4d1232ec224edcaa7f68a42af43393caf44f7736c4f04ddb16c320ee2a97c"
+      "bytes": 8097,
+      "sha256": "b8a2395c49a540df3b5a6b7dbf02bbea659ccdcd2488d0ebe147639fbe168c49"
     },
     {
       "path": "pages/workbench.html",
-      "bytes": 15354,
-      "sha256": "9f7d826e80047247c102e6fac7667e53bddef96a03ff58381951567d862cefa4"
+      "bytes": 15523,
+      "sha256": "79976cc0f59b0efc594a322c2c1e2c7023f1f5a7497a56639f38b8fe3ffbb7a0"
     },
     {
       "path": "pages/workflow.html",
-      "bytes": 18722,
-      "sha256": "da71b3c042f34522b56a24abe3126dacb17e42e5959c001c2a7b09b5dfdaa6e9"
+      "bytes": 18865,
+      "sha256": "4a0488b60615e5f7bac058aa0d37afc3b0c0200b0f442cc22dfc820f557c799c"
     },
     {
       "path": "pages/world-events.html",
-      "bytes": 10820,
-      "sha256": "527e51ceef98d890fa346fc2b6f8548f6e7637a13ffc53dfd1d83f1cc440a16f"
+      "bytes": 10991,
+      "sha256": "f7ed7a62bd546f5df54cf1244d45c4a5bd9fbd2160604358ca2fda80d524cacb"
+    },
+    {
+      "path": "pages/year-tunnel.html",
+      "bytes": 4668,
+      "sha256": "7400b6dd4eb7b2d912232fbe1bde59291f0df6c921ef2739c3f4de7cba9a1222"
     },
     {
       "path": "pages/yoga/index.html",
-      "bytes": 9983,
-      "sha256": "09f1856ee16dbe97a4521aa1196bababff6c0f4f0136e712d848e17419b6a7d9"
+      "bytes": 10163,
+      "sha256": "080b3998f9cf4734c39c5bcbafd755532510ca78fc33515da3c8ea307c8877e7"
     },
     {
       "path": "pages/yoga/pada1.html",
-      "bytes": 3613,
-      "sha256": "9e1ef4232c350c34bad306ca4888806dfc01c44286d8974044e115fc4eec5b8c"
+      "bytes": 3788,
+      "sha256": "9db760cb68ce8a698b83801383f897276e91a8503699ee0b0010fa775f6e9d1a"
     },
     {
       "path": "pages/yoga/pada2.html",
-      "bytes": 3784,
-      "sha256": "e48b1827ab44de3961190aa7e678a121e9d42bcc1a5b9f31200f7c05daec5333"
+      "bytes": 3959,
+      "sha256": "c865269f397ad8892f127c77b823c5559a6177bedd3f54b8fd725f7ee813b5e7"
     },
     {
       "path": "pages/yoga/pada3.html",
-      "bytes": 4852,
-      "sha256": "8720e3f2123cc96fe70a55bda52de84c512a7e4154150587c5cc0116a725600f"
+      "bytes": 5027,
+      "sha256": "ceb1d8e392728dbe09e2e008438d14b156d7a56e9661b41990d2505e40c76053"
     },
     {
       "path": "pages/yoga/pada4.html",
-      "bytes": 4243,
-      "sha256": "da8f64f02062e44dbce8b0f2c0d0d0f8a40362f44e8f4d914d51ba32289a6553"
+      "bytes": 4418,
+      "sha256": "16012063f10fcf0955edcd5be7eddb76d22bd008da894131f2dfd29e98b5f083"
     },
     {
       "path": "pages/yoga/sources.html",
-      "bytes": 9800,
-      "sha256": "aa110bb5372de5808a7a248487bf3c213028fcde222e7a5e50d1ec55262f11e3"
+      "bytes": 9946,
+      "sha256": "f53b8881384d3428f8d36fe5f6ce49a4f43585f07b65fb5e9b3919d34ae8e4b4"
     },
     {
       "path": "pages/yoga/theory.html",
-      "bytes": 23015,
-      "sha256": "f663a61ed8d98d72fddefc0afb068c3757f54bee62ad6cd331dc33b6198d8b30"
+      "bytes": 23192,
+      "sha256": "8c724fe3cdf70c1c531ddecb2c48e777ea18f72a350e10d44e39fc30bf36fc3c"
     }
   ]
 }

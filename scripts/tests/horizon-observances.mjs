@@ -67,8 +67,8 @@ export function run(){
     const scan=Array.from({length:4},(_,i)=>rows(`2027-03-${String(8+i).padStart(2,'0')}`)).flat().filter(r=>r.id.includes('-eid-fitr-'));
     for(const variant of ['islamic-civil','islamic-umalqura'])assert.ok(scan.some(r=>r.variantId===variant&&r.status==='projected-calendar'));
   });
-  test('HKO2027 and2030 published New Year dates retain actual runtime disagreement',()=>{
-    for(const date of ['2027-02-06','2030-02-03']){const input=fixture(date),before=json(input.calendars),r=observancesForDate(input).find(r=>r.id.includes('-lunar-new-year-'));assert.ok(r);assert.deepEqual(input.calendars,before);assert.equal(r.calendarComparison.published.month,1);assert.equal(r.calendarComparison.published.day,1);const c=input.calendars.find(c=>c.id==='chinese');assert.equal(r.calendarComparison.runtime.text,c.text);const matches=r.calendarComparison.runtime.month===1&&r.calendarComparison.runtime.day===1&&!r.calendarComparison.runtime.leap;assert.equal(r.calendarComparison.status,matches?'matches':'mismatch');if(process.versions.icu==='78.3')assert.equal(r.calendarComparison.status,'mismatch');}
+  test('HKO2027 and2030 published New Year dates now match the calculated Chinese calendar',()=>{
+    for(const date of ['2027-02-06','2030-02-03']){const input=fixture(date),before=json(input.calendars),r=observancesForDate(input).find(r=>r.id.includes('-lunar-new-year-'));assert.ok(r);assert.deepEqual(input.calendars,before);assert.equal(r.calendarComparison.published.month,1);assert.equal(r.calendarComparison.published.day,1);const c=input.calendars.find(c=>c.id==='chinese');assert.equal(r.calendarComparison.runtime.text,c.text);const matches=r.calendarComparison.runtime.month===1&&r.calendarComparison.runtime.day===1&&!r.calendarComparison.runtime.leap;assert.equal(r.calendarComparison.status,matches?'matches':'mismatch');assert.equal(r.calendarComparison.status,'matches');}
     assert.ok(!has(rows('2027-02-07'),'lunar-new-year'));
   });
   test('HKO intercalary fifth month does not duplicate Dragon Boat Festival',()=>{
@@ -76,7 +76,7 @@ export function run(){
   });
   test('HKO festival facts cover all five years without silently repairing runtime calendars',()=>{
     assert.equal(HKO_OBSERVANCE_DATES.length,25);
-    for(const item of HKO_OBSERVANCE_DATES){const result=rows(item.date).find(r=>r.id.includes(`-${item.key}-`));assert.ok(result);assert.ok(result.sourceIds.includes(item.sourceId));assert.ok(['matches','mismatch','unavailable'].includes(result.calendarComparison.status));}
+    for(const item of HKO_OBSERVANCE_DATES){const result=rows(item.date).find(r=>r.id.includes(`-${item.key}-`));assert.ok(result);assert.ok(result.sourceIds.includes(item.sourceId));assert.equal(result.calendarComparison.status,'matches');}
   });
   test('GovHK Mid-Autumn festival is not its following public holiday',()=>{
     assert.ok(has(rows('2027-09-15'),'mid-autumn'));assert.ok(!has(rows('2027-09-16'),'mid-autumn'));

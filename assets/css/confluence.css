@@ -109,7 +109,7 @@
 .cfl-spine-rule   { stroke:var(--accent-soft, #d9b15a); stroke-width:1; opacity:.7; }
 .cfl-tick         { stroke:var(--dg-tick, #b3a37e); stroke-width:1; opacity:.28; }
 .cfl-tick-major   { opacity:.5; }
-.cfl-tick-label   { fill:var(--dg-label, #9b8e6e); font-family:var(--font-sans); font-size:11px;
+.cfl-tick-label   { fill:var(--dg-label, #6d6247); font-family:var(--font-sans); font-size:11px;
   font-variant-numeric:tabular-nums; }
 
 .cfl-cert-band    { fill:var(--dg-band, rgba(194,180,143,.28)); }
@@ -350,12 +350,12 @@
 .cfl-ruler { position:sticky; left:0; z-index:2; width:0; height:0; pointer-events:none; }
 .cfl-ruler-label { position:absolute; left:0; width:var(--cfl-gutter, 64px); transform:translateY(-50%);
   text-align:right; padding-right:6px; font-family:var(--font-sans); font-size:11px;
-  font-variant-numeric:tabular-nums; color:var(--dg-label, #9b8e6e); white-space:nowrap; }
+  font-variant-numeric:tabular-nums; color:var(--dg-label, #6d6247); white-space:nowrap; }
 .cfl-century-bracket { position:absolute; left:2px; width:8px; border-left:1px solid var(--dg-tick, #b3a37e);
   border-top:1px solid var(--dg-tick, #b3a37e); border-bottom:1px solid var(--dg-tick, #b3a37e); opacity:.5; }
 .cfl-century-label { position:absolute; left:10px; top:50%; transform:translateY(-50%) rotate(-90deg);
   transform-origin:left center; font-family:var(--font-sans); font-size:8px; letter-spacing:.04em;
-  color:var(--dg-label, #9b8e6e); white-space:nowrap; }
+  color:var(--dg-label, #6d6247); white-space:nowrap; }
 @media (max-width:1139.9px) {
   .cfl-minimap { display:none; }
   .cfl-instrument { grid-template-columns: minmax(0, 1fr); }
@@ -394,7 +394,7 @@
   background:var(--surface-inset); overflow:hidden; cursor:pointer; }
 .cfl-minimap svg { display:block; width:100%; height:100%; }
 .cfl-mm-era { fill:var(--dg-era, #efe6d2); opacity:.5; }
-.cfl-mm-era-label { fill:var(--dg-label, #9b8e6e); font-family:var(--font-sans); font-size:8px; }
+.cfl-mm-era-label { fill:var(--dg-label, #6d6247); font-family:var(--font-sans); font-size:8px; }
 .cfl-mm-cell { fill:var(--cfl-mm-ink); }
 .cfl-mm-lens { fill:var(--cfl-lens); fill-opacity:.06; stroke:var(--cfl-lens); stroke-width:1.5; cursor:grab; }
 
@@ -416,7 +416,7 @@
 .cfl-spark-self { stroke:var(--accent); stroke-width:3; }
 .cfl-spark-out, .cfl-spark-in { stroke:var(--dg-edge, #c2b48f); stroke-width:2; }
 .cfl-spark-more { fill:var(--text-faint); font-family:var(--font-sans); font-size:8px; }
-.cfl-spark-cap { display:block; font-family:var(--font-sans); font-size:8px; color:var(--dg-label, #9b8e6e); letter-spacing:.02em; }
+.cfl-spark-cap { display:block; font-family:var(--font-sans); font-size:8px; color:var(--dg-label, #6d6247); letter-spacing:.02em; }
 .cfl-card-excerpt { margin:.35rem 0 0; font-size:.86rem; color:var(--text); line-height:1.4; }
 .cfl-card-journeys { margin:.3rem 0 0; font-family:var(--font-sans); font-size:.74rem; color:var(--text-muted); }
 .cfl-card-foot { display:flex; align-items:center; gap:.4rem; margin-top:.4rem; flex-wrap:wrap; }

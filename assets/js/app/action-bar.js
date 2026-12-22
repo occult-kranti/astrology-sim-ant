@@ -35,7 +35,9 @@ export function computeFlow(btn, statusEl, fn, { banner, firstPanel } = {}) {
         return;
       }
       const target = (banner && !banner.hidden) ? banner : (firstPanel || null);
-      if (target) {
+      // a result worked out while the page loads must not pull the reader down the page
+      const asked = typeof navigator === 'undefined' || navigator.userActivation?.hasBeenActive !== false;
+      if (target && asked) {
         try {
           if (target.tabIndex === undefined || target.tabIndex < 0) target.tabIndex = -1;
           target.focus({ preventScroll: true });

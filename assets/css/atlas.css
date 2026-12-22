@@ -200,3 +200,21 @@ ul.sky-list { list-style: none; margin: 1rem 0; padding: 0; } .sky-list li + li 
 .stage-bar button[data-a="in"], .stage-bar button[data-a="out"] { width: 42px; padding: 0; font-size: 1.3rem; }
 body.atlas .subttl { font: 400 clamp(1.2rem, 1.05rem + .7vw, 1.55rem)/1.25 var(--serif); color: var(--ui-ink); margin: -.3rem 0 .8rem; max-width: 34ch; opacity: .86; }
 .stage-bar.is-under { position: static; justify-content: flex-start; padding: .6rem 0 .2rem; } .stage-bar.is-under button { background: var(--ui-surface); color: var(--ui-ink); border-color: var(--ui-border); } .stage-bar.is-under button[aria-pressed="true"] { background: var(--ui-ink); color: var(--ui-canvas); }
+
+/* Labels that sit on a filled colour take the colour made for them. */
+.observatory-shell .skip-link { background: var(--ui-ink); color: var(--ui-canvas); }
+.observatory-shell :is(.cmp-filter[aria-pressed="true"], .cmp-filter.is-on, .cmp-filter.active, .cmp-claim-n) { background: var(--ui-action); color: var(--ui-on-action); }
+.observatory-shell .cmp-filter[aria-pressed="true"] .cmp-fcount { color: inherit; }
+.observatory-shell .cy-tri { color: var(--ui-canvas); }
+html[data-ui-theme] body.observatory-shell button.atlas-secondary[type="submit"]:not(.ghost) { color: var(--ui-on-action); }
+.observatory-shell .cfl-century-label { color: var(--ui-muted); opacity: 1; }
+.observatory-shell .chip-toggle[aria-pressed="false"] { opacity: .8; }
+.observatory-shell .cr-country-tab[aria-selected="true"], .observatory-shell .cr-country-tab[aria-current] { background: var(--ui-ink); color: var(--ui-canvas); }
+.observatory-shell .mp-chip { border: 1px solid var(--ui-border); border-radius: 22px; background: var(--ui-surface); padding: 0 .3rem 0 .9rem; }
+.observatory-shell .mp-chip button { border: 0; background: none; box-shadow: none; color: var(--ui-ink); font: 500 .88rem/1 var(--sans); min-height: 42px; padding: 0 .4rem; cursor: pointer; }
+.observatory-shell .mp-chip .mp-chip-x { color: var(--ui-muted); min-width: 36px; }
+html:not([data-ui-theme="midnight"]) .observatory-shell :is(.ag-body-glyph, .rl-row-glyph) { filter: brightness(.5) saturate(1.6); }
+html:not([data-ui-theme="midnight"]) .observatory-shell .cfl-label { color: var(--ui-muted); }
+.observatory-shell table.data :is(td, th), .observatory-shell table.data :is(td, th) a { overflow-wrap: break-word; word-break: normal; }
+.observatory-shell .cfl-century-label { filter: none; }
+.signs-terms small, .lv-terms small { color: inherit; }
