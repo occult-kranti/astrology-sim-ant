@@ -190,12 +190,25 @@ function skyStrip(btn) {
   };
   (window.requestIdleCallback || (f => setTimeout(f, 400)))(go, { timeout: 1500 });
 }
-// ---- machine times (2026-12-22T06:04:00.491Z) read as dates; data boxes keep them exact
+// ---- machine times (2026-12-22T06:04:00.491Z) read as dates; data boxes keep them exact,
+// and the box around a plain date keeps the exact time in data-exact-time and its tooltip
 const ISO = /\b(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:?\d\d)?/g, MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 function plainTimes(main) {
-  const one = t => { if (t.data.includes('T') && ISO.test(t.data) && !t.parentElement?.closest('pre,code,textarea,script,style,[contenteditable],[data-exact]')) t.data = t.data.replace(ISO, (m, y, mo, d, h, i, z) => `${+d} ${MON[mo - 1]} ${y}, ${h}:${i}${z === 'Z' ? ' UTC' : z ? ` (${z} from UTC)` : ''}`); ISO.lastIndex = 0; };
+  const seen = new WeakMap();
+  const keep = p => {
+    const all = [...p.childNodes].flatMap(n => seen.get(n)?.exact || []).join(' '), old = p.dataset.exactTime; if (all === (old || '')) return;
+    const own = p instanceof HTMLElement && (!p.title || p.title === 'Exact time: ' + old);
+    if (all) { p.dataset.exactTime = all; if (own) p.title = 'Exact time: ' + all; } else { delete p.dataset.exactTime; if (own) p.removeAttribute('title'); }
+  };
+  const one = t => {
+    const p = t.parentElement; if (seen.get(t)?.text === t.data) return; seen.delete(t);
+    if (t.data.includes('T') && ISO.test(t.data) && !p?.closest('pre,code,textarea,script,style,metadata,[contenteditable],[data-exact]')) {
+      const exact = []; t.data = t.data.replace(ISO, (m, y, mo, d, h, i, z) => { exact.push(m); return `${+d} ${MON[mo - 1]} ${y}, ${h}:${i}${z === 'Z' ? ' UTC' : z ? ` (${z} from UTC)` : ''}`; }); seen.set(t, { text: t.data, exact });
+    }
+    ISO.lastIndex = 0; if (p && (seen.has(t) || p.dataset.exactTime)) keep(p);
+  };
   const walk = n => { if (n.nodeType === 3) return one(n); if (n.nodeType !== 1) return; const w = document.createTreeWalker(n, 4); while (w.nextNode()) one(w.currentNode); };
-  walk(main); new MutationObserver(l => { for (const r of l) if (r.type === 'characterData') one(r.target); else r.addedNodes.forEach(walk); }).observe(main, { childList: true, subtree: true, characterData: true });
+  walk(main); new MutationObserver(l => { for (const r of l) if (r.type === 'characterData') one(r.target); else { r.addedNodes.forEach(walk); if (r.target.dataset?.exactTime) keep(r.target); } }).observe(main, { childList: true, subtree: true, characterData: true });
 }
 // ---- a result box with only its heading in it stays away until the tool fills it
 function hideEmpty(main) {
