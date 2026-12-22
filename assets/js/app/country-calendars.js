@@ -342,9 +342,9 @@ function initCountryEventResearch() {
   }
   function renderRecord(record) {
     const wrapper = $('cr-source-record'); wrapper.replaceChildren();
-    wrapper.append(node('p', 'Historical assertion · date-only source record', 'ch-kicker'), node('h3', record.title), node('p', record.dateConvention));
+    wrapper.append(node('p', 'Historical assertion', 'ch-kicker'), node('h3', record.title), node('p', record.dateConvention));
     const dl = node('dl');
-    for (const [label, value] of [['Start marker', record.startDate], ['Documented end', record.endDate || 'Not established in this record'], ['Result / report date', record.outcome.date || 'Not established in this record'], ['Outcome status', readable(record.outcome.status)], ['Source-event group', record.eventGroupId], ['Broader dependence group', record.analysisGroupId]]) dl.append(node('dt', label), node('dd', value));
+    for (const [label, value] of [['Start marker', record.startDate], ['Event clock', 'Unknown · date-only source record'], ['Documented end', record.endDate || 'Not established in this record'], ['Result / report date', record.outcome.date || 'Not established in this record'], ['Outcome status', readable(record.outcome.status)], ['Source-event group', record.eventGroupId], ['Broader dependence group', record.analysisGroupId]]) dl.append(node('dt', label), node('dd', value));
     wrapper.append(dl, node('p', record.outcome.summary), node('p', 'Religious allegiance, ritual intent and historical calendar adoption are not identified by this sample. The date convention above is the documented claim.', 'ch-footnote'));
     const viewLink = node('a', 'Direct link to this documented record'); viewLink.href = researchURL(record.countryId, record.id); wrapper.append(viewLink);
     if (record.startDate >= '1900-01-01' && record.startDate <= '2100-12-31') {

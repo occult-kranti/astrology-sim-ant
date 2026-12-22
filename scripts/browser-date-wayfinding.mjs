@@ -7,6 +7,7 @@ import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { keptInstants } from './plain-times.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, process.env.DATE_NAV_OUTPUT || 'test-results/date-wayfinding');
@@ -116,7 +117,7 @@ async function timelineJourney(page) {
   await page.goto(base + 'pages/calendar-timeline.html'); await page.waitForFunction(() => document.querySelector('main.calendar-timeline')?.dataset.state === 'ready');
   check(await page.locator('.date-nav').count() > 0, 'timeline exposes shared date navigator'); await privacy(page, 'timeline initial');
   const all = page.locator('#ct-output .date-nav-slider').filter({ hasNot: page.locator('#ct-date-highlights') }); check(await all.count() >= 13, 'calendar methods expose linked native sliders');
-  const slider = page.locator('.ct-calendar-dates .date-nav-slider').first(); await slider.focus(); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => document.querySelector('main.calendar-timeline')?.dataset.state === 'ready'); check(await slider.evaluate(e => e === document.activeElement), 'calendar lane restores focus after its canonical rebuild'); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => document.querySelector('main.calendar-timeline')?.dataset.state === 'ready'); check(await slider.inputValue() === '2', 'consecutive keyboard steps stay in the calendar lane');
+  const lane = page.locator('.ct-calendar-date-disclosure').first(); await lane.locator(':scope > summary').click(); const slider = page.locator('.ct-calendar-dates .date-nav-slider').first(); await slider.focus(); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => document.querySelector('main.calendar-timeline')?.dataset.state === 'ready'); check(await slider.evaluate(e => e === document.activeElement), 'calendar lane restores focus after its canonical rebuild'); check(await lane.evaluate(e => e.open), 'an opened calendar lane stays open after its canonical rebuild'); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => document.querySelector('main.calendar-timeline')?.dataset.state === 'ready'); check(await slider.inputValue() === '2', 'consecutive keyboard steps stay in the calendar lane');
   const tags = await page.locator('[data-date-iso]').evaluateAll(els => els.map(e => e.dataset.dateIso).filter(Boolean)); check(tags.length >= 3 && new Set(tags).size === 1, 'calendar-lane keyboard step updates every linked instrument to one UTC instant', tags);
   const values = await page.locator('.ct-calendar-dates .date-nav-slider,#ct-tropical-dates .date-nav-slider,#ct-sidereal-dates .date-nav-slider').evaluateAll(els => els.map(e => e.value)); check(new Set(values).size === 1, 'all calendar-lane sliders share one date index', values);
   const bytes = await actualDownload(page, '#ct-json', 'timeline selected linked date JSON'); const data = JSON.parse(bytes); check(tags[0] === data.context.dateISO, 'actual timeline export retains selected instrument instant');
@@ -157,12 +158,14 @@ async function routeSmoke(page, route) {
       check(startIndex < maximum, 'solar-term fixture starts before the endpoint', {startIndex, maximum});
       await solar.press('ArrowRight'); await page.waitForFunction(() => !document.getElementById('atlas-json').disabled);
       check(Number(await solar.inputValue()) === startIndex + 1, 'ArrowRight selects the next solar term');
-      const solved = await page.locator('#atlas-event-dates .date-nav-selected-date').innerText();
-      const context = await page.locator('#atlas-context > span').first().innerText();
-      check(context === solved, 'selecting a solved solar term retains its exact UTC milliseconds', {context, solved});
+      // Both write a plain date; the exact instant each one keeps beside it must be the same.
+      const held = async selector => { const box = page.locator(selector).first(), kept = await keptInstants(box); return { text: await box.innerText(), iso: kept.map(v => v.iso).join(' ') }; };
+      const solved = await held('#atlas-event-dates .date-nav-selected-date');
+      const context = await held('#atlas-context > span');
+      check(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(solved.iso) && context.iso === solved.iso && context.text === solved.text, 'selecting a solved solar term retains its exact UTC milliseconds', {context, solved});
       check(Number(await solar.inputValue()) === maximum, 'the selected term is the endpoint in this fixture');
       await solar.press('ArrowRight');
-      check(Number(await solar.inputValue()) === maximum && await page.locator('#atlas-context > span').first().innerText() === solved, 'ArrowRight past the last solar term preserves the held instant');
+      check(Number(await solar.inputValue()) === maximum && (await held('#atlas-context > span')).iso === solved.iso, 'ArrowRight past the last solar term preserves the held instant');
       const nav = page.locator('#sky-rule-dates .date-nav'); await openCard(nav); await (await card(nav)).locator('.date-nav-bookmark').click(); await page.keyboard.press('Escape');
       const first = JSON.parse(await page.evaluate(k => localStorage.getItem(k), key)).entries[0]; await page.locator('#atlas-lunar-dates .date-nav-slider').focus(); await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => !document.getElementById('atlas-json').disabled);
       await openCard(nav); check(await (await card(nav)).locator('.date-nav-bookmark').getAttribute('aria-pressed') === 'false', 'same named rule at another instant does not reuse an earlier bookmark'); await (await card(nav)).locator('.date-nav-bookmark').click(); await page.keyboard.press('Escape');

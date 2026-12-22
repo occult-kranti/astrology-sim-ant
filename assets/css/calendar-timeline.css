@@ -19,6 +19,7 @@
 @media(max-width:420px){
   .ct-transport>button{flex:1 0 auto;min-inline-size:6rem;min-height:44px;white-space:nowrap;overflow-wrap:normal;word-break:normal}
   .ct-transport>.ct-step-label{flex:0 0 auto;min-inline-size:max-content;white-space:nowrap}
+  .ct-chart-transport button{flex:1 0 auto;padding-inline:.4rem;white-space:nowrap;overflow-wrap:normal}
 }
 /* Date lanes reuse the same resolved clock grid; color never supplies an outcome. */
 .ct-calendar-dates{margin-block:.75rem;min-width:0}.ct-sky-grid figure>.date-wayfinding{margin-block:.75rem}
