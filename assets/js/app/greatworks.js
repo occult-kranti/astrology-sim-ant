@@ -54,14 +54,14 @@ const GW_CSS = `
   .gw-layout { display:grid; grid-template-columns:minmax(0,1fr) 14rem; gap:2rem; align-items:start; }
   .gw-layout .workrail { display:block; }
 }
-details.gw-work { border:1px solid var(--rule); border-radius:10px; background:var(--card); margin:.7rem 0; padding:0 .9rem; }
+details.gw-work { border:1px solid var(--rule); border-radius:2px; background:var(--card); margin:.7rem 0; padding:0 .9rem; }
 details.gw-work[open] { padding-bottom:.9rem; }
 details.gw-work > summary { cursor:pointer; padding:.75rem .1rem; font-family:var(--serif); font-size:1.08rem; font-weight:700; color:var(--link); list-style:none; }
 details.gw-work > summary::-webkit-details-marker { display:none; }
 details.gw-work > summary::before { content:"▸"; color:var(--gold); margin-right:.5rem; font-size:.9em; }
 details.gw-work[open] > summary::before { content:"▾"; }
 .gw-sub { font-family:var(--sans); font-weight:400; font-size:.96rem; color:var(--muted); }
-.gw-badge { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:700; letter-spacing:.05em; text-transform:none; padding:.12rem .45rem; border-radius:99px; margin-left:.4rem; vertical-align:middle; }
+.gw-badge { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:700; letter-spacing:.05em; text-transform:none; padding:.12rem .45rem; border-radius:2px; margin-left:.4rem; vertical-align:middle; }
 .gw-badge.quote { background:color-mix(in srgb, #4cb143 16%, var(--ui-surface)); color:color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
 .gw-badge.cite { background:color-mix(in srgb, #c9492c 16%, var(--ui-surface)); color:color-mix(in srgb, #cc4529 45%, var(--ui-ink)); }
 .gw-badge.spurious { background:color-mix(in srgb, #d57c20 16%, var(--ui-surface)); color:color-mix(in srgb, #d6761f 45%, var(--ui-ink)); }
@@ -71,7 +71,7 @@ details.gw-work[open] > summary::before { content:"▾"; }
 .gw-flag.crit { border-color:#b5482f; background:var(--ui-surface-2); }
 .gw-magic { border-left:0 solid #7a5cad; background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.6rem 0; font-size:.96rem; }
 .gw-magic .gw-mlabel { font-family:var(--sans); font-size:.96rem; letter-spacing:.1em; text-transform:none; font-weight:700; color:color-mix(in srgb, #6b43b1 45%, var(--ui-ink)); display:block; margin-bottom:.2rem; }
-.gw-chip { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:600; padding:.14rem .5rem; margin:.12rem .18rem .12rem 0; border-radius:6px; background:var(--ui-surface-2); color:color-mix(in srgb, #4379b1 45%, var(--ui-ink)); text-decoration:none; border:1px solid var(--ui-border); }
+.gw-chip { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:600; padding:.14rem .5rem; margin:.12rem .18rem .12rem 0; border-radius:2px; background:var(--ui-surface-2); color:color-mix(in srgb, #4379b1 45%, var(--ui-ink)); text-decoration:none; border:1px solid var(--ui-border); }
 a.gw-chip:hover { background:color-mix(in srgb, #2c7ac9 16%, var(--ui-surface)); border-color:#2b4a6b; }
 .gw-tools { font-size:.96rem; color:var(--muted); margin-top:.2rem; }
 .gw-cflag { font-size:.96rem; color:var(--ui-warning); margin-top:.2rem; }

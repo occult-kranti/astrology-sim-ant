@@ -37,21 +37,22 @@ export function createAstroGlobe(host,{land:coastlines=[],onUnavailable}={}) {
   host.append(canvas);
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 
+  const night=document.documentElement.dataset.uiTheme==='midnight';
   const scene=new THREE.Scene(), world=new THREE.Group();scene.add(world);
   const surfaces=new THREE.Group(), gridGroup=new THREE.Group(), tracks=new THREE.Group();
   world.add(surfaces,gridGroup,tracks);
   const camera=new THREE.OrthographicCamera(-1.3,1.3,1.3,-1.3,.01,30);
   camera.position.z=5;
-  const ocean=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({color:0x182c42,shininess:20,specular:0x294056}));
+  const ocean=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({color:night?0x242126:0xf0e4c8,shininess:0,specular:0x000000}));
   surfaces.add(ocean);
-  scene.add(new THREE.HemisphereLight(0xd9efec,0x50617e,1.7));
-  const light=new THREE.DirectionalLight(0xc9eaff,2.0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd8c49a,2.5));
+  const light=new THREE.DirectionalLight(0xffffff,.9);
   light.position.set(-3,4,5);scene.add(light);
   const plate=document.createElement('canvas');plate.width=1440;plate.height=720;
   const pen=plate.getContext('2d');
   const p=([lon,lat])=>[(lon+180)*4,(90-lat)*4];
   if(pen){
-    pen.fillStyle='#365c68';pen.strokeStyle='#a5b6b5';pen.lineWidth=2;
+    pen.fillStyle=night?'#574c3f':'#cdb88a';pen.strokeStyle=night?'#eadfc8':'#24170e';pen.lineWidth=2;
     for(const polygon of coastlines){
       if(polygon.length<3)continue;
       pen.beginPath();pen.moveTo(...p(polygon[0]));
@@ -60,12 +61,12 @@ export function createAstroGlobe(host,{land:coastlines=[],onUnavailable}={}) {
     }
   }
   const texture=new THREE.CanvasTexture(plate);texture.colorSpace=THREE.SRGBColorSpace;
-  const terrain=new THREE.Mesh(new THREE.SphereGeometry(1.002,96,64),new THREE.MeshPhongMaterial({map:texture,transparent:true,alphaTest:.15,shininess:4}));
+  const terrain=new THREE.Mesh(new THREE.SphereGeometry(1.002,96,64),new THREE.MeshPhongMaterial({map:texture,transparent:true,alphaTest:.15,shininess:0,specular:0x000000}));
   surfaces.add(terrain);
-  for(let lon=-180;lon<180;lon+=30)gridGroup.add(line([[lon,-89.98],[lon,89.98]],0x9eb6cf,1.005,null,.44));
+  for(let lon=-180;lon<180;lon+=30)gridGroup.add(line([[lon,-89.98],[lon,89.98]],night?0xb5a88f:0x5c4733,1.005,null,.44));
   for(let lat=-60;lat<=60;lat+=30){
     const points=[]; for(let lon=-180;lon<=180;lon+=15)points.push([lon,lat]);
-    gridGroup.add(line(points,0x9eb6cf,1.005,null,lat===0?.61:.44));
+    gridGroup.add(line(points,night?0xb5a88f:0x5c4733,1.005,null,lat===0?.61:.44));
   }
 
   let disposed=false,frame=0,drag=null,zoomLevel=1;

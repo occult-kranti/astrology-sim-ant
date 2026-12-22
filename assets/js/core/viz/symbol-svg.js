@@ -1,7 +1,7 @@
 // Pure, self-contained SVG. The same result/geometry drives page, export and MCP.
 import { tag, esc, num } from './svg.js';
 import { SymbolInputError } from '../kamea.js';
-const COLORS = Object.freeze({ paper: '#fffdf6', ink: '#2a2419', muted: '#655b49', grid: '#cbbd9c', trace: '#6d3926', active: '#ede0bb' });
+const COLORS = Object.freeze({ paper: '#f6ecd5', ink: '#2a2419', muted: '#655b49', grid: '#cbbd9c', trace: '#6d3926', active: '#ede0bb' });
 
 export function renderSymbolSVG(result, opts = {}) {
   const size = opts.size === undefined ? 480 : opts.size;

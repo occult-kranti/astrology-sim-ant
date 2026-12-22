@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
 <title>The sky, now | The Astrologer's Workbench</title>
-<meta name="description" content="The sky over your town as a globe of color, your birth chart in plain words, and every calendar, oracle and old book behind them. Worked out on your device.">
+<meta name="description" content="The sky over your town drawn as an old engraved chart, your birth chart in plain words, and every calendar, oracle and old book behind them. Worked out on your device.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/observatory.css" data-observatory-style="true">
@@ -17,17 +17,17 @@
 </head>
 <body data-page-family="observatory" class="is-home">
 <main class="wrap">
-<section class="hm-hero bleed" aria-label="The sky now">
-  <div id="hm-stage" class="stage"></div><div id="hm-flat" hidden></div>
-  <div class="hm-words"><p id="hm-when" class="hm-when"></p><h1 id="hm-title">The sky now</h1><p id="hm-say" class="hm-say"></p>
+<section class="hm-hero" aria-label="The sky now">
+  <p id="hm-when" class="hm-when"></p>
+  <div class="hm-words"><h1 id="hm-title">The sky now</h1><p id="hm-say" class="hm-say"></p>
     <p class="hm-go"><a class="btn" id="hm-mine" href="pages/my-chart.html">See my chart</a><button type="button" class="btn ghost" id="hm-place">Set my town</button></p></div>
-  <div class="hm-time"><label for="hm-time">Move the hours</label><input id="hm-time" type="range" min="-720" max="720" step="2" value="0"><output id="hm-off" for="hm-time">Now</output><button type="button" class="chiplink" id="hm-play" aria-pressed="false">Play the day</button><button type="button" class="chiplink" id="hm-in" aria-pressed="false">Stand inside it</button></div>
+  <div class="hm-fig"><div id="hm-stage" class="stage" hidden></div><div id="hm-flat"></div></div>
+  <div class="hm-time"><label for="hm-time">Move the hours</label><input id="hm-time" type="range" min="-720" max="720" step="2" value="0"><output id="hm-off" for="hm-time">Now</output><button type="button" class="chiplink" id="hm-play" aria-pressed="false">Play the day</button><button type="button" class="chiplink" id="hm-dim" aria-pressed="false">Turn it in 3D</button><button type="button" class="chiplink" id="hm-in" aria-pressed="false" hidden>Stand inside it</button></div>
 </section>
 <section class="hm-facts" aria-label="Today at a glance" id="hm-facts"></section>
-<section class="hm-you bleed" data-hue="you" id="hm-you" aria-label="Your chart"></section>
+<section class="hm-you" data-hue="you" id="hm-you" aria-label="Your chart"></section>
 <section class="hm-sec"><h2>What would you like to do?</h2><div id="hm-rooms" class="hm-rooms"></div></section>
 <section class="hm-sec"><h2>The seven planets today</h2><p class="hm-sub">Tap one to see what it’s doing and what the old books say.</p><ul id="hm-seven" class="hm-seven"></ul></section>
-<section class="hm-sec hm-color"><div id="hm-cc"></div><div><h2>How to read the colors</h2><p>Painters set twelve colors in a circle. The zodiac is a circle of twelve signs. Here each sign wears one color, and a planet takes the color of the place it stands in.</p><p id="hm-cc-say" class="hm-cc-say" aria-live="polite"></p><p class="muted">The pairing is this site’s own idea. Lilly gave the planets other colors, and those are on their pages.</p></div></section>
 <noscript><p>This page needs JavaScript. Every written page is listed in the <a href="pages/contents.html">master index</a>.</p></noscript>
 </main>
 <script type="module" src="assets/js/app/home.js"></script>

@@ -129,7 +129,7 @@ const PLANET_GLYPH = {
   Venus: '♀', Mercury: '☿', Moon: '☽'
 };
 const DIAL_STYLE =
-  '.sa-dial .face{fill:var(--dg-fill,#fffdf6);stroke:var(--dg-strong,#8a6a2a);stroke-width:1.5}' +
+  '.sa-dial .face{fill:var(--dg-fill,#f6ecd5);stroke:var(--dg-strong,#8a6a2a);stroke-width:1.5}' +
   '.sa-dial .inner{fill:none;stroke:var(--dg-frame,#cbbd9c);stroke-width:1}' +
   '.sa-dial .sec-day{fill:var(--dg-fill-2,#fbf4e3)}' +
   '.sa-dial .sec-night{fill:var(--sky-disc,#0b102a);opacity:.92}' +
@@ -139,8 +139,8 @@ const DIAL_STYLE =
   '.sa-dial .glyph-night{fill:#e9e3d2}' +
   '.sa-dial .hd-now-arc{fill:none;stroke:var(--gold-500,#b8862b);stroke-width:2.5;stroke-linecap:round}' +
   '.sa-dial .hd-now{opacity:1}' +
-  '.sa-dial .hd-needle{fill:var(--gold-500,#b8862b);stroke:var(--dg-fill,#fffdf6);stroke-width:1}' +
-  '.sa-dial .hub{fill:var(--gold-500,#b8862b);stroke:var(--dg-fill,#fffdf6);stroke-width:1.5}';
+  '.sa-dial .hd-needle{fill:var(--gold-500,#b8862b);stroke:var(--dg-fill,#f6ecd5);stroke-width:1}' +
+  '.sa-dial .hub{fill:var(--gold-500,#b8862b);stroke:var(--dg-fill,#f6ecd5);stroke-width:1.5}';
 
 // Annular sector path from radius r0→r1 between angles a0→a1 (degrees, clockwise).
 function annular(r0, r1, a0, a1) {

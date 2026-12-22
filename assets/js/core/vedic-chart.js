@@ -54,19 +54,19 @@ const SOUTH_CELL = {
 const VEDIC_STYLE = `
 .rasi-chart{display:block;font-family:var(--font-sans,system-ui,sans-serif)}
 .rasi-chart .rc-frame{fill:none;stroke:var(--chart-line,#cbbd9c);stroke-width:1}
-.rasi-chart .rc-frame.rc-outer{fill:var(--chart-bg,#fffdf6);stroke-width:1.5}
+.rasi-chart .rc-frame.rc-outer{fill:var(--chart-bg,#f6ecd5);stroke-width:1.5}
 .rasi-chart .rc-hit{fill:transparent;stroke:none}
 .rasi-chart .rc-signnum{fill:var(--chart-muted,#9b8e6e);font-size:13px}
 .rasi-chart .rc-title{fill:var(--chart-accent,#8a6a2a);font-size:13px;font-weight:700}
 .rasi-chart .rc-lagna-mark{stroke:var(--chart-accent,#8a6a2a);stroke-width:2}
 .rasi-chart .rc-lagna-cell{fill:var(--chart-surface,#fbf4e3)}
-.rasi-chart .rc-graha{font-size:16px;fill:var(--chart-ink,#2a2419);paint-order:stroke;stroke:var(--chart-bg,#fffdf6);stroke-width:2;stroke-linejoin:round}
+.rasi-chart .rc-graha{font-size:16px;fill:var(--chart-ink,#2a2419);paint-order:stroke;stroke:var(--chart-bg,#f6ecd5);stroke-width:2;stroke-linejoin:round}
 .rasi-chart .rc-graha.benefic{fill:var(--benefic,#2f7d4f)}
 .rasi-chart .rc-graha.malefic{fill:var(--malefic,#b23b2e)}
 .rasi-chart .rc-graha.lum{fill:var(--lum,#b8862b)}
 .rasi-chart .rc-graha.neutral{fill:var(--neutral,#6a5aa0)}
 .rasi-chart .rc-graha.point{fill:var(--neutral,#7b6f8f)}
-.rasi-chart .rc-deg{font-size:9px;fill:var(--chart-muted,#6b6354);paint-order:stroke;stroke:var(--chart-bg,#fffdf6);stroke-width:2;stroke-linejoin:round}
+.rasi-chart .rc-deg{font-size:9px;fill:var(--chart-muted,#6b6354);paint-order:stroke;stroke:var(--chart-bg,#f6ecd5);stroke-width:2;stroke-linejoin:round}
 .rasi-chart .is-hot .rc-hit{fill:var(--accent-wash,rgba(184,134,43,.14))}
 @media print{.rasi-chart [data-chart-decoration]{display:none}}`;
 

@@ -1,16 +1,17 @@
 // ============================================================================
-//  chart.js — the flat chart wheel, drawn as an SVG with no libraries.
-//  The Ascendant is on the left and longitude runs counter-clockwise. The ring
-//  is a painter's color circle, one color to a sign (core/hue.js), and every
-//  planet takes the color of the place it stands in. Lines between planets run
-//  from one planet's color to the other's: solid for the easy angles, dotted
-//  for the hard ones, so the difference never rests on color alone. Below the
-//  horizon the field is veiled, as the ground hides that half of the sky.
-//  Styles travel inside the drawing, so a saved copy looks the same.
+//  chart.js — the flat chart wheel, drawn as an engraving with no libraries.
+//  The Ascendant is on the left and longitude runs counter-clockwise. Round the
+//  edge runs a black-and-white degree scale like the border of an old map. Each
+//  sign has a thin wash of its own tint (core/hue.js) and a planet takes the
+//  wash of the place it stands in. Lines between planets are black and whole
+//  for the easy angles, red and dotted for the hard ones, so the difference
+//  never rests on color alone. The half below the horizon is ruled across, as
+//  engravers show ground. Styles travel inside the drawing, so a saved copy
+//  looks the same.
 // ============================================================================
 import { norm360, SIGN_GLYPHS, PLANET_GLYPHS, signOf } from './astro.js';
 import { CHART_PAINT } from './viz/chart-palette.js';
-import { signColor, lonColor, inkOn } from './hue.js';
+import { signColor, lonColor } from './hue.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}) => {
@@ -31,27 +32,35 @@ const ASPECT_CLASS = { Conjunction: 'asp-conj', Sextile: 'asp-soft', Trine: 'asp
 
 // The wheel's own stylesheet. Colours that follow the page's light or dark mode
 // come from its variables, with plain values for a copy opened on its own.
-const FONT = "var(--sans, 'Ysabeau', 'Gill Sans', 'Optima', 'Astro', sans-serif)";
+const FONT = "var(--title, 'Fell', 'IM Fell English', 'Garamond Page', Garamond, 'Astro', serif)";
 const WHEEL_STYLE = `
 .chart-wheel{display:block;margin:0 auto;overflow:visible}
 .chart-wheel text{font-family:${FONT}}
-.chart-wheel .veil{fill:var(--chart-bg,#fbfbf9);opacity:.5}
-.chart-wheel .deg-tick{stroke:var(--chart-ink,#17171a);stroke-width:1;opacity:.28}
-.chart-wheel .deg-tick.t10{opacity:.6}
-.chart-wheel .sign-seg{stroke:var(--chart-bg,#fbfbf9);stroke-width:2}
-.chart-wheel .cusp{stroke:var(--chart-ink,#17171a);stroke-width:1;opacity:.2}
-.chart-wheel .cusp-angle{stroke:var(--chart-ink,#17171a);stroke-width:1.5;opacity:.85}
-.chart-wheel .house-num{fill:var(--chart-muted,#5e5c58)}
-.chart-wheel .angle-tri{fill:var(--chart-ink,#17171a);stroke:none}
-.chart-wheel .angle-label{fill:var(--chart-ink,#17171a);font-weight:600}
-.chart-wheel .planet-leader{fill:none;stroke:var(--chart-ink,#17171a);stroke-width:1;opacity:.45}
-.chart-wheel .planet-disc{stroke:var(--chart-bg,#fbfbf9);stroke-width:2.5}
-.chart-wheel .planet-deg{fill:var(--chart-ink,#17171a);paint-order:stroke;stroke:var(--chart-bg,#fbfbf9);stroke-width:3.5;stroke-linejoin:round;stroke-opacity:.75}
+.chart-wheel .ink{fill:none;stroke:var(--chart-ink,#24170e)}
+.chart-wheel .scale{fill:var(--chart-ink,#24170e)}
+.chart-wheel .ground{fill:none;stroke:var(--chart-ink,#24170e);stroke-width:.75;opacity:.5}
+.chart-wheel .stars{fill:var(--chart-ink,#24170e);opacity:.42}
+.chart-wheel .deg-tick{stroke:var(--chart-ink,#24170e);stroke-width:.8;opacity:.75}
+.chart-wheel .deg-tick.t10{stroke-width:1.2;opacity:1}
+.chart-wheel .sign-wash{opacity:.5}
+.chart-wheel .sign-seg{fill:none;stroke:var(--chart-ink,#24170e);stroke-width:1.1}
+.chart-wheel .sign-glyph{fill:var(--chart-ink,#24170e)}
+.chart-wheel .cusp{stroke:var(--chart-ink,#24170e);stroke-width:.7;opacity:.55}
+.chart-wheel .cusp-angle{stroke:var(--chart-ink,#24170e);stroke-width:1.8}
+.chart-wheel .house-num{fill:var(--chart-ink,#24170e)}
+.chart-wheel .angle-tri{fill:var(--chart-accent,#98291b);stroke:none}
+.chart-wheel .angle-label{fill:var(--chart-accent,#98291b)}
+.chart-wheel .planet-leader{fill:none;stroke:var(--chart-ink,#24170e);stroke-width:.9}
+.chart-wheel .planet-back{fill:var(--chart-bg,#efe3c8)}
+.chart-wheel .planet-disc{stroke:var(--chart-ink,#24170e);stroke-width:1.5}
+.chart-wheel .planet-glyph{fill:#24170e}
+.chart-wheel .planet-deg{fill:var(--chart-ink,#24170e);paint-order:stroke;stroke:var(--chart-bg,#efe3c8);stroke-width:3.2;stroke-linejoin:round;stroke-opacity:.9}
 .chart-wheel .planet:focus-visible{outline:none}
-.chart-wheel .planet:focus-visible .planet-disc{stroke:var(--chart-ink,#17171a)}
+.chart-wheel .planet:focus-visible .planet-disc{stroke:var(--chart-accent,#98291b);stroke-width:4}
 .chart-wheel .aspect-line{fill:none;stroke-linecap:round}
-.chart-wheel .aspect-line.asp-hard{stroke-dasharray:.1 6.5}
-.chart-wheel .asp-conj-bracket{fill:none;stroke:var(--chart-ink,#17171a);stroke-width:1.4;opacity:.6;stroke-linecap:round}
+.chart-wheel .aspect-line.asp-soft{stroke:var(--chart-ink,#24170e)}
+.chart-wheel .aspect-line.asp-hard{stroke:var(--chart-accent,#98291b);stroke-dasharray:7 4.5;stroke-linecap:butt}
+.chart-wheel .asp-conj-bracket{fill:none;stroke:var(--chart-ink,#24170e);stroke-width:1.4;stroke-linecap:round}
 .chart-wheel[data-density="mini"] .planet-deg{display:none}`;
 
 // Map an ecliptic longitude to an (x,y) on a circle of radius r, with the
@@ -106,8 +115,9 @@ export const CHARTS = new Map(); let chartCount = 0;
 export function renderChart(container, chart, aspects = [], opts = {}) {
   const size = opts.size || 560;
   const cx = size / 2, cy = size / 2;
-  const rOuter = size * 0.462;    // the color ring, outer edge
-  const rZodInner = size * 0.392; // its inner edge
+  const rOuter = size * 0.462;    // the degree scale, outer edge
+  const rScale = size * .447;     // inside the degree scale
+  const rZodInner = size * 0.392; // inner edge of the signs
   const rHouse = size * 0.381;    // the field of the sky
   const rPlanet = size * 0.327;   // planet discs (the fan handles crowding)
   const rAspect = size * 0.262;   // aspect lines end inside this
@@ -128,7 +138,7 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
   const nPlanets = Object.keys(chart.planets || {}).filter(n => chart.planets[n]).length;
   const rootLabel = `Chart wheel: ${signOf(chart.asc).name} rising; ${nPlanets} planets, ${aspects.length} aspects. ${chart.system} houses. ${chart.houseWarning || ''} Interactive — planets are buttons.`;
   const svg = el('svg', {
-    viewBox: `0 0 ${size} ${size}`, class: 'chart-wheel', role: 'img',
+    viewBox: `${-size * .028} ${-size * .014} ${size * 1.056} ${size * 1.028}`, class: 'chart-wheel', role: 'img',
     'data-density': density, 'aria-label': rootLabel
   });
   svg.style.width = '100%'; svg.style.maxWidth = size + 'px'; svg.style.height = 'auto';
@@ -137,10 +147,9 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
   const style = el('style');
   style.textContent = WHEEL_STYLE;
   svg.appendChild(style);
-  svg.appendChild(el('rect', { width: size, height: size, fill: CHART_PAINT.background, 'data-chart-background': '' }));
-  const description = el('desc'); description.textContent = 'Calculated longitudes and leader lines determine placement. The colors name the signs; the sizes of the discs are not to scale.'; svg.appendChild(description);
-  const defs = el('defs'), uid = `w${chartCount + 1}`; svg.appendChild(defs);
-
+  svg.appendChild(el('rect', { x: -size * .028, y: -size * .014, width: size * 1.056, height: size * 1.028, fill: CHART_PAINT.background, 'data-chart-background': '' }));
+  const description = el('desc'); description.textContent = 'Calculated longitudes and leader lines determine placement. The tints name the signs; the sizes of the discs are not to scale.'; svg.appendChild(description);
+  
   // The rotor (D4): everything that turns under wheel-rotate lives here; the four
   // ASC/MC/DSC/IC angle *labels* stay outside as the fixed cardinal frame. The
   // group carries no transform, so the rendered figure is byte-identical at rest.
@@ -158,30 +167,30 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
   };
   const ptsAttr = arr => arr.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
 
-  // --- the field: the color circle again, fading to nothing at the center ---
   const sector = (l0, l1, r0, r1) => `M${arcPts(l0, l1, r1).map(q => q.map(v => v.toFixed(1)).join(' ')).join('L')}L${arcPts(l1, l0, r0).map(q => q.map(v => v.toFixed(1)).join(' ')).join('L')}Z`;
-  const fade = el('radialGradient', { id: uid + 'f' });
-  for (const [o, a] of [[0, 1], [.45, .84], [.8, .42], [1, .12]]) { const st = el('stop', { offset: o, 'stop-opacity': a }); st.style.stopColor = 'var(--chart-bg,#fbfbf9)'; fade.appendChild(st); }
-  defs.appendChild(fade);
-  const field = el('g', { class: 'elem-wash', 'data-chart-decoration': '' });
-  for (let i = 0; i < 90; i++) field.appendChild(el('path', { d: sector(i * 4 - .2, i * 4 + 4.2, .5, rHouse), fill: lonColor(i * 4 + 2) }));
-  field.appendChild(el('circle', { cx, cy, r: rHouse + 1, fill: `url(#${uid}f)` }));
-  paint(field);
-  // the half below the horizon is veiled (Ascendant to Descendant, through the IC)
-  { const p = arcPts(ascLon, ascLon + 179.99, rHouse).map(q => q.map(v => v.toFixed(1)).join(' ')); paint(el('path', { d: `M${p.join('L')}Z`, class: 'veil' })); }
+  const ring = (r, w, o = 1) => paint(el('circle', { cx, cy, r, class: 'ink', 'stroke-width': w, opacity: o }));
+  // --- the ground: ruled lines across the half below the horizon ---
+  { let d = ''; const gap = size / 112; for (let y = gap; y < rHouse; y += gap) { const h = Math.sqrt(rHouse * rHouse - y * y); d += `M${(cx - h).toFixed(1)} ${(cy + y).toFixed(1)}H${(cx + h).toFixed(1)}`; } paint(el('path', { d, class: 'ground', 'data-chart-decoration': '' })); }
+  // --- a few stars above it, always in the same places ---
+  if (density !== 'mini') { let d = '', q = 11; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const a = Math.PI * rnd(), r = rHouse * Math.sqrt(.05 + .9 * rnd()), x = cx + r * Math.cos(a), y = cy - r * Math.sin(a), s = size * (.0022 + .0042 * rnd() ** 2); d += `M${Array.from({ length: 12 }, (_, k) => { const u = k * Math.PI / 6, v = k % 2 ? s * .4 : s; return `${(x + v * Math.sin(u)).toFixed(1)} ${(y - v * Math.cos(u)).toFixed(1)}`; }).join('L')}Z`; } paint(el('path', { d, class: 'stars', 'data-chart-decoration': '' })); }
 
-  // --- the ring: twelve signs, twelve colors ---
+  // --- the signs: a thin wash each, ruled in black ---
+  for (let s = 0; s < 12; s++) paint(el('path', { d: sector(s * 30, s * 30 + 30, rZodInner, rScale), fill: signColor(s), class: 'sign-wash' }));
   for (let s = 0; s < 12; s++) {
-    paint(el('path', { d: sector(s * 30, s * 30 + 30, rZodInner, rOuter), fill: signColor(s), class: 'sign-seg' }));
-    const [gx, gy] = pt(s * 30 + 15, ascLon, cx, cy, (rZodInner + rOuter) / 2);
-    const g = el('text', { x: gx, y: gy, class: 'sign-glyph', 'font-size': signFs, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: inkOn(signColor(s)) });
+    paint(el('path', { d: sector(s * 30, s * 30 + 30, rZodInner, rScale), class: 'sign-seg' }));
+    const [gx, gy] = pt(s * 30 + 15, ascLon, cx, cy, (rZodInner + rScale) / 2);
+    const g = el('text', { x: gx, y: gy, class: 'sign-glyph', 'font-size': signFs, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
     g.textContent = SIGN_GLYPHS[s];
     paint(g);
   }
+  // --- the scale: five degrees black, five degrees white ---
+  { let d = ''; for (let k = 0; k < 360; k += 10) d += sector(k, k + 5, rScale + size * .004, rOuter - size * .003); paint(el('path', { d, class: 'scale' })); }
+  ring(rOuter, size * .0036); ring(rScale, size * .0018); ring(rZodInner, size * .0018); ring(rHouse, size * .0036);
   if (density !== 'mini') for (let d = 0; d < 360; d += density === 'full' ? 2 : 10) {
-    const ten = d % 10 === 0, [x1, y1] = pt(d, ascLon, cx, cy, rHouse), [x2, y2] = pt(d, ascLon, cx, cy, rHouse - (ten ? 7 : 3));
+    const ten = d % 10 === 0, [x1, y1] = pt(d, ascLon, cx, cy, rHouse), [x2, y2] = pt(d, ascLon, cx, cy, rHouse - (ten ? 9 : 4));
     paint(el('line', { x1, y1, x2, y2, class: `deg-tick${ten ? ' t10' : ''}` }));
   }
+  ring(rHouseNum, 1); ring(rHouseNum - 3, .6);
 
   // --- house cusps (lines now; numbers drawn later, atop the aspect lines) ---
   const houseNums = [];
@@ -197,7 +206,7 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
     paint(cuspG);
     const next = chart.cusps[h === 12 ? 1 : h + 1];
     const mid = lon + norm360(next - lon) / 2;
-    const [nx, ny] = pt(mid, ascLon, cx, cy, rHouseNum + 14);
+    const [nx, ny] = pt(mid, ascLon, cx, cy, rHouseNum + 14 * z ** .5);
     houseNums.push([h, nx, ny]);
   }
 
@@ -227,12 +236,9 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
     }
     const [x1, y1] = pt(pa.lon, ascLon, cx, cy, rAspect);
     const [x2, y2] = pt(pb.lon, ascLon, cx, cy, rAspect);
-    const gid = `${uid}a${defs.childNodes.length}`, grad = el('linearGradient', { id: gid, gradientUnits: 'userSpaceOnUse', x1, y1, x2, y2 });
-    grad.append(el('stop', { offset: 0, 'stop-color': lonColor(pa.lon) }), el('stop', { offset: 1, 'stop-color': lonColor(pb.lon) })); defs.appendChild(grad);
     const hard = ASPECT_CLASS[a.aspect] === 'asp-hard', orb = typeof a.orb === 'number' ? a.orb : 3, k = size / 560;
-    // a path a hair off straight, so a level line still has a box for its gradient
-    const line = el('path', { d: `M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${(y2 + .01).toFixed(2)}`, class: `aspect-line ${ASPECT_CLASS[a.aspect] || ''} ${a.applying ? 'applying' : 'separating'}`, 'data-el': `aspect-${a.from}-${a.to}-${a.aspect}`, 'data-pair': `${a.from},${a.to}`, stroke: `url(#${gid})` });
-    line.style.strokeWidth = ((orb <= 1 ? 4 : orb <= 3 ? 2.8 : 1.6) * (hard ? 1.05 : 1) * k).toFixed(2) + 'px';
+    const line = el('path', { d: `M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`, class: `aspect-line ${ASPECT_CLASS[a.aspect] || ''} ${a.applying ? 'applying' : 'separating'}`, 'data-el': `aspect-${a.from}-${a.to}-${a.aspect}`, 'data-pair': `${a.from},${a.to}` });
+    line.style.strokeWidth = ((orb <= 1 ? 2.6 : orb <= 3 ? 1.7 : 1) * (hard ? 1.1 : 1) * k).toFixed(2) + 'px';
     line.style.opacity = a.applying === false ? .7 : 1;
     aspectGroup.appendChild(line);
   }
@@ -254,8 +260,8 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
     // triangles + arc rotate with the rotor; the labels stay outside as the
     // fixed cardinal frame (D4: "ASC/MC labels stay outside").
     paint(el('polygon', { points: ptsAttr([apex, bl, br]), class: 'angle-tri' }));
-    const [x, y] = pt(lon, ascLon, cx, cy, rOuter + size * .0268 * z ** .3);
-    const t = el('text', { x, y, class: 'angle-label', 'font-size': angleFs, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+    const [x, y] = pt(lon, ascLon, cx, cy, rOuter + size * .0268 * z ** .3), side = lbl.length === 3;
+    const t = el('text', { x: side ? (x < cx ? size * -.02 : size * 1.02) : x, y: side ? y - angleFs * 1.05 : y, class: 'angle-label', 'font-size': angleFs, 'text-anchor': side ? (x < cx ? 'start' : 'end') : 'middle', 'dominant-baseline': 'central' });
     t.textContent = lbl;
     svg.appendChild(t);
   }
@@ -282,8 +288,10 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
       'aria-label': `${name} ${Math.floor(sLbl.degInSign)}° ${sLbl.name}${p.retrograde ? ', retrograde' : ''} — house ${p.house}`
     });
     const hue = lonColor(p.lon);
-    g.appendChild(el('circle', { cx: x, cy: y, r: glyphR, fill: hue, class: 'planet-disc' }));
-    const glyph = el('text', { x, y, class: 'planet-glyph', 'font-size': (glyphR * 1.22).toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: inkOn(hue) });
+    g.appendChild(el('circle', { cx: x, cy: y, r: glyphR, class: 'planet-back' }));
+    g.appendChild(el('circle', { cx: x, cy: y, r: glyphR, fill: hue, 'fill-opacity': .5, class: 'planet-disc' }));
+    if (!isPoint) g.appendChild(el('circle', { cx: x, cy: y, r: glyphR * .86, class: 'ink', 'stroke-width': .6 }));
+    const glyph = el('text', { x, y, class: 'planet-glyph', 'font-size': (glyphR * 1.22).toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central'});
     glyph.textContent = PLANET_GLYPHS[name] || '?';
     g.appendChild(glyph);
 

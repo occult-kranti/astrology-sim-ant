@@ -107,17 +107,15 @@ export function mountFrame() {
   return { top, side, foot, main, cur };
 }
 
-// ---- the cover: a flat field in the room's colour, the title, one plain line
-// and the page's own engraving printed on it. Whatever else stood in the old
+// ---- the cover: a title page, with the page's own engraving printed beside it. Whatever else stood in the old
 // heading goes into a fold just below, so the tool is on the first screen.
-const FOCUS = { 'lilly-portrait': '50% 18%', 'zodiac-man': '50% 22%' };
 function cover(main, cur) {
   if (!cur || cur.key === 'home' || main.querySelector('.cover')) return;
   const plate = main.querySelector('.plate-head'), h1 = (plate || main).querySelector('h1'); if (!h1) return;
-  const a = artFor(cur), v = [...cur.key].reduce((n, c) => n * 7 + c.charCodeAt(0), 3) % 4, c = document.createElement('div');
-  c.className = 'cover bleed' + (a ? '' : ' no-art'); c.dataset.v = v; if (h1.textContent.trim().length > 21) h1.classList.add('is-long');
-  c.innerHTML = `<div class="cv-t"><p>${esc(cur.line)}.</p></div><div class="cv-a">${a ? `<a class="cv-w" href="${R('pages/gallery.html')}#${a.id}" title="${esc(a.short)}"><img src="${R('assets/img/art/' + a.file)}" width="${a.w}" height="${a.h}" style="--op:${FOCUS[a.id] || (a.h > a.w * 1.15 ? '50% 24%' : '50% 50%')}" alt="${esc(a.alt)}" decoding="async"></a>` : ''}<i class="cv-1"></i><i class="cv-2"></i></div>`;
-  c.querySelector('.cv-t').prepend(h1); main.prepend(c);
+  const a = artFor(cur), c = document.createElement('div'), g = groupById(cur.group), up = cur.parent && byKey(cur.parent);
+  c.className = 'cover bleed' + (a ? '' : ' no-art'); if (h1.textContent.trim().length > 21) h1.classList.add('is-long'); if (/\S{13}/.test(h1.textContent)) h1.classList.add('is-word');
+  c.innerHTML = `<div class="cv-t"><p class="cv-r">${up ? `<a href="${R(up.href)}">${esc(up.title)}</a>` : esc(g?.label || '')}</p><p class="cv-l">${esc(cur.line)}.</p></div>${a ? `<a class="cv-w" href="${R('pages/gallery.html')}#${a.id}" title="${esc(a.short)}"><img src="${R(`assets/img/ink/${a.id}.webp`)}" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" decoding="async"></a>` : ''}`;
+  c.querySelector('.cv-r').after(h1); main.prepend(c);
   const row = document.createElement('div'); row.className = 'fold-row';
   if (plate) {
     const rest = plate.querySelector('.ph-text') || plate; rest.querySelectorAll('.crumb,.ac-crumb,[class$="-kicker"],[class$="-eyebrow"],[class$="-overline"],.eyebrow').forEach(x => x.remove());

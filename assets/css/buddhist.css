@@ -18,7 +18,7 @@
 /* — the site-wide word search on the hub —————————————————————————— */
 #bud-q {
   width: 100%; max-width: 34rem; padding: .55rem .8rem; font: inherit;
-  border: 1px solid var(--rule); border-radius: 14px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 2px; background: var(--card); color: var(--ink);
 }
 #bud-q:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .bud-hits { margin: .4rem 0 0; }
@@ -29,7 +29,7 @@
 
 /* — one segment record ————————————————————————————————————————————— */
 .bud-seg {
-  border: 1px solid var(--rule); border-radius: 12px; background: var(--card);
+  border: 1px solid var(--rule); border-radius: 2px; background: var(--card);
   padding: 1rem 1.1rem; margin: 0 0 1rem; scroll-margin-top: 4.5rem;
 }
 .bud-seg:target { border-color: var(--gold); box-shadow:none; }
@@ -59,7 +59,7 @@
 .bud-w {
   font: inherit; color: inherit; background: none; border: 0; padding: 0 .02em; margin: 0;
   cursor: help; border-bottom: 1px dotted var(--muted);
-  border-radius: 14px; -webkit-appearance: none; appearance: none;
+  border-radius: 2px; -webkit-appearance: none; appearance: none;
 }
 .bud-w:hover, .bud-w:focus-visible { color: var(--link); border-bottom-color: var(--link); }
 .bud-w:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -112,7 +112,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 
 /* — CONTESTED cruxes: ⚑ both-positions panel ——————————————————————— */
 .bud-crux {
-  border: 1px solid var(--malefic); border-left-width: 4px; border-radius: 14px;
+  border: 1px solid var(--malefic); border-left-width: 4px; border-radius: 2px;
   background: var(--surface-inset); padding: .75rem .9rem; margin: 1rem 0;
 }
 .bud-crux > h3, .bud-crux > .bud-crux-title {
@@ -125,7 +125,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 
 /* — MN 118 refrains (peyyāla): glossed once, then reused ——————————— */
 .bud-refrain {
-  border: 1px solid var(--air); border-left-width: 4px; border-radius: 14px;
+  border: 1px solid var(--air); border-left-width: 4px; border-radius: 2px;
   background: var(--surface-inset); padding: .75rem .9rem; margin: 0 0 1rem; scroll-margin-top: 4.5rem;
 }
 .bud-refrain-label { font-family: var(--sans); font-size: .96rem; font-weight:600; color: var(--air); margin: 0 0 .2rem; }

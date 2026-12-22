@@ -3,9 +3,9 @@
    calculation output remain owned by their individual components. */
 
 :root {
-  --ui-radius-sm: .4rem;
-  --ui-radius: .7rem;
-  --ui-radius-lg: 1rem;
+  --ui-radius-sm: 2px;
+  --ui-radius: 2px;
+  --ui-radius-lg: 2px;
   --ui-space: 1rem;
   --ui-control-size: 2.75rem;
   --ui-panel-shadow: 0 2px 8px rgb(25 35 30 / .035), 0 12px 30px rgb(25 35 30 / .035);
@@ -216,7 +216,7 @@ body.observatory-shell {
 .observatory-shell .seg :is(button, a) {
   min-block-size: 2.4rem;
   border: 0;
-  border-radius: 14px;
+  border-radius: 2px;
   background: transparent;
   color: var(--text-soft);
   padding: .5rem .8rem;
@@ -262,7 +262,7 @@ body.observatory-shell {
 
 /* Meaning stays attached to existing names and symbols, alongside the color. */
 .observatory-shell :is(.badge, .pill, .verdict) {
-  border-radius: 14px;
+  border-radius: 2px;
   font-size: .96rem;
   line-height: 1.5;
   letter-spacing:0;

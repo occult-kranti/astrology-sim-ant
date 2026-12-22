@@ -1,12 +1,10 @@
-// hue.js — one color rule for the whole site. A painter's circle has twelve
-// colors and the zodiac has twelve signs, so each sign takes one, in order.
-// The fit is exact: signs in trine land on a color triad (fire on red, yellow
-// and blue), and opposite signs land on complementary colors.
-// So a color here always says one thing: where something stands in the sky.
-// The pairing is this site's own; Lilly has other colors for the planets, and
-// those are on their own pages.
-export const CIRCLE = ['#dc3b2f', '#e8622f', '#f0862c', '#f5ab2e', '#f7d046', '#a8bd3c', '#3f9b58', '#1f908e', '#2a6db9', '#4a50a9', '#7f4a9f', '#b83a74'];
-export const COLOR_NAMES = ['Red', 'Vermilion', 'Orange', 'Amber', 'Yellow', 'Lime', 'Green', 'Teal', 'Blue', 'Indigo', 'Violet', 'Magenta'];
+// hue.js — the hand tints. Printed star maps were tinted by hand with a few thin
+// washes. Here each of the twelve signs has one, in order round the zodiac, and
+// a planet takes the wash of the place it stands in. The three signs of one
+// element sit evenly spaced round the ring and opposite signs get opposite
+// tints. The pairing is this site's own; Lilly's colors are on their own pages.
+export const CIRCLE = ['#e17f6c', '#e5916a', '#e7a468', '#e6b463', '#e4cd77', '#afbc7d', '#8cb691', '#78b7b1', '#7cb2ce', '#8896c7', '#ab8ebd', '#d188a4'];
+export const COLOR_NAMES = ['Vermilion', 'Coral', 'Apricot', 'Ochre', 'Straw', 'Olive', 'Sage', 'Verdigris', 'Sky blue', 'Indigo', 'Violet', 'Rose'];
 const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const gam = c => Math.round(255 * Math.min(1, Math.max(0, c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055)));
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -22,4 +20,7 @@ export const mix = (a, b, t) => { const A = toLab(a), B = toLab(b); return fromL
 export const signColor = i => CIRCLE[((i % 12) + 12) % 12];
 // the color at a longitude: pure at the middle of a sign, blending at its edges
 export function lonColor(lon) { const p = ((lon % 360) + 360) % 360 / 30 - .5, i = Math.floor(p); return mix(signColor(i), signColor(i + 1), p - i); }
-export const inkOn = hex => toLab(hex)[0] > .66 ? '#17171a' : '#ffffff';
+// the same place as an ink dark enough to draw or write with
+export const inkOf = hex => { const [L, a, b] = toLab(hex); return fromLab([Math.min(L, .5), a * 1.15, b * 1.15]); };
+export const INK = '#24170e', RED = '#98291b';
+export const inkOn = hex => toLab(hex)[0] > .52 ? INK : '#f3e8cf';

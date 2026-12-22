@@ -10,9 +10,9 @@ export const SIGIL_RECIPE_MAX_BYTES = 512 * 1024;
 export const SIGIL_MODES = Object.freeze(['intention', 'planetary', 'mandala']);
 export const SIGIL_PLANETS = Object.freeze(['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon']);
 export const SIGIL_PALETTES = Object.freeze({
-  ink: { label: 'Graphite & brass', paper: '#fbf8ee', primary: '#25342f', secondary: '#a59a7b', accent: '#8b632c' },
-  rust: { label: 'Sanguine & ink', paper: '#fbf5ec', primary: '#793c2d', secondary: '#b39a82', accent: '#263d39' },
-  blue: { label: 'Indigo manuscript', paper: '#f4f5ef', primary: '#263f5b', secondary: '#a1aaa8', accent: '#8c662f' },
+  ink: { label: 'Graphite & brass', paper: '#f3e7cd', primary: '#24170e', secondary: '#a59a7b', accent: '#8b632c' },
+  rust: { label: 'Sanguine & ink', paper: '#f3e7cd', primary: '#793c2d', secondary: '#b39a82', accent: '#24170e' },
+  blue: { label: 'Indigo manuscript', paper: '#f3e7cd', primary: '#263f5b', secondary: '#a1aaa8', accent: '#8c662f' },
 });
 export const SIGIL_CALENDARS = Object.freeze(['gregory', 'julian', 'hebrew', 'islamic-civil', 'islamic-umalqura', 'chinese', 'buddhist', 'indian', 'persian', 'coptic', 'ethiopic', 'japanese', 'roc']);
 const MODES = {

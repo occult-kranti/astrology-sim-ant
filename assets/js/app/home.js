@@ -1,12 +1,13 @@
-// home.js — the front page: the sky over your town as a globe of color, four
+// home.js — the front page: the sky over your town as an engraved chart, four
 // things worth knowing today, your chart, and the eight rooms.
 import { mountChrome } from './shared.js';
-import { castChart, PLANET_GLYPHS, signOf, SIGNS } from '../core/astro.js';
+import { castChart, PLANET_GLYPHS, signOf } from '../core/astro.js';
 import { allAspects } from '../core/aspects.js';
+import { renderChart } from '../core/chart.js';
 import { nextPhases, eventsBetween, fmtDay, fmtTime, moonPhase, moonLit } from '../core/sky-facts.js';
 import { planetaryHour } from '../core/planetary-hours.js';
-import { planetDisc, colorCircle, dayArc } from '../core/disc.js';
-import { lonColor, inkOn, signColor, COLOR_NAMES } from '../core/hue.js';
+import { planetDisc, dayArc } from '../core/disc.js';
+import { lonColor } from '../core/hue.js';
 import { artById } from '../core/data/art-credits.js';
 import { GROUPS } from '../core/data/atlas-map.js';
 import { R, esc, store, phaseName, moonSVG } from './chrome.js';
@@ -24,7 +25,6 @@ const town = p => p.name.replace(/^near /i, '').replace(/,.*$/, '');
 const zoneOf = p => { try { new Intl.DateTimeFormat('en', { timeZone: p.timeZone }); return p.timeZone || undefined; } catch { return undefined; } };
 const clock = d => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZone: zoneOf(place()) });
 const dayOf = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: zoneOf(place()) });
-const dateNo = d => new Intl.DateTimeFormat('en', { day: 'numeric', timeZone: zoneOf(place()) }).format(d);
 const the = n => n === 'Sun' || n === 'Moon' ? 'the ' + n : n;
 const list = a => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
@@ -37,14 +37,19 @@ function words() {
   $('hm-off').textContent = off === 0 ? 'Now' : `${Math.floor(Math.abs(off) / 60)} h ${String(Math.abs(off) % 60).padStart(2, '0')} min ${off < 0 ? 'back' : 'on'}`;
 }
 async function sky3d() {
-  const host = $('hm-stage');
+  const host = $('hm-stage'), b = $('hm-dim');
   try {
-    const [{ buildSphere }, s] = await Promise.all([import('./three/sphere.js'), import('./three/stage.js')]); if (!s.hasWebGL()) throw 0;
-    api = buildSphere(host, chart, allAspects(chart.planets), { onPick: n => card(n, chart), onSign: async i => (await import('./sign-card.js')).openSign(i), dist: innerWidth < 860 ? 4.7 : 5.15 }); host.classList.add('is-live');
-  } catch { flat(); }
+    b.disabled = true; const [{ buildSphere }, s] = await Promise.all([import('./three/sphere.js'), import('./three/stage.js')]); if (!s.hasWebGL()) throw 0;
+    host.hidden = false; $('hm-flat').hidden = true; $('hm-in').hidden = false; b.textContent = 'Lay it flat'; b.setAttribute('aria-pressed', 'true');
+    api = buildSphere(host, chart, allAspects(chart.planets), { onPick: n => card(n, chart), onSign: async i => (await import('./sign-card.js')).openSign(i), dist: 4.72 }); host.classList.add('is-live');
+  } catch { flat(); } finally { b.disabled = false; }
 }
-async function flat() { const { renderChart } = await import('../core/chart.js'); api?.destroy(); api = null; $('hm-stage').hidden = true; $('hm-in').hidden = true; $('hm-flat').hidden = false; renderChart($('hm-flat'), chart, allAspects(chart.planets), { size: 600 }).dataset.dim = '1'; }
-const step = () => { chart = cast(at()); if (api) api.setTime(at(), chart.planets, allAspects(chart.planets), { withHouses: off === 0 }); else if (!$('hm-flat').hidden) flat(); words(); };
+function flat() {
+  api?.destroy(); api = null; $('hm-stage').hidden = true; $('hm-in').hidden = true; $('hm-flat').hidden = false; $('hm-dim').textContent = 'Turn it in 3D'; $('hm-dim').setAttribute('aria-pressed', 'false');
+  renderChart($('hm-flat'), chart, allAspects(chart.planets), { size: innerWidth < 700 ? 440 : 640, onPlanetClick: n => card(n, chart) }).dataset.dim = '1';
+}
+$('hm-dim').onclick = () => { const deep = !api; store.set('wb:home', deep ? '3d' : 'flat'); if (deep) sky3d(); else flat(); };
+const step = () => { chart = cast(at()); if (api) api.setTime(at(), chart.planets, allAspects(chart.planets), { withHouses: off === 0 }); else flat(); words(); };
 $('hm-time').oninput = e => { off = +e.target.value; step(); };
 $('hm-play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Stop' : 'Play the day'; e.target.setAttribute('aria-pressed', String(!!playing)); let last = 0; const go = t => { if (!playing) return; requestAnimationFrame(go); if (t - last < 66 || document.hidden) return; last = t; off = off >= 720 ? -720 : off + 6; $('hm-time').value = off; step(); }; if (playing) go(0); };
 $('hm-in').onclick = e => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', String(on)); e.target.textContent = on ? 'Step back out' : 'Stand inside it'; api?.inside(on); };
@@ -61,22 +66,22 @@ function facts() {
    <a href="${R('pages/book1/planetary-hours.html')}"><span class="hf-a">${planetDisc(h.ruler, rul.lon, 132)}</span><b>The hour of ${the(h.ruler)}</b><span>Until ${clock(end)}, on ${the(h.dayRuler)}’s day. An old way to share out the day.</span></a>` : ''}
    <div class="hf-d"><span class="hf-a"><ol id="hm-dates"></ol></span><b>Coming up</b><span><a href="${R('pages/calendar-wheel.html')}">Open the calendar</a></span></div>`;
   $('hm-facts').querySelector('[data-go]').onclick = async () => (await import('./sky-now.js')).openSky();
-  setTimeout(() => { const ev = eventsBetween(t, new Date(+t + 40 * 864e5)).filter(e => e.type !== 'phase' || e.quarter % 2 === 0).slice(0, 4); $('hm-dates').innerHTML = ev.map(e => { const c = e.sign >= 0 ? signColor(e.sign) : 'var(--ui-surface-2)'; return `<li><i style="background:${c};color:${e.sign >= 0 ? inkOn(c) : 'inherit'}">${dateNo(e.date)}</i><span>${e.type === 'phase' || e.type === 'eclipse' ? esc(e.text) : `${e.body} ${esc(e.text)}`}</span></li>`; }).join(''); }, 60);
+  setTimeout(() => { const ev = eventsBetween(t, new Date(+t + 40 * 864e5)).filter(e => e.type !== 'phase' || e.quarter % 2 === 0).slice(0, 4); $('hm-dates').innerHTML = ev.map(e => `<li><i>${dayOf(e.date)}</i><span>${e.type === 'phase' || e.type === 'eclipse' ? esc(e.text) : `${e.body} ${esc(e.text)}`}</span></li>`).join(''); }, 60);
 }
 // ---- your chart: the form, or the three things people ask about first
 function you() {
   const box = $('hm-you'), me = getMe(), a = artById('lilly-nativity');
-  const art = `<div class="hy-a"><img src="${R('assets/img/art/' + a.file)}" alt="${esc(a.alt)}" loading="lazy" width="${a.w}" height="${a.h}"></div>`;
+  const art = `<div class="hy-a"><img src="${R(`assets/img/ink/${a.id}.webp`)}" alt="${esc(a.alt)}" loading="lazy" width="${a.w}" height="${a.h}"></div>`;
   $('hm-mine').textContent = me ? 'My chart' : 'See my chart';
   if (!me) { box.innerHTML = `${art}<div class="hy-t"><h2>When were you born?</h2><p>Type it once. You’ll get your chart in plain words, and every tool here fills itself in. It never leaves this device.</p><div id="hy-f"></div></div>`; birthForm(box.querySelector('#hy-f'), { onDone: () => { location.href = R('pages/my-chart.html'); } }); return; }
   const c = castChart(birthInstant(me), me.lat, me.lon), three = [['Sun', 'Sun', c.planets.Sun.lon], ['Moon', 'Moon', c.planets.Moon.lon], ...(me.timeKnown === false ? [] : [['', 'Rising', c.asc]])];
-  box.innerHTML = `${art}<div class="hy-t"><h2>${me.name && me.name !== 'Me' ? `${esc(me.name)}’s chart` : 'Your chart'}</h2><ul class="hy-3">${three.map(([g, n, l]) => `<li><i style="background:${lonColor(l)};color:${inkOn(lonColor(l))}">${g ? PLANET_GLYPHS[g] : '↑'}</i><span>${n}<b>${signOf(l).name}</b></span></li>`).join('')}</ul><p class="hm-go"><a class="btn" href="${R('pages/my-chart.html')}">Read my chart</a><a class="btn ghost" href="${R('pages/transits.html')}">What’s crossing it now</a></p></div>`;
+  box.innerHTML = `${art}<div class="hy-t"><h2>${me.name && me.name !== 'Me' ? `${esc(me.name)}’s chart` : 'Your chart'}</h2><ul class="hy-3">${three.map(([g, n, l]) => `<li><i style="background:${lonColor(l)}8c;">${g ? PLANET_GLYPHS[g] : '↑'}</i><span>${n}<b>${signOf(l).name}</b></span></li>`).join('')}</ul><p class="hm-go"><a class="btn" href="${R('pages/my-chart.html')}">Read my chart</a><a class="btn ghost" href="${R('pages/transits.html')}">What’s crossing it now</a></p></div>`;
 }
-const COVER = { today: 'zodiac-man', you: 'lilly-chart', ask: 'tarot-star', choose: 'tarot-moon', calendars: 'apian-volvelle', symbols: 'cellarius-northern-stars', library: 'lilly-portrait', learn: 'armillary-sphere' };
+const COVER = { today: 'zodiac-man', you: 'lilly-chart', ask: 'tarot-star', choose: 'planet-moon', calendars: 'apian-volvelle', symbols: 'sign-leo', library: 'lilly-portrait', learn: 'armillary-sphere' }, PL = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const DO = { today: 'See what today is like', you: 'Read my chart', ask: 'Ask a question', choose: 'Pick a good day', calendars: 'Look up a date', symbols: 'Learn a symbol', library: 'Read an old book', learn: 'Start from zero' };
 const DOOR = { today: 'pages/today.html', you: 'pages/my-chart.html', ask: 'pages/tarot.html', choose: 'pages/moments.html', calendars: 'pages/calendar-wheel.html', symbols: 'pages/planets.html', library: 'pages/gallery.html', learn: 'pages/basics.html' };
 function rooms() {
-  $('hm-rooms').innerHTML = GROUPS.map((g, k) => { const a = artById(COVER[g.id]); return `<section data-hue="${g.hue}"><a class="hr-c" data-k="${k % 4}" href="${R(DOOR[g.id])}"><span class="hr-w"><img src="${R('assets/img/art/' + a.file)}" alt="" loading="lazy" width="${a.w}" height="${a.h}"></span><i></i><b>${DO[g.id]}</b></a><p>${g.items.filter(i => i[0] !== 'home').slice(0, 4).map(i => `<a href="${R(i[1])}">${esc(i[2])}</a>`).join(', ')} ${(n => n > 0 ? `<button type="button" class="hr-m" data-g="${g.id}">and ${n} more</button>` : '')(g.items.length - 4 - (g.id === 'today' ? 1 : 0))}</p></section>`; }).join('');
+  $('hm-rooms').innerHTML = GROUPS.map((g, k) => { const a = artById(COVER[g.id]); return `<section data-hue="${g.hue}"><a class="hr-c" href="${R(DOOR[g.id])}"><span class="hr-w"><img src="${R(`assets/img/ink/${a.id}.webp`)}" alt="" loading="lazy" width="${a.w}" height="${a.h}"></span><i>Plate ${PL[k]}</i><b>${DO[g.id]}</b></a><p>${g.items.filter(i => i[0] !== 'home').slice(0, 4).map(i => `<a href="${R(i[1])}">${esc(i[2])}</a>`).join(', ')} ${(n => n > 0 ? `<button type="button" class="hr-m" data-g="${g.id}">and ${n} more</button>` : '')(g.items.length - 4 - (g.id === 'today' ? 1 : 0))}</p></section>`; }).join('');
   $('hm-rooms').onclick = e => { const b = e.target.closest('.hr-m'); if (!b) return; const g = GROUPS.find(x => x.id === b.dataset.g), rest = g.items.filter(i => i[0] !== 'home').slice(4); b.insertAdjacentHTML('beforebegin', ', ' + rest.map(i => `<a href="${R(i[1])}">${esc(i[2])}</a>`).join(', ')); b.remove(); };
 }
 function planets() {
@@ -84,18 +89,9 @@ function planets() {
   $('hm-seven').innerHTML = SEVEN.map(n => { const p = now.planets[n]; return `<li><button type="button" data-p="${n}">${planetDisc(n, p.lon, 92)}<b>${n}</b><span>in ${signOf(p.lon).name}${p.retrograde ? ', moving backward' : ''}</span></button></li>`; }).join('');
   $('hm-seven').onclick = e => { const b = e.target.closest('[data-p]'); if (b) card(b.dataset.p, now); };
 }
-const EL = ['fire', 'earth', 'air', 'water'];
-function circle(i) {
-  const f = document.activeElement?.closest?.('.cc-s'); $('hm-cc').innerHTML = colorCircle(i); if (f) $('hm-cc').querySelector(`[data-i="${i}"]`).focus({ preventScroll: true });
-  const tri = [i, (i + 4) % 12, (i + 8) % 12];
-  $('hm-cc-say').innerHTML = `<b>${SIGNS[i]} is ${COLOR_NAMES[i].toLowerCase()}.</b> With ${SIGNS[tri[1]]} and ${SIGNS[tri[2]]} it makes a triangle: the three ${EL[i % 4]} signs, and three colors spaced evenly round the circle. Straight across is ${SIGNS[(i + 6) % 12]}, ${COLOR_NAMES[(i + 6) % 12].toLowerCase()}, the color that sets it off most.`;
-}
-$('hm-cc').onclick = e => { const g = e.target.closest('.cc-s'); if (g) circle(+g.dataset.i); };
-$('hm-cc').onkeydown = e => { const g = e.target.closest('.cc-s'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); circle(+g.dataset.i); } };
-
-chart = cast(at()); words(); facts(); you(); rooms(); planets(); circle(chart.planets.Sun ? signOf(chart.planets.Sun.lon).index : 0);
-if (store.get('wb:dim') === 'flat') flat(); else sky3d();
-const redo = () => { off = 0; $('hm-time').value = 0; chart = cast(at()); words(); facts(); planets(); if (api) { api.destroy(); sky3d(); } else if (!$('hm-flat').hidden) flat(); };
+chart = cast(at()); words(); facts(); you(); rooms(); planets();
+if (store.get('wb:home') === '3d') sky3d(); else flat();
+const redo = () => { off = 0; $('hm-time').value = 0; chart = cast(at()); words(); facts(); planets(); if (api) { api.destroy(); sky3d(); } else flat(); };
 document.addEventListener('wb:place', redo); document.addEventListener('wb:me', you);
 new MutationObserver(() => { if (api) { api.destroy(); sky3d(); } }).observe(document.documentElement, { attributeFilter: ['data-ui-theme'] });
 setInterval(() => { if (!off && !playing && !document.hidden) { base = new Date(); step(); } }, 60000);

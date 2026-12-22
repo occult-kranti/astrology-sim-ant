@@ -2,13 +2,13 @@
 .calendars section { scroll-margin-top: 6rem; }
 .calendar-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1.5rem 0; font-family: var(--sans); font-size: .96rem; }
 .calendar-jumps a { padding: .35rem 0; }
-.cal-panel { padding: clamp(1rem, 2.4vw, 1.6rem); margin: 1rem 0; background: var(--card); border: 1px solid var(--rule); border-radius: .8rem; min-width: 0; }
+.cal-panel { padding: clamp(1rem, 2.4vw, 1.6rem); margin: 1rem 0; background: var(--card); border: 1px solid var(--rule); border-radius: 2px; min-width: 0; }
 .cal-panel h2 { margin-top: 0; }
 .cal-fields { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin: .8rem 0; }
 .cal-fields .field { flex: 1 1 10rem; min-width: 0; }
 .cal-fields .cal-zone, .cal-fields .cal-wide { flex: 2 1 16rem; }
 .cal-panel .field label { display: block; font-size: .96rem; font-family: var(--sans); margin-bottom: .25rem; }
-.cal-panel input, .cal-panel select { width: 100%; max-width: 100%; min-height: 44px; padding: .5rem; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--muted); border-radius: 14px; }
+.cal-panel input, .cal-panel select { width: 100%; max-width: 100%; min-height: 44px; padding: .5rem; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--muted); border-radius: 2px; }
 .cal-panel button { min-height: 44px; white-space: normal; margin: .25rem 0; }
 .cal-panel :focus-visible, .calendar-jumps :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .cal-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -21,7 +21,7 @@
 .cal-options { border-block: 1px solid var(--rule); padding: .6rem 0; margin: 1rem 0; }
 .cal-options summary { min-height: 44px; padding: .5rem 0; cursor: pointer; font-weight: 600; }
 .cal-times { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-.cal-time { padding: .75rem; background: var(--parchment); border-radius: 14px; }
+.cal-time { padding: .75rem; background: var(--parchment); border-radius: 2px; }
 .cal-time dt { font-family: var(--sans); font-size: .96rem; }
 .cal-time dd { margin: .2rem 0 0; font-variant-numeric: tabular-nums; font-size: 1.4rem; }
 .cal-time dd.cal-unavailable { font-size: .96rem; }

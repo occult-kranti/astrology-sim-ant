@@ -2,11 +2,11 @@
 // calculator input/change events, and it owns only one bounded storage record.
 const KEY = 'wb:appearance:v1';
 const THEMES = Object.freeze([
-  { id: 'parchment', name: 'Light', detail: 'White page, black ink' },
-  { id: 'midnight', name: 'Dark', detail: 'Black page, for evenings' },
-  { id: 'mineral', name: 'Paper', detail: 'Warm gray, softer than white' },
+  { id: 'parchment', name: 'Paper', detail: 'Aged paper, black and red ink' },
+  { id: 'midnight', name: 'Night', detail: 'Black paper, cream ink' },
+  { id: 'mineral', name: 'Blue paper', detail: 'The blue-gray paper printers used for covers' },
 ]);
-const deviceTheme = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'midnight' : 'parchment';
+const deviceTheme = () => 'parchment';
 const valid = theme => THEMES.some(item => item.id === theme);
 
 export function initAppearance(options = {}) {
@@ -20,14 +20,14 @@ export function initAppearance(options = {}) {
   trigger.setAttribute('aria-label', 'Appearance: choose a color theme');
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', 'site-appearance');
-  trigger.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg><span>Colors</span>';
+  trigger.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg><span>Paper</span>';
 
   const dialog = document.createElement('dialog');
   dialog.id = 'site-appearance'; dialog.className = 'appearance-dialog';
   dialog.dataset.uiAppearance = 'true';
   dialog.setAttribute('aria-labelledby', 'appearance-title');
   dialog.setAttribute('aria-describedby', 'appearance-description');
-  dialog.innerHTML = '<div class="appearance-heading"><div><h2 id="appearance-title">Light or dark</h2></div><button type="button" class="appearance-close" aria-label="Close appearance settings">✕</button></div><p id="appearance-description">Until you choose, the site follows your device’s light or dark setting.</p><div class="appearance-options" role="group" aria-label="Color theme"></div><p class="appearance-note" role="status" aria-live="polite"></p>';
+  dialog.innerHTML = '<div class="appearance-heading"><div><h2 id="appearance-title">Choose the paper</h2></div><button type="button" class="appearance-close" aria-label="Close appearance settings">✕</button></div><p id="appearance-description">The words and charts stay the same on all three.</p><div class="appearance-options" role="group" aria-label="Color theme"></div><p class="appearance-note" role="status" aria-live="polite"></p>';
   document.body.append(dialog);
   // Keep the search/menu controls in their existing relative order.
   const nav = mount.querySelector('nav.main');
@@ -58,7 +58,7 @@ export function initAppearance(options = {}) {
     }
     trigger.title = `Appearance · ${THEMES.find(item => item.id === selected).name}`;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = selected === 'midnight' ? '#131315' : selected === 'mineral' ? '#eceae5' : '#fbfbf9';
+    if (meta) meta.content = selected === 'midnight' ? '#1b191c' : selected === 'mineral' ? '#b2c0c4' : '#efe3c8';
   }
   apply(document.documentElement.dataset.uiTheme);
 
