@@ -48,7 +48,7 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
   --chart-line: color-mix(in srgb, var(--ui-ink) 45%, var(--ui-canvas)); --chart-strong: var(--ui-ink); --chart-accent: var(--ui-danger);
   --chart-selection: var(--ui-ink); --chart-selection-fill: var(--ui-surface-2);
   --chart-star: var(--ui-ink); --chart-focus: var(--ui-focus);
-  --chart-body-sun: #8f5d05; --chart-body-moon: #4d5256;
+  --chart-body-sun: #8a5a05; --chart-body-moon: #4d5256;
   --chart-body-mercury: #1f5f5c; --chart-body-venus: #8b2f55;
   --chart-body-mars: #98291b; --chart-body-jupiter: #573a78;
   --chart-body-saturn: #5f4425; --chart-body-uranus: #1d5673;
@@ -62,10 +62,20 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
   --chart-ring-4: #2a4d66; --chart-ring-5: #35592f; --chart-ring-6: #98291b;
   --chart-ring-7: #573a78; --chart-ring-8: #5f4425;
   --chart-record-claim: #315d50; --chart-record-source: #8b543a;
-  --chart-record-person: #5d617e; --chart-record-tradition: #776e39; --chart-record-entity: #506f74;
+  --chart-record-person: #5d617e; --chart-record-tradition: #6c6434; --chart-record-entity: #4b686d;
   --chart-glow-opacity: 0; --chart-aspect-opacity-boost: 0; --chart-depth-opacity: .04; --chart-depth-color: #acbac2;
   --chart-planet-core: #14191f; --chart-planet-highlight: #ffffff; --chart-planet-detail-opacity: .7;
   --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: var(--chart-bg);
+}
+/* Blue paper is a darker ground, so the same inks are mixed darker to stay readable on it. */
+html[data-ui-theme="mineral"] {
+  --chart-body-sun: #674304; --chart-body-moon: #474b4f; --chart-body-mercury: #1b5350; --chart-body-venus: #812c4f;
+  --chart-body-mars: #8c2619; --chart-body-uranus: #1b506c; --chart-body-rahu: #454f11; --chart-body-earth: #2b532f;
+  --chart-aspect-sextile: #32532c; --chart-aspect-square: #8c2619; --chart-aspect-opposition: #8c2619; --chart-aspect-drishti: #1b5350;
+  --chart-ring-1: #1b5350; --chart-ring-2: #812c4f; --chart-ring-3: #664407; --chart-ring-5: #32532c;
+  --chart-ring-6: #8c2619;
+  --chart-record-claim: #2b5247; --chart-record-source: #6a402c; --chart-record-person: #46495f; --chart-record-tradition: #524b27;
+  --chart-record-entity: #394f52;
 }
 :root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell .night-isle {
   --chart-bg: #1b191c; --chart-surface: #242126; --chart-sector-fill: #2c282e;
@@ -300,7 +310,7 @@ html[data-ui-theme="midnight"] :is(.calendar-timeline #ct-slider,.newton-workben
     --chart-record-tradition: CanvasText; --chart-record-entity: CanvasText;
     --chart-glow-opacity: 0; --chart-aspect-opacity-boost: 0; --chart-depth-opacity: 0;
     --chart-planet-detail-opacity: 0; --chart-planet-core: Canvas; --chart-planet-highlight: CanvasText;
-    --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: CanvasText;
+    --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: Canvas;
   }
   html[data-ui-theme] .date-nav [data-kind] { --dn-kind: CanvasText; --dn-tint: Canvas; }
   html[data-ui-theme] .chart-relations { --cr-paper: Canvas; --cr-ink: CanvasText; --cr-muted: CanvasText; --cr-rule: CanvasText; --cr-action: Highlight; }
