@@ -2,13 +2,19 @@ name: Verify and deploy Astrology Workbench
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/desktop-astrology-workbench]
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      deploy_feature_branch:
+        description: 'Deploy the desktop branch only after its Pages environment permission is configured'
+        required: false
+        type: boolean
+        default: false
 
 # Pull requests only receive read access. Deployment privileges belong to the
-# separate job, which cannot run for a pull request or a non-main dispatch.
+# separate job, which cannot run for a pull request or an unlisted branch.
 permissions:
   contents: read
 
@@ -35,6 +41,10 @@ jobs:
           node scripts/test-calendar-timeline-protocol.mjs
           node scripts/test-newton-chronology-protocol.mjs
           node scripts/test-eschatology-atlas-protocol.mjs
+          node scripts/test-workbench-rag-protocol.mjs
+          node scripts/test-reading-lab-protocol.mjs
+          node scripts/test-astrocartography-protocol.mjs
+          node scripts/test-timeline-search-protocol.mjs
           npm test --prefix mcp
       - name: Keep MCP lock and verification evidence
         if: always()
@@ -57,20 +67,91 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Use Python for standard-library evaluation checks
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Calculation and source checks
         env:
           NEWTON_SEMANTIC_RECEIPT: test-results/newton-chronology-semantic.json
           ESCHATOLOGY_SEMANTIC_RECEIPT: test-results/eschatology-atlas-semantic.json
         run: |
           node scripts/engine-test.mjs
+          node scripts/tests/desktop-workbench.mjs
+          node scripts/tests/desktop-library.mjs
+          node scripts/tests/reading-lab.mjs
+          node scripts/tests/calendar-format-cache.mjs
+          node scripts/tests/timeline-search.mjs
+          node scripts/tests/timeline-statistics.mjs
+          node scripts/tests/timeline-search-independent.mjs
+          node scripts/tests/astrocartography.mjs
+          node scripts/tests/astrocartography-independent.mjs
+          node scripts/tests/workbench-chat-actions.mjs
+          node scripts/tests/workbench-rag.mjs
+          node scripts/build-workbench-rag.mjs --check
+          node scripts/build-reading-lab-database.mjs --check
           node scripts/audit.mjs
           node scripts/round-ledger.mjs --check
           node scripts/build-offline-manifest.mjs --check
+      - name: Model fixture provenance and answer-evaluator regression checks
+        # Fixture arithmetic and stdlib-only scoring tests. No training, model
+        # download, sealed-data access, live authentication or inference in CI.
+        run: |
+          mkdir -p test-results/model-lab
+          node scripts/tests/model-lab-fixtures.mjs > test-results/model-lab/fixture-integrity.json
+          python3 local-rag/model-lab/test-evaluator.py > test-results/model-lab/evaluator-regression.json
+          python3 -m py_compile local-rag/model-lab/*.py
+      - name: Install pinned optional companion test dependencies
+        run: npm ci --prefix local-rag --ignore-scripts
+      - name: Local RAG HTTP boundaries and SIWC cryptographic contracts
+        # Mock providers and generated test identity keys only. No model download,
+        # paid inference, live OAuth session or provider credential is used in CI.
+        run: |
+          node scripts/tests/local-rag-server.mjs
+          node scripts/tests/chatgpt-login.mjs
       - name: Install browser test tooling
         # A test-only pinned dependency; never copied into the static artifact.
-        run: npm install --no-save --package-lock=false playwright@1.58.2 puppeteer-core@24.37.2
+        run: npm install --no-save --package-lock=false playwright@1.58.2 puppeteer-core@24.37.2 esbuild@0.25.11 parse5@7.3.0 @electric-sql/pglite@0.5.13
+      - name: Public RAG schema, retrieval and database role boundaries
+        env:
+          PGLITE_PKG: node_modules/@electric-sql/pglite/dist/index.js
+          WORKBENCH_DB_RECEIPT: test-results/workbench-rag-db/receipt.json
+        run: node scripts/test-workbench-rag-db.mjs
+      - name: Public reading examples, invoker RPC and database role boundaries
+        env:
+          PGLITE_PKG: node_modules/@electric-sql/pglite/dist/index.js
+          READING_LAB_DB_RECEIPT: test-results/reading-lab-db/receipt.json
+        run: node scripts/test-reading-lab-db.mjs
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Build and verify the direct-open standalone desktop edition
+        env:
+          DESKTOP_STANDALONE_HTML: test-results/desktop-standalone-build/desktop-chart-studio.html
+          DESKTOP_STANDALONE_OUTPUT: test-results/desktop-standalone
+        run: |
+          node scripts/build-desktop-standalone.mjs --tools node_modules --out test-results/desktop-standalone-build
+          node scripts/browser-desktop-standalone.mjs
+      - name: Desktop chart workspace, library, exports and interaction stress
+        env:
+          DESKTOP_OUTPUT: test-results/desktop-workbench
+        run: node scripts/browser-desktop-workbench.mjs
+      - name: Source retrieval, reviewed chatbot actions and mock-provider browser flows
+        env:
+          WORKBENCH_CHAT_OUTPUT: test-results/workbench-chat
+          WORKBENCH_CHAT_STANDALONE_HTML: test-results/desktop-standalone-build/desktop-chart-studio.html
+        run: node scripts/browser-workbench-chat.mjs
+      - name: Reading Lab source examples, date precision, reviewed context and accessible comparisons
+        env:
+          READING_LAB_OUTPUT: test-results/reading-lab
+        run: node scripts/browser-reading-lab.mjs
+      - name: Astrocartography geometry, map interaction, place comparison and offline behavior
+        env:
+          ASTROCARTOGRAPHY_OUTPUT: test-results/astrocartography
+        run: node scripts/browser-astrocartography.mjs
+      - name: Calendar search, skeptical comparisons, bookmarks and map transfer
+        env:
+          TIMELINE_SEARCH_OUTPUT: test-results/timeline-search
+        run: node scripts/browser-timeline-search.mjs
       - name: Orbital frames, eclipse timeline and named source readings
         env:
           ORBITAL_OUTPUT: test-results/orbital-space
@@ -175,6 +256,8 @@ jobs:
         run: |
           node scripts/check-sky-handoff.mjs
           node scripts/browser-sessions.mjs
+      - name: Package optional localhost companion without model weights or credentials
+        run: python3 scripts/package-local-rag.py --output test-results/workbench-local-rag.zip
       - name: Keep browser verification evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -185,15 +268,16 @@ jobs:
           retention-days: 14
       - name: Stage tracked static files and release identity
         # git archive excludes ephemeral dependencies and local untracked files.
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/desktop-astrology-workbench')
         env:
           RELEASE_SHA: ${{ github.sha }}
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
+          cp test-results/desktop-standalone-build/desktop-chart-studio.html _site/desktop-chart-studio.html
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync, rmSync } from 'node:fs';
-          for (const path of ['.github', 'tests', 'scripts', 'tools', 'test-results', 'node_modules', 'mcp']) {
+          for (const path of ['.github', 'tests', 'scripts', 'tools', 'test-results', 'node_modules', 'mcp', 'local-rag']) {
             rmSync('_site/' + path, { recursive: true, force: true });
           }
           writeFileSync('_site/.nojekyll', '');
@@ -205,11 +289,11 @@ jobs:
           }, null, 2) + '\n');
           NODE
       - name: Build verified portable static edition
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/desktop-astrology-workbench')
         run: python3 scripts/package-offline.py --output _site/offline-workbench.zip
 
       - name: Upload validated Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/desktop-astrology-workbench')
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -236,7 +320,7 @@ jobs:
 
   deploy:
     needs: [verify, mcp, horizon-stress]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feat/desktop-astrology-workbench' && inputs.deploy_feature_branch))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -287,6 +371,14 @@ jobs:
               if (response.ok && release.commit === process.env.RELEASE_SHA) {
                 const home = await fetch(base, { signal: AbortSignal.timeout(10000) });
                 if (!home.ok) throw new Error('Published homepage is unavailable.');
+                const desktop = await fetch(new URL('pages/desktop.html', base), { signal: AbortSignal.timeout(10000) });
+                if (!desktop.ok || !(await desktop.text()).includes('desktop-workbench')) throw new Error('Published desktop workbench is unavailable.');
+                const readingLab = await fetch(new URL('pages/reading-lab.html', base), { signal: AbortSignal.timeout(10000) });
+                const readingLabHTML = await readingLab.text();
+                if (!readingLab.ok || !readingLabHTML.includes('id="rl-app"') || !readingLabHTML.includes('reading-lab.js')) throw new Error('Published Reading Lab is unavailable.');
+                const astrocartography = await fetch(new URL('pages/astrocartography.html', base), { signal: AbortSignal.timeout(10000) });
+                const astrocartographyHTML = await astrocartography.text();
+                if (!astrocartography.ok || !astrocartographyHTML.includes('id="ag-app"') || !astrocartographyHTML.includes('astrocartography.js')) throw new Error('Published Astrocartography atlas is unavailable.');
                 const studio = await fetch(new URL('pages/studio.html', base), { signal: AbortSignal.timeout(10000) });
                 const studioHTML = await studio.text();
                 if (!studio.ok || !studioHTML.includes('Live Symbol Studio') || !studioHTML.includes('sessionJournal')) throw new Error('Published Studio/session journal is unavailable.');
@@ -294,7 +386,7 @@ jobs:
                 if (!setup.ok || !(await setup.text()).includes('Connect MCP')) throw new Error('Published MCP connection page is unavailable.');
                 const catalogueResponse = await fetch(new URL('assets/data/mcp-catalogue.json', base), { signal: AbortSignal.timeout(10000) });
                 const catalogue = await catalogueResponse.json();
-                const required = ['workbench_calendar_timeline_frame', 'workbench_country_history', 'workbench_horizon_scan', 'workbench_horizon_day', 'workbench_compare_moment', 'workbench_calendar_outlook', 'workbench_explain_guidance', 'workbench_calendar_atlas', 'workbench_sky_snapshot', 'workbench_sky_timeline', 'workbench_calendar_alignment', 'workbench_sky_interpretation', 'workbench_source_search', 'workbench_tool_guide'];
+                const required = ['workbench_calendar_timeline_frame', 'workbench_country_history', 'workbench_horizon_scan', 'workbench_horizon_day', 'workbench_compare_moment', 'workbench_calendar_outlook', 'workbench_explain_guidance', 'workbench_calendar_atlas', 'workbench_sky_snapshot', 'workbench_sky_timeline', 'workbench_calendar_alignment', 'workbench_sky_interpretation', 'workbench_source_search', 'workbench_tool_guide', 'workbench_reading_lab', 'workbench_reading_examples', 'workbench_astrocartography', 'workbench_astrocartography_place', 'workbench_timeline_search', 'workbench_timeline_search_date'];
                 const publishedNames = Array.isArray(catalogue.tools) ? catalogue.tools.map(tool => tool.name).sort() : [];
                 if (!catalogueResponse.ok || catalogue.staticPageIsMcpServer !== false || !Array.isArray(release.sourceMcpTools) || JSON.stringify(publishedNames) !== JSON.stringify(release.sourceMcpTools) || !required.every(name => publishedNames.includes(name))) throw new Error('Published MCP catalogue is missing or does not match the verified release.');
                 const comparison = await fetch(new URL('pages/calendar-compare.html', base), { signal: AbortSignal.timeout(10000) });

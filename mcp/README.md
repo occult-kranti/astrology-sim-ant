@@ -34,6 +34,8 @@ Connect the provisioned Workbench plugin under **Plugins → Personal → Create
 
 ## Tools and contracts
 
+The current source registry exposes **87 read-only tools**. This is the local source count; the historical remote deployment status above remains separate. The feature branch has not been published to Pages in this iteration; deployment remains deferred by the user.
+
 - `workbench_catalogue`: search the existing capability directory and links.
 - `workbench_chart`: Western chart, planetary hour and optional Vedic context, explicit instant and observer; optional birth radix/reference instant.
 - `workbench_symbol`: sourced kamea/navagraha grid and Latin/Hebrew trace; standalone SVG and text alternative.
@@ -47,6 +49,37 @@ Connect the provisioned Workbench plugin under **Plugins → Personal → Create
 - `workbench_calendar_atlas`: one explicit instant and observer across catalogued calendar and chart variants. Optional `family` or `variant` selects one named scope; omitted selection compares the catalogue. Unavailable methods retain their source limits. Birth records and arbitrary notes are not accepted arguments. Longer date scans run in the browser's separate cancellable worker.
 
 The generated [static catalogue](../assets/data/mcp-catalogue.json) contains the current source tool names and exact schemas; use its count rather than historical deployment counts. It does not establish that the previously deployed private backend has been updated. See [the Calendar Observatory AI contract](../docs/2026-10-calendar-observatory-ai.md), [the source-guided explanation extension](../docs/2026-10-ensemble-ai.md), [the desktop atlas plan](../docs/2026-10-atlas-plan.md) and [sky interpretation/RAG contract](../docs/2026-10-sky-ai-rag.md).
+
+## Desktop chart and workbench retrieval adapters
+
+- `workbench_rag_search` retrieves up to eight public reference chunks with exact citation IDs, file/section locators, indexing depth and rights scope. It performs deterministic lexical retrieval over the curated local corpus; no model, private chart, web search, full-book ingestion or training is involved.
+- `workbench_desktop_chart` recomputes an explicit natal, transit or synastry study in tropical or linear Lahiri coordinates using four supported house conventions. Supply the complete local date, recorded clock, IANA zone, coordinates and repeated-clock policy. Chart B is required for comparison; omit `secondary` rather than sending JSON `null` for a natal-only MCP request.
+- `workbench_desktop_action_preview` validates one of ten finite chart/view/tool proposals and recomputes its proposed result. It does not control a browser. The browser must check its held context revision and require an explicit **Apply** action. Unsupported fields, executable code, arbitrary URLs, storage writes and provider calls have no action type. Reset requires an explicit reference profile; missing birth clocks are never invented.
+
+Run `node ../scripts/test-workbench-rag-protocol.mjs` for the actual official-SDK HTTP-handler and child-process stdio tests of these three tools. A passing local protocol test does not establish availability on the previously deployed backend. The [chatbot integration notes](../docs/2026-11-workbench-rag-integrations.md) distinguish local retrieval, local model generation, ChatGPT handoff and optional hosted services.
+
+## Timeline search adapters
+
+- `workbench_timeline_search` scans up to 366 explicit civil-date samples, using typed calendar/lunar/rule/weekday filter arrays converted to the canonical criteria contract. It returns every denominator, the complete predeclared statistical family, all unavailable-date indices and an explicitly selected summary of up to twelve matches. It does not return the full browser ledger or silently redefine the scan population to the displayed matches.
+- `workbench_timeline_search_date` recomputes one declared index in a range of up to 3,660 dates, without scanning every preceding day. All forty map distances are retained when map mode is active. A fixed reference requires an explicit instant; transit mode uses the sampled instant.
+
+Both tools are read-only and bound their output at 128 KiB. Missing clocks, ambiguous dates, unavailable calendars, constant features and irregular UTC spacing retain explicit reasons. Descriptive frequencies and a qualified relative-phase sensitivity test do not estimate real-world outcome probabilities. Holm adjustment retains the complete declared comparison family, including unavailable comparisons in its denominator; display filtering cannot change it. See [scan methods](../docs/2026-11-timeline-search-methods.md) and [statistical assumptions](../docs/2026-11-timeline-search-statistics.md). Test actual HTTP/stdio behavior with `node ../scripts/test-timeline-search-protocol.mjs`.
+
+## Astrocartography adapters
+
+- `workbench_astrocartography` recomputes selected angular lines and a bounded summary of crossings and city rankings from an explicit known clock, IANA zone and observer. The full offline map is available on the [Astrocartography page](../pages/astrocartography.html).
+- `workbench_astrocartography_place` inspects an explicitly supplied location, retaining the original UTC instant while recomputing a relocated chart and named calendar facts. Requested and actual house conventions, unavailable methods and source limits remain visible.
+
+These read-only adapters never read a saved birth library, call a model or change the browser. Their compact summaries declare their scope; the full map geometry stays in the browser. Forty sourced city centres are a reference catalogue, not a global search for an objectively best place. Purpose scores are transparent editorial weights with a proximity taper, not probabilities or validated outcome predictions. Calendar and philosophical frameworks do not add independent votes to that score. See [geometry and source methods](../docs/2026-11-astrocartography-methods.md), and run `node ../scripts/test-astrocartography-protocol.mjs` for official-SDK HTTP/stdio contract tests.
+
+## Reading Lab adapters
+
+- `workbench_reading_lab` accepts exactly one explicit `inputs` object or one registered public `caseId`. It recomputes named calendar/chart methods or replays a source-worked example. Date-only inputs never acquire an invented birth clock, ascendant or houses. The common study range is 1900–2100; isolated Maya date-only arithmetic supports its separately declared BCE epoch. Textual Dee, Jung and Plato frameworks retain their missing-calculation and interpretation limits.
+- `workbench_reading_examples` compares the public catalogue or a supplied list of distinct registered `caseIds`. It returns sources, actual reading depth, reference fields, checked values and conditional exercises. It accepts no private profiles or caller-authored expected values. Both new tools are read-only: no model invocation, network download, browser action or database write occurs.
+
+The [Reading Lab](../pages/reading-lab.html) has **17 public cases, 24 sources and nine named families**. Eight cases have **24/24 listed reference fields matching**; nine textual cases have no numerical denominator and remain unevaluable. These counts describe source-field checks, not predicted outcomes or complete chart validation. Christian computus is distinct from Lilly's historical astrology. The corrected Lilly dog figure verifies only four printed planetary longitudes; unchecked angles, houses, motion and sect-dependent judgments remain withheld or explicitly unverified.
+
+Run `node ../scripts/test-reading-lab-protocol.mjs` for actual official-SDK HTTP and child-process stdio tests of the two adapters. Public example JSON is generated by `node ../scripts/build-reading-lab-database.mjs`; `--check` verifies source hashes and calculated summaries. The optional `public.reading_lab_examples` SQL migration and seed permit published-only reads and deny client writes. Local PostgreSQL-in-WASM tests establish those contracts; no hosted Supabase project has been configured. See [source methods](../docs/2026-11-reading-lab-sources.md) and the [public example database](../assets/data/reading-lab-examples.json).
 
 ## Sky, interpretation and per-tool coverage
 
