@@ -30,6 +30,11 @@ export function easyPlaces(root) {
     for (const e of [date, time]) e?.addEventListener('change', () => { if (clock()) fire([off]); }, true);
   }
 }
+// A required box may be inside a closed fold. The browser cannot show its
+// message there and quietly refuses to send the form, so open the fold first.
+export function openInvalid(root) {
+  root.addEventListener('invalid', e => { for (let d = e.target.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; }, true);
+}
 export function watchPlaces(root) {
   easyPlaces(root); let due = 0; const ob = new MutationObserver(() => { clearTimeout(due); due = setTimeout(() => easyPlaces(root), 80); });
   ob.observe(root, { childList: true, subtree: true }); setTimeout(() => ob.disconnect(), 12000);
