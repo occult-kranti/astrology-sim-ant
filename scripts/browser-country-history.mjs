@@ -7,6 +7,7 @@ import { resolve, dirname, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
+import { showsInstant } from './plain-times.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const output=resolve(root,process.env.COUNTRY_OUTPUT||process.env.COUNTRY_HISTORY_OUTPUT||'docs/evidence/country-history/current');
@@ -78,14 +79,14 @@ async function verifySample(page,item,index,label){
   await page.locator('#ch-sample-record').selectOption(item.record.id);await page.locator('#ch-sample-index').fill(String(index));await page.locator('#ch-sample-index').dispatchEvent('input');const s=item.daySensitivity.samples[index];
   const values=await page.locator('#ch-cusp-table tbody td').allTextContents(),expected=[s.ascendantDegrees,s.midheavenDegrees,...s.cusps].map(x=>x.toFixed(3)+'°');
   check(same(values,expected)&&await page.locator('#ch-cusp-table tbody tr').count()===14,label+' all twelve displayed cusps and both angles equal selected canonical sample');
-  check((await page.locator('#ch-sample-context').innerText()).includes(s.dateISO)&&(await page.locator('#ch-sample-context').innerText()).includes(s.assumptionNote)&&(await page.locator('#ch-sample-index').getAttribute('aria-valuetext')).includes('Assumed'),label+' sample clock and accessible slider keep assumption visible');
+  check(await showsInstant(page.locator('#ch-sample-context'),s.dateISO)&&(await page.locator('#ch-sample-context').innerText()).includes(s.assumptionNote)&&(await page.locator('#ch-sample-index').getAttribute('aria-valuetext')).includes('Assumed'),label+' sample clock and accessible slider keep assumption visible');
   check(await page.locator('.ch-house-svg').count()===1&&!(await page.locator('.ch-house-svg').innerHTML()).match(/NaN|Infinity/),label+' sample diagram is finite and present');
 }
 async function journey(width){const {c,page}=await context(width);try{
   await page.goto(base+'pages/country-calendars.html');await page.waitForFunction(()=>!document.querySelector('#ch-json').disabled);const all=await page.locator('#ch-record-picker input').evaluateAll(els=>els.map(e=>e.value));
   check(all.length===16&&await page.locator('.ch-country').count()===6,'all sixteen variants in six entity groups '+width);check(await page.locator('.ch-house-reference').count()===12&&await page.locator('.ch-task').count()===4&&await page.locator('.ch-method').count()===5,'complete separate house, civic and method references '+width);
   check(!(await page.locator('#ch-sensitivity').isChecked())&&await page.locator('#ch-sensitivity-output').isHidden(),'day geometry is opt-in '+width);
-  await layout(page,'initial '+width);await fonts(page,'.ch-heading h1','heading '+width);await fonts(page,'#ch-compare','button '+width);await page.evaluate(()=>scrollTo(0,0));await shot(page,'first-'+width);
+  await layout(page,'initial '+width);await fonts(page,'.cover h1','heading '+width);await fonts(page,'#ch-compare','button '+width);await page.evaluate(()=>scrollTo(0,0));await shot(page,'first-'+width);
   let data=await exported(page,'default '+width);check(data.records.length===6&&new Set(data.records.map(x=>x.record.countryId)).size===6&&data.records.every(x=>!x.daySensitivity.samples.length),'default comparison has six separate entities and no house samples '+width);await verifyVisible(page,data,'default '+width);
   const us=data.records.find(r=>r.record.countryId==='usa');check(us.civilComparison.status==='unavailable'&&us.record.date<'1900-01-01'&&(await page.locator('#ch-calendar-table').innerText()).includes('Unavailable'),'pre-1900 source record remains visibly unavailable '+width);
   const region=page.locator('#ch-calendar-table');await region.focus();await page.keyboard.press('ArrowRight');await page.waitForFunction(()=>document.querySelector('#ch-calendar-table').scrollLeft>0);check(await region.evaluate(e=>document.activeElement===e&&e.scrollWidth>e.clientWidth&&e.scrollLeft>0),'calendar table is keyboard-scrollable '+width);
@@ -107,7 +108,7 @@ async function journey(width){const {c,page}=await context(width);try{
   // Interrupt the two-animation-frame calculation handoff by changing an input
   // in the same task. A cancelled revision must not revive its prior exports.
   await page.evaluate(()=>{document.querySelector('#ch-form').requestSubmit();const select=document.querySelector('#ch-house-system');select.value='whole';select.dispatchEvent(new Event('change',{bubbles:true}));});await page.waitForFunction(()=>!document.querySelector('#ch-compare').disabled);await stale(page,'in-flight input change '+width);await calculate(page);check((await exported(page,'recovered '+width)).selection.houseSystem==='whole','replacement calculation uses current assumptions '+width);
-  await page.addStyleTag({content:'.country-history{--sans:"DejaVu Sans",sans-serif;font-family:"DejaVu Serif",serif!important}.country-history h1,.country-history h2,.country-history h3{font-family:"DejaVu Serif",serif!important}'});await layout(page,'DejaVu fallback '+width);await ordinals(page,'DejaVu fallback '+width);await shot(page,'houses-fallback-'+width,'#ch-houses-title');await fonts(page,'.ch-heading h1','DejaVu heading '+width);await fonts(page,'#ch-compare','DejaVu button '+width);await shot(page,'fallback-'+width,'.ch-selection');
+  await page.addStyleTag({content:'.country-history{--sans:"DejaVu Sans",sans-serif;font-family:"DejaVu Serif",serif!important}.country-history h1,.country-history h2,.country-history h3{font-family:"DejaVu Serif",serif!important}'});await layout(page,'DejaVu fallback '+width);await ordinals(page,'DejaVu fallback '+width);await shot(page,'houses-fallback-'+width,'#ch-houses-title');await fonts(page,'.cover h1','DejaVu heading '+width);await fonts(page,'#ch-compare','DejaVu button '+width);await shot(page,'fallback-'+width,'.ch-selection');
   const links=await page.locator('#ch-sources a').evaluateAll(els=>els.map(e=>e.href));check(links.every(url=>/^https?:/.test(url)),'rendered sources use ordinary web references '+width);for(const url of new Set(links.filter(u=>new URL(u).origin===origin))){const response=await page.request.get(url);check(response.status()===200&&url.startsWith(base),'local source resolves under Pages prefix '+width+' '+url.slice(base.length));}
   check(await page.evaluate(()=>window.__countryPermissionCalls)===0,'study never requests geolocation '+width);
 }catch(error){await shot(page,'failure-'+width).catch(()=>{});throw error;}finally{await c.close();}}
