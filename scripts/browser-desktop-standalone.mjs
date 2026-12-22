@@ -44,6 +44,7 @@ async function main(page){
   check(await page.locator('main').count()===1,'Standalone retains one main landmark');
   check(await page.locator('script[src],link[rel="stylesheet"][href]').count()===0,'Executable code and styles have no external src/href dependency');
   check(await page.locator('#dw-chart [data-dw-body]').count()===12,'Default local chart renders twelve bodies and points');
+  check(await page.evaluate(()=>document.documentElement.dataset.uiTheme==='parchment'&&getComputedStyle(document.documentElement).getPropertyValue('--ui-surface').trim()!==''&&parseFloat(getComputedStyle(document.body).paddingLeft)===0),'Single file opens in the Paper look, with no gap left for the site menu it does not carry');
   check(await page.evaluate(key=>localStorage.getItem(key)===null,libraryKey),'Standalone opening does not automatically save a profile');
   await links(page,'Initial catalogue');await reflow(page,'Desktop initial');await shot(page,'initial');
   await profile(page,'primary',fixture);

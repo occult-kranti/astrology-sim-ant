@@ -4,7 +4,7 @@
 // node scripts/build-desktop-standalone.mjs --tools /tmp/desktop-standalone-tools/node_modules --out /workspace/artifacts/desktop-workbench
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {resolve,dirname,relative,sep} from 'node:path';
+import {resolve,dirname,relative,extname,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -75,8 +75,8 @@ const walk=(n,fn)=>{fn(n);for(const child of n.childNodes||[])walk(child,fn);};
 const find=tag=>{let match;walk(document,n=>{if(n.tagName===tag&&!match)match=n;});return match;};
 const html=find('html'),head=find('head'),body=find('body');
 assert.ok(html&&head&&body,'Full HTML document required.');
-setAttr(html,'data-ui-theme','midnight');
-setAttr(body,'class',(getAttr(body,'class')||'')+' observatory-shell standalone-desktop');
+setAttr(html,'data-ui-theme','parchment');
+setAttr(body,'class',(getAttr(body,'class')||'')+' observatory-shell atlas standalone-desktop');
 const stylesheetPaths=[],staticLinks=[];
 function rewrite(parent){
  parent.childNodes=(parent.childNodes||[]).filter(n=>{
@@ -100,25 +100,36 @@ function rewrite(parent){
  });
 }
 rewrite(document);
-assert.equal(stylesheetPaths.length,8,'Review stylesheet coverage if the source page changes.');
-const styles=[];
-for(const path of stylesheetPaths){
- sourcePaths.add(path);
- let css=await readFile(resolve(root,path),'utf8');
+assert.equal(stylesheetPaths.length,9,'Review stylesheet coverage if the source page changes.');
+const styles=[],imageTypes={'.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+// A local @import is read in place. A remote one is left alone and fails below.
+async function readStyles(path){
+ sourcePaths.add(path);let css=await readFile(resolve(root,path),'utf8');
+ for(const m of [...css.matchAll(/@import\s+url\(\s*(["']?)(\.{1,2}\/[^"')]+)\1\s*\)\s*;/gi)]){const nested=await readStyles(toRelative(resolve(root,dirname(path),m[2])));css=css.replace(m[0],()=>nested);}
  // Font files are deliberately omitted: the original system-font fallbacks are
  // retained. A remote CSS import is an error, not an automatic build fetch.
  css=css.replace(/@font-face\s*\{[^}]*\}/gi,'');
+ // The paper and the small mark are part of the look, so they travel in the file.
+ for(const m of [...css.matchAll(/url\(\s*(["']?)(\.{1,2}\/[^"')]+)\1\s*\)/gi)]){
+  const file=toRelative(resolve(root,dirname(path),m[2])),type=imageTypes[extname(file)];
+  assert.ok(type,`${path}: no embedding rule for ${m[2]}`);sourcePaths.add(file);
+  const data=(await readFile(resolve(root,file))).toString('base64');css=css.replaceAll(m[0],()=>`url("data:${type};base64,${data}")`);
+ }
+ return css;
+}
+for(const path of stylesheetPaths){
+ const css=await readStyles(path);
  assert.ok(!/@import\s/i.test(css),`${path}: inline nested styles explicitly.`);
  for(const m of css.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gi))assert.ok(/^(?:data:|#)/i.test(m[2]),`${path}: embed or remove automatic resource ${m[2]}`);
  assert.ok(!/<\/style/i.test(css),'Styles cannot escape their HTML element.');
  styles.push(`/* ${path} */\n${css}`);
 }
 const portableCSS=`
-.standalone-desktop{padding-bottom:0!important}.standalone-desktop .dw-portable-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#0d141a;border-bottom:1px solid #29333c;font:12px/1.5 system-ui,sans-serif;color:#b8c6d1}.standalone-desktop .dw-portable-bar a{color:#a7e6e0;text-decoration:none}.standalone-desktop .dw-portable-bar nav{display:flex;gap:18px;flex-wrap:wrap}.standalone-desktop .dw-portable-bar strong{font-weight:600;color:#e4ebef}.standalone-desktop .dw-portable-status{font:11px/1.5 system-ui,sans-serif;padding:8px 24px;margin:0;color:#a3b2bd;background:#080e13;border-bottom:1px solid #26313a}.standalone-desktop .dw-portable-status a{color:#9ee6dd}.standalone-desktop .dw-portable-bar a:focus-visible{outline:2px solid #83e2db;outline-offset:4px}.standalone-desktop .dw-offline p{max-width:850px}.standalone-desktop .dw-offline a{color:#83e2db}@media(max-width:600px){.standalone-desktop .dw-portable-bar{flex-wrap:wrap;padding:12px 16px}.standalone-desktop .dw-portable-status{padding:8px 16px}.standalone-desktop .dw-portable-bar nav{gap:12px}}@media print{.dw-portable-bar,.dw-portable-status{display:none!important}}
+.standalone-desktop{padding:0!important}.standalone-desktop .dw-portable-bar{position:static;display:flex;align-items:center;justify-content:space-between;gap:16px;height:auto;padding:12px 24px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border);font-size:1rem;line-height:1.5;color:var(--ui-muted)}.standalone-desktop .dw-portable-bar nav{display:flex;gap:18px;flex-wrap:wrap}.standalone-desktop .dw-portable-bar strong{font-weight:600;color:var(--ui-ink)}.standalone-desktop .dw-portable-status{font-size:1rem;line-height:1.5;max-width:none;padding:8px 24px;margin:0;color:var(--ui-muted);border-bottom:1px solid var(--ui-border)}.standalone-desktop .dw-offline p{max-width:850px}@media(max-width:600px){.standalone-desktop .dw-portable-bar{flex-wrap:wrap;padding:12px 16px}.standalone-desktop .dw-portable-status{padding:8px 16px}.standalone-desktop .dw-portable-bar nav{gap:12px}}@media print{.dw-portable-bar,.dw-portable-status{display:none!important}}
 `;
 function attach(parent,nodes,before=false){for(const n of nodes)n.parentNode=parent;before?parent.childNodes.unshift(...nodes):parent.childNodes.push(...nodes);}
 attach(head,parseFragment(`<style data-standalone-styles>${styles.join('\n')}\n${portableCSS}</style>`).childNodes);
-const header=`<a class="skip-link" href="#dw-app">Skip to chart studio</a><header class="site dw-portable-bar"><strong>The Astrologer's Workbench</strong><nav class="main" aria-label="Primary"><a href="#dw-app" aria-current="page">Chart studio</a><a href="#dw-toolbox">All tools</a><a href="#dw-offline">Offline guide</a></nav><span>STANDALONE DESKTOP EDITION</span></header><p class="dw-portable-status">This chart studio works offline. Specialist pages and source links open online in another tab. <a href="#dw-offline">Edition details</a></p>`;
+const header=`<a class="skip-link" href="#dw-app">Skip to chart studio</a><header class="site dw-portable-bar"><strong>The Astrologer's Workbench</strong><nav class="main" aria-label="Primary"><a href="#dw-app" aria-current="page">Chart studio</a><a href="#dw-toolbox">All tools</a><a href="#dw-offline">Offline guide</a></nav><span>Offline edition</span></header><p class="dw-portable-status">This chart studio works offline. Specialist pages and source links open online in another tab. <a href="#dw-offline">Edition details</a></p>`;
 attach(body,parseFragment(header).childNodes,true);
 const escapedJS=js.replace(/<\/script/gi,'<\\/script');
 attach(body,parseFragment(`<script data-standalone-bundle>${escapedJS}</script>`).childNodes);
