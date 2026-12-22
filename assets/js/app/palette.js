@@ -13,7 +13,7 @@ import * as shared from './shared.js';
 import { REGISTRY } from '../core/registry.js';
 import { ITEMS } from '../core/data/atlas-map.js';
 
-const SUB = new Map(ITEMS.map(i => [i.href, i.line || '']));
+const NAME = new Map(ITEMS.map(i => [i.href, i.title])), SUB = new Map(ITEMS.map(i => [i.href, i.line || '']));
 
 const ROOT = shared.ROOT || (new URL('../../../', import.meta.url).href.replace(/\/$/, ''));
 const R = p => `${ROOT}/${String(p).replace(/^\//, '')}`;
@@ -195,7 +195,7 @@ export function mountPalette() {
   dialog.innerHTML = `
     <form method="dialog" class="cmdk-form">
       <input type="search" class="cmdk-input" role="combobox" aria-expanded="true" aria-controls="cmdk-list"
-             aria-autocomplete="list" autocomplete="off" placeholder="A page, a word, or a question" aria-label="Search the site">
+             aria-autocomplete="list" autocomplete="off" placeholder="Search or ask" aria-label="Search the site">
       <div class="cmdk-answer" aria-live="polite" hidden></div>
       <div class="cmdk-asks"></div>
       <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></ul>
@@ -215,10 +215,10 @@ export function mountPalette() {
     const box = dialog.querySelector('.cmdk-answer'), q = input.value; if (!ask) return;
     const [{ getPlace }, { getMe }, { planetDisc }] = await Promise.all([import('./sky-now.js'), import('./me.js'), import('../core/disc.js')]);
     if (q !== input.value) return; let a = null; try { a = ask.answer(q, { place: getPlace(), me: getMe() }); } catch { /* no answer is fine */ }
-    found = a; box.hidden = !a; if (a) box.innerHTML = `<a href="${R(a.href)}">${a.body ? planetDisc(a.body, a.lon, 64) : ''}<span><b>${escapeHtml(a.text)}</b><small>${escapeHtml(a.sub || '')}</small></span></a>`;
+    found = a; box.hidden = !a; const none = list.querySelector('.cmdk-empty'); if (none && a) none.remove(); if (a) box.innerHTML = `<a href="${R(a.href)}">${a.body ? planetDisc(a.body, a.lon, 64) : ''}<span><b>${escapeHtml(a.text)}</b><small>${escapeHtml(a.sub || '')}</small></span></a>`;
   };
   const render = () => {
-    const q = input.value.trim(), primary = q ? searchIndex(q, index, 9) : [];
+    const q = input.value.trim(), low = q.toLowerCase(), near = q ? searchIndex(q, index, 14) : [], sure = near.filter(r => `${r.label} ${r.alias || ''}`.toLowerCase().includes(low)), primary = (sure.length ? sure : near.slice(0, 4)).slice(0, 9);
     // Third tier: full-text page hits, below the page rows and deduped against them.
     let ft = [];
     if (Array.isArray(FT_DOCS) && FT_DOCS.length) {
@@ -229,7 +229,7 @@ export function mountPalette() {
     active = 0; asks(); clearTimeout(timer); found = null; if (q) timer = setTimeout(answerNow, 120); else dialog.querySelector('.cmdk-answer').hidden = true;
     list.innerHTML = results.map((r, i) => `
       <li id="cmdk-opt-${i}" role="option" class="cmdk-row${i === 0 ? ' is-active' : ''}" aria-selected="${i === 0}">
-        <span class="cmdk-label">${escapeHtml(r.label || '')}</span>
+        <span class="cmdk-label">${escapeHtml((!r.alias && r.kind !== 'How it works' && NAME.get(r.href)) || r.label || '')}</span>
         <span class="cmdk-path">${escapeHtml(SUB.get(r.href) || r.hint || r.kind || '')}</span>
       </li>`).join('') || (q ? `<li class="cmdk-row cmdk-empty" role="option" aria-selected="false">No page matches that. Try one plain word, like “moon” or “tarot”.</li>` : '');
     input.setAttribute('aria-activedescendant', results.length ? 'cmdk-opt-0' : '');

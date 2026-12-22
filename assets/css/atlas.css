@@ -261,7 +261,7 @@ body.atlas main :is(.field > label, label > span) { font-family: var(--sans); }
 /* Search: a page, a word, or a question with its answer on top */
 html body.atlas dialog.cmdk { width: min(680px, calc(100vw - 24px)); max-width: none; margin: 9vh auto auto; padding: 0; border: 0; border-radius: 28px; background: var(--ui-surface); color: var(--ui-ink); overflow: hidden; }
 html body.atlas .cmdk::backdrop { background: rgb(20 20 24 / .55); }
-html body.atlas dialog.cmdk .cmdk-form input.cmdk-input[type] { border: 0; border-radius: 0; background: none; font: 300 1.6rem/1.3 var(--serif); height: auto; padding: 1.4rem 6rem 1rem 1.6rem; appearance: none; min-height: 0; box-shadow: none; outline: 0; }
+html body.atlas dialog.cmdk .cmdk-form input.cmdk-input[type] { border: 0; border-radius: 0; background: none; font: 300 1.6rem/1.3 var(--sans) !important; height: auto; padding: 1.4rem 6rem 1rem 1.6rem !important; appearance: none; min-height: 0; box-shadow: none; outline: 0; }
 .cmdk-close { position: absolute; right: 1.2rem; top: 1.15rem; min-height: 44px; border: 0; background: none; color: var(--ui-muted); padding: 0 .6rem; }
 .cmdk-answer a { display: flex; gap: 1.1rem; align-items: center; margin: 0 1rem .6rem; padding: 1.1rem 1.2rem; border-radius: 22px; background: var(--ui-surface-2); color: inherit; text-decoration: none; }
 .cmdk-answer svg { flex: none; } .cmdk-answer b { display: block; font-size: 1.35rem; font-weight: 400; line-height: 1.25; } .cmdk-answer small { display: block; font-size: 1rem; color: var(--ui-muted); margin-top: .2rem; }
@@ -325,3 +325,4 @@ body.atlas .dw-legend span { color: var(--ui-muted); }
 body.atlas main h1 span[class*="edition"] { display: none; } .dw-library-actions, .dw-library > div:has(> button + button) { display: flex; flex-wrap: wrap; gap: .5rem; }
 body.atlas .cfl-node[data-label] { opacity: 1 !important; } body.atlas .cfl-node[data-label] .cfl-label { color: var(--ui-ink); opacity: 1; } body.atlas .cfl-node.is-quiet:not(:hover, :focus-visible, .is-selected) .cfl-label { opacity: 0; }
 html:not([data-ui-theme="midnight"]) body.atlas main :is(.ys-badge-bhoja, .bud-refrain-label, .bud-ruse-tag) { color: #1f5f86; }
+html body.atlas dialog.cmdk .cmdk-form input.cmdk-input { border: 0 !important; background: none !important; outline: 0 !important; }
