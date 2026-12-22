@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/site-patterns.css" data-site-design="site-patterns">
 <link rel="stylesheet" href="assets/css/atlas.css" data-site-design="atlas">
 <link rel="stylesheet" href="assets/css/instruments.css">
+<link rel="stylesheet" href="assets/css/relief.css">
 </head>
 <body data-page-family="observatory" class="is-home">
 <main class="wrap">
@@ -26,6 +27,7 @@
   <div class="hm-time"><label for="hm-time">Move the hours</label><input id="hm-time" type="range" min="-720" max="720" step="2" value="0"><output id="hm-off" for="hm-time">Now</output><button type="button" class="chiplink" id="hm-play" aria-pressed="false">Play the day</button><button type="button" class="chiplink" id="hm-dim" aria-pressed="false">Turn it in 3D</button><button type="button" class="chiplink" id="hm-in" aria-pressed="false" hidden>Stand inside it</button></div>
 </section>
 <section class="hm-you" data-hue="you" id="hm-you" aria-label="Your chart"></section>
+<section class="hm-sec hm-two" id="hm-two"><div><h3><a href="pages/solar-system.html">The planets tonight</a></h3><div class="hm-relief" id="hm-solar" role="img" aria-label="A paper model of the solar system with every planet where it stands today"></div><p>Drag to turn it, or <a href="pages/solar-system.html">go close to a planet</a>.</p></div><div><h3><a href="pages/timeline.html">The year ahead</a></h3><div class="hm-relief" id="hm-hills" role="img" aria-label="The coming months as paper hills, one ridge for each planet"></div><p>Drag to move through time, or <a href="pages/timeline.html#road">walk back four thousand years</a>.</p></div></section>
 <section class="hm-sec"><h2>What would you like to do?</h2><div id="hm-rooms" class="hm-rooms"></div></section>
 <section class="hm-sec"><h2>The seven planets today</h2><p class="hm-sub">Tap one to see what it’s doing and what the old books say.</p><ul id="hm-seven" class="hm-seven"></ul></section>
 <noscript><p>This page needs JavaScript. Every written page is listed in the <a href="pages/contents.html">master index</a>.</p></noscript>

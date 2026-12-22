@@ -96,3 +96,8 @@ document.addEventListener('wb:place', redo); document.addEventListener('wb:me', 
 new MutationObserver(() => { if (api) { api.destroy(); sky3d(); } }).observe(document.documentElement, { attributeFilter: ['data-ui-theme'] });
 setInterval(() => { if (!off && !playing && !document.hidden) { base = new Date(); step(); } }, 60000);
 $('hm-place').onclick = async () => (await import('./sky-now.js')).openSky();
+
+// the two stages in relief, fetched only when they come near the screen
+{ const made = [], box = $('hm-two'), io = new IntersectionObserver(async e => { if (!e.some(x => x.isIntersecting)) return; io.disconnect(); const go = n => { location.href = R(`pages/planets.html#${n.toLowerCase()}`); };
+  try { const [{ solarScene }, { hillScene }, { yearModel, dayIndex }] = await Promise.all([import('./relief/solar.js'), import('./relief/hills.js'), import('../core/year-model.js')]); const s = solarScene($('hm-solar'), { stance: 'deep', onPick: n => { location.href = R('pages/solar-system.html'); void n; } }); made.push(s); const now = new Date(), m = await yearModel(now.getFullYear(), now.getMonth() - 1, 6); made.push(hillScene($('hm-hills'), m, { stance: 'half', day: dayIndex(m, now), onPick: go })); } catch { box.hidden = true; } }, { rootMargin: '300px' }); io.observe(box);
+  new MutationObserver(() => made.forEach(x => x.theme())).observe(document.documentElement, { attributeFilter: ['data-ui-theme'] }); }

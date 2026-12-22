@@ -7,6 +7,7 @@
 const ROOMS = [
   { id: 'today', label: 'Today', hue: 'today', icon: 'sun', line: 'What the sky is doing now', items: [
     ['home', 'index.html', 'Home', 'The sky at this moment, in 3D', ''],
+    ['solarsystem', 'pages/solar-system.html', 'The solar system', 'The planets on a paper model, any day', 'planets 3d sun moon time'],
     ['today', 'pages/today.html', 'This fortnight', 'This week and next, with every calendar’s name for the day', 'calendar moon hours'],
     ['now', 'pages/now.html', 'Right now', 'The live sky and what each rulebook makes of it', 'planets moon hours election'],
     ['phours', 'pages/book1/planetary-hours.html', 'Planetary hours', 'Which planet rules this hour, and the next', 'hours planets lilly'],
@@ -61,6 +62,7 @@ const ROOMS = [
   ] },
   { id: 'calendars', label: 'Calendars', hue: 'calendars', icon: 'calendar', line: 'Many ways to name one day', items: [
     ['calendarwheel', 'pages/calendar-wheel.html', 'The calendar wheel', 'Turn eight calendars like a brass volvelle', 'calendar 3d moon hours'],
+    ['timeline', 'pages/timeline.html', 'The timeline', 'The year ahead, and four thousand years back', 'calendar 3d planets history time'],
     ['yeartunnel', 'pages/year-tunnel.html', 'The year tunnel', 'Fly through a year of planets', 'calendar 3d planets dignity time moon'],
     ['calendars', 'pages/calendars.html', 'Convert, pray, face', 'Date converter, prayer times and directions', 'calendar map'],
     ['calendarcompare', 'pages/calendar-compare.html', 'Compare one moment', 'The same instant in every tradition', 'calendar vedic moon'],

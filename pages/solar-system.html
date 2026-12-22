@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>The solar system | The Astrologer's Workbench</title>
+<meta name="description" content="The planets on a paper model of the solar system, drawn in ink, for today or any day from 1600 to 2199.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/instruments.css">
+<link rel="stylesheet" href="../assets/css/relief.css">
+</head>
+<body data-page-family="observatory">
+<main class="wrap">
+<div class="plate-head"><div class="ph-text">
+  <h1>The solar system</h1>
+  <p class="lede">Every planet where it stands today, on a paper model you can turn. Each one has its own surface, its own road round the Sun and its own pace. Drag to turn it, tap a planet to go close.</p>
+</div></div>
+<div class="rl-bar"><div class="view-switch" role="group" aria-label="View"><button type="button" data-v="deep" aria-pressed="false">2.75D</button><button type="button" data-v="half" aria-pressed="false">2.5D</button><button type="button" data-v="flat" aria-pressed="false">Flat</button></div><div class="view-switch" role="group" aria-label="In the middle"><button type="button" data-c="Sun" aria-pressed="true">Sun in the middle</button><button type="button" data-c="Earth" aria-pressed="false">Earth in the middle</button></div><label class="rl-ck"><input type="checkbox" id="so-all"> Add the outer planets and Halley’s comet</label></div>
+<div class="rl-grid"><div class="rl-main"><div id="so-stage" class="stage rl-stage" role="img" aria-label="Model of the solar system. The table below has the same places in words."></div>
+<div class="rl-tools"><button type="button" data-a="left" aria-label="Turn left">↺</button><button type="button" data-a="right" aria-label="Turn right">↻</button><button type="button" data-a="in" aria-label="Closer">+</button><button type="button" data-a="out" aria-label="Farther">−</button><button type="button" data-a="home">Whole model</button><button type="button" id="so-play" aria-pressed="false">Let it run</button></div>
+<div class="rl-move"><label class="field"><span>Day</span><input id="so-date" type="date" min="1600-01-01" max="2199-12-31"></label><input id="so-scrub" type="range" min="-730" max="730" step="1" value="0" aria-label="Two years back to two years on"><button type="button" class="btn-secondary" id="so-now">Today</button></div></div>
+<aside class="rl-card" id="so-card" aria-live="polite"></aside></div>
+<div id="so-pick" class="rl-pick" role="group" aria-label="Go to a planet"></div>
+<h2>Where each one is</h2><div class="table-scroll"><table class="data" id="so-table"></table></div>
+<div class="sp-lower"><div><h2>How to read it</h2><p>The colored ring is the zodiac. The small flags on it show the sign each planet is seen in from the Earth, which is what a chart uses. The inner ring is the year: the red mark is where the Earth stands on that day.</p><p>The black dot on each road is the planet’s nearest point to the Sun and the white dot is its farthest. Ticks along a road are evenly spaced in time, so they crowd together where the planet slows down.</p></div>
+<div><h2>What’s true and what’s drawn</h2><p>Directions, orbits, tilts, Jupiter’s four big moons and the stars on the wall are worked out for the day you choose. Distances are squeezed and sizes are made up, or Neptune would be a mile off the page. In 2.75D the tilts of the orbits are three times what they are.</p><p>Mars wears the canals that Giovanni Schiaparelli drew in 1877. They were never there. With the Earth in the middle you see the same sky as Ptolemy did, loops and all.</p></div></div>
+<noscript><p>This page needs JavaScript. Every written page is listed in the <a href="../pages/contents.html">master index</a>.</p></noscript>
+</main>
+<script type="module" src="../assets/js/app/solar-page.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "workbench-public-reference-corpus",
   "generator": "scripts/build-workbench-rag.mjs",
-  "chunkCount": 3562,
+  "chunkCount": 3564,
   "sourceCount": 208,
   "retrievalUnitCount": 252,
   "categories": [
@@ -17,19 +17,19 @@
     "tools",
     "sources"
   ],
-  "corpusSHA256": "6dd7ebeb639d40dead8b07532444004aefa72f4f5027510466ea28fff2877bd1",
-  "coverageSHA256": "be3dafaebd68971be22e90b7df8f7f281bfeabb7cd6c48b831ce5b5d371314f5",
-  "sourceGraphSHA256": "a277d9fac2f05feece53c668eb2503aab06e9cd008db7bcec08fb2d142be9d2f",
+  "corpusSHA256": "aa406ea1105642df90413be5de991099dae7c46e48bf77825ae02a584e89724b",
+  "coverageSHA256": "acdf68873581ff5eeb4a35f92969d36e58406fe007fb43289c1f248523ad55ef",
+  "sourceGraphSHA256": "5619aa465465f83a6c966603dc6b2068692515c05bcd18cf691d1333cf508764",
   "maxChunkCharacters": 1400,
   "scope": "Explicit public-repository allowlist; existing reference notes, project-document prose, page explanations, book catalogues and tool metadata.",
   "readingDepth": {
     "full-text": 432,
-    "reference-note": 2877,
+    "reference-note": 2879,
     "metadata": 253
   },
   "trainingPerformed": false,
   "trainingScope": "This retrieval-corpus build performs no training. Separately documented experimental adapters use original, licensed training fixtures; their weights and evaluation sets are not indexed here.",
   "externalBooksDownloaded": false,
   "privateDataIncluded": false,
-  "browserCorpusBytes": 4970246
+  "browserCorpusBytes": 4971815
 }

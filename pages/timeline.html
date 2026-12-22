@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<title>The timeline | The Astrologer's Workbench</title>
+<meta name="description" content="The year ahead as a paper landscape of planets, and four thousand years of sky-watching as a road you can walk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
+<link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
+<link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
+<link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
+<link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/instruments.css">
+<link rel="stylesheet" href="../assets/css/relief.css">
+</head>
+<body data-page-family="observatory">
+<main class="wrap">
+<div class="plate-head"><div class="ph-text">
+  <h1>The timeline</h1>
+  <p class="lede">The year ahead as a landscape, one ridge for each planet, and behind it a road through four thousand years of people looking up. Drag to move through time.</p>
+</div></div>
+<div class="rl-bar"><div class="view-switch" role="group" aria-label="Which timeline"><button type="button" data-t="year" aria-pressed="true">The year ahead</button><button type="button" data-t="road" aria-pressed="false">Four thousand years</button></div><div class="view-switch" role="group" aria-label="View"><button type="button" data-v="deep" aria-pressed="false">2.75D</button><button type="button" data-v="half" aria-pressed="false">2.5D</button><button type="button" data-v="flat" aria-pressed="false">Flat</button></div></div>
+<div class="rl-grid"><div class="rl-main"><div id="tl-stage" class="stage rl-stage is-wide" role="img" aria-label="The timeline, drawn. The list below has the same dates in words."></div>
+<div class="rl-move"><button type="button" class="btn-secondary" id="tl-prev">Back</button><input id="tl-scrub" type="range" min="0" max="364" value="0" aria-label="Move along the timeline"><button type="button" class="btn-secondary" id="tl-next">Next</button><button type="button" class="btn-secondary" id="tl-now">Today</button><button type="button" class="btn-secondary" id="tl-play" aria-pressed="false">Walk</button></div></div>
+<aside class="rl-card" id="tl-card" aria-live="polite"></aside></div>
+<div id="tl-help" class="sp-lower"></div>
+<h2 id="tl-lh">Every date</h2><div id="tl-list" class="yt-dates"></div>
+<noscript><p>This page needs JavaScript. Every written page is listed in the <a href="../pages/contents.html">master index</a>.</p></noscript>
+</main>
+<script type="module" src="../assets/js/app/timeline-page.js"></script>
+</body>
+</html>

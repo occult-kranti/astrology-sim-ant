@@ -13,6 +13,8 @@ export const radius = s => 1.08 + Math.max(-5, Math.min(9, s)) * .085;
 const at = (lon, r, z, v = new THREE.Vector3()) => v.set(-Math.cos(lon * D) * r, Math.sin(lon * D) * r, z); // Aries at the left, counted as on a chart
 export function buildTunnel(host, m, { onDay, onPick, hidden = new Set() } = {}) {
   const st = createStage(host, { fov: 68, dist: 1.5, min: .5, max: 26, yaw: 0, pitch: .04, touchAll: true, wheel: true, label: 'A year as a tunnel of planet strands. Up and down keys move through time, left and right turn.' }), { scene, small } = st;
+  const SQ = .42; // seen from outside, the year is closed up like a spyglass
+  { const add = st.label.bind(st); st.label = o => add({ ...o, pos: v => { const p = o.pos(v); if (p && st.outside) p.z *= SQ; return p; } }); }
   const page = cssColor('--ui-canvas', '#efe3c8'), ink = cssColor('--ui-ink', '#24170e'), night = document.documentElement.dataset.uiTheme === 'midnight', strand = lon => night ? lonColor(lon) : mix(lonColor(lon), ink, .32);
   scene.fog = new THREE.FogExp2(page, .17);
   const z = i => -i * STEP, strands = {};
@@ -22,7 +24,7 @@ export function buildTunnel(host, m, { onDay, onPick, hidden = new Set() } = {})
   const wall = []; for (let s = 0; s < 12; s++) for (let i = 0; i < m.n; i += 12) { const a = at(s * 30, 2.25, z(i)), b = at(s * 30, 2.25, z(Math.min(m.n, i + 12))); wall.push(a.x, a.y, a.z, b.x, b.y, b.z); }
   for (const { i } of m.months) { for (let a = 0; a < 360; a += 6) { const p = at(a, 2.25, z(i)), q = at(a + 6, 2.25, z(i)); wall.push(p.x, p.y, p.z, q.x, q.y, q.z); } }
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wall, 3)); scene.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: ink, transparent: true, opacity: .62 })));
-  m.months.forEach(({ i, mid }, k) => st.label({ html: `<small>${mid.toLocaleDateString(undefined, { month: st.camera.aspect < 1 ? 'short' : 'long', ...(mid.getUTCMonth() === 0 ? { year: 'numeric' } : {}), timeZone: 'UTC' })}</small>`, cls: 'is-month', pos: v => { const d = st.state.tz - z(i); return (st.outside && (st.camera.aspect < 1 || k % 2 === 0) || d > -1.2 && d < 9) ? v.set(0, 2.42, z(i)) : null; }, onClick: () => api.go(i) }));
+  m.months.forEach(({ i, mid }, k) => st.label({ html: `<small>${mid.toLocaleDateString(undefined, { month: 'short', ...(mid.getUTCMonth() === 0 ? { year: 'numeric' } : {}), timeZone: 'UTC' })}</small>`, cls: 'is-month', pos: v => { const d = st.state.tz - z(i); return (st.outside || d > -1.2 && d < 9) ? v.set(0, 2.42, z(i)) : null; }, onClick: () => api.go(i) }));
   for (let s = 0; s < 12; s++) st.label({ html: SIGN_GLYPHS[s], cls: 'is-sign', color: ink, title: SIGNS[s], pos: v => st.outside ? null : at(s * 30 + 15, 2.12, st.state.tz - 2.3, v) });
   // strands
   const tube = (pts, cols, r) => { // a light three-sided tube
@@ -49,11 +51,12 @@ export function buildTunnel(host, m, { onDay, onPick, hidden = new Set() } = {})
   const rails = new THREE.Group(); scene.add(rails); const railLabels = [];
   let day = 0, play = 0;
   const api = Object.assign(st, { strands,
-    go(i, now = false) { day = Math.max(0, Math.min(m.n - 1, i)); st.look({ tz: z(day) }, now); },
+    go(i, now = false) { day = Math.max(0, Math.min(m.n - 1, i)); if (st.outside) st.poke(3); else st.look({ tz: z(day) }, now); },
     get day() { return day; },
     show(b, on) { strands[b].on = on; strands[b].g.visible = on; st.poke(2); },
     play(v) { play = v; st.poke(); },
-    view(out) { st.outside = out; scene.fog.density = out ? .008 : .17; st.wall.material.opacity = out ? .34 : .8; if (out) st.look(st.camera.aspect < 1 ? { yaw: .35, pitch: 1.02, dist: 17.5, tz: z(m.n / 2) } : { yaw: 1.25, pitch: .34, dist: 19, tz: z(m.n / 2) }); else st.look({ yaw: 0, pitch: .04, dist: 1.5, tz: z(day) }); st.poke(4); },
+    view(out) { st.outside = out; scene.scale.z = out ? SQ : 1; scene.fog.density = out ? .004 : .17; st.wall.material.opacity = out ? .3 : .8; for (const b in strands) { const k = out ? 1.7 : 1; strands[b].bead.scale.set(k, k, out ? k / SQ : 1); }
+      const mid = z(m.n * .47) * SQ; st.camera.fov = out ? 38 : 68; st.camera.updateProjectionMatrix(); if (out) st.look(st.camera.aspect < 1 ? { yaw: .42, pitch: .8, dist: 20, tz: mid } : { yaw: .98, pitch: .34, dist: 15.5, tz: mid }); else st.look({ yaw: 0, pitch: .04, dist: 1.5, tz: z(day) }); st.poke(4); },
     setRails(list) { rails.clear(); for (const l of railLabels) l.b.remove(); railLabels.length = 0; for (const [b, lon] of list || []) { const color = ink; rails.add(lineFrom([at(lon, 2.2, 0), at(lon, 2.2, z(m.n))], color, .95)); railLabels.push(st.label({ html: `<small>your ${GL[b]}</small>`, color, cls: 'is-house is-rail', pos: v => st.outside ? null : at(lon, 1.98, st.state.tz - 1.7, v) })); } st.poke(3); },
   });
   let told = -1;

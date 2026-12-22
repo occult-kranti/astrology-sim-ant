@@ -1,0 +1,31 @@
+// long-road.js — the stops on the long road: a date, a picture we hold, and a
+// line on why it matters. year is what the milestone says; art is an id in
+// art-credits.js, where the maker, the source and the licence are.
+export const LONG_ROAD = [
+  { art: 'senenmut', year: '1470 BC', short: 'The ceiling of Senenmut', say: 'The oldest star map known from Egypt. Planets sail in boats and the months stand in wheels.', to: ['pages/chronology/index.html', 'The Hermetic chronology'] },
+  { art: 'dendera', year: '50 BC', short: 'The zodiac of Dendera', say: 'Egypt and Babylon on one ceiling: the twelve signs we still use, among older Egyptian stars.', to: ['pages/signs.html', 'The twelve signs'] },
+  { art: 'four-planets', year: '450', short: 'Planets carved at Sarnath', say: 'Indian astrology takes in the planets and signs, then builds a system of its own.', to: ['pages/vedic/index.html', 'The Indian chart'] },
+  { art: 'dunhuang', year: '700', short: 'The Dunhuang star chart', say: 'A paper scroll from the Silk Road with more than 1,300 stars, the oldest complete star atlas we have.', to: ['pages/calendars/chinese.html', 'The Chinese calendar'] },
+  { art: 'codex-runicus', year: '1300', short: 'The Codex Runicus', say: 'A Danish law book written wholly in runes, long after most scribes had left them.', to: ['pages/runes.html', 'Runes'] },
+  { art: 'bulhan-leo', year: '1400', short: 'Leo in the Book of Wonders', say: 'The Sun rides in its own sign. Arabic scholars had kept and mended the Greek art for six centuries.', to: ['pages/planets.html', 'The planets'] },
+  { art: 'zodiac-man', year: '1416', short: 'The Zodiac Man', say: 'Each sign rules a part of the body. Doctors checked the Moon against this figure before letting blood.', to: ['pages/today.html', 'Your fortnight'] },
+  { art: 'picatrix', year: '1459', short: 'The Picatrix', say: 'A Latin copy of an Arabic book on images made at chosen hours. This page is from the Kraków copy.', to: ['pages/picatrix/index.html', 'The Picatrix'] },
+  { art: 'durer-north', year: '1515', short: 'Dürer’s map of the sky', say: 'The first printed star map in Europe, cut by Albrecht Dürer.', to: ['pages/sphere.html', 'The celestial sphere'] },
+  { art: 'portae-lucis', year: '1516', short: 'Gates of Light', say: 'A man holds the Tree of Life on the cover of a Latin book on Kabbalah.', to: ['pages/kabbalah.html', 'The Tree of Life'] },
+  { art: 'agrippa-man', year: '1533', short: 'Agrippa’s measured man', say: 'Three books gather up the magic of the age: numbers, names, planets and plants.', to: ['pages/greatworks/agrippa.html', 'Agrippa'] },
+  { art: 'planet-saturn', year: '1539', short: 'Saturn, by Sebald Beham', say: 'The planets as people. Saturn is old, slow and lame, and owns the farthest orbit then known.', to: ['pages/planets.html#saturn', 'Saturn'] },
+  { art: 'apian-volvelle', year: '1540', short: 'Apian’s paper wheels', say: 'The Emperor’s Astronomy has turning paper discs that work out the planets. This site’s wheels copy the idea.', to: ['pages/calendar-wheel.html', 'The calendar wheel'] },
+  { art: 'comet-1300', year: '1552', short: 'The Book of Miracles', say: 'A comet seen in 1300, painted two and a half centuries later in a book of signs and wonders.', to: ['pages/world-events.html', 'World events'] },
+  { art: 'splendor-solis', year: '1582', short: 'Splendor Solis', say: 'The Sun comes up over a city at the end of the alchemist’s work.', to: ['pages/chronology/alchemy.html', 'Alchemy'] },
+  { art: 'john-dee', year: '1594', short: 'John Dee', say: 'He picked the day of Queen Elizabeth’s coronation by the stars, and taught mathematics to sailors.', to: ['pages/greatworks/dee.html', 'John Dee'] },
+  { art: 'bayer-cetus', year: '1603', short: 'Bayer’s Uranometria', say: 'The first atlas of the whole sky. We still name bright stars with Bayer’s Greek letters.', to: ['pages/picatrix/stars.html', 'The fixed stars'] },
+  { art: 'fludd-cosmos', year: '1617', short: 'Fludd’s mirror of nature', say: 'Everything joined on one chain, from God to the ape of art, just as science begins to cut it.', to: ['pages/connections.html', 'The web of connections'] },
+  { art: 'lilly-portrait', year: '1647', short: 'William Lilly', say: 'He publishes Christian Astrology, the first great handbook in English and the backbone of this site.', to: ['pages/book1/index.html', 'Lilly’s book'] },
+  { art: 'cellarius-copernican', year: '1661', short: 'The Sun in the middle', say: 'Cellarius prints the system of Copernicus as a palace. The Earth is now one planet among six.', to: ['pages/solar-system.html', 'The solar system'] },
+  { art: 'newton', year: '1689', short: 'Isaac Newton', say: 'He explains why the planets move, and spends more nights on alchemy and prophecy than on gravity.', to: ['pages/newton-chronology.html', 'Newton’s numbers'] },
+  { art: 'iching-leibniz', year: '1701', short: 'The I Ching reaches Leibniz', say: 'A missionary sends him the sixty-four figures. He sees his own binary numbers in them.', to: ['pages/iching.html', 'The I Ching'] },
+  { art: 'armillary-sphere', year: '1747', short: 'The artificial sphere', say: 'A brass model of the sky for schoolrooms. Universities have stopped teaching astrology by now.', to: ['pages/basics.html', 'The basics'] },
+  { art: 'sign-leo', year: '1825', short: 'Urania’s Mirror', say: 'Star cards with holes punched for the stars, to hold up to a lamp.', to: ['pages/signs.html#leo', 'Leo'] },
+  { art: 'flammarion', year: '1888', short: 'Through the edge of the sky', say: 'It looks medieval, but it was made for a popular science book in the age of the telephone.', to: ['pages/about/index.html', 'Sources and science'] },
+  { art: 'tarot-star', year: '1909', short: 'The Star', say: 'Pamela Colman Smith draws seventy-eight cards in about half a year. Most tarot decks since are her children.', to: ['pages/tarot.html', 'Tarot'] },
+];

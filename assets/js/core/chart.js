@@ -110,6 +110,8 @@ function fanDisplayLongitudes(entries, { gap = 10, step = 10, minFan = 10 } = {}
   return map;
 }
 
+// Rulers of the thirty-six faces, from the first ten degrees of Aries on.
+const FACES = ['Mars', 'Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter'];
 export const CHARTS = new Map(); let chartCount = 0;
 // chart: object from castChart(). aspects: array from allAspects(). options.
 export function renderChart(container, chart, aspects = [], opts = {}) {
@@ -180,7 +182,7 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
   for (let s = 0; s < 12; s++) paint(el('path', { d: sector(s * 30, s * 30 + 30, rZodInner, rScale), fill: signColor(s), class: 'sign-wash' }));
   for (let s = 0; s < 12; s++) {
     paint(el('path', { d: sector(s * 30, s * 30 + 30, rZodInner, rScale), class: 'sign-seg' }));
-    const [gx, gy] = pt(s * 30 + 15, ascLon, cx, cy, (rZodInner + rScale) / 2);
+    const [gx, gy] = pt(s * 30 + 15, ascLon, cx, cy, (rZodInner + rScale) / 2 - (density !== 'mini' ? size * .006 * z ** .55 : 0));
     const g = el('text', { x: gx, y: gy, class: 'sign-glyph', 'font-size': signFs, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
     g.textContent = SIGN_GLYPHS[s];
     paint(g);
@@ -193,6 +195,15 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
     paint(el('line', { x1, y1, x2, y2, class: `deg-tick${ten ? ' t10' : ''}` }));
   }
   ring(rHouseNum, 1); ring(rHouseNum - 3, .6);
+  // --- fine work, where there's room for it: every degree and half degree, the
+  // three faces of each sign with their old rulers, and a star in the middle ---
+  if (density !== 'mini') {
+    const v = z ** .55; let d = ''; const P = (lon, r) => pt(lon, ascLon, cx, cy, r).map(v => v.toFixed(1)).join(' '), mark = (lon, r0, r1) => { d += `M${P(lon, r0)}L${P(lon, r1)}`; };
+    for (let k = 0; k < 720; k++) mark(k / 2, rHouse, rHouse + size * (k % 20 === 0 ? .0105 : k % 10 === 0 ? .0085 : k % 2 === 0 ? .0062 : .0036));
+    const rf = rScale - size * .0165 * v; for (let k = 0; k < 360; k += 10) if (k % 30) mark(k, rf, rScale); paint(el('path', { d, class: 'ink', 'stroke-width': .45 * v, opacity: .85 })); ring(rf, .5, .8);
+    for (let k = 0; k < 36; k++) { const [x, y] = pt(k * 10 + 5, ascLon, cx, cy, (rf + rScale) / 2), t = el('text', { x, y, class: 'sign-glyph', 'font-size': (size * .0128 * v).toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central', opacity: .8 }); t.textContent = PLANET_GLYPHS[FACES[k % 7]]; paint(t); }
+    let l = '', f = ''; for (let k = 0; k < 32; k++) { const b = k * 11.25, r = (rHouseNum - 5) * (k % 8 === 0 ? 1 : k % 4 === 0 ? .84 : k % 2 === 0 ? .66 : .5), q = r * .3, w = k % 2 ? 4 : 5.6; l += `M${P(b - w, q)}L${P(b, r)}L${P(b + w, q)}`; if (k % 2 === 0) f += `M${P(b, r)}L${P(b + w, q)}L${P(b, 0)}Z`; } paint(el('path', { d: l, class: 'ink', 'stroke-width': .5, opacity: .8 })); paint(el('path', { d: f, class: 'scale', opacity: .75 }));
+  }
 
   // --- house cusps (lines now; numbers drawn later, atop the aspect lines) ---
   const houseNums = [];

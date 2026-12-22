@@ -104,7 +104,7 @@ export function mountFrame() {
   const wide = () => document.documentElement.style.setProperty('--mw', `${body.clientWidth - parseFloat(getComputedStyle(body).paddingLeft)}px`);
   wide(); new ResizeObserver(wide).observe(document.documentElement);
   if (main) { cover(main, cur); outline(main); plainTimes(main); hideEmpty(main); }
-  const foot = document.createElement('footer'); foot.className = 'site'; foot.innerHTML = footHTML();
+  const foot = document.createElement('footer'); foot.className = 'site'; foot.innerHTML = tailpiece() + footHTML();
   if (cur) body.append(connected(cur));
   body.append(foot);
   skyStrip(top.querySelector('.tb-sky'));
@@ -205,3 +205,14 @@ function hideEmpty(main) {
   run(); new MutationObserver(() => { clearTimeout(due); due = setTimeout(run, 60); }).observe(main, { childList: true, subtree: true });
 }
 export { ITEMS, GROUPS, artById, plainTimes };
+// tailpiece: the small device a printer set at the end of a chapter. A swelled
+// rule, a graduated scale, and the Moon's month either side of the Sun.
+function tailpiece() {
+  const n = v => v.toFixed(1), moon = (x, f) => { const r = 4.6, w = r * (1 - 2 * Math.abs(f)), lit = f < 0 ? 0 : 1; // f: -1..1, how far from new
+    return `<circle cx="${x}" cy="20" r="${r}" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M${x} ${20 - r}A${r} ${r} 0 0 ${lit ? 0 : 1} ${x} ${20 + r}A${n(Math.abs(w))} ${r} 0 0 ${(w > 0) === !!lit ? 1 : 0} ${x} ${20 - r}" fill="currentColor"/>`; };
+  let rays = '', scale = '', moons = '';
+  for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, o = i % 2 ? 11 : 15, p = (r, t) => `${n(160 + r * Math.cos(a + t))} ${n(20 + r * Math.sin(a + t))}`; rays += i % 2 ? `M${p(7.6, 0)}L${p(o, 0)}` : `M${p(7.4, -.13)}L${p(o, 0)}L${p(7.4, .13)}`; }
+  for (let x = 26; x <= 130; x += 4) { const h = (x - 26) % 20 ? 2 : 4; scale += `M${x} 28v${h}M${320 - x} 28v${h}`; }
+  [.12, .3, .5, .72, .92].forEach((f, i) => { moons += moon(42 + i * 19, f) + moon(278 - i * 19, -f); });
+  return `<svg class="tailpiece" viewBox="0 0 320 40" aria-hidden="true"><path d="M8 11C60 9.4 100 9.4 138 11C100 12.2 60 12.2 8 11ZM312 11C260 9.4 220 9.4 182 11C220 12.2 260 12.2 312 11Z" fill="currentColor"/><path d="M20 28H138M182 28H300${scale}" fill="none" stroke="currentColor" stroke-width=".6"/>${moons}<path d="${rays}" fill="none" stroke="currentColor" stroke-width=".7"/><circle cx="160" cy="20" r="6.6" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M157.4 18.6h1.6M161 18.6h1.6M160 18.6v2.6M157.6 22.6q2.4 1.7 4.8 0" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M4 11l3-2 3 2-3 2zM310 11l3-2 3 2-3 2z" fill="currentColor"/></svg>`;
+}

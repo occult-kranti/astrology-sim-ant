@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0556cadede7004bb7c48def907c7658ba0103e933dcf6dd5c5e7822a8ae92d95",
-  "totalBytes": 74918686,
+  "version": "676c4ae37ae4face6e8fc87e3d43bec4ece25562fe44bde994feb44f7edea470",
+  "totalBytes": 75053793,
   "files": [
     {
       "path": "assets/css/astro-places.css",
@@ -15,8 +15,8 @@
     },
     {
       "path": "assets/css/atlas.css",
-      "bytes": 58830,
-      "sha256": "e8e11cab0e67cf1a22c4c2c89be8babdb4ab8e69cbef24fff5ae40bceb0bc9d6"
+      "bytes": 58959,
+      "sha256": "42ddbbc0e6246d5454f80ffa7a74db1f0794b9bf8c8ca5079d06eb6cac915243"
     },
     {
       "path": "assets/css/birth-chart-console.css",
@@ -162,6 +162,11 @@
       "path": "assets/css/reading-lab.css",
       "bytes": 21531,
       "sha256": "1ef099b0738f861a4d6077c099e73d06b3d5c384a425967b9884add86fe07803"
+    },
+    {
+      "path": "assets/css/relief.css",
+      "bytes": 4235,
+      "sha256": "efd60e73054af9d9124936701e5cb3661e7256413fafc84450d728a1afbab96b"
     },
     {
       "path": "assets/css/sigil-studio.css",
@@ -1115,8 +1120,8 @@
     },
     {
       "path": "assets/js/app/chrome.js",
-      "bytes": 21812,
-      "sha256": "b4be1841088c1a5a50a4aaac38db8c0e150edd80983a2dcaccca60e3d92673bc"
+      "bytes": 23618,
+      "sha256": "af1216bad617893f0e6fc8e25410109af364b01b5da07d2b5fccd3e4b9793483"
     },
     {
       "path": "assets/js/app/chronology.js",
@@ -1270,8 +1275,8 @@
     },
     {
       "path": "assets/js/app/home.js",
-      "bytes": 11611,
-      "sha256": "3b9e84399f81baf190ca0002196ae56ed2cc207bdedb584029e1e4b7f9ea2846"
+      "bytes": 12631,
+      "sha256": "8ea2047be22725658db27335e2efef5ced17f4d846956a71b21c8cc753ebb1a9"
     },
     {
       "path": "assets/js/app/horary-houses.js",
@@ -1499,6 +1504,31 @@
       "sha256": "cee5ec2f8135bef257b27fd1412e720909b2ac8fe8f209ec7a4729852bf35021"
     },
     {
+      "path": "assets/js/app/relief/engine.js",
+      "bytes": 8733,
+      "sha256": "3fde7cd89ff212ea9764c0f642c51defbd1f7540d182c03d4150b66a5cbaa2a0"
+    },
+    {
+      "path": "assets/js/app/relief/hills.js",
+      "bytes": 15486,
+      "sha256": "a368cbb9f4364afe911862bfc647b52422b8aa2d24e1abad7c289e585ec16405"
+    },
+    {
+      "path": "assets/js/app/relief/planets.js",
+      "bytes": 15636,
+      "sha256": "bafa49222385c7f74bf09de2c2717c2cd405f1a76bd6bb1cd6e074dd9f85aac0"
+    },
+    {
+      "path": "assets/js/app/relief/road.js",
+      "bytes": 12937,
+      "sha256": "bbb20eda29c16270d5831316c72487893f7e16697e754216af185949e2e0f5f6"
+    },
+    {
+      "path": "assets/js/app/relief/solar.js",
+      "bytes": 31842,
+      "sha256": "4a42911bfbcd874a689235752f03caac63d9206d8f3b28a926258e0f94d8f67b"
+    },
+    {
       "path": "assets/js/app/runes.js",
       "bytes": 18703,
       "sha256": "59954dbe4d6d5cda350bce5af6d198be63062761c71a8633fae8ea6d6319dbc7"
@@ -1547,6 +1577,11 @@
       "path": "assets/js/app/sky-now.js",
       "bytes": 5332,
       "sha256": "3c64b2a07d9fa06186cbb439b8ef22c25bfc979fb48381a33c10faa575f0bba7"
+    },
+    {
+      "path": "assets/js/app/solar-page.js",
+      "bytes": 9324,
+      "sha256": "e2272ea3f7fbe9da6265521ba7a2e2e2bbb768808c429abe7f5deab2a454d45f"
     },
     {
       "path": "assets/js/app/sphere-page.js",
@@ -1625,13 +1660,18 @@
     },
     {
       "path": "assets/js/app/three/tunnel.js",
-      "bytes": 10101,
-      "sha256": "462166ff984339ac1a801c89a10d0eac3cfd79fe3da7ca01d2c0315761803616"
+      "bytes": 10505,
+      "sha256": "894d9c450ae14c73fc40aa3ac8664354be20f2b070da412c7ed763259c1ff37d"
     },
     {
       "path": "assets/js/app/three/web.js",
       "bytes": 7332,
       "sha256": "4054232ed5979be19815baa8c7026009ad4ad2bb864500b2a01198825fa807ba"
+    },
+    {
+      "path": "assets/js/app/timeline-page.js",
+      "bytes": 8532,
+      "sha256": "8fde890f9347d01ab7698a3919874cd69dba740ec3820ba2b30054d04c0c4bee"
     },
     {
       "path": "assets/js/app/timeline-search.js",
@@ -1665,8 +1705,8 @@
     },
     {
       "path": "assets/js/app/tunnel-page.js",
-      "bytes": 11363,
-      "sha256": "d463d33b5b737a6d831466dc4215e51dccf1fe46a15650bb221464a6e3878162"
+      "bytes": 11531,
+      "sha256": "a527f55606d5307fdd95c27325e0063ab294387d7e0ec1c442639fbb2d8b7fe1"
     },
     {
       "path": "assets/js/app/vedic-course.js",
@@ -1870,8 +1910,8 @@
     },
     {
       "path": "assets/js/core/chart.js",
-      "bytes": 20134,
-      "sha256": "76abb4608eadd646842254edf099cd10202adcf3de50d1cf3e2127eb9e1dd3b3"
+      "bytes": 21840,
+      "sha256": "a999e6f9d66680a5363d5d6cc3e93cc13cdb62b1bef12539570f3ac43f48fe94"
     },
     {
       "path": "assets/js/core/chinese-calendar.js",
@@ -1920,8 +1960,8 @@
     },
     {
       "path": "assets/js/core/data/art-credits.js",
-      "bytes": 37960,
-      "sha256": "a0e4ef3ea8c18314141a5c8d100269d0222e654b7ae24e3c549157663e60c0c6"
+      "bytes": 38025,
+      "sha256": "6aed23ee0cdd43bb1daf200ddf4a8d48915722618535427e83161412d4196b28"
     },
     {
       "path": "assets/js/core/data/astrocartography-data.js",
@@ -1930,8 +1970,8 @@
     },
     {
       "path": "assets/js/core/data/atlas-map.js",
-      "bytes": 20100,
-      "sha256": "50b9f7536180fed9a546613a6f455138408013c5b658c7af8233fab078911a01"
+      "bytes": 20378,
+      "sha256": "e83277d25b91a26ef4be69ca093faae8c0d01cb43b6a0a85c60b3bec459f52c6"
     },
     {
       "path": "assets/js/core/data/behenian-stars.js",
@@ -2154,6 +2194,11 @@
       "sha256": "0166882212482f120e14aef08376915990097b0bdaacfb89f9fcb89e4f2d6c98"
     },
     {
+      "path": "assets/js/core/data/long-road.js",
+      "bytes": 5939,
+      "sha256": "7254cddf4cf6f6e9686e9021ccfcf6cc00002757f8739a2a54b2f07359628839"
+    },
+    {
       "path": "assets/js/core/data/lunar-mansions.js",
       "bytes": 12493,
       "sha256": "cb50300c0c46de0b7091c7fcbe1774d8352808e57168231ca88553ee726c87ff"
@@ -2295,8 +2340,8 @@
     },
     {
       "path": "assets/js/core/data/workbench-rag-corpus.js",
-      "bytes": 4970246,
-      "sha256": "4ae64c6c8948333d7dbb476ed73ca0fd4b9caba85f6fc64738cc3e95cd14cb0d"
+      "bytes": 4971815,
+      "sha256": "a85a9433cc01ca35b011cc245d139135e484d26947500a0dd08c6507cf695929"
     },
     {
       "path": "assets/js/core/data/worked-charts.js",
@@ -2649,6 +2694,11 @@
       "sha256": "e4c40fc1ebe020131c8cfa0a7ce3ef271010ba0e00c1e359127bb1160b89ec28"
     },
     {
+      "path": "assets/js/core/solar.js",
+      "bytes": 4436,
+      "sha256": "4b625001975226bd9cebf2c2205cb0dc8675a9dd5a92109fc9e480336da2b79a"
+    },
+    {
       "path": "assets/js/core/study-packet.js",
       "bytes": 13579,
       "sha256": "7c34faf54d4a62be5e3f31b4a6760ee3fdbb316cdd8a132a0d0f55c23e0929e6"
@@ -2870,8 +2920,8 @@
     },
     {
       "path": "assets/search-index.json",
-      "bytes": 315610,
-      "sha256": "b5629a617b81368392996c032e5321c6b6ec9d23e21d2817025fc6bef0f7a848"
+      "bytes": 317931,
+      "sha256": "a007f55f1d86cd6e048b065f63bbbe566940a11ec922c1242679f2d14a93903a"
     },
     {
       "path": "assets/vendor/adhan/Adhan.js",
@@ -2985,8 +3035,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 2956,
-      "sha256": "b0a91bc5e8471c9fdc38cb2a7fe8331930c6468c3664a2edd18a66ff5c82ab19"
+      "bytes": 3668,
+      "sha256": "67cd2e6c0541214d3f4728bae570922a2c85fe8746e4dffaeb5ae2fe132050ff"
     },
     {
       "path": "manifest.webmanifest",
@@ -3594,6 +3644,11 @@
       "sha256": "6a6ca6e7cbdb5688134b525f5fd954d793e3cbb94470d5c76d07c30f0db5d694"
     },
     {
+      "path": "pages/solar-system.html",
+      "bytes": 4687,
+      "sha256": "70e33c449fc8f0986a3eab6642f66c64aaae3c24979d67f9e1910c14ebb4cc22"
+    },
+    {
       "path": "pages/sphere.html",
       "bytes": 5048,
       "sha256": "ecbc02213cf3a7f3a4526ecd34acf2a751bad74e329e93e5978588808c4309b1"
@@ -3632,6 +3687,11 @@
       "path": "pages/thelemic-times.html",
       "bytes": 9429,
       "sha256": "1df22a480f453b0d10729ad383196bf8c92f16dbcf578219fe121be715ada0ee"
+    },
+    {
+      "path": "pages/timeline.html",
+      "bytes": 3153,
+      "sha256": "4b5b6aed196cc2a1a1874b28b9280ad0f4006b318bdd81fb3716f6e781a37d02"
     },
     {
       "path": "pages/timelords.html",
@@ -3700,8 +3760,8 @@
     },
     {
       "path": "pages/year-tunnel.html",
-      "bytes": 4668,
-      "sha256": "7400b6dd4eb7b2d912232fbe1bde59291f0df6c921ef2739c3f4de7cba9a1222"
+      "bytes": 4657,
+      "sha256": "046641c1acde639fde55563cb03f2516e6f2ccefe4c03d5f49a1297de430dea7"
     },
     {
       "path": "pages/yoga/index.html",
