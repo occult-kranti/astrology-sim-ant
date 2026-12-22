@@ -98,7 +98,7 @@ export function mountFrame() {
 
   const wide = () => document.documentElement.style.setProperty('--mw', `${body.clientWidth - parseFloat(getComputedStyle(body).paddingLeft)}px`);
   wide(); new ResizeObserver(wide).observe(document.documentElement);
-  if (main) { cover(main, cur); outline(main); }
+  if (main) { cover(main, cur); outline(main); plainTimes(main); hideEmpty(main); }
   const foot = document.createElement('footer'); foot.className = 'site'; foot.innerHTML = footHTML();
   if (cur) body.append(connected(cur));
   body.append(foot);
@@ -170,10 +170,24 @@ function skyStrip(btn) {
     try {
       const sky = await import('./sky-now.js');
       const draw = () => { const n = sky.skyNow(); btn.querySelector('.tb-moon').innerHTML = moonSVG(n.moon.phase); btn.querySelector('.tb-sky-t').innerHTML = `<b>${esc(n.moon.sign)}</b> Moon${n.hour ? ` · hour of <b>${esc(n.hour.ruler)}</b>` : ''}`; btn.classList.add('is-on'); };
-      draw(); setInterval(() => { if (!document.hidden) draw(); }, 60000);
+      draw(); setInterval(() => { if (!document.hidden) draw(); }, 60000); document.addEventListener('wb:place', draw); sky.guessPlace().catch(() => { /* no guess is fine */ });
       btn.onclick = () => sky.openSky(draw);
     } catch { btn.hidden = true; }
   };
   (window.requestIdleCallback || (f => setTimeout(f, 400)))(go, { timeout: 1500 });
 }
-export { ITEMS, GROUPS, artById };
+// ---- machine times (2026-12-22T06:04:00.491Z) read as dates; data boxes keep them exact
+const ISO = /\b(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:?\d\d)?/g, MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function plainTimes(main) {
+  const one = t => { if (t.data.includes('T') && ISO.test(t.data) && !t.parentElement?.closest('pre,code,textarea,script,style,[contenteditable],[data-exact]')) t.data = t.data.replace(ISO, (m, y, mo, d, h, i, z) => `${+d} ${MON[mo - 1]} ${y}, ${h}:${i}${z === 'Z' ? ' UTC' : z ? ` (${z} from UTC)` : ''}`); ISO.lastIndex = 0; };
+  const walk = n => { if (n.nodeType === 3) return one(n); if (n.nodeType !== 1) return; const w = document.createTreeWalker(n, 4); while (w.nextNode()) one(w.currentNode); };
+  walk(main); new MutationObserver(l => { for (const r of l) if (r.type === 'characterData') one(r.target); else r.addedNodes.forEach(walk); }).observe(main, { childList: true, subtree: true, characterData: true });
+}
+// ---- a result box with only its heading in it stays away until the tool fills it
+function hideEmpty(main) {
+  if (!main.querySelector('form,button,input')) return; let due = 0;
+  const bare = s => { if (s.querySelector('svg,canvas,img,input,select,textarea,button,iframe,a,summary,li,td')) return false; const h = s.querySelector('h2,h3'); return !!h && s.textContent.trim() === h.textContent.trim(); };
+  const run = () => main.querySelectorAll('section').forEach(s => { const b = bare(s); if (b !== s.classList.contains('is-bare')) s.classList.toggle('is-bare', b); });
+  run(); new MutationObserver(() => { clearTimeout(due); due = setTimeout(run, 60); }).observe(main, { childList: true, subtree: true });
+}
+export { ITEMS, GROUPS, artById, plainTimes };

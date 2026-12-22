@@ -11,6 +11,9 @@
 
 import * as shared from './shared.js';
 import { REGISTRY } from '../core/registry.js';
+import { ITEMS } from '../core/data/atlas-map.js';
+
+const SUB = new Map(ITEMS.map(i => [i.href, i.line || '']));
 
 const ROOT = shared.ROOT || (new URL('../../../', import.meta.url).href.replace(/\/$/, ''));
 const R = p => `${ROOT}/${String(p).replace(/^\//, '')}`;
@@ -20,6 +23,10 @@ const R = p => `${ROOT}/${String(p).replace(/^\//, '')}`;
 //  is a real page on disk (engine-test asserts they resolve).
 // ---------------------------------------------------------------------------
 export const ALIASES = [
+  { q: 'my chart', label: 'My chart, in plain words', href: 'pages/my-chart.html' },
+  { q: 'my birthday', label: 'My chart, in plain words', href: 'pages/my-chart.html' },
+  { q: 'birthday', label: 'My chart, in plain words', href: 'pages/my-chart.html' },
+  { q: 'zodiac sign', label: 'The twelve signs', href: 'pages/signs.html' },
   { q: 'birth chart', label: 'Nativity — a birth chart', href: 'pages/book3/nativity.html' },
   { q: 'natal chart', label: 'Nativity — a birth chart', href: 'pages/book3/nativity.html' },
   { q: 'horoscope', label: 'The Workbench — cast a chart', href: 'pages/workbench.html' },
@@ -78,9 +85,9 @@ export function buildIndex() {
   regList.forEach(r => {
     const page = (r.pages && r.pages[0]) || null;
     if (!page) return;
-    rows.push({ label: r.title || r.id, href: page, kind: 'Capability', group: 'Reference', order: 90, hint: (r.computes || '').slice(0, 90) });
+    rows.push({ label: r.title || r.id, href: page, kind: 'How it works', group: 'Reference', order: 90, hint: (r.computes || '').slice(0, 90) });
   });
-  ALIASES.forEach(a => rows.push({ label: a.label, href: a.href, kind: 'Search', group: 'Alias', order: 50, alias: a.q, hint: pathHint(a.href) }));
+  ALIASES.forEach(a => rows.push({ label: a.label, href: a.href, kind: 'Page', group: 'Alias', order: 50, alias: a.q, hint: pathHint(a.href) }));
   // dedupe by href|label
   const seen = new Set(), out = [];
   for (const r of rows) { const k = r.href + '|' + r.label; if (!seen.has(k)) { seen.add(k); out.push(r); } }
@@ -188,9 +195,11 @@ export function mountPalette() {
   dialog.innerHTML = `
     <form method="dialog" class="cmdk-form">
       <input type="search" class="cmdk-input" role="combobox" aria-expanded="true" aria-controls="cmdk-list"
-             aria-autocomplete="list" autocomplete="off" placeholder="Search the site — a tool, a tradition, an oracle…" aria-label="Search the site">
+             aria-autocomplete="list" autocomplete="off" placeholder="A page, a word, or a question" aria-label="Search the site">
+      <div class="cmdk-answer" aria-live="polite" hidden></div>
+      <div class="cmdk-asks"></div>
       <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></ul>
-      <p class="cmdk-foot small muted">↑↓ to move · ↵ to open · Esc to close</p>
+      <button type="button" class="cmdk-close">Close</button>
     </form>`;
   document.body.appendChild(dialog);
 
@@ -198,26 +207,36 @@ export function mountPalette() {
   const list = dialog.querySelector('.cmdk-list');
   let index = [], results = [], active = 0;
 
+  // A question gets its answer first, worked out here from the ephemeris.
+  let ask = null, timer = 0, found = null;
+  import('../core/answers.js').then(m => { ask = m; asks(); }).catch(() => {});
+  const asks = () => { dialog.querySelector('.cmdk-asks').innerHTML = !ask || input.value.trim() ? '' : `<p>Ask it something</p>${ask.ASKS.map(q => `<button type="button" data-ask="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}`; };
+  const answerNow = async () => {
+    const box = dialog.querySelector('.cmdk-answer'), q = input.value; if (!ask) return;
+    const [{ getPlace }, { getMe }, { planetDisc }] = await Promise.all([import('./sky-now.js'), import('./me.js'), import('../core/disc.js')]);
+    if (q !== input.value) return; let a = null; try { a = ask.answer(q, { place: getPlace(), me: getMe() }); } catch { /* no answer is fine */ }
+    found = a; box.hidden = !a; if (a) box.innerHTML = `<a href="${R(a.href)}">${a.body ? planetDisc(a.body, a.lon, 64) : ''}<span><b>${escapeHtml(a.text)}</b><small>${escapeHtml(a.sub || '')}</small></span></a>`;
+  };
   const render = () => {
-    const primary = searchIndex(input.value, index, 9);
-    // Third tier: full-text page hits, appended BELOW the nav+registry rows and
-    // deduped against them. Only once the lazy index has loaded (open() triggers
-    // the load); absent, the palette behaves exactly as before.
+    const q = input.value.trim(), primary = q ? searchIndex(q, index, 9) : [];
+    // Third tier: full-text page hits, below the page rows and deduped against them.
     let ft = [];
     if (Array.isArray(FT_DOCS) && FT_DOCS.length) {
       const have = new Set(primary.map(r => r.href));
-      ft = searchFullText(input.value, FT_DOCS, 6).filter(r => !have.has(r.href));
+      ft = searchFullText(q, FT_DOCS, 6).filter(r => !have.has(r.href));
     }
-    results = primary.concat(ft);
-    active = 0;
+    const seen = new Set(); results = primary.concat(ft).filter(r => !seen.has(r.href) && seen.add(r.href));
+    active = 0; asks(); clearTimeout(timer); found = null; if (q) timer = setTimeout(answerNow, 120); else dialog.querySelector('.cmdk-answer').hidden = true;
     list.innerHTML = results.map((r, i) => `
       <li id="cmdk-opt-${i}" role="option" class="cmdk-row${i === 0 ? ' is-active' : ''}" aria-selected="${i === 0}">
-        <span class="cmdk-kicker">${escapeHtml(r.kind || '')}</span>
         <span class="cmdk-label">${escapeHtml(r.label || '')}</span>
-        <span class="cmdk-path small muted">${escapeHtml(r.hint || '')}</span>
-      </li>`).join('') || `<li class="cmdk-row cmdk-empty small muted" role="option" aria-selected="false">No matches — try the menu at the top.</li>`;
+        <span class="cmdk-path">${escapeHtml(SUB.get(r.href) || r.hint || r.kind || '')}</span>
+      </li>`).join('') || (q ? `<li class="cmdk-row cmdk-empty" role="option" aria-selected="false">No page matches that. Try one plain word, like “moon” or “tarot”.</li>` : '');
     input.setAttribute('aria-activedescendant', results.length ? 'cmdk-opt-0' : '');
   };
+  dialog.querySelector('.cmdk-asks').onclick = e => { const b = e.target.closest('[data-ask]'); if (b) { input.value = b.dataset.ask; render(); clearTimeout(timer); answerNow(); } };
+  dialog.querySelector('.cmdk-close').onclick = () => close();
+  dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
   const setActive = i => {
     if (!results.length) return;
     active = (i + results.length) % results.length;
@@ -229,7 +248,7 @@ export function mountPalette() {
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-    else if (e.key === 'Enter') { e.preventDefault(); go(active); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (found && !active) { const h = found.href; close(); location.href = R(h); } else go(active); }
     // Esc: <input type="search"> swallows the first Escape (native clear), so the
     // dialog's native cancel never fires — close it explicitly (footer says "Esc to close").
     else if (e.key === 'Escape') { e.preventDefault(); close(); }

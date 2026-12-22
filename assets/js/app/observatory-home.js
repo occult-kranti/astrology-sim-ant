@@ -4,9 +4,11 @@ import { localClockFields, mondayOfWeek, outlookCacheKey } from '../core/observa
 import { mountCalendarAssistant } from './calendar-assistant.js';
 import { mountDayGuidance } from './day-guidance.js';
 import { buildDayGuidance } from '../core/day-guidance.js';
+import { cityField } from './me.js';
+import { cityLabel, nearestTown } from '../core/cities.js';
 import { mountComparisonEvidence } from './comparison-evidence.js';
 
-mountChrome('home');
+mountChrome('today');
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const places={
@@ -34,7 +36,7 @@ function compareURL(snapshot) {
 }
 function setError(message) {
   $('homeError').textContent=message||''; $('homeError').hidden=!message;
-  if(message) $('homeLocationDetails').open=true;
+  if(message) {$('homeLocationDetails').open=true;$('homeContext').hidden=false;}
 }
 function disableStale() {
   dirty=true; revision++; comparison=null; assistant.update(null);
@@ -59,9 +61,9 @@ function readInput() {
 function renderSummary(s) {
   const a=s.astronomy,p=s.vedic.panchanga,h=s.planetaryHours;
   $('home-current-title').textContent=$('homeClockMode').value==='live'?"Today's reading":'Reading for the selected moment';
-  $('homeSummary').innerHTML=`<article class="home-fact"><span class="home-fact-label">THE SHARED SKY · CALCULATED</span><h3>${esc(a.phaseLabel)}</h3><p>${(a.moonIlluminatedFraction*100).toFixed(1)}% of the lunar disc illuminated.<br>Moon–Sun elongation ${a.moonSunElongation.toFixed(2)}°.</p><p class="home-source">Geocentric Astronomy Engine · broad phase sector</p></article>
-    <article class="home-fact"><span class="home-fact-label">TWO ZODIAC CONVENTIONS</span><h3>${esc(s.western.moon.sign)} <span aria-hidden="true">/</span> ${esc(s.vedic.moon.sign)}</h3><p>Tropical Moon / sidereal Moon.<br>Sun: ${esc(s.western.sun.sign)} / ${esc(s.vedic.sun.sign)}.</p><p class="home-source">Linear Lahiri estimate ${s.vedic.ayanamsha.degrees.toFixed(3)}° · not exact JHora equivalence</p></article>
-    <article class="home-fact"><span class="home-fact-label">TRADITIONAL DAY &amp; LIMBS</span><h3>${esc(p.tithi.name)}</h3><p>${esc(p.tithi.paksha)} · Nakṣatra ${esc(p.nakshatra.name)}.<br>${h.status==='available'?`${esc(h.ruler)} hour · ${esc(h.dayRuler)} sunrise day`:'Planetary hour unavailable at this location'}.</p><p class="home-source">Instant Pañcāṅga study model · Agrippa II.34 temporal-hour convention</p></article>`;
+  $('homeSummary').innerHTML=`<article class="home-fact"><span class="home-fact-label">The Moon tonight</span><h3>${esc(a.phaseLabel)}</h3><p>${(a.moonIlluminatedFraction*100).toFixed(1)}% lit.<br>Moon–Sun elongation ${a.moonSunElongation.toFixed(2)}°.</p><p class="home-source">Geocentric Astronomy Engine · broad phase sector</p></article>
+    <article class="home-fact"><span class="home-fact-label">The Moon’s sign, western and Indian</span><h3>${esc(s.western.moon.sign)} <span aria-hidden="true">/</span> ${esc(s.vedic.moon.sign)}</h3><p>Tropical Moon / sidereal Moon.<br>Sun: ${esc(s.western.sun.sign)} / ${esc(s.vedic.sun.sign)}.</p><p class="home-source">Linear Lahiri estimate ${s.vedic.ayanamsha.degrees.toFixed(3)}° · not exact JHora equivalence</p></article>
+    <article class="home-fact"><span class="home-fact-label">The Indian lunar day</span><h3>${esc(p.tithi.name)}</h3><p>${esc(p.tithi.paksha)} · Nakṣatra ${esc(p.nakshatra.name)}.<br>${h.status==='available'?`${esc(h.ruler)} hour · ${esc(h.dayRuler)} sunrise day`:'Planetary hour unavailable at this location'}.</p><p class="home-source">Instant Pañcāṅga study model · Agrippa II.34 temporal-hour convention</p></article>`;
   $('homeSummary').setAttribute('aria-busy','false'); delete $('homeSummary').dataset.stale;
   const screens=s.vedic.traditionalScreens;
   $('homeTraditions').innerHTML=`<details><summary>How the traditions read these quantities</summary><p>${esc(s.comparisons.find(x=>x.id==='zodiac-offset').text)}</p><p>${esc(s.comparisons.find(x=>x.id==='lunar-dependence').text)}</p>${screens?`<h3>Jyotiṣa / Muhūrta study classifications</h3><p class="small">These are classifications at this instant, not personal advice or a verdict on the whole day. Primary-text verification is incomplete; the inherited rule set includes modern secondary sources and citation flags.</p>${Object.values(screens.limbs).map(l=>`<p><strong>${esc(l.limb)} · ${esc(l.class)}</strong><br>${esc(l.detail)}</p>`).join('')}<p class="small">${esc(screens.limitations.join(' '))}</p><a href="${esc(compareURL(s))}#obs-readings-heading">Inspect rule-by-rule sources in the full comparison →</a>`:''}</details>`;
@@ -79,7 +81,7 @@ function renderOutlook(result,selectedDate) {
   for(const entry of dayMounts.values()) entry.mount.destroy(); dayMounts.clear();
   renderedOutlook=result;renderedDate=selectedDate;weekGuidanceInvalidated=false;
   const html=row=>{
-    const parts=row.localDate.split('-'),label=`${parts[2]}/${parts[1]}`;
+    const label=new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(row.localDate+'T12:00:00Z'));
     if(row.status!=='available') return `<article class="home-day"><time datetime="${esc(row.localDate)}">${esc(label)}</time><span><strong class="home-day-title">Sample unavailable</strong><span class="home-day-meta">${esc(row.reason)}</span></span></article>`;
     const s=row.snapshot,p=s.vedic.panchanga,change=row.changesFromPreviousSample.find(x=>x.startsWith('Tropical Moon:'))||row.changesFromPreviousSample.find(x=>x.startsWith('Nakṣatra:'));
     const classification=s.vedic.traditionalScreens?.limbs.tithi;
@@ -137,7 +139,7 @@ async function calculate({automatic=false}={}) {
     }
     if(token!==revision) return;
     comparison=next; outlook=nextOutlook; cacheKey=key; dirty=false;
-    renderSummary(comparison); renderOutlook(outlook,next.context.localDate); assistant.update(comparison);dayGuide.update(comparison);updateConnections(comparison);
+    where(comparison);renderSummary(comparison); renderOutlook(outlook,next.context.localDate); assistant.update(comparison);dayGuide.update(comparison);updateConnections(comparison);
     $('homeStatus').textContent=`${$('homeClockMode').value==='live'?'Following the present · refreshes every minute while open':'Frozen moment'} · ${next.context.localLabel} · ${input.timeZone} · ${next.context.dateISO}. Location: ${input.lat}°, ${input.lon}°. Nothing sent to a server.`;
   } catch(error) {
     comparison=null; assistant.update(null);dayGuide.update(null);updateConnections(null);for(const entry of dayMounts.values()) entry.mount.update(null);weekGuidanceInvalidated=true; $('homeDownload').disabled=true; $('homeCompare').setAttribute('aria-disabled','true');
@@ -172,4 +174,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('homeCl
 window.addEventListener('pagehide',()=>{clearInterval(timer);});
 window.addEventListener('pageshow',event=>{if(event.persisted) {timer=setInterval(tick,60000);tick();}});
 function tick() {if(!document.hidden&&$('homeClockMode').value==='live'&&!dirty) calculate({automatic:true});}
+// The page opens on today where you are; the boxes stay folded until you want them.
+const town=cityField($('homeTown'),{label:'Town or city',onPick:c=>{$('homeLat').value=c.lat;$('homeLon').value=c.lon;$('homeZone').value=c.timeZone;$('homePlace').value='custom';if($('homeClockMode').value==='live')fieldsNow();disableStale();calculate();}});
+const nameTown=async()=>{const c=await nearestTown(+$('homeLat').value,+$('homeLon').value);if(c)town.value={label:cityLabel(c),lat:c.lat,lon:c.lon};return c;};
+function where(s){const day=new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s.context.localDate+'T12:00:00Z'));$('homeWhere').textContent=day;nameTown().then(c=>{if(c)$('homeWhere').textContent=`${day}, ${c.name}`;}).catch(()=>{});}
+$('homeChange').addEventListener('click',()=>{const f=$('homeContext');f.hidden=!f.hidden;$('homeChange').setAttribute('aria-expanded',String(!f.hidden));$('homeChange').textContent=f.hidden?'Change day or place':'Close';});
+document.addEventListener('wb:place',e=>{const p=e.detail;if(p?.timeZone){$('homeLat').value=p.lat;$('homeLon').value=p.lon;$('homeZone').value=p.timeZone;fieldsNow();calculate();}});
 fieldsNow();calculate();timer=setInterval(tick,60000);

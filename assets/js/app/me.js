@@ -53,7 +53,7 @@ export function birthForm(host, { onDone = () => {}, button = 'Show my chart', o
     const m = { ...(old || {}), date, time, timeKnown: known, place: c.label, lat: c.lat, lon: c.lon, timeZone: c.timeZone, offset: r.offsetHours };
     if (other) { m.name = $('#bf-w').value.trim() || 'Someone'; savePerson({ name: m.name, bdate: m.date, btime: m.time, boffset: String(m.offset), blat: String(m.lat), blon: String(m.lon) }); return onDone(m); }
     setMe(m);
-    if (!store.get('wb:place')) store.set('wb:place', { name: c.name || c.label, lat: c.lat, lon: c.lon }); onDone(m); };
+    if (!store.get('wb:place')) store.set('wb:place', { name: c.name || c.label, lat: c.lat, lon: c.lon, timeZone: c.timeZone }); onDone(m); };
   return { focus: () => $('#bf-d').focus() };
 }
 

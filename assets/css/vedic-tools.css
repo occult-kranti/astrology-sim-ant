@@ -90,7 +90,7 @@
   padding: var(--sp-1) 0;
   border-top: 1px dotted var(--border);
 }
-.vt-cond-mark { flex: 0 0 1.4em; font-weight: 700; text-align: center; }
+.vt-cond-mark { flex: 0 0 1.4em; font-weight:600; text-align: center; }
 .vt-cond--met .vt-cond-mark     { color: var(--ok-ink); }
 .vt-cond--unmet .vt-cond-mark   { color: var(--text-muted); }
 .vt-cond-detail { flex: 1 1 auto; }
@@ -178,13 +178,13 @@ table.vt-grid thead th, table.vt-grid tbody th {
 .vt-cell.is-selected {
   background: var(--accent-wash);
   color: var(--accent-strong);
-  box-shadow: inset 0 0 0 2px var(--accent);
-  font-weight: 700;
+  box-shadow:none;
+  font-weight:600;
 }
 /* a chart placement — glyph-redundant dot + ring, not colour alone */
-.vt-cell.is-placed { background: var(--ok-wash); color: var(--ok-ink); font-weight: 700; }
+.vt-cell.is-placed { background: var(--ok-wash); color: var(--ok-ink); font-weight:600; }
 .vt-cell.is-placed::after { content: "•"; }
-.vt-cell.is-placed.is-selected { box-shadow: inset 0 0 0 2px var(--accent); }
+.vt-cell.is-placed.is-selected { box-shadow:none; }
 .vt-cell.is-absent { color: var(--text-faint); } /* Rahu/Ketu single-witness rows still selectable */
 
 /* the record — two witnesses side by side, NEVER merged */
@@ -255,7 +255,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
 .vt-asta[hidden] { display: none; }
 
 /* full/special aspect emphasis in the dṛṣṭi grid */
-.vt-drishti td.is-full { font-weight: 700; box-shadow: inset 0 0 0 2px var(--accent); }
+.vt-drishti td.is-full { font-weight:600; box-shadow:none; }
 
 /* ========================================================================== *
  *  R29 APPEND (B-COURSE) — the Parāśarī course teaching page
@@ -293,7 +293,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
   background: var(--accent-wash);
   color: var(--accent-strong);
   border-color: var(--accent);
-  font-weight: 700;
+  font-weight:600;
 }
 .vt-course-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
@@ -322,7 +322,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
 .vt-frame-label,
 .vt-chips-label {
   display: block;
-  font-weight: 700;
+  font-weight:600;
   font-size: var(--fs-badge);
   text-transform:none;
   letter-spacing:0;
@@ -362,7 +362,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
 .vt-contested-chip {
   display: inline-block;
   font-size: var(--fs-badge);
-  font-weight: 700;
+  font-weight:600;
   color: var(--ep-disp-ink, var(--accent-strong));
   background: var(--ep-disp-wash, var(--accent-wash));
   border: 1px solid var(--ep-disp, var(--accent));

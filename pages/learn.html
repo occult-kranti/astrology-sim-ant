@@ -11,14 +11,14 @@
 <style>
   /* Learn curriculum — all selectors scoped .learn-* (style.css is owned by another agent). */
   .learn-progress { position: sticky; top: var(--sticky-top, 4.5rem); z-index: 5; background: var(--card); border: 1px solid var(--rule);
-    border-radius: 12px; padding: .7rem 1rem; margin: 1.1rem 0 1.4rem; box-shadow: 0 1px 3px rgba(40,30,10,.06); }
+    border-radius: 12px; padding: .7rem 1rem; margin: 1.1rem 0 1.4rem; box-shadow:none; }
   .learn-module, .learn-node { scroll-margin-top: calc(var(--sticky-top, 4.5rem) + .6rem); }
   .learn-progress-top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
   .learn-progress-label { font-family: var(--sans); font-weight: 700; font-size: .96rem; color: var(--ink); }
   .learn-bar { height: .5rem; background: var(--parchment-2); border-radius: 999px; overflow: hidden; margin-top: .55rem; }
   .learn-bar-fill { height: 100%; width: 0; background: var(--gold); border-radius: 999px; transition: width .25s ease; }
   .learn-reset { font-family: var(--sans); font-size: .96rem; color: var(--link); background: none;
-    border: 1px solid var(--rule); border-radius: 6px; padding: .28rem .65rem; cursor: pointer; }
+    border: 1px solid var(--rule); border-radius: 14px; padding: .28rem .65rem; cursor: pointer; }
   .learn-reset:hover { border-color: var(--gold); }
 
   .learn-toc { columns: 2; column-gap: 2rem; font-size: .96rem; margin: .5rem 0 0; }
@@ -77,7 +77,7 @@
   .learn-check { width: 1.05rem; height: 1.05rem; accent-color: var(--gold); cursor: pointer; }
 
   .learn-milestone { display: flex; align-items: center; gap: .75rem; background: color-mix(in srgb, #4cb143 16%, var(--ui-surface)); border: 1px solid var(--benefic);
-    border-left: 0 solid var(--benefic); border-radius: 8px; padding: .7rem 1rem; margin: .2rem 0 1.8rem; color: color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
+    border-left: 0 solid var(--benefic); border-radius: 14px; padding: .7rem 1rem; margin: .2rem 0 1.8rem; color: color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
   .learn-milestone .learn-ms-glyph { font-size: 1.5rem; line-height: 1; }
   .learn-milestone b { font-family: var(--sans); }
 

@@ -1,6 +1,6 @@
 .comparison-evidence { --ce-ink:#263b34; --ce-muted:#58645e; --ce-rule:#cfc8b7; --ce-accent:#85432e; color:var(--ce-ink); margin-block:1.5rem; overflow-wrap:anywhere; }
 .comparison-evidence h3 { font:400 clamp(1.35rem,2.4vw,1.8rem)/1.2 var(--sans); margin:0 0 .65rem; }
-.comparison-evidence h4 { font:650 1rem/1.45 system-ui,sans-serif; margin:.2rem 0 .55rem; }
+.comparison-evidence h4 { font:600 1rem/1.45 var(--sans); margin:.2rem 0 .55rem; }
 .comparison-evidence p { max-width:82ch; line-height:1.65; }
 .comparison-evidence .ce-context,.comparison-evidence .ce-note { color:var(--ce-muted); font-size:.96rem; line-height:1.6; }
 .ce-frames { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--ce-rule); margin-block:1rem; }

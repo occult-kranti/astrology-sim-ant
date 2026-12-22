@@ -93,6 +93,4 @@ const redo = () => { off = 0; $('hm-time').value = 0; chart = cast(at()); words(
 document.addEventListener('wb:place', redo); document.addEventListener('wb:me', you);
 new MutationObserver(() => { if (api) { api.destroy(); sky3d(); } }).observe(document.documentElement, { attributeFilter: ['data-ui-theme'] });
 setInterval(() => { if (!off && !playing && !document.hidden) { base = new Date(); step(); } }, 60000);
-// First visit: the clock's time zone names a big town, a better guess than none.
-if (!getPlace()) (async () => { const { loadCities } = await import('../core/cities.js'), z = Intl.DateTimeFormat().resolvedOptions().timeZone, tail = z.split('/').pop().replace(/_/g, ' '), all = await loadCities(), c = all.find(x => x.timeZone === z && x.name === tail) || all.find(x => x.timeZone === z); if (c && !getPlace()) (await import('./sky-now.js')).setPlace({ name: c.name, lat: c.lat, lon: c.lon, guess: true, zone: true }); })().catch(() => { /* Greenwich stays */ });
 $('hm-place').onclick = async () => (await import('./sky-now.js')).openSky();

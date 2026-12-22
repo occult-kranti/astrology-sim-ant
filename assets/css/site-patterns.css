@@ -55,7 +55,7 @@ body[data-page-family] main > h2::before {
   display: inline-block;
   width: .45rem;
   height: .9em;
-  border-radius: 2px;
+  border-radius: 14px;
   margin-inline-end: .6rem;
   background: var(--ui-family-accent);
   vertical-align: -.02em;
@@ -73,7 +73,7 @@ body[data-page-family] :is(.atlas-kicker, .ct-kicker, .ch-kicker, .nw-kicker,
   font-size: .96rem;
   letter-spacing:0;
 }
-body[data-page-family] .wing-hero { border-radius: 8px; }
+body[data-page-family] .wing-hero { border-radius: 14px; }
 
 /* The adopted engraving used to be an absolutely positioned watermark. In
    a dark theme it becomes visibly stronger, so reserve real layout space.
@@ -126,7 +126,7 @@ body[data-page-family] :is(.atlas-jump, .ct-jumps, .ch-jump, .nw-jumps,
   .eh-jumps, .calendar-jumps, .standards-jump) > a {
   text-decoration-thickness: 1px;
   text-underline-offset: .26em;
-  border-radius: 3px;
+  border-radius: 14px;
   padding-inline: .15rem;
 }
 body[data-page-family] :is(.atlas-jump, .ct-jumps, .ch-jump, .nw-jumps,
@@ -154,7 +154,7 @@ body[data-page-family="observatory"] .home-intro {
   padding: 0;
   border: 0;
   border-block: 1px solid var(--ui-family-line);
-  border-radius: 0;
+  border-radius: 14px;
   background: transparent;
 }
 .home-intro .home-discovery > summary {
@@ -175,9 +175,9 @@ body[data-page-family="observatory"] .home-intro {
 .home-intro .home-discovery > p + p { border-block-start: 1px solid var(--ui-border); }
 .home-context {
   border-color: var(--ui-family-line);
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--ui-family-wash);
-  box-shadow: 0 5px 20px color-mix(in srgb, var(--ui-ink) 4%, transparent);
+  box-shadow:none;
 }
 .home-current > .home-section-head,
 .home-outlook > .home-section-head,
@@ -186,20 +186,20 @@ body[data-page-family="observatory"] .home-intro {
   padding-block-end: .8rem;
 }
 .home-summary {
-  border-radius: 6px;
+  border-radius: 14px;
   background: var(--ui-surface);
   border: 1px solid var(--ui-border);
 }
 .home-fact { padding: 1.35rem; }
 .home-fact .home-fact-label { color: var(--ui-family-accent); }
 .home-week > h3 { border-block-end-color: var(--ui-family-accent); }
-.home-day { border-radius: 4px; }
+.home-day { border-radius: 14px; }
 .home-day:hover { background: var(--ui-family-wash); }
 .home-day[aria-current="date"] {
   background: var(--ui-family-wash);
   border-inline-start-color: var(--ui-family-accent);
 }
-.home-path-list a { padding: 1.1rem .5rem; border-radius: 4px; }
+.home-path-list a { padding: 1.1rem .5rem; border-radius: 14px; }
 .home-path-list a:hover { background: var(--ui-family-wash); }
 .home-path-list a > span:last-child { color: var(--ui-family-accent); }
 
@@ -219,7 +219,7 @@ body[data-page-family="observatory"] .home-intro {
   border-inline-end-color: var(--ui-family-line);
 }
 .calendar-atlas .atlas-families a[aria-current="page"] {
-  box-shadow: inset 0 -3px 0 var(--ui-family-accent);
+  box-shadow:none;
   background: var(--ui-family-wash);
   padding-inline: .55rem;
 }
@@ -237,9 +237,9 @@ body[data-page-family="observatory"] .home-intro {
 .sky-reading-section .sky-reading-lens,
 .ct-rule-grid .ct-lens,
 .ea-readings .ea-lens {
-  border-radius: 6px;
+  border-radius: 14px;
   border-color: var(--ui-border);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--ui-ink) 3%, transparent);
+  box-shadow:none;
 }
 .sky-reading-section .sky-source,
 .ct-rule-grid .ct-source {
@@ -255,7 +255,7 @@ body[data-page-family="observatory"] .home-intro {
 .world-events :is(.we-controls, .we-study),
 .calendar-search .cs-question,
 .event-horizon .eh-instrument {
-  border-radius: 7px;
+  border-radius: 14px;
   border-color: var(--ui-border);
 }
 .country-history .ch-record-label,
@@ -273,7 +273,7 @@ body[data-page-family="observatory"] .home-intro {
   padding-block-end: .45rem;
 }
 .world-events .we-event {
-  border-radius: 6px;
+  border-radius: 14px;
   border-color: var(--ui-border);
   margin-block-end: 1rem;
 }
@@ -282,7 +282,7 @@ body[data-page-family="observatory"] .home-intro {
   font-variant-numeric: tabular-nums;
 }
 .calendar-search :is(.cs-stat, .cs-selected) {
-  border-radius: 5px;
+  border-radius: 14px;
   border-color: var(--ui-family-line);
 }
 .calendar-search .cs-stat { background: var(--ui-family-wash); }
@@ -297,7 +297,7 @@ body[data-page-family="observatory"] .home-intro {
    Reading records retain their original numbering, script and source labels. */
 body[data-page-family="library"] :is(.record, .gw-work, .ys-sutra),
 body[data-page-family="practice"] .ys-sutra {
-  border-radius: 7px;
+  border-radius: 14px;
   border-color: var(--ui-border);
 }
 body[data-page-family="library"] .record-head,
@@ -352,7 +352,7 @@ body[data-page-family="vedic"] .vedic-toggle {
   border-inline-start: 0 solid var(--ui-family-accent);
 }
 body[data-page-family="vedic"] :is(.vt-family, .vt-record) {
-  border-radius: 7px;
+  border-radius: 14px;
   border-color: var(--ui-border);
 }
 body[data-page-family="vedic"] :is(.vt-family-head, .vt-record-head) {
@@ -366,27 +366,27 @@ body[data-page-family="vedic"] :is(.stat-num, .stat-value) {
 /* MAKE / CONNECT · One strong preview surface, smaller explanatory material.
    Color belongs to the study family, not the user's generated artwork. */
 .sg-studio .sg-output {
-  border-radius: 8px;
+  border-radius: 14px;
   border-color: var(--ui-family-line);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--ui-ink) 5%, transparent);
+  box-shadow:none;
 }
 .sg-studio :is(.sg-sheet-header, .sg-section-heading) {
   border-block-end-color: var(--ui-family-line);
 }
 .sg-studio .sg-modes label:has(input:checked) {
   background: var(--ui-family-wash);
-  box-shadow: inset 3px 0 0 var(--ui-family-accent);
+  box-shadow:none;
 }
 .sg-studio :is(.sg-setup, .sg-example, .sg-source-item) {
-  border-radius: 5px;
+  border-radius: 14px;
   border-color: var(--ui-border);
 }
 .studio :is(.studio-context, .studio-result, .studio-connections, .studio-saved) {
-  border-radius: 8px;
+  border-radius: 14px;
 }
 .studio .studio-section-head { border-block-end-color: var(--ui-family-line); }
 .standards-page .standard-card {
-  border-radius: 7px;
+  border-radius: 14px;
   border-block-start: 0 solid var(--ui-family-line);
 }
 .standards-page .standard-card h2 { text-wrap: balance; }
@@ -436,7 +436,7 @@ body[data-page-family="vedic"] :is(.stat-num, .stat-value) {
 
 @media (forced-colors: active) {
   html[data-ui-theme] body[data-page-family] { --ui-family-accent: CanvasText; --ui-family-line: CanvasText; --ui-family-wash: Canvas; }
-  .home-context, .sg-studio .sg-output { box-shadow: none; }
+  .home-context, .sg-studio .sg-output { box-shadow:none; }
 }
 @media print {
   html[data-ui-theme] body[data-page-family] { --ui-family-accent: #222; --ui-family-line: #999; --ui-family-wash: #fff; }
@@ -444,5 +444,5 @@ body[data-page-family="vedic"] :is(.stat-num, .stat-value) {
     .nw-heading, .ea-header, .eh-heading, .we-heading, .sg-heading,
     .cs-heading, .studio-intro, .standards-heading) { border-block-start: 0; }
   .home-context, .sg-studio .sg-output, .sky-reading-section .sky-reading-lens,
-  .ct-rule-grid .ct-lens, .ea-readings .ea-lens { box-shadow: none; }
+  .ct-rule-grid .ct-lens, .ea-readings .ea-lens { box-shadow:none; }
 }

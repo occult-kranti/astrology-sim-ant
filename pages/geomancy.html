@@ -13,7 +13,7 @@
   .geo-row { display:flex; gap:.45rem; justify-content:center; min-height:.8rem; }
   .geo-dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--ink); display:inline-block; }
   .geo-figure { display:inline-flex; flex-direction:column; align-items:center; gap:.3rem; text-align:center;
-    border:1px solid var(--rule); border-left:0 solid var(--rule); border-radius:.5rem; padding:.5rem .7rem;
+    border:1px solid var(--rule); border-left:0 solid var(--rule); border-radius:14px; padding:.5rem .7rem;
     background:var(--card); min-width:7.2rem; }
   .geo-slot { font-size:.96rem; letter-spacing:0; text-transform:none; color:var(--muted); }
   .geo-fname { font-size:.96rem; line-height:1.15; }
@@ -30,7 +30,7 @@
      below their content so the traditional 4-wide layout stays intact at 390 px
      instead of a long word (e.g. "imprisonment") forcing the grid past the page. */
   #geo-houses { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.6rem; }
-  .geo-house { border:1px solid var(--rule); border-radius:.5rem; padding:.5rem; text-align:center; background:var(--card);
+  .geo-house { border:1px solid var(--rule); border-radius:14px; padding:.5rem; text-align:center; background:var(--card);
     display:flex; flex-direction:column; align-items:center; gap:.3rem; min-width:0; overflow-wrap:anywhere; }
   /* narrow viewports: tighten the gutters & the explain chip so the shield's
      twelve houses stay a readable 4×3 without a scrollbar. */
@@ -43,10 +43,10 @@
   .geo-querent { outline:2px solid var(--air); }
   .geo-quesited { outline:2px solid var(--gold); }
   .geo-ref-card { display:flex; gap:.7rem; align-items:flex-start; border:1px solid var(--rule); border-left:0 solid var(--rule);
-    border-radius:.5rem; padding:.5rem .7rem; background:var(--card); }
+    border-radius:14px; padding:.5rem .7rem; background:var(--card); }
   .geo-ref-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:.6rem; }
   .geo-mpad { display:inline-flex; flex-direction:column; gap:.3rem; align-items:center; margin:.3rem .6rem .3rem 0; }
-  .geo-mline { background:var(--card); border:1px solid var(--rule); border-radius:.3rem; padding:.3rem .8rem; cursor:pointer; min-width:3.4rem; }
+  .geo-mline { background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:.3rem .8rem; cursor:pointer; min-width:3.4rem; }
   .geo-mline[aria-pressed="true"] { border-color:var(--gold); }
   .geo-explain { margin-top:.2rem; }
   /* --- casting-stage (WP3): the Shield rendered on the night stage. The figure
@@ -59,12 +59,12 @@
   .geo-figure.stage-judge { position: relative; }
   @media (prefers-reduced-motion: no-preference) {
     #geo-stage.is-staged .stage-judge::after {
-      content: ''; position: absolute; inset: -3px; border-radius: .6rem; pointer-events: none;
+      content: ''; position: absolute; inset: -3px; border-radius: 14px; pointer-events: none;
       animation: geo-judge-pulse 1s var(--ease) 1500ms both; }
     @keyframes geo-judge-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(217,177,90,0); }
-      35% { box-shadow: 0 0 0 4px rgba(217,177,90,.6); }
-      100% { box-shadow: 0 0 0 13px rgba(217,177,90,0); } }
+      0% { box-shadow:none; }
+      35% { box-shadow:none; }
+      100% { box-shadow:none; } }
   }
 </style>
 <link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">

@@ -9,6 +9,13 @@ import { R, esc, store, moonSVG, phaseName, icon } from './chrome.js';
 const BODIES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
 export const getPlace = () => { const p = store.get('wb:place'); return p && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? p : null; };
 export const setPlace = p => { store.set('wb:place', p); document.dispatchEvent(new CustomEvent('wb:place', { detail: p })); };
+// First visit: the clock's time zone names a big town, a better guess than none.
+export async function guessPlace() {
+  const old = getPlace(); if (old?.timeZone) return;
+  if (old) { const { nearestTown } = await import('../core/cities.js'), c = await nearestTown(old.lat, old.lon); if (c?.timeZone) store.set('wb:place', { ...old, timeZone: c.timeZone }); return; }
+  const { loadCities } = await import('../core/cities.js'), z = zone(), tail = z.split('/').pop().replace(/_/g, ' '), all = await loadCities(), c = all.find(x => x.timeZone === z && x.name === tail) || all.find(x => x.timeZone === z);
+  if (c && !getPlace()) setPlace({ name: c.name, lat: c.lat, lon: c.lon, timeZone: z, guess: true, zone: true });
+}
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function skyNow(at = new Date()) {
@@ -28,7 +35,7 @@ export function sheet(title, html, { cls = '', hue = '' } = {}) {
 
 export async function placePicker(host, onSet) {
   const { cityField } = await import('./me.js'), p = getPlace();
-  cityField(host, { label: 'Where are you?', near: true, value: p ? { label: p.name, lat: p.lat, lon: p.lon } : null, onPick: c => { setPlace({ name: c.name, lat: c.lat, lon: c.lon }); onSet?.(); } });
+  cityField(host, { label: 'Where are you?', near: true, value: p ? { label: p.name, lat: p.lat, lon: p.lon } : null, onPick: c => { setPlace({ name: c.name, lat: c.lat, lon: c.lon, timeZone: c.timeZone }); onSet?.(); } });
 }
 
 export function openSky(onChange) {

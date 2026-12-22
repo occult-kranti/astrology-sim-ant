@@ -46,11 +46,11 @@ body.observatory-shell {
 /* A quiet masthead. The complete catalogue remains in the familiar disclosures. */
 
 /* Shared reading and operating surfaces. No calculator-specific IDs are changed. */
-.observatory-shell :is(.card, .panel, .calc, .tool-card, .acc, .callout) { border-color: var(--ob-line); border-radius: var(--ob-radius); box-shadow: none; }
+.observatory-shell :is(.card, .panel, .calc, .tool-card, .acc, .callout) { border-color: var(--ob-line); border-radius: var(--ob-radius); box-shadow:none; }
 .observatory-shell :is(.card, .panel, .calc) { background: var(--ob-sheet); }
 .observatory-shell .card { padding: 1.35rem; }
 .observatory-shell .card h3 { margin-bottom: .6rem; }
-.observatory-shell a.card:hover { transform: none; border-color: var(--ob-rust); box-shadow: 0 2px 0 #91472f18; }
+.observatory-shell a.card:hover { transform: none; border-color: var(--ob-rust); box-shadow:none; }
 .observatory-shell .card .tag { color: var(--ob-rust); }
 .observatory-shell .glyph-badge { color: var(--ob-rust); }
 .observatory-shell .panel { margin-block: 1.25rem; }
@@ -61,14 +61,14 @@ body.observatory-shell {
 .observatory-shell .callout.lilly { background: var(--ui-surface-2); }
 .observatory-shell :is(.btn, .btn-primary, button[type="submit"]) {
   background: var(--ob-rust); color: #fffefa; border: 1px solid var(--ob-rust);
-  min-height: 44px; border-radius: 4px; padding: .7rem 1.1rem; font-size: .96rem;
+  min-height: 44px; border-radius: 14px; padding: .7rem 1.1rem; font-size: .96rem;
   line-height: 1.3; display: inline-flex; justify-content: center; align-items: center; gap: .4rem;
 }
 .observatory-shell :is(.btn, .btn-primary, button[type="submit"]):hover { background: #71331f; color: #fffefa; transform: none; }
-.observatory-shell :is(.btn-secondary, .btn.ghost) { color: var(--ob-ink); background: transparent; border: 1px solid #7b8974; border-radius: 4px; min-height: 44px; padding: .65rem 1rem; font-size: .96rem; }
+.observatory-shell :is(.btn-secondary, .btn.ghost) { color: var(--ob-ink); background: transparent; border: 1px solid #7b8974; border-radius: 14px; min-height: 44px; padding: .65rem 1rem; font-size: .96rem; }
 .observatory-shell :is(.btn-secondary, .btn.ghost):hover { color: var(--ob-ink); background: var(--ui-surface-2); }
 .observatory-shell :is(button, .btn, input, select, textarea):disabled { opacity: .6; cursor: not-allowed; }
-.observatory-shell :is(input, select, textarea) { max-width: 100%; font-size: 1rem; min-height: 44px; color: var(--ob-ink); border: 1px solid #84917e; border-radius: 4px; background: var(--ob-sheet); padding: .6rem .65rem; }
+.observatory-shell :is(input, select, textarea) { max-width: 100%; font-size: 1rem; min-height: 44px; color: var(--ob-ink); border: 1px solid #84917e; border-radius: 14px; background: var(--ob-sheet); padding: .6rem .65rem; }
 .observatory-shell :is(input[type="checkbox"], input[type="radio"]) { min-height: auto; padding: 0; accent-color: var(--ob-rust); }
 .observatory-shell :is(.field label, legend) { color: var(--ui-muted); font-family: var(--sans); font-size: .96rem; letter-spacing:0; }
 .observatory-shell :is(.field, fieldset, .field-row, .grid, .panel, .card, .calc, main, main > *) { min-width: 0; }
@@ -87,7 +87,7 @@ body.observatory-shell {
 .observatory-shell .hero .btn.ghost { color: var(--ob-ink); }
 .observatory-shell .wing-hero { background: var(--ui-surface-2); border-block-color: var(--ob-line); border-radius: var(--ob-radius); padding: 1.5rem; }
 .observatory-shell .wing-hero :is(h1,h2,p,.lede) { color: var(--ob-ink); }
-.observatory-shell .cmdk { border: 1px solid var(--ob-line); border-radius: 6px; background: var(--ob-sheet); }
+.observatory-shell .cmdk { border: 1px solid var(--ob-line); border-radius: 14px; background: var(--ob-sheet); }
 .observatory-shell .cmdk-row { min-height: 48px; }
 .observatory-shell .cmdk-row.is-active { background: var(--ob-rust-wash); }
 .observatory-shell :is(.action-bar,.workrail) { border-color: var(--ob-line); }

@@ -107,7 +107,7 @@ function render() {
   const host = el('dv-assistant');
   if (!host) return;
   const savedProv = defaultProv();
-  host.innerHTML = `
+  host.innerHTML = `<details class="ai-fold"><summary>Ask an AI about this ${esc(subjectWord())}</summary>
     <div class="callout science" style="margin-top:0"><span class="label">${esc(cp('aboutLabel', 'About this diviner'))}</span>
       ${cp('aboutHtml', `It interprets the <b>computed, cited</b> ${esc(subjectWord())} above using an LLM called directly from your browser with
       <b>your own API key</b> (nothing is proxied; no key is bundled). It narrates in the voice of a learned
@@ -115,7 +115,7 @@ function render() {
       describes a <b>pseudoscientific</b> art for study only: never a prediction, never advice. Use the <b>free Groq
       tier</b> (the default — no card needed) or <b>Claude</b>. The same key works across every tool on the site.`)}</div>
 
-    <fieldset style="border:1px solid #2a3350;border-radius:.5rem;padding:.7rem .8rem;margin:.6rem 0">
+    <fieldset style="margin:.8rem 0">
       <legend class="small" style="padding:0 .4rem">Connect an AI (your own key)</legend>
       <div class="field-row" style="align-items:flex-end;flex-wrap:wrap;gap:.6rem">
         <div class="field" style="flex:1 1 240px"><label for="dv-asst-provider">Provider</label>
@@ -142,7 +142,7 @@ function render() {
     <p class="small muted" style="margin:.1rem 0 .6rem">${cp('interpretHint', `First <b>cast above</b>; the button sends the <b>whole computed
       ${esc(subjectWord())} as data</b> so the model reads the real figures. Each reply has a <b>⤓ save</b> link.`)}</p>
 
-    <div id="dv-asst-log" class="chat" style="max-height:24rem;overflow:auto;border:1px solid #2a3350;padding:.7rem"></div>
+    <div id="dv-asst-log" class="chat" style="max-height:24rem;overflow:auto;padding:.7rem"></div>
     <div class="field-row" style="margin-top:.5rem;gap:.4rem">
       <textarea id="dv-asst-input" rows="2" placeholder="${esc(cp('placeholder', `Ask about this ${subjectWord()}… (e.g. “what does the Judge mean here?”)`))}" style="flex:1 1 320px;min-width:240px"></textarea>
       <button type="button" class="btn" id="dv-asst-send">Send</button>
@@ -150,7 +150,7 @@ function render() {
     </div>
 
     <details style="margin-top:.6rem"><summary class="small">What the model is told (the grounded facts)</summary>
-      <div id="dv-asst-preview" class="small muted"></div></details>`;
+      <div id="dv-asst-preview" class="small muted"></div></details></details>`;
 
   el('dv-asst-provider').value = savedProv;
   onProviderChange();
@@ -162,7 +162,7 @@ function render() {
   el('dv-asst-key').addEventListener('change', () => persistKey());
   el('dv-asst-base').addEventListener('change', () => lsSet(baseStore(), el('dv-asst-base').value.trim()));
   el('dv-asst-remember').addEventListener('change', () => persistKey());
-  refreshPreview();
+  refreshPreview(); if (el('dv-asst-key').value) host.querySelector('.ai-fold').open = true;
 }
 
 function onProviderChange() {
@@ -286,6 +286,7 @@ export function prefill(text) {
   const input = el('dv-asst-input'); if (!input) return;
   input.value = text;
   const card = document.getElementById('dv-assistant-card') || el('dv-assistant');
+  const fold = input.closest('.ai-fold'); if (fold) fold.open = true;
   if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   input.focus();
 }

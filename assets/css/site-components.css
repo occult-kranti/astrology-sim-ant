@@ -49,7 +49,7 @@ body.observatory-shell {
   border-radius: var(--ui-radius-lg);
   background: var(--surface-card);
   color: var(--text);
-  box-shadow: var(--ui-panel-shadow);
+  box-shadow:none;
 }
 .observatory-shell :is(.card, .panel, .calc) {
   padding: clamp(1rem, 2.2vw, 1.65rem);
@@ -70,13 +70,13 @@ body.observatory-shell {
 }
 .observatory-shell a.card {
   border-block-start: 0 solid var(--ui-family-line, var(--ui-border, var(--border)));
-  box-shadow: none;
+  box-shadow:none;
 }
 .observatory-shell a.card:hover {
   transform: none;
   border-color: var(--ui-family-accent, var(--ui-accent, var(--accent)));
   background: var(--surface-wash);
-  box-shadow: var(--ui-panel-shadow);
+  box-shadow:none;
 }
 .observatory-shell .stat {
   background: var(--surface-card);
@@ -102,7 +102,7 @@ body.observatory-shell {
   font-size: 1rem;
   line-height: 1.4;
   padding: .65rem .75rem;
-  box-shadow: inset 0 1px 2px rgb(25 35 30 / .025);
+  box-shadow:none;
 }
 .observatory-shell textarea { min-block-size: 6.5rem; resize: vertical; }
 .observatory-shell :is(input, textarea)::placeholder { color: var(--text-muted); opacity: .9; }
@@ -164,7 +164,7 @@ body.observatory-shell {
   border-radius: var(--ui-radius-sm);
   padding: .65rem 1rem;
   font-size: .96rem;
-  font-weight: 650;
+  font-weight:600;
   text-decoration: none;
   text-align: center;
   vertical-align: middle;
@@ -173,13 +173,13 @@ body.observatory-shell {
   background: var(--ui-action, var(--ink));
   color: var(--ui-on-action, var(--card));
   border: 1px solid var(--ui-action, var(--ink));
-  box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+  box-shadow:none;
 }
 .observatory-shell :is(.btn.ghost, .btn-secondary) {
   background: var(--surface-card);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  box-shadow: none;
+  box-shadow:none;
 }
 .observatory-shell .btn-quiet { color: var(--link); border: 1px solid transparent; }
 .observatory-shell :is(.btn, .btn-secondary, .btn-quiet):hover:not(:disabled):not([aria-disabled="true"]) {
@@ -189,7 +189,7 @@ body.observatory-shell {
 }
 .observatory-shell .btn:not(.ghost):hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--ui-action-hover, var(--ui-action, var(--ink)));
-  box-shadow: 0 0 0 3px var(--accent-wash);
+  box-shadow:none;
 }
 .observatory-shell :is(.btn.ghost, .btn-secondary, .btn-quiet):hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--surface-inset);
@@ -199,11 +199,11 @@ body.observatory-shell {
 .observatory-shell :is(button, .btn, .btn-secondary, .btn-quiet):is(:disabled, [aria-disabled="true"]) {
   opacity: .55;
   cursor: not-allowed;
-  box-shadow: none;
+  box-shadow:none;
 }
 .observatory-shell :is(.btn, .btn-secondary, .btn-quiet):active:not(:disabled):not([aria-disabled="true"]) {
   transform: none;
-  box-shadow: inset 0 0 0 2px var(--border-strong);
+  box-shadow:none;
 }
 .observatory-shell .seg {
   border-radius: var(--ui-radius-sm);
@@ -216,7 +216,7 @@ body.observatory-shell {
 .observatory-shell .seg :is(button, a) {
   min-block-size: 2.4rem;
   border: 0;
-  border-radius: .25rem;
+  border-radius: 14px;
   background: transparent;
   color: var(--text-soft);
   padding: .5rem .8rem;
@@ -226,12 +226,12 @@ body.observatory-shell {
 .observatory-shell .seg :is(.active, [aria-current="page"], [aria-pressed="true"]) {
   background: var(--surface-card);
   color: var(--text);
-  box-shadow: inset 0 -2px var(--ui-accent, var(--accent)), 0 1px 3px rgb(0 0 0 / .08);
-  font-weight: 700;
+  box-shadow:none;
+  font-weight:600;
 }
 .observatory-shell :is(.chip-toggle, .seg-btn)[aria-pressed="true"] {
   border-color: var(--ui-accent, var(--accent));
-  box-shadow: inset 0 -2px var(--ui-accent, var(--accent));
+  box-shadow:none;
 }
 
 /* Details keep native disclosure semantics and readable expanded contents. */
@@ -262,7 +262,7 @@ body.observatory-shell {
 
 /* Meaning stays attached to existing names and symbols, alongside the color. */
 .observatory-shell :is(.badge, .pill, .verdict) {
-  border-radius: .35rem;
+  border-radius: 14px;
   font-size: .96rem;
   line-height: 1.5;
   letter-spacing:0;
@@ -288,7 +288,7 @@ body.observatory-shell {
   border-inline-start: 0 solid var(--warn);
   border-radius: var(--ui-radius-sm);
   padding: 1rem 1.2rem;
-  box-shadow: none;
+  box-shadow:none;
   line-height: 1.7;
 }
 .observatory-shell .callout.science {
@@ -382,14 +382,14 @@ body.observatory-shell {
 @media (forced-colors: active) {
   .observatory-shell :is(.card, .panel, .calc, .record, .stat, .callout, .badge, .verdict, .pill) {
     border-color: CanvasText;
-    box-shadow: none;
+    box-shadow:none;
   }
   .observatory-shell :focus-visible { outline: 3px solid Highlight; }
   .observatory-shell .seg :is(.active, [aria-current="page"], [aria-pressed="true"]),
   .observatory-shell :is(.chip-toggle, .seg-btn)[aria-pressed="true"] {
     outline: 2px solid Highlight;
     outline-offset: -3px;
-    box-shadow: none;
+    box-shadow:none;
   }
 }
 
@@ -398,7 +398,7 @@ body.observatory-shell {
     color: #000;
     background: #fff;
     border-color: #aaa;
-    box-shadow: none;
+    box-shadow:none;
   }
   .observatory-shell table.data :is(th, td), .observatory-shell table.data tr:nth-child(even) td {
     color: #000;

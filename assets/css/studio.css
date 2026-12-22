@@ -3,7 +3,7 @@
 .studio-intro { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-5,1.5rem); flex-wrap:wrap; margin:1.4rem 0 1rem; }
 .studio-intro h1 { margin:.2rem 0 .6rem; }
 .studio-intro .lede { margin:0; max-width:40rem; }
-.studio-kicker { font:700 .96rem/1.5 var(--font-sans,var(--sans)); text-transform:none; letter-spacing:0; color:var(--accent-strong,var(--link)); margin:0 0 .4rem; }
+.studio-kicker { font:600 .96rem/1.5 var(--font-sans,var(--sans)); text-transform:none; letter-spacing:0; color:var(--accent-strong,var(--link)); margin:0 0 .4rem; }
 .studio-frame { max-width:64rem; font-size:.96rem; border-left:0 solid var(--accent,var(--gold)); padding-left:1rem; margin-bottom:1.8rem; }
 .studio-context,.studio-result,.studio-saved,.studio-connections { border:1px solid var(--border,var(--rule)); background:var(--surface-card,var(--card)); border-radius:var(--rad-3,12px); padding:clamp(1rem,2.5vw,1.8rem); margin:1.3rem 0; }
 .studio-section-head { display:flex; gap:1rem; flex-wrap:wrap; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--border,var(--rule)); margin-bottom:1.2rem; padding-bottom:.5rem; }

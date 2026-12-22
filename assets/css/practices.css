@@ -18,7 +18,7 @@
 .pr-group-hd { display: flex; align-items: baseline; gap: .5rem; }
 .pr-gglyph { font-size: 1.2rem; line-height: 1; color: var(--gold); }
 .pr-group h3 { margin: 0; font-size: 1.02rem; }
-.pr-gstatus { font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+.pr-gstatus { font-family: var(--sans); font-size: .96rem; font-weight:600; letter-spacing:0;
   text-transform:none; align-self: flex-start; margin: .4rem 0 0;
   padding: .08rem .45rem; border-radius: var(--rad-1); border: 1px solid var(--border); }
 .pr-gstatus--ok { color: var(--ok-ink); background: var(--ok-wash); border-color: var(--ok); }
@@ -45,13 +45,13 @@
 
 .pr-card { border: 1px solid var(--rule); border-radius: 12px; background: var(--card);
   padding: 1rem 1.1rem; margin: 0 0 1.2rem; scroll-margin-top: 4.5rem; }
-.pr-card:target { border-color: var(--gold); box-shadow: 0 0 0 2px var(--ok-wash); }
+.pr-card:target { border-color: var(--gold); box-shadow:none; }
 .pr-card-hd { margin-bottom: .5rem; }
 .pr-name { margin: 0; font-size: 1.15rem; }
 .pr-deva { font-weight: 400; font-size: .95rem; color: var(--muted); }
 .pr-iast { margin: .05rem 0 .3rem; font-style: italic; color: var(--link); font-size: .96rem; }
 .pr-meta { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: baseline; }
-.pr-badge { font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+.pr-badge { font-family: var(--sans); font-size: .96rem; font-weight:600; letter-spacing:0;
   text-transform:none; padding: .1rem .45rem; border-radius: var(--rad-1); border: 1px solid var(--border); }
 .pr-badge--gs { color: var(--ep-doc-ink); background: var(--ep-doc-wash); border-color: var(--ep-doc); }
 .pr-badge--hyp { color: var(--info-ink); background: var(--info-wash); border-color: var(--info); }
@@ -59,9 +59,9 @@
 
 /* the card body: harm (full width) → figure + prose (side by side) → source */
 .pr-card-body { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
-.pr-harm { flex: 1 1 100%; border: 1px solid var(--bad); border-left-width: 4px; border-radius: 8px;
+.pr-harm { flex: 1 1 100%; border: 1px solid var(--bad); border-left-width: 4px; border-radius: 14px;
   background: var(--bad-wash); padding: .7rem .9rem; }
-.pr-harm-label { display: block; font-family: var(--sans); font-size: .96rem; font-weight: 700;
+.pr-harm-label { display: block; font-family: var(--sans); font-size: .96rem; font-weight:600;
   letter-spacing:0; text-transform:none; color: var(--bad-ink); margin-bottom: .25rem; }
 .pr-harm p { margin: 0; color: var(--bad-ink); font-size: .96rem; }
 
@@ -71,23 +71,23 @@
   font-family: var(--sans); font-size: .96rem; color: var(--muted); }
 
 .pr-field { display: block; font-family: var(--sans); font-size: .96rem; letter-spacing:0;
-  text-transform:none; font-weight: 700; color: var(--gold); }
+  text-transform:none; font-weight:600; color: var(--gold); }
 .pr-field--warn { color: var(--warn-ink); }
 .pr-desc, .pr-purpose, .pr-caution { margin: 0 0 .6rem; max-width: var(--measure); }
 .pr-caution { font-size: .96rem; color: var(--text-soft); }
 
 .pr-xwalk-chips { display: flex; flex-wrap: wrap; gap: .35rem; align-items: baseline; margin: .3rem 0 .5rem; }
 .pr-chips-label { font-family: var(--sans); font-size: .96rem; letter-spacing:0;
-  text-transform:none; font-weight: 700; color: var(--muted); }
+  text-transform:none; font-weight:600; color: var(--muted); }
 .pr-chip { font-family: var(--sans); font-size: .96rem; text-decoration: none;
   padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--rule); color: var(--link); background: var(--surface-inset); }
 .pr-chip:hover, .pr-chip:focus-visible { border-color: var(--link); }
 .pr-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 
 /* ⚑ CONTESTED both-positions panel (mirrors the buddhist wing's crux) */
-.pr-crux { border: 1px solid var(--malefic); border-left-width: 4px; border-radius: 8px;
+.pr-crux { border: 1px solid var(--malefic); border-left-width: 4px; border-radius: 14px;
   background: var(--surface-inset); padding: .7rem .9rem; margin: .4rem 0 .3rem; max-width: var(--measure); }
-.pr-crux-title { font-family: var(--sans); font-size: .96rem; font-weight: 700; color: var(--malefic); margin: 0 0 .4rem; }
+.pr-crux-title { font-family: var(--sans); font-size: .96rem; font-weight:600; color: var(--malefic); margin: 0 0 .4rem; }
 .pr-crux-title::before { content: '⚑ '; }
 .pr-crux-pos { margin: .4rem 0; padding-left: .7rem; border-left: 0 solid var(--rule); }
 .pr-crux-pos b { font-weight: 400; }
@@ -109,7 +109,7 @@
 .pr-fig svg .pr-elem * { stroke: var(--link); stroke-width: 1.9; }
 .pr-cap { font-size: .96rem; color: var(--muted); margin: .35rem 0 0; line-height: 1.35; }
 .pr-fig--none .pr-noart { display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: 100%; max-width: 120px; height: 96px; margin: 0 auto; border: 1px dashed var(--rule); border-radius: 8px;
+  width: 100%; max-width: 120px; height: 96px; margin: 0 auto; border: 1px dashed var(--rule); border-radius: 14px;
   background: var(--surface-inset); }
 .pr-noart-mark { font-size: 1.6rem; color: var(--muted); line-height: 1; }
 .pr-noart-txt { font-family: var(--sans); font-size: .96rem; letter-spacing:0;
@@ -123,7 +123,7 @@
   vertical-align: top; font-size: .96rem; }
 .pr-xwtab thead th { font-family: var(--sans); font-size: .96rem; letter-spacing:0;
   text-transform:none; color: var(--muted); }
-.pr-xwtab tbody th { font-weight: 700; }
+.pr-xwtab tbody th { font-weight:600; }
 .pr-xw-note { font-size: .96rem; color: var(--text-soft); }
 
 /* — narrow screens: figure and prose stack; table scrolls ————————————————— */

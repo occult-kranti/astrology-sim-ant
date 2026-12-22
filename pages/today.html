@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../assets/js/app/appearance-boot.js" data-site-appearance-boot></script>
+<script src="../assets/js/app/place-boot.js"></script>
 <title>Your fortnight | The Astrologer's Workbench</title>
 <meta name="description" content="A scientifically-honest study and calculation edition of the whole tradition: Western astrology (Lilly's Christian Astrology, 1647, and the Picatrix's astral magic), the Indian systems (Jyotiṣa, praśna, muhūrta, tājika), the divinatory oracles (geomancy, tarot, I Ching, runes) and the esoteric wings (Kabbalah, Jung, the Yoga Sūtras, the Hermetic chronology) — every figure computed on a verified astronomical engine, every rule cited, every calculation explained step by step, all framed as history and never as prediction.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
@@ -28,17 +29,19 @@
   </div></div>
 
   <section class="home-context" aria-labelledby="home-context-title">
-    <div class="home-section-head"><h2 id="home-context-title">Your moment &amp; place</h2><span class="home-local-note">Calculated on your device</span></div>
-    <form id="homeContext">
+    <h2 class="sr-only" id="home-context-title">Day and place</h2>
+    <p class="home-where"><b id="homeWhere">Today</b><button type="button" id="homeChange" class="btn ghost" aria-expanded="false" aria-controls="homeContext">Change day or place</button></p>
+    <form id="homeContext" hidden>
       <div class="home-primary-fields">
-        <label>Place<select id="homePlace" name="place">
+        <div id="homeTown" class="field"></div>
+        <label hidden>Place<select id="homePlace" name="place">
           <option value="london">London · United Kingdom</option><option value="delhi">Delhi · India</option><option value="newyork">New York · United States</option><option value="beijing">Beijing · China</option><option value="cairo">Cairo · Egypt</option><option value="jerusalem">Jerusalem</option><option value="tokyo">Tokyo · Japan</option><option value="sydney">Sydney · Australia</option><option value="mexico">Mexico City · Mexico</option><option value="custom">Custom coordinates</option>
         </select></label>
         <label>Date<input id="homeDate" name="date" type="date" min="1900-01-01" max="2100-12-31" required></label>
         <label>Local time<input id="homeTime" name="time" type="time" step="1" required></label>
         <label>Clock<select id="homeClockMode" name="clock"><option value="live">Follow the present</option><option value="frozen">Keep this moment</option></select></label>
       </div>
-      <details class="home-location-details" id="homeLocationDetails"><summary>Coordinates, time zone &amp; clock changes</summary>
+      <details class="home-location-details" id="homeLocationDetails"><summary>Exact coordinates and time zone</summary>
         <div class="home-detail-fields">
           <label>Latitude<input id="homeLat" name="latitude" type="number" step="any" min="-90" max="90" value="51.5074" required></label>
           <label>Longitude<input id="homeLon" name="longitude" type="number" step="any" min="-180" max="180" value="-0.1278" required></label>
@@ -47,14 +50,14 @@
         </div>
         <p class="small">London is the initial example, not your detected location. Coordinates and time zone are independent inputs. No location permission or cloud account is needed.</p>
       </details>
-      <div class="home-actions"><button type="submit" id="homeRefresh" class="btn">Update reading</button><a class="btn ghost" id="homeCompare" href="calendar-compare.html">Compare all supported calendars →</a></div>
+      <div class="home-actions"><button type="submit" id="homeRefresh" class="btn">Show this day</button><a class="btn ghost" id="homeCompare" href="calendar-compare.html">Compare every calendar</a></div>
     </form>
-    <p id="homeStatus" class="home-status" role="status" aria-live="polite">Preparing the current moment in London…</p>
+    <p id="homeStatus" class="home-status sr-only" role="status" aria-live="polite">Preparing the current moment in London…</p>
     <p id="homeError" class="home-error" role="alert" hidden></p>
   </section>
 
   <section class="home-current" aria-labelledby="home-current-title">
-    <div class="home-section-head"><div><h2 id="home-current-title">Today's reading</h2></div><a href="studio.html">Open the study studio ↗</a></div>
+    <div class="home-section-head"><div><h2 id="home-current-title">Today's reading</h2></div><a href="studio.html">Keep notes on this day</a></div>
     <div id="homeSummary" class="home-summary" aria-busy="true"><p>Loading the local calculation engine…</p></div>
     <div id="homeTraditions" class="home-traditions"></div>
     <details id="homeConnections" class="home-traditions"><summary>Trace the shared calculations and different rules</summary><div id="homeComparisonEvidence"></div></details>

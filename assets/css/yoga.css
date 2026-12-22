@@ -10,7 +10,7 @@
 /* — the site-wide search box (index) — */
 #ys-q {
   width: 100%; max-width: 34rem; padding: .55rem .8rem; font: inherit;
-  border: 1px solid var(--rule); border-radius: .5rem; background: var(--card);
+  border: 1px solid var(--rule); border-radius: 14px; background: var(--card);
   color: var(--ink);
 }
 #ys-q:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
@@ -33,17 +33,17 @@
   border: 1px solid var(--rule); border-radius: 12px; background: var(--card);
   padding: 1rem 1.1rem; margin: 0 0 1rem; scroll-margin-top: 4.5rem;
 }
-.ys-sutra:target { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(184,134,43,.35); }
+.ys-sutra:target { border-color: var(--gold); box-shadow:none; }
 .ys-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; margin-bottom: .3rem; }
 .ys-num {
-  font-family: var(--sans); font-weight: 700; font-size: .95rem; color: var(--gold);
+  font-family: var(--sans); font-weight:600; font-size: .95rem; color: var(--gold);
   text-decoration: none; letter-spacing:0;
 }
 .ys-num:hover { text-decoration: underline; }
 
 .ys-badge {
   font-family: var(--sans); font-size: .96rem; letter-spacing:0; padding: .1rem .45rem;
-  border-radius: .4rem; border: 1px solid; white-space: normal;
+  border-radius: 14px; border: 1px solid; white-space: normal;
 }
 .ys-badge-variant { color: var(--malefic); border-color: var(--malefic); background: var(--ui-surface-2); }
 .ys-badge-bhoja { color: var(--air); border-color: var(--air); background: var(--ui-surface-2); }
@@ -66,15 +66,15 @@ table.ys-words th { font-family: var(--sans); font-size: .96rem; }
 .ys-note { margin: .3rem 0; color: var(--ink); }
 .ys-note-label {
   font-family: var(--sans); font-size: .96rem; letter-spacing:0; text-transform:none;
-  font-weight: 700; color: var(--gold); margin-right: .3rem;
+  font-weight:600; color: var(--gold); margin-right: .3rem;
 }
 /* — the Vyāsa-bhāṣya gist (a collapsible block after the translation) — */
 .ys-bhashya {
   margin: .3rem 0 .4rem; padding: .5rem .75rem;
-  border: 1px dashed var(--rule); border-radius: 8px; background: var(--parchment);
+  border: 1px dashed var(--rule); border-radius: 14px; background: var(--parchment);
 }
 .ys-bhashya > summary {
-  font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+  font-family: var(--sans); font-size: .96rem; font-weight:600; letter-spacing:0;
   text-transform:none; color: var(--gold); cursor: pointer; list-style: none;
 }
 .ys-bhashya > summary::-webkit-details-marker { display: none; }
@@ -88,7 +88,7 @@ table.ys-words th { font-family: var(--sans); font-size: .96rem; }
 
 /* — the theory page: āsana diagram grid — */
 .ys-asana-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0; }
-.ys-asana { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: .7rem; text-align: center; }
+.ys-asana { border: 1px solid var(--rule); border-radius: 14px; background: var(--card); padding: .7rem; text-align: center; }
 .ys-asana svg { width: 100%; height: auto; max-width: 120px; }
 .ys-asana svg path, .ys-asana svg line, .ys-asana svg circle, .ys-asana svg polyline {
   fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
@@ -98,4 +98,4 @@ table.ys-words th { font-family: var(--sans); font-size: .96rem; }
 .ys-asana .ys-cap { font-size: .96rem; color: var(--muted); margin: .35rem 0 0; line-height: 1.35; }
 
 /* — the aṣṭāṅga limb map — */
-.ys-limb-num { color: var(--gold); font-weight: 700; font-family: var(--sans); }
+.ys-limb-num { color: var(--gold); font-weight:600; font-family: var(--sans); }

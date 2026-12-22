@@ -57,7 +57,7 @@
 
 /* ---------- how-to-read legend --------------------------------------------- */
 .cfl-legend .cfl-key-title { font-family:var(--font-sans); font-size:var(--fs-label);
-  font-weight:700; letter-spacing:0; text-transform:none; color:var(--accent-strong);
+  font-weight:600; letter-spacing:0; text-transform:none; color:var(--accent-strong);
   margin:0 0 .3rem; }
 .cfl-legend .cfl-dot { display:inline-block; width:.7em; height:.7em; border-radius:50%;
   background:var(--lane, var(--accent)); vertical-align:baseline; margin-right:.3rem; }
@@ -78,7 +78,7 @@
 .cfl-toolbar select { font:inherit; font-size:.96rem; padding:.25rem .4rem; border:1px solid var(--border);
   border-radius:var(--rad-1); background:var(--surface-card); color:var(--text); }
 .cfl-toolbar .cfl-era-current { font-family:var(--font-sans); font-size:var(--fs--1);
-  color:var(--accent-strong); font-weight:700; white-space:nowrap; }
+  color:var(--accent-strong); font-weight:600; white-space:nowrap; }
 
 /* the lane chip carries an 8px lane-hue dot */
 .chip-toggle .cfl-dot { display:inline-block; width:.6em; height:.6em; border-radius:50%;
@@ -109,7 +109,7 @@
 .cfl-spine-rule   { stroke:var(--accent-soft, #d9b15a); stroke-width:1; opacity:.7; }
 .cfl-tick         { stroke:var(--dg-tick, #b3a37e); stroke-width:1; opacity:.28; }
 .cfl-tick-major   { opacity:.5; }
-.cfl-tick-label   { fill:var(--dg-label, #6d6247); font-family:var(--font-sans); font-size:11px;
+.cfl-tick-label   { fill:var(--dg-label, #6d6247); font-family:var(--font-sans); font-size:.96rem;
   font-variant-numeric:tabular-nums; }
 
 .cfl-cert-band    { fill:var(--dg-band, rgba(194,180,143,.28)); }
@@ -141,7 +141,7 @@
 .cfl-node { position:absolute; width:24px; height:24px; margin:0; padding:0; border:0;
   background:none; cursor:pointer; display:grid; place-items:center; }
 .cfl-node[hidden] { display:none; }
-.cfl-node:focus-visible { outline:2px solid var(--focus); outline-offset:2px; border-radius:4px; }
+.cfl-node:focus-visible { outline:2px solid var(--focus); outline-offset:2px; border-radius:14px; }
 .cfl-mark { width:14px; height:14px; display:block; pointer-events:none; }
 .cfl-mark svg { width:14px; height:14px; display:block; overflow:visible; }
 /* two orthogonal channels: SHAPE = kind (the svg), COLOUR = epistemic label */
@@ -151,7 +151,7 @@
 .cfl-node[data-label="debunked"]   .cfl-shape { fill:var(--ep-deb-wash);  stroke:var(--ep-deb); }
 .cfl-node[data-label="conspiracy"] .cfl-shape { fill:var(--ep-con-wash);  stroke:var(--ep-con); }
 /* recessive but findable: debunked / conspiracy drawn faint + dashed, never hidden */
-.cfl-node[data-label="debunked"], .cfl-node[data-label="conspiracy"] { opacity:.6; }
+.cfl-node[data-label="debunked"], .cfl-node[data-label="conspiracy"] .cfl-shape { opacity:.6; }
 .cfl-node[data-label="debunked"] .cfl-shape,
 .cfl-node[data-label="conspiracy"] .cfl-shape { stroke-dasharray:2 2; }
 /* uncertainty must LOOK uncertain: century / contested soften the mark stroke */
@@ -176,7 +176,7 @@
 .cfl-node.is-threaded::before { box-shadow:0 0 0 2px var(--dg-edge-hot); }
 .cfl-medallion { position:absolute; top:-8px; right:-8px; min-width:14px; height:14px; padding:0 2px;
   border-radius:99px; background:var(--accent); color:#2a2008; font-family:var(--font-sans);
-  font-size:9px; font-weight:700; line-height:14px; text-align:center; pointer-events:none; }
+  font-size:.96rem; font-weight:600; line-height:14px; text-align:center; pointer-events:none; }
 /* thread mode: everything not on the chain recedes */
 .cfl-over.is-threading .cfl-node:not(.is-threaded) { opacity:.35; }
 
@@ -197,7 +197,7 @@
 /* ---------- tooltip -------------------------------------------------------- */
 .cfl-tip { position:fixed; z-index:var(--z-menu); max-width:18rem; pointer-events:none;
   background:var(--surface-card); border:1px solid var(--border); border-radius:var(--rad-2);
-  box-shadow:var(--shadow-2); padding:.4rem .55rem; font-family:var(--font-sans); font-size:.96rem;
+  box-shadow:none; padding:.4rem .55rem; font-family:var(--font-sans); font-size:.96rem;
   color:var(--text); line-height:1.35; }
 .cfl-tip[hidden] { display:none; }
 .cfl-tip .cfl-tip-meta { color:var(--text-muted); }
@@ -214,12 +214,12 @@
 .cfl-drawer .cfl-script { font-size:var(--fs-1); color:var(--text-soft); margin:.15rem 0 .4rem; }
 .cfl-drawer [lang][dir="rtl"] { font-family:var(--font-arab); }
 .cfl-lanechip { display:inline-flex; align-items:center; gap:.3rem; font-family:var(--font-sans);
-  font-size:var(--fs-badge); font-weight:700; text-transform:none; letter-spacing:0;
+  font-size:var(--fs-badge); font-weight:600; text-transform:none; letter-spacing:0;
   padding:.1rem .45rem; border-radius:var(--rad-1); border:1px solid var(--lane, var(--border));
   color:var(--text-muted); background:var(--surface-inset); }
 .cfl-tech { border:1px dashed var(--border); border-radius:var(--rad-2); background:var(--surface-wash);
   padding:.5rem .7rem; margin:var(--sp-3) 0; }
-.cfl-tech .cfl-tech-head { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
+.cfl-tech .cfl-tech-head { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:600;
   letter-spacing:0; text-transform:none; color:var(--accent-strong); }
 .cfl-journeys { list-style:none; margin:var(--sp-2) 0; padding:0; }
 .cfl-journeys li { padding:.35rem 0; border-bottom:1px dashed var(--border); font-size:.96rem; }
@@ -238,7 +238,7 @@
 /* thread panel inside the drawer */
 .cfl-thread-stops { list-style:none; margin:var(--sp-2) 0; padding:0; counter-reset:stop; }
 .cfl-thread-stops li { padding:.3rem 0; border-bottom:1px dashed var(--border); }
-.cfl-thread-stops li.is-current { font-weight:700; }
+.cfl-thread-stops li.is-current { font-weight:600; }
 .cfl-thread-nav { display:flex; gap:.5rem; margin-top:var(--sp-2); }
 
 /* ---------- desktop dock: atlas + drawer share a grid ---------------------- */
@@ -256,7 +256,7 @@
 /* ---------- mobile drawer = bottom sheet ----------------------------------- */
 @media (max-width:1099px) {
   .cfl-drawer { position:fixed; inset:auto 0 0 0; z-index:var(--z-menu); max-height:82vh;
-    border-radius:var(--rad-3) var(--rad-3) 0 0; box-shadow:var(--shadow-3);
+    border-radius:var(--rad-3) var(--rad-3) 0 0; box-shadow:none;
     background:var(--surface-card); }
   .cfl-sheet-handle { width:2.4rem; height:.28rem; border-radius:99px; background:var(--border);
     margin:.4rem auto .2rem; }
@@ -349,12 +349,12 @@
 .cfl-lane-strip .cfl-lane-head { pointer-events:auto; }
 .cfl-ruler { position:sticky; left:0; z-index:2; width:0; height:0; pointer-events:none; }
 .cfl-ruler-label { position:absolute; left:0; width:var(--cfl-gutter, 64px); transform:translateY(-50%);
-  text-align:right; padding-right:6px; font-family:var(--font-sans); font-size:11px;
+  text-align:right; padding-right:6px; font-family:var(--font-sans); font-size:.96rem;
   font-variant-numeric:tabular-nums; color:var(--dg-label, #6d6247); white-space:nowrap; }
 .cfl-century-bracket { position:absolute; left:2px; width:8px; border-left:1px solid var(--dg-tick, #b3a37e);
-  border-top:1px solid var(--dg-tick, #b3a37e); border-bottom:1px solid var(--dg-tick, #b3a37e); opacity:.5; }
+  border-top:1px solid var(--dg-tick, #b3a37e); border-bottom:1px solid var(--dg-tick, #b3a37e); }
 .cfl-century-label { position:absolute; left:10px; top:50%; transform:translateY(-50%) rotate(-90deg);
-  transform-origin:left center; font-family:var(--font-sans); font-size:8px; letter-spacing:0;
+  transform-origin:left center; font-family:var(--font-sans); font-size:.96rem; letter-spacing:0;
   color:var(--dg-label, #6d6247); white-space:nowrap; }
 @media (max-width:1139.9px) {
   .cfl-minimap { display:none; }
@@ -384,7 +384,7 @@
   font-family:var(--font-sans); font-size:var(--fs-badge); color:var(--text); line-height:1; }
 .cfl-cluster::after { content:''; position:absolute; inset:-11px; }   /* 44 px hit target */
 .cfl-cluster:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
-.cfl-cluster .cfl-cluster-n { font-weight:700; }
+.cfl-cluster .cfl-cluster-n { font-weight:600; }
 .cfl-cluster .cfl-cluster-c { color:var(--ep-disp); font-size:.9em; }
 .cfl-cluster.is-selected { box-shadow:0 0 0 2px var(--accent); }
 .cfl-cluster[hidden] { display:none; }
@@ -394,20 +394,20 @@
   background:var(--surface-inset); overflow:hidden; cursor:pointer; }
 .cfl-minimap svg { display:block; width:100%; height:100%; }
 .cfl-mm-era { fill:var(--dg-era, #efe6d2); opacity:.5; }
-.cfl-mm-era-label { fill:var(--dg-label, #6d6247); font-family:var(--font-sans); font-size:8px; }
+.cfl-mm-era-label { fill:var(--dg-label, #6d6247); font-family:var(--font-sans); font-size:.96rem; }
 .cfl-mm-cell { fill:var(--cfl-mm-ink); }
 .cfl-mm-lens { fill:var(--cfl-lens); fill-opacity:.06; stroke:var(--cfl-lens); stroke-width:1.5; cursor:grab; }
 
 /* ---------- the hover CARD (§8) — an upgrade of .cfl-tip ------------------- */
 .cfl-tip.cfl-card { max-width:20rem; padding:.6rem .7rem; background:var(--surface-card);
-  box-shadow:var(--shadow-2); border:1px solid var(--border); border-radius:var(--rad-2);
+  box-shadow:none; border:1px solid var(--border); border-radius:var(--rad-2);
   max-height:40vh; overflow:hidden; pointer-events:auto; }   /* shown-card is interactive (the ⌖ pin) */
 .cfl-card.cfl-card-wide { max-width:22rem; }
-.cfl-card.is-pinned { box-shadow:var(--shadow-3); border-color:var(--accent-soft); }
+.cfl-card.is-pinned { box-shadow:none; border-color:var(--accent-soft); }
 .cfl-card-pin { position:absolute; top:.3rem; right:.3rem; width:24px; height:24px; border:0;
   background:none; cursor:pointer; color:var(--text-muted); font-size:1rem; line-height:1; border-radius:var(--rad-1); }
 .cfl-card-pin:hover { color:var(--accent-strong); background:var(--surface-wash); }
-.cfl-card-title { font-family:var(--font-serif); font-size:var(--fs-1); font-weight:700; padding-right:1.4rem; }
+.cfl-card-title { font-family:var(--font-serif); font-size:var(--fs-1); font-weight:600; padding-right:1.4rem; }
 .cfl-card-kind { font-family:var(--font-sans); font-size:.96rem; color:var(--text-muted); text-transform:none; letter-spacing:0; }
 .cfl-card-orig { display:block; font-family:var(--font-serif); color:var(--text-soft); font-size:var(--fs-0); }
 .cfl-card-meta { font-family:var(--font-sans); font-size:var(--fs--1); color:var(--text-muted); margin:.15rem 0; }
@@ -415,8 +415,8 @@
 .cfl-spark-axis { stroke:var(--dg-grid, #d8cbac); stroke-width:1; }
 .cfl-spark-self { stroke:var(--accent); stroke-width:3; }
 .cfl-spark-out, .cfl-spark-in { stroke:var(--dg-edge, #c2b48f); stroke-width:2; }
-.cfl-spark-more { fill:var(--text-faint); font-family:var(--font-sans); font-size:8px; }
-.cfl-spark-cap { display:block; font-family:var(--font-sans); font-size:8px; color:var(--dg-label, #6d6247); letter-spacing:0; }
+.cfl-spark-more { fill:var(--text-faint); font-family:var(--font-sans); font-size:.96rem; }
+.cfl-spark-cap { display:block; font-family:var(--font-sans); font-size:.96rem; color:var(--dg-label, #6d6247); letter-spacing:0; }
 .cfl-card-excerpt { margin:.35rem 0 0; font-size:.96rem; color:var(--text); line-height:1.4; }
 .cfl-card-journeys { margin:.3rem 0 0; font-family:var(--font-sans); font-size:.96rem; color:var(--text-muted); }
 .cfl-card-foot { display:flex; align-items:center; gap:.4rem; margin-top:.4rem; flex-wrap:wrap; }
@@ -438,7 +438,7 @@
 .cfl-era-current { display:inline-flex; align-items:center; gap:.4rem; padding:.15rem .5rem;
   background:var(--surface-inset); border:1px solid var(--border); border-radius:var(--rad-pill, 99px); }
 .cfl-era-current .cfl-era-name { font-family:var(--font-sans); font-size:var(--fs-label);
-  text-transform:none; letter-spacing:0; color:var(--accent-strong); font-weight:700; white-space:nowrap; }
+  text-transform:none; letter-spacing:0; color:var(--accent-strong); font-weight:600; white-space:nowrap; }
 .cfl-era-dots { display:inline-flex; gap:3px; }
 .cfl-era-dot { width:5px; height:5px; border-radius:50%; background:var(--border); }
 .cfl-era-dot.is-on { background:var(--accent); }
@@ -452,7 +452,7 @@
 .cfl-search:focus-visible { outline:2px solid var(--focus); outline-offset:1px; }
 .cfl-search-list { position:absolute; top:calc(100% + 2px); left:0; z-index:var(--z-menu); margin:0; padding:.2rem;
   list-style:none; min-width:18rem; max-width:24rem; max-height:60vh; overflow:auto;
-  background:var(--surface-card); border:1px solid var(--border); border-radius:var(--rad-2); box-shadow:var(--shadow-2); }
+  background:var(--surface-card); border:1px solid var(--border); border-radius:var(--rad-2); box-shadow:none; }
 .cfl-search-list[hidden] { display:none; }
 .cfl-search-row { display:flex; align-items:center; gap:.5rem; padding:.3rem .4rem; border-radius:var(--rad-1); cursor:pointer; }
 .cfl-search-row .cfl-sr-title { font-family:var(--font-serif); flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -484,7 +484,7 @@
 .cfl-edge[data-label="disputed"]   .cfl-edge-line { stroke:var(--ep-disp, #4a68a8); }
 .cfl-edge[data-label="debunked"]   .cfl-edge-line,
 .cfl-edge[data-label="conspiracy"] .cfl-edge-line { stroke:var(--ep-deb, #b23b2e); }
-.cfl-edge-flag   { fill:var(--ep-disp, #4a68a8); font-family:var(--font-sans); font-size:11px;
+.cfl-edge-flag   { fill:var(--ep-disp, #4a68a8); font-family:var(--font-sans); font-size:.96rem;
   opacity:.8; pointer-events:none; }
 .cfl-edge-strike { stroke:var(--ep-deb, #b23b2e); stroke-width:1.8; opacity:.85;
   stroke-linecap:round; pointer-events:none; }

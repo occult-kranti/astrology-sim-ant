@@ -10,7 +10,7 @@
 .bud-counts { width: auto; min-width: 18rem; margin: .4rem 0 0; }
 .bud-counts th { font-family: var(--sans); font-size: .96rem; }
 .bud-counts .r { text-align: right; font-variant-numeric: tabular-nums; }
-.bud-counts .bud-total td { border-top: 0 solid var(--rule); font-weight: 700; }
+.bud-counts .bud-total td { border-top: 0 solid var(--rule); font-weight:600; }
 
 .bud-tradition { font-family: var(--sans); font-size: .96rem; letter-spacing:0;
   text-transform:none; color: var(--muted); }
@@ -18,7 +18,7 @@
 /* — the site-wide word search on the hub —————————————————————————— */
 #bud-q {
   width: 100%; max-width: 34rem; padding: .55rem .8rem; font: inherit;
-  border: 1px solid var(--rule); border-radius: .5rem; background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 14px; background: var(--card); color: var(--ink);
 }
 #bud-q:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .bud-hits { margin: .4rem 0 0; }
@@ -32,10 +32,10 @@
   border: 1px solid var(--rule); border-radius: 12px; background: var(--card);
   padding: 1rem 1.1rem; margin: 0 0 1rem; scroll-margin-top: 4.5rem;
 }
-.bud-seg:target { border-color: var(--gold); box-shadow: 0 0 0 2px var(--ok-wash); }
+.bud-seg:target { border-color: var(--gold); box-shadow:none; }
 .bud-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; margin-bottom: .3rem; }
 .bud-ref {
-  font-family: var(--sans); font-weight: 700; font-size: .96rem; color: var(--gold);
+  font-family: var(--sans); font-weight:600; font-size: .96rem; color: var(--gold);
   text-decoration: none; letter-spacing:0;
 }
 .bud-ref:hover { text-decoration: underline; }
@@ -45,7 +45,7 @@
 
 /* a section divider heading in the segment stream */
 .bud-section-head {
-  font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+  font-family: var(--sans); font-size: .96rem; font-weight:600; letter-spacing:0;
   text-transform:none; color: var(--link); margin: 1.6rem 0 .6rem;
   padding-bottom: .25rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 4.5rem;
 }
@@ -59,7 +59,7 @@
 .bud-w {
   font: inherit; color: inherit; background: none; border: 0; padding: 0 .02em; margin: 0;
   cursor: help; border-bottom: 1px dotted var(--muted);
-  border-radius: 2px; -webkit-appearance: none; appearance: none;
+  border-radius: 14px; -webkit-appearance: none; appearance: none;
 }
 .bud-w:hover, .bud-w:focus-visible { color: var(--link); border-bottom-color: var(--link); }
 .bud-w:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -68,7 +68,7 @@
 /* — the always-reachable word-by-word table (AT parity, no-JS path) ——— */
 .bud-words { margin: 0 0 .5rem; }
 .bud-words > summary {
-  font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+  font-family: var(--sans); font-size: .96rem; font-weight:600; letter-spacing:0;
   text-transform:none; color: var(--muted); cursor: pointer; list-style: none;
   padding: .15rem 0;
 }
@@ -93,7 +93,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 .bud-note { margin: .3rem 0; color: var(--ink); max-width: var(--measure); }
 .bud-note-label {
   font-family: var(--sans); font-size: .96rem; letter-spacing:0; text-transform:none;
-  font-weight: 700; color: var(--gold); margin-right: .3rem;
+  font-weight:600; color: var(--gold); margin-right: .3rem;
 }
 
 /* — the src footer + licence chips ——————————————————————————————— */
@@ -101,7 +101,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
   display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: baseline; }
 .bud-src { font-family: var(--sans); font-size: .96rem; color: var(--muted); flex: 1 1 16rem; }
 .bud-lic {
-  font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+  font-family: var(--sans); font-size: .96rem; font-weight:600; letter-spacing:0;
   text-transform:none; padding: .08rem .4rem; border-radius: var(--rad-1);
   border: 1px solid var(--border); color: var(--text-muted); background: var(--surface-inset);
   white-space: nowrap;
@@ -112,7 +112,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 
 /* — CONTESTED cruxes: ⚑ both-positions panel ——————————————————————— */
 .bud-crux {
-  border: 1px solid var(--malefic); border-left-width: 4px; border-radius: 8px;
+  border: 1px solid var(--malefic); border-left-width: 4px; border-radius: 14px;
   background: var(--surface-inset); padding: .75rem .9rem; margin: 1rem 0;
 }
 .bud-crux > h3, .bud-crux > .bud-crux-title {
@@ -125,10 +125,10 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 
 /* — MN 118 refrains (peyyāla): glossed once, then reused ——————————— */
 .bud-refrain {
-  border: 1px solid var(--air); border-left-width: 4px; border-radius: 8px;
+  border: 1px solid var(--air); border-left-width: 4px; border-radius: 14px;
   background: var(--surface-inset); padding: .75rem .9rem; margin: 0 0 1rem; scroll-margin-top: 4.5rem;
 }
-.bud-refrain-label { font-family: var(--sans); font-size: .96rem; font-weight: 700; color: var(--air); margin: 0 0 .2rem; }
+.bud-refrain-label { font-family: var(--sans); font-size: .96rem; font-weight:600; color: var(--air); margin: 0 0 .2rem; }
 .bud-refrain-label::before { content: '⟲ '; }
 .bud-refrain-desc { font-size: .96rem; color: var(--text-soft); margin: .2rem 0 .5rem; max-width: var(--measure); }
 
@@ -140,7 +140,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 .bud-ruse-tag::before { content: '⟲ '; }
 .bud-expand { margin: .3rem 0 0; }
 .bud-expand > summary {
-  font-family: var(--sans); font-size: .96rem; font-weight: 700; color: var(--air);
+  font-family: var(--sans); font-size: .96rem; font-weight:600; color: var(--air);
   cursor: pointer; list-style: none; padding: .15rem 0;
 }
 .bud-expand > summary::-webkit-details-marker { display: none; }
@@ -151,7 +151,7 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 
 /* — the section nav rail (MN 118) ————————————————————————————————— */
 .bud-rail { font-family: var(--sans); font-size: .96rem; margin: .5rem 0 1rem; }
-.bud-rail summary { font-weight: 700; cursor: pointer; color: var(--link); padding: .2rem 0; }
+.bud-rail summary { font-weight:600; cursor: pointer; color: var(--link); padding: .2rem 0; }
 .bud-rail ul { margin: .3rem 0 0; padding-left: 1.1rem; columns: 2; column-gap: 1.4rem; }
 .bud-rail li { padding: .12rem 0; break-inside: avoid; }
 @media (max-width: 560px) { .bud-rail ul { columns: 1; } }
@@ -162,10 +162,10 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
   position: fixed; z-index: 9999; max-width: 40ch; margin: 0;
   background: var(--surface-card); color: var(--text);
   border: 1px solid var(--border-strong); border-radius: var(--rad-2);
-  box-shadow: var(--shadow-2); padding: var(--sp-3); font-size: var(--fs--1); line-height: 1.45;
+  box-shadow:none; padding: var(--sp-3); font-size: var(--fs--1); line-height: 1.45;
 }
 .bud-pop[hidden] { display: none; }
-.bud-pop .bp-w { font-weight: 700; font-style: italic; }
+.bud-pop .bp-w { font-weight:600; font-style: italic; }
 .bud-pop .bp-gram { font-family: var(--sans); font-size: .96rem; color: var(--text-muted);
   display: block; margin: .15rem 0 .3rem; }
 .bud-pop .bp-gloss { margin: .2rem 0; color: var(--text-soft); }
@@ -174,8 +174,8 @@ table.bud-wtab .bud-wt-ped { font-family: var(--sans); font-size: .96rem; color:
 
 /* — sources / licensing ledger table ————————————————————————————— */
 .bud-ledger th { font-family: var(--sans); font-size: .96rem; }
-.bud-ledger .bud-ledger-safe { color: var(--ok-ink); font-weight: 700; }
-.bud-ledger .bud-ledger-cite { color: var(--malefic); font-weight: 700; }
+.bud-ledger .bud-ledger-safe { color: var(--ok-ink); font-weight:600; }
+.bud-ledger .bud-ledger-cite { color: var(--malefic); font-weight:600; }
 .bud-quote {
   margin: .6rem 0; padding: .5rem .8rem; border-left: 0 solid var(--rule);
   background: var(--surface-inset); font-style: italic; color: var(--text-soft); max-width: var(--measure);
