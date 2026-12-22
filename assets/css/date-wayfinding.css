@@ -97,9 +97,9 @@ html[data-ui-theme] .date-nav .date-nav-season-bookmark { color: var(--dn-celest
 .date-nav-season-bookmark .date-nav-bookmark-star { position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; }
 .date-nav-celestial { position: relative; min-width: 0; max-width: 100%; padding: .1rem 0; background: var(--dn-celestial-surface); border-block: 1px solid var(--dn-rule); }
 .date-nav-celestial-lane { position: relative; height: 56px; min-width: 0; }
-.date-nav-celestial-lane::before { content: ""; position: absolute; top: 21px; left: 22px; right: 22px; height: 1px; background: var(--dn-orbit-track); }
+.date-nav-celestial-lane::before { content: ""; position: absolute; top: 21px; left: 27px; right: 27px; height: 1px; background: var(--dn-orbit-track); }
 .date-nav-celestial-lane[data-celestial-family="lunar"]::before { background: repeating-linear-gradient(to right,var(--dn-orbit-track) 0 3px,transparent 3px 8px); }
-.date-nav .date-nav-celestial-mark { position: absolute; left: clamp(22px,var(--dn-position,0%),calc(100% - 22px)); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 44px; min-width: 44px; height: 48px; min-height: 44px; padding: 3px 0; border: 1px solid transparent; border-radius: 2px; background: var(--dn-celestial-surface); box-shadow:none; color: var(--dn-celestial); }
+.date-nav .date-nav-celestial-mark { position: absolute; left: clamp(27px,var(--dn-position,0%),calc(100% - 27px)); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 44px; min-width: 44px; height: 48px; min-height: 44px; padding: 3px 0; border: 1px solid transparent; border-radius: 2px; background: var(--dn-celestial-surface); box-shadow:none; color: var(--dn-celestial); }
 html[data-ui-theme] .date-nav .date-nav-celestial-mark { color: var(--dn-celestial); background: var(--dn-celestial-surface); }
 .date-nav .date-nav-celestial-mark:is(:hover,:focus-visible,[aria-current="true"]) { border-color: var(--dn-celestial); background: var(--dn-celestial-surface); }
 html[data-ui-theme] .date-nav .date-nav-celestial-mark:is(:hover,:focus-visible,[aria-current="true"]) { background: var(--dn-celestial-surface); }
@@ -151,7 +151,8 @@ html[data-ui-theme="midnight"] .date-nav .date-nav-popover { background: var(--d
   .date-nav-celestial-items .date-nav-celestial-label { font-size: .96rem; }
   .date-nav-manager-items li { align-items: flex-start; }
 }
-@media(max-width:300px) {
+/* four across would break the month names on a small phone */
+@media(max-width:480px) {
   .date-nav-season-bookmarks { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media(prefers-reduced-motion:reduce) {
