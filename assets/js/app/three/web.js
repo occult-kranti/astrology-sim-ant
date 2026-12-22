@@ -6,7 +6,7 @@ import { signColor, INK, mix } from '../../core/hue.js';
 import { SIGNS } from '../../core/astro.js';
 import { SOURCES } from '../../core/web-graph.js';
 import { SEPHIROTH } from '../../core/data/kabbalah-data.js';
-const D = Math.PI / 180, COL = { house: '#d9c7a2', day: '#e5916a', metal: '#b9a27c', stone: '#78b7b1', square: '#e6b463', sphere: '#ab8ebd', card: '#8896c7', figure: '#d188a4' }, SIGN = Object.fromEntries(SIGNS.map((s, i) => [String(s.name || s).toLowerCase(), signColor(i)]));
+const D = Math.PI / 180, COL = { house: '#d9c7a2', day: '#d18a63', metal: '#b9a27c', stone: '#74a29b', square: '#d8b160', sphere: '#9682a4', card: '#7e89b0', figure: '#b67c8e' }, SIGN = Object.fromEntries(SIGNS.map((s, i) => [String(s.name || s).toLowerCase(), signColor(i)]));
 export function layout(g) {
   const pos = new Map(), put = (i, x, y, z) => pos.set(i, new THREE.Vector3(x, y, z)), by = t => [...g.nodes.values()].filter(n => n.type === t), ring = (list, r, y, a0 = 0) => list.forEach((n, i) => { const a = (a0 + i * 360 / list.length) * D; put(n.id, Math.cos(a) * r, y, Math.sin(a) * r); });
   ring(by('planet'), .95, 0, -90); ring(by('sign'), 2.15, 0, 15); ring(by('house'), 1.85, -.95, 15); ring(by('figure'), 1.35, -1.85, 0);

@@ -32,7 +32,7 @@ const ASPECT_CLASS = { Conjunction: 'asp-conj', Sextile: 'asp-soft', Trine: 'asp
 
 // The wheel's own stylesheet. Colours that follow the page's light or dark mode
 // come from its variables, with plain values for a copy opened on its own.
-const FONT = "var(--title, 'Fell', 'IM Fell English', 'Garamond Page', Garamond, 'Astro', serif)";
+const FONT = "var(--title, 'Title Page', 'Marcellus', 'Reading Page', 'Astro', Georgia, serif)";
 const WHEEL_STYLE = `
 .chart-wheel{display:block;margin:0 auto;overflow:visible}
 .chart-wheel text{font-family:${FONT}}
@@ -137,8 +137,10 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
   // Dynamic root aria-label (D4): names the ascendant, counts, and the affordance.
   const nPlanets = Object.keys(chart.planets || {}).filter(n => chart.planets[n]).length;
   const rootLabel = `Chart wheel: ${signOf(chart.asc).name} rising; ${nPlanets} planets, ${aspects.length} aspects. ${chart.system} houses. ${chart.houseWarning || ''} Interactive — planets are buttons.`;
+  // room at both sides for the ASC and DSC labels, clear of the rim
+  const padX = Math.max(size * .028, angleFs * 2.1 + 9 - (cx - rOuter));
   const svg = el('svg', {
-    viewBox: `${-size * .028} ${-size * .014} ${size * 1.056} ${size * 1.028}`, class: 'chart-wheel', role: 'img',
+    viewBox: `${-padX} ${-size * .014} ${size + padX * 2} ${size * 1.028}`, class: 'chart-wheel', role: 'img',
     'data-density': density, 'aria-label': rootLabel
   });
   svg.style.width = '100%'; svg.style.maxWidth = size + 'px'; svg.style.height = 'auto';
@@ -147,7 +149,7 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
   const style = el('style');
   style.textContent = WHEEL_STYLE;
   svg.appendChild(style);
-  svg.appendChild(el('rect', { x: -size * .028, y: -size * .014, width: size * 1.056, height: size * 1.028, fill: CHART_PAINT.background, 'data-chart-background': '' }));
+  svg.appendChild(el('rect', { x: -padX, y: -size * .014, width: size + padX * 2, height: size * 1.028, fill: CHART_PAINT.background, 'data-chart-background': '' }));
   const description = el('desc'); description.textContent = 'Calculated longitudes and leader lines determine placement. The tints name the signs; the sizes of the discs are not to scale.'; svg.appendChild(description);
   
   // The rotor (D4): everything that turns under wheel-rotate lives here; the four
@@ -260,8 +262,8 @@ export function renderChart(container, chart, aspects = [], opts = {}) {
     // triangles + arc rotate with the rotor; the labels stay outside as the
     // fixed cardinal frame (D4: "ASC/MC labels stay outside").
     paint(el('polygon', { points: ptsAttr([apex, bl, br]), class: 'angle-tri' }));
-    const [x, y] = pt(lon, ascLon, cx, cy, rOuter + size * .0268 * z ** .3), side = lbl.length === 3;
-    const t = el('text', { x: side ? (x < cx ? size * -.02 : size * 1.02) : x, y: side ? y - angleFs * 1.05 : y, class: 'angle-label', 'font-size': angleFs, 'text-anchor': side ? (x < cx ? 'start' : 'end') : 'middle', 'dominant-baseline': 'central' });
+    const [x, y] = pt(lon, ascLon, cx, cy, rOuter + size * .031 * z ** .3), side = lbl.length === 3;
+    const t = el('text', { x: side ? (x < cx ? cx - rOuter - 9 : cx + rOuter + 9) : x, y, class: 'angle-label', 'font-size': angleFs, 'text-anchor': side ? (x < cx ? 'end' : 'start') : 'middle', 'dominant-baseline': 'central' });
     t.textContent = lbl;
     svg.appendChild(t);
   }

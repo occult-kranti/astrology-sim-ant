@@ -3,7 +3,7 @@
 // a planet takes the wash of the place it stands in. The three signs of one
 // element sit evenly spaced round the ring and opposite signs get opposite
 // tints. The pairing is this site's own; Lilly's colors are on their own pages.
-export const CIRCLE = ['#e17f6c', '#e5916a', '#e7a468', '#e6b463', '#e4cd77', '#afbc7d', '#8cb691', '#78b7b1', '#7cb2ce', '#8896c7', '#ab8ebd', '#d188a4'];
+export const CIRCLE = ['#cb7460', '#d18a63', '#d59f5f', '#d8b160', '#d2bf76', '#a7ae74', '#86a487', '#74a29b', '#7699ab', '#7e89b0', '#9682a4', '#b67c8e'];
 export const COLOR_NAMES = ['Vermilion', 'Coral', 'Apricot', 'Ochre', 'Straw', 'Olive', 'Sage', 'Verdigris', 'Sky blue', 'Indigo', 'Violet', 'Rose'];
 const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const gam = c => Math.round(255 * Math.min(1, Math.max(0, c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055)));

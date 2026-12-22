@@ -27,24 +27,24 @@
   <p class="small muted">For each planet Lilly gives its nature, rulerships, the manners it produces when
     well or ill dignified, the kinds of people and professions it signifies, the diseases it governs, and its
     metals, colours and associations.</p>
-  <div class="grid cols-2" id="planets"></div>
+  <div class="grid cols-2" id="planets-list"></div>
 
   <h2 id="signs" style="margin-top:2.5rem">The twelve signs</h2>
-  <div class="grid cols-3" id="signs"></div>
+  <div class="grid cols-3" id="signs-list"></div>
 
   <h2 id="houses" style="margin-top:2.5rem">The twelve houses</h2>
   <p class="small muted">Lilly follows “the Ptolemaian doctrine” of the houses and rejects the Arabic parts
     of fortune-style house schemes as untrustworthy.</p>
-  <div class="grid cols-2" id="houses"></div>
+  <div class="grid cols-2" id="houses-list"></div>
 </main>
 
 <script type="module">
   import { mountChrome } from '../../assets/js/app/shared.js';
   import { renderSigns, renderPlanets, renderHouses } from '../../assets/js/app/book1.js';
   mountChrome('book1');
-  renderPlanets(document.getElementById('planets'));
-  renderSigns(document.getElementById('signs'));
-  renderHouses(document.getElementById('houses'));
+  renderPlanets(document.getElementById('planets-list'));
+  renderSigns(document.getElementById('signs-list'));
+  renderHouses(document.getElementById('houses-list'));
 </script>
 </body>
 </html>

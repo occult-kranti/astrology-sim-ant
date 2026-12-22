@@ -7,14 +7,14 @@ import { signOf, skyPosition, SIGN_GLYPHS, SIGNS } from './astro.js';
 import { moonPhase } from './sky-facts.js';
 const DAY = 864e5;
 export const RINGS = [
-  { id: 'gregory', name: 'Gregorian', hue: '#e6b463', starts: 'midnight', page: 'pages/calendars/western.html', line: 'The civil calendar, reformed in 1582.' },
-  { id: 'julian', name: 'Julian', hue: '#e5916a', starts: 'midnight', page: 'pages/calendars/western.html', line: 'What Lilly dated his charts by. Thirteen days behind now, ten in his day.' },
-  { id: 'hebrew', name: 'Hebrew', hue: '#7cb2ce', starts: 'sunset', page: 'pages/calendars/hebrew.html', line: 'Moon months, with a thirteenth added in seven years out of nineteen.' },
-  { id: 'islamic-civil', name: 'Islamic', hue: '#78b7b1', starts: 'sunset', page: 'pages/calendars.html', line: 'Twelve Moon months and no correction, so it walks back through the seasons. By the arithmetic tables, not a sighting.' },
-  { id: 'persian', name: 'Persian', hue: '#d188a4', starts: 'midnight', page: 'pages/calendars.html', line: 'Starts at the spring equinox.' },
-  { id: 'indian', name: 'Indian national', hue: '#afbc7d', starts: 'midnight', page: 'pages/calendars/vedic.html', line: 'The civil Śaka calendar of 1957. Regional calendars differ.' },
-  { id: 'coptic', name: 'Coptic', hue: '#ab8ebd', starts: 'sunset', page: 'pages/calendars/egyptian.html', line: 'Twelve months of thirty days and a little month of five or six, as in ancient Egypt.' },
-  { id: 'chinese', name: 'Chinese', hue: '#e17f6c', starts: 'midnight', page: 'pages/calendars/chinese.html', line: 'Moon months tied to the Sun by the winter solstice.' },
+  { id: 'gregory', name: 'Gregorian', hue: '#d8b160', starts: 'midnight', page: 'pages/calendars/western.html', line: 'The civil calendar, reformed in 1582.' },
+  { id: 'julian', name: 'Julian', hue: '#d18a63', starts: 'midnight', page: 'pages/calendars/western.html', line: 'What Lilly dated his charts by. Thirteen days behind now, ten in his day.' },
+  { id: 'hebrew', name: 'Hebrew', hue: '#7699ab', starts: 'sunset', page: 'pages/calendars/hebrew.html', line: 'Moon months, with a thirteenth added in seven years out of nineteen.' },
+  { id: 'islamic-civil', name: 'Islamic', hue: '#74a29b', starts: 'sunset', page: 'pages/calendars.html', line: 'Twelve Moon months and no correction, so it walks back through the seasons. By the arithmetic tables, not a sighting.' },
+  { id: 'persian', name: 'Persian', hue: '#b67c8e', starts: 'midnight', page: 'pages/calendars.html', line: 'Starts at the spring equinox.' },
+  { id: 'indian', name: 'Indian national', hue: '#a7ae74', starts: 'midnight', page: 'pages/calendars/vedic.html', line: 'The civil Śaka calendar of 1957. Regional calendars differ.' },
+  { id: 'coptic', name: 'Coptic', hue: '#9682a4', starts: 'sunset', page: 'pages/calendars/egyptian.html', line: 'Twelve months of thirty days and a little month of five or six, as in ancient Egypt.' },
+  { id: 'chinese', name: 'Chinese', hue: '#cb7460', starts: 'midnight', page: 'pages/calendars/chinese.html', line: 'Moon months tied to the Sun by the winter solstice.' },
 ];
 const F = {};
 const fmt = id => F[id] ??= new Intl.DateTimeFormat('en', { calendar: id, timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });

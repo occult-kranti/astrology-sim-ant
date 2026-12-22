@@ -69,6 +69,8 @@ export function attachPersonPicker(anchorEl, fields, opts = {}) {
     const p = listPersons().find(x => x.bdate === me.date && x.btime === me.time); if (p) box.querySelector('.person-sel').value = p.id;
     for (const [k, v] of [['bdate', me.date], ['btime', me.time], ['boffset', me.offset], ['blat', me.lat], ['blon', me.lon]]) if (fields[k]) fields[k].value = v;
     fields.blat?.dispatchEvent(new Event('wb:sync')); try { opts.onSelect?.({ name: me.name || 'Me', bdate: me.date, btime: me.time, boffset: String(me.offset), blat: String(me.lat), blon: String(me.lon) }); } catch { /* the form is filled either way */ }
+    // your own birth is known, so show the answer without a press
+    const form = box.closest('form'); if (form && /^(tx|tl|tj|tp)-form$/.test(form.id)) setTimeout(() => form.requestSubmit(), 60);
   }, 0);
   return box;
 }

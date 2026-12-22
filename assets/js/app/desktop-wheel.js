@@ -11,7 +11,7 @@ const GLYPHS={Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:
 const ASP={Conjunction:{dash:'',glyph:'☌'},Sextile:{dash:'',glyph:'⚹'},Square:{dash:'8 5',glyph:'□'},Trine:{dash:'',glyph:'△'},Opposition:{dash:'8 5',glyph:'☍'}};
 // Literal paint for the look the page is in, so a saved picture matches the screen.
 const inks=()=>{const t=document.documentElement.dataset.uiTheme;return t==='midnight'?{bg:'#1b191c',field:'#1b191c',line:'#a3947b',soft:'#574c3f',text:'#eadfc8',mute:'#b5a88f',red:'#e08a6c'}:t==='mineral'?{bg:'#b2c0c4',field:'#b2c0c4',line:'#4a4c4e',soft:'#7f9198',text:'#1c1a1c',mute:'#373e42',red:'#7d1f16'}:{bg:'#efe3c8',field:'#efe3c8',line:'#5c4733',soft:'#b9a27c',text:'#24170e',mute:'#5c4733',red:'#98291b'};};
-const font="Fell,'IM Fell English','Garamond Page',Garamond,serif";
+const font="'Title Page','Marcellus',Georgia,serif";
 const symbolFont="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif";
 const node=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))if(v!=null)e.setAttribute(k,String(v));if(text!=null)e.textContent=String(text);return e;};
 const round=n=>Math.round(n*1000)/1000;

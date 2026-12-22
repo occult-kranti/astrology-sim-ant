@@ -8,7 +8,7 @@ mountChrome('astrocartography');
 const el=id=>document.getElementById(id);
 const svg=el('ac-map');
 const ns='http://www.w3.org/2000/svg';
-const colors=document.documentElement.dataset.uiTheme==='midnight'?{MC:'#e6b463',IC:'#98a5d2',ASC:'#97c09f',DSC:'#dc9ab2',ALIGNMENT:'#e5916a'}:{MC:'#98291b',IC:'#2a4d66',ASC:'#35592f',DSC:'#8b2f55',ALIGNMENT:'#744a08'};
+const colors=document.documentElement.dataset.uiTheme==='midnight'?{MC:'#d8b160',IC:'#98a5d2',ASC:'#97c09f',DSC:'#dc9ab2',ALIGNMENT:'#d18a63'}:{MC:'#98291b',IC:'#2a4d66',ASC:'#35592f',DSC:'#8b2f55',ALIGNMENT:'#744a08'};
 const dash={MC:'',IC:'10 4',ASC:'3 4',DSC:'11 4 2 4'};
 const x=lon=>lon+180, y=lat=>85-lat;
 function draw(tag,attrs,target){

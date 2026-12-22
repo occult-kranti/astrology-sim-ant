@@ -3,7 +3,7 @@
 // the twelve light tints; every calendar inside it has one tint of its own.
 import { signColor, INK, mix } from '../../core/hue.js';
 import { cssColor } from './stage.js';
-const FACE = 'Fell, "IM Fell English", Garamond, serif', look = () => ({ page: cssColor('--ui-canvas', '#efe3c8'), ink: cssColor('--ui-ink', '#17171a') });
+const FACE = '"Title Page", "Marcellus", Georgia, serif', look = () => ({ page: cssColor('--ui-canvas', '#efe3c8'), ink: cssColor('--ui-ink', '#17171a') });
 export const TURN = 2 * Math.PI / 365, R0 = 1, SUNBAND = [.905, 1], RING = [.3, .9], MOON = [.23, .29];
 export function paint(size, m) {
   const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'), H = size / 2, U = H * .985; g.translate(H, H); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -24,8 +24,8 @@ export function paint(size, m) {
   g.beginPath(); g.arc(0, 0, RING[0] * U, 0, 7); g.fillStyle = light; g.fill(); circle(RING[0], .005, INK); circle(RING[0] - .008, .0015, INK);
   for (const q of m.moon) { const a = ang(q.i + .5), x = Math.cos(a) * .264 * U, y = Math.sin(a) * .264 * U, dark = (1 + Math.cos(q.phase * Math.PI / 180)) / 2; g.beginPath(); g.arc(x, y, U * (.0014 + .0052 * dark), 0, 7); g.fillStyle = INK; g.fill(); if (Math.abs(q.phase - 180) < 6.2) { g.beginPath(); g.arc(x, y, U * .0075, 0, 7); g.fillStyle = light; g.fill(); g.strokeStyle = INK; g.lineWidth = U * .0022; g.stroke(); } }
   // the Sun in the middle, as printers cut it: straight and wavy rays by turns
-  g.strokeStyle = INK; g.fillStyle = '#e6b463'; g.lineWidth = U * .0022; for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16, r = U * (i % 2 ? .19 : .225); g.beginPath(); g.moveTo(Math.cos(a - .075) * U * .125, Math.sin(a - .075) * U * .125); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a + .075) * U * .125, Math.sin(a + .075) * U * .125); if (i % 2 === 0) g.fill(); g.stroke(); }
-  g.beginPath(); g.arc(0, 0, U * .118, 0, 7); g.fillStyle = mix('#e6b463', light, .3); g.fill(); g.lineWidth = U * .004; g.stroke(); circle(.106, .0014, INK);
+  g.strokeStyle = INK; g.fillStyle = '#d8b160'; g.lineWidth = U * .0022; for (let i = 0; i < 32; i++) { const a = i * Math.PI / 16, r = U * (i % 2 ? .19 : .225); g.beginPath(); g.moveTo(Math.cos(a - .075) * U * .125, Math.sin(a - .075) * U * .125); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a + .075) * U * .125, Math.sin(a + .075) * U * .125); if (i % 2 === 0) g.fill(); g.stroke(); }
+  g.beginPath(); g.arc(0, 0, U * .118, 0, 7); g.fillStyle = mix('#d8b160', light, .3); g.fill(); g.lineWidth = U * .004; g.stroke(); circle(.106, .0014, INK);
   g.fillStyle = INK; g.font = `${U * .12}px Astro`; g.fillText('☉', 0, U * .006);
   return c;
 }
