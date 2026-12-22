@@ -147,7 +147,7 @@ export function mountChrome(activeKey = '') {
             }
           });
           shortcut.append(link);
-          mainEl.querySelector('.about-page > div')?.append(shortcut);
+          (mainEl.querySelector('.about-page > div') || mainEl.querySelector('.cv-t') || heading.parentElement).append(shortcut);
         }
         window.addEventListener('pageshow', event => {
           if (event.persisted) api.invalidate?.('Returned to this tool. Prepare a new preview before copying.');
