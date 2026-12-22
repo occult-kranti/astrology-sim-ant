@@ -375,7 +375,7 @@ html[data-ui-theme="mineral"] body.atlas :is(.tt-anno-yr, .tt-deity) { color: #4
 .vt-bar button:hover, .vt-note button:hover { background: var(--ui-surface-2, var(--ui-canvas)); }
 .vt-bar button[aria-pressed="true"] { background: var(--ui-ink); color: var(--ui-canvas); }
 .vt-bar .vt-letter { font: italic 400 1.45rem/1 var(--serif, 'Title Page', serif); display: grid; place-items: center; width: 27px; height: 27px; border: 1.4px solid currentColor; border-radius: 50%; padding: 0 0 .1em; }
-.vt-bar .vt-all { flex-basis: 58px; flex-shrink: 0; padding: 0 .2rem; white-space: nowrap; }
+.vt-bar .vt-all { flex: 0 1 58px; min-width: 44px; padding: 0 .1rem; white-space: nowrap; }
 .vt-bar.is-over { position: absolute; z-index: 3; left: .55rem; right: .55rem; bottom: .55rem; padding: 0; justify-content: flex-end; pointer-events: none; } .vt-bar.is-over button { pointer-events: auto; }
 .hm-relief { position: relative; }
 .vt-round > svg { touch-action: pan-y; cursor: grab; } .vt-flat > svg { touch-action: pan-x pan-y; } .vt-near > svg { touch-action: none; cursor: grab; }
@@ -393,7 +393,7 @@ html[data-ui-theme="mineral"] body.atlas :is(.tt-anno-yr, .tt-deity) { color: #4
 .vt-fullscreen > svg:not([style*="display: none"]) { width: min(100vw - 40px, 100dvh - 100px) !important; height: auto !important; max-width: none !important; max-height: calc(100dvh - 90px) !important; flex: 0 1 auto; } .vt-fullscreen.vt-flat > svg { width: calc(100vw - 30px) !important; }
 .vt-lock .vt-note, .vt-lock .vt-ring, .vt-lock .vt-tip { z-index: 96; } .vt-fullscreen > .vt-bar { flex: none; } .vt-fullscreen.stage > .vt-bar { bottom: 14px; justify-content: center; }
 .vt-fullscreen > :not(svg):not(canvas):not(.vt-bar):not(.stage-lb):not(.stage) { display: none !important; }
-@media (max-width: 700px) { .vt-fullscreen > .vt-bar:not(.is-over) { position: absolute; bottom: 10px; } .vt-bar { gap: .28rem; } .vt-bar .vt-all { font-size: .96rem; } }
+@media (max-width: 700px) { .vt-fullscreen > .vt-bar:not(.is-over) { position: absolute; bottom: 10px; } .vt-bar { gap: .22rem; } .vt-bar button { min-width: 30px; padding: 0; } .vt-bar .vt-all { font-size: .96rem; } }
 @media print { .vt-bar, .vt-note, .vt-ring, .vt-tip { display: none !important; } }
 
 .vt-g { display: block; width: 21px; height: 21px; background: currentColor; -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat; }
