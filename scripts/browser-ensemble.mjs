@@ -112,10 +112,10 @@ async function sigil(width){
  const {c,page}=await context(width);
  try{
   await page.goto(base+'pages/sigil-studio.html');await page.locator('#sg-preview svg').waitFor();
-  const initial=await page.locator('#sg-preview').innerHTML();
+  const initial=await page.locator('#sg-preview > svg').evaluate(e=>e.outerHTML);
   const recipeBytes=await download(page,'#sg-json','public recipe for import '+width),recipe=JSON.parse(recipeBytes);
   await page.locator('#sg-recipe-file').setInputFiles({name:'public-recipe.json',mimeType:'application/json',buffer:recipeBytes});await page.locator('#sg-recipe-inspect').click();await page.locator('#sg-recipe-preview svg').waitFor();
-  check(await page.locator('#sg-preview').innerHTML()===initial,'replay leaves editable drawing unchanged '+width);
+  check(await page.locator('#sg-preview > svg').evaluate(e=>e.outerHTML)===initial,'replay leaves editable drawing unchanged '+width);
   check(await page.locator('#sg-recipe-consent').isDisabled()&&await page.locator('#sg-recipe-restore').isDisabled(),'public geometry cannot infer private editable inputs '+width);
   check((await page.locator('#sg-recipe-caption').innerText()).toLowerCase().includes('unverified'),'imported source provenance remains unverified '+width);
   const replay=JSON.parse(await download(page,'#sg-recipe-json','replayed JSON '+width));
@@ -128,9 +128,9 @@ async function sigil(width){
   check(await page.locator('#sg-recipe-restore').isDisabled(),'matching private recipe waits for explicit restoration consent '+width);
   await page.locator('#sg-text').fill('CHANGED CURRENT TEXT');await page.locator('#sg-recipe-consent').focus();await page.keyboard.press('Space');await page.locator('#sg-recipe-restore').click();
   check(await page.locator('#sg-text').inputValue()===JSON.parse(privateBytes).privateInputs.text&&!(await page.locator('#sg-private').isChecked()),'explicit restoration recalculates controls with private export off '+width);
-  const restored=await page.locator('#sg-preview').innerHTML();
+  const restored=await page.locator('#sg-preview > svg').evaluate(e=>e.outerHTML);
   await page.locator('#sg-recipe-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"kind":"sigil-drawing-recipe","svg":"<script>alert(1)</script>"}')});await page.locator('#sg-recipe-inspect').click();await page.locator('#sg-recipe-error:not([hidden])').waitFor();
-  check(await page.locator('#sg-preview').innerHTML()===restored&&await page.locator('#sg-recipe-json').isDisabled(),'malformed recipe preserves current design and invalidates replay export '+width);
+  check(await page.locator('#sg-preview > svg').evaluate(e=>e.outerHTML)===restored&&await page.locator('#sg-recipe-json').isDisabled(),'malformed recipe preserves current design and invalidates replay export '+width);
   await page.locator('#sg-recipe-file').setInputFiles({name:'recovery.json',mimeType:'application/json',buffer:recipeBytes});await page.locator('#sg-recipe-inspect').click();await page.locator('#sg-recipe-preview svg').waitFor();
   check(await page.locator('#sg-recipe-error').isHidden(),'recipe import recovers after an error '+width);
   await layout(page,'recipe replay and recovery '+width);if(width===390)await shot(page,'recipe-390','#sg-recipe-preview');
