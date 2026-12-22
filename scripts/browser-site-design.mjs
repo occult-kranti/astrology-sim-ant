@@ -16,7 +16,9 @@ const key = 'wb:appearance:v1';
 const prefix = '/astrology-sim-ant/';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const routes = [
-  ['home', 'index.html', '#homeSummary:not([aria-busy="true"])'],
+  ['home', 'index.html', '#hm-flat svg'],
+  ['today', 'pages/today.html', '#homeSummary:not([aria-busy="true"])'],
+  ['mychart', 'pages/my-chart.html', 'main h1'],
   ['atlas', 'pages/calendar-atlas.html?at=2026-10-29T12:00:00Z&lat=51.5074&lon=-0.1278&zone=Europe/London', '#sky-chart svg'],
   ['chinese', 'pages/calendars/chinese.html?at=2026-10-29T12:00:00Z&lat=51.5074&lon=-0.1278&zone=Europe/London', '#sky-chart svg'],
   ['timeline', 'pages/calendar-timeline.html', '#ct-tropical svg'],
@@ -241,13 +243,14 @@ async function preferences() {
     await page.evaluate(key => window.dispatchEvent(new StorageEvent('storage', { key, newValue: '{broken' })), key);
     check(await page.evaluate(() => document.documentElement.dataset.uiTheme === 'mineral'), 'A malformed cross-tab record cannot corrupt the active theme');
     await page.evaluate(key => window.dispatchEvent(new StorageEvent('storage', { key, newValue: null })), key);
-    check(await page.evaluate(() => document.documentElement.dataset.uiTheme === 'midnight'), 'Removing the cross-tab preference restores the black default');
+    check(await page.evaluate(() => document.documentElement.dataset.uiTheme === 'parchment'), 'Removing the cross-tab preference restores the Paper default');
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await applyTheme(page, 'mineral'); await page.click('.appearance-trigger'); await screenshot(page, 'appearance-390-mineral'); await page.keyboard.press('Escape');
     // CSS zoom is an explicit additional layout stressor, not a claim of testing
     // browser/OS zoom or a physical mobile device.
     await page.setViewport({ width: 640, height: 1000, deviceScaleFactor: 1 });
     await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); // the page re-measures itself before the next frame is painted
     await page.click('.appearance-trigger');
     const zoom = await page.$eval('#site-appearance', element => { const bounds = element.getBoundingClientRect(); return { left: bounds.left, right: bounds.right, width: innerWidth, scrollWidth: document.documentElement.scrollWidth }; });
     check(zoom.left >= -1 && zoom.right <= zoom.width + 1 && zoom.scrollWidth <= zoom.width + 2, 'Appearance remains within the viewport at CSS zoom 2', zoom);
@@ -274,11 +277,11 @@ async function preferences() {
     check(await page.$eval('.appearance-trigger', element => getComputedStyle(element).display) === 'none', 'Appearance controls are absent from print');
   } finally { await page.close(); }
   for (const mode of ['invalid', 'malformed', 'blocked']) {
-    current = { route: 'storage-' + mode, width: 320, theme: 'midnight' };
+    current = { route: 'storage-' + mode, width: 320, theme: 'parchment' };
     const page = await pageFor(320, mode);
     try {
       await ready(page, 'pages/tools.html', '#toolsTask');
-      check(await page.evaluate(() => document.documentElement.dataset.uiTheme === 'midnight'), 'Invalid or unavailable storage has the black default');
+      check(await page.evaluate(() => document.documentElement.dataset.uiTheme === 'parchment'), 'Invalid or unavailable storage has the Paper default');
       await applyTheme(page, 'midnight');
       check(await page.evaluate(() => document.documentElement.dataset.uiTheme === 'midnight'), 'Theme controls still work with ' + mode + ' storage');
       if (mode === 'blocked') check(await page.$eval('.appearance-note', element => element.textContent.includes('unavailable')), 'Storage failure is explained without discarding the selected theme');
@@ -287,7 +290,7 @@ async function preferences() {
   current = { route: 'persisted-navigation', width: 390, theme: 'midnight' };
   const persisted = await browser.createBrowserContext(); const navigationPage = await pageFor(390, 'normal', persisted);
   try {
-    await ready(navigationPage, 'index.html', '#homeSummary:not([aria-busy="true"])'); await applyTheme(navigationPage, 'midnight');
+    await ready(navigationPage, 'index.html', '#hm-flat svg'); await applyTheme(navigationPage, 'midnight');
     for (const path of ['pages/calendar-atlas.html', 'pages/calendars/western.html', 'pages/mcp.html', 'pages/eschatology-atlas.html']) {
       await ready(navigationPage, path, 'main h1');
       const state = await navigationPage.evaluate(() => ({ theme: document.documentElement.dataset.uiTheme, modalOpen: document.querySelector('#site-appearance').open, pressed: document.querySelector('[data-appearance-theme="midnight"]').getAttribute('aria-pressed') }));
@@ -310,7 +313,7 @@ try {
     console.log(JSON.stringify({ stage: 'preference-acceptance', pass: true, checks: receipt.checks.length }));
   }
   for (const [name, path, selector] of runRoutes) for (const width of widths) {
-    current = { route: name, width, theme: 'midnight' };
+    current = { route: name, width, theme: 'parchment' };
     const context = await browser.createBrowserContext();
     // An isolated context prevents preferences from a prior route concealing a bootstrap bug.
     let candidate;
