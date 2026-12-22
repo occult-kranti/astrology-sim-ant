@@ -31,10 +31,10 @@
 
 'use strict';
 
-// Bump on every deploy that changes cached bytes. The date-ish tag makes stale
+// Bump on every deploy that changes cached bytes, with EDITION in app/edition.js. The date-ish tag makes stale
 // caches obvious in DevTools → Application → Cache Storage.
 const CACHE_PREFIX = 'awb-' + encodeURIComponent(new URL('./', self.location.href).pathname) + '-';
-const VERSION = CACHE_PREFIX + '2026-11-06-timeline-search-v1';
+const VERSION = CACHE_PREFIX + '2026-12-22-paper-and-ink';
 const ownsCache = name => name.startsWith(CACHE_PREFIX); // Never clear another project’s caches.
 const PRECACHE = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
@@ -72,12 +72,24 @@ const SHELL_PATHS = [
   'assets/css/site-components.css',
   'assets/css/site-patterns.css',
   'assets/js/app/appearance-boot.js',
+  'assets/js/app/edition.js',
   'assets/js/app/appearance.js',
-  'assets/css/observatory-home.css',
+  'assets/css/atlas.css',
+  'assets/css/instruments.css',
+  'assets/css/relief.css',
   'assets/search-index.json',
   'assets/js/app/shared.js',
-  'assets/js/app/observatory-home.js',
-  'assets/js/core/observatory-schedule.js',
+  'assets/js/app/home.js',
+  'assets/js/app/chrome.js',
+  'assets/js/app/view-tools.js',
+  'assets/js/app/me.js',
+  'assets/js/app/state.js',
+  'assets/js/app/sky-now.js',
+  'assets/js/core/chart.js',
+  'assets/js/core/astro.js',
+  'assets/js/core/cities.js',
+  'assets/js/core/data/atlas-map.js',
+  'assets/js/core/data/glossary.js',
   'assets/js/core/time.js',
   'assets/js/app/sw-register.js',
   'assets/js/app/palette.js',
