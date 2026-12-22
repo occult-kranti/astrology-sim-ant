@@ -16,7 +16,7 @@
     root.style.visibility = 'hidden';
     const show = setTimeout(() => { root.style.visibility = ''; }, 4000);
     caches.keys().then(names => Promise.all(names.filter(mine).map(name => caches.delete(name))))
-      .then(() => location.reload())
+      .then(() => { try { history.scrollRestoration = 'manual'; } catch { /* the place on the page is a nicety */ } location.reload(); })
       .catch(() => { clearTimeout(show); root.style.visibility = ''; });
   } catch { root.style.visibility = ''; /* storage unavailable: carry on as before */ }
 })();

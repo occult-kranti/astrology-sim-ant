@@ -404,3 +404,7 @@ html[data-ui-theme="mineral"] body.atlas :is(.tt-anno-yr, .tt-deity) { color: #4
 .vt-g.is-full { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.500V5h4.500M19 9.500V5h-4.500M5 14.500V19h4.500M19 14.500V19h-4.500'/%3E%3C/svg%3E"); }
 .vt-g.is-back { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.500 5v4.500H5M14.500 5v4.500H19M9.500 19v-4.500H5M14.500 19v-4.500H19'/%3E%3C/svg%3E"); }
 .vt-g.is-home { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7.500'/%3E%3Ccircle cx='12' cy='12' r='1.500'/%3E%3C/svg%3E"); }
+/* The "new edition" note sits above the dock, its words on one line and both buttons under them. */
+body.atlas .toast { bottom: calc(var(--dock) + 1rem); width: max-content; max-width: calc(100vw - 2rem); }
+body.atlas #sw-update-toast { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+body.atlas .sw-toast-msg { flex: 1 0 100%; }
