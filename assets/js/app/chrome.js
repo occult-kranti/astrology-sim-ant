@@ -90,14 +90,16 @@ export function mountFrame() {
   slim(store.get('wb:side') === 'slim', false); side.querySelector('.sb-fold').onclick = () => slim(!body.classList.contains('sb-slim'));
   side.querySelector('.sb-nav').addEventListener('click', e => { const d = e.target.closest('summary')?.parentElement; if (d && body.classList.contains('sb-slim') && innerWidth >= 1100) { e.preventDefault(); slim(false); side.querySelectorAll('.sb-group').forEach(x => { x.open = x === d; }); } });
   // drawer on phones and narrow windows
+  let opener = null; // closing gives the keyboard back to the button that opened it
   const setOpen = on => {
     body.classList.toggle('sb-open', on);
     top.querySelector('.tb-menu').setAttribute('aria-expanded', String(on)); dock.querySelector('.dock-menu').setAttribute('aria-expanded', String(on));
     if (on) side.querySelector('.sb-close').focus({ preventScroll: true });
   };
-  top.querySelector('.tb-menu').onclick = dock.querySelector('.dock-menu').onclick = () => setOpen(!body.classList.contains('sb-open'));
-  side.querySelector('.sb-close').onclick = veil.onclick = () => { setOpen(false); top.querySelector('.tb-menu').focus({ preventScroll: true }); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && body.classList.contains('sb-open')) setOpen(false); });
+  const shutMenu = () => { setOpen(false); (opener || top.querySelector('.tb-menu')).focus({ preventScroll: true }); };
+  top.querySelector('.tb-menu').onclick = dock.querySelector('.dock-menu').onclick = e => { opener = e.currentTarget; setOpen(!body.classList.contains('sb-open')); };
+  side.querySelector('.sb-close').onclick = veil.onclick = shutMenu;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && body.classList.contains('sb-open')) shutMenu(); });
   const here = side.querySelector('[aria-current="page"]');
   if (here) requestAnimationFrame(() => { const n = side.querySelector('.sb-nav'); n.scrollTop = Math.max(0, here.offsetTop - n.clientHeight / 2); });
 

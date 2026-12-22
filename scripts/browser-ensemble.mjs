@@ -38,7 +38,9 @@ async function standards(width){
   await page.locator('#standards-at').fill('1800-01-01T12:00:00Z');await page.locator('#standards-check').click();await includes(page,'#standards-context-status','Check these inputs:');
   check(await page.locator('#standards-at').getAttribute('aria-invalid')==='true','unsupported UTC year is rejected and field identified '+width);
   check(await page.locator('#standards-at').evaluate(el=>document.activeElement===el),'explicit invalid-context check focuses the field '+width);
-  await page.locator('#standards-at').fill('1900-01-01T00:30:00Z');await page.locator('#standards-zone').fill('Pacific/Honolulu');await page.locator('#standards-check').click();await includes(page,'#standards-context-status','civil date');
+  const zoneFold=page.locator('details:has(#standards-zone)');await page.locator('#standards-at').fill('2026-10-29T12:00:00Z');await zoneFold.locator(':scope > summary').click();await page.locator('#standards-lat').fill('91');await zoneFold.locator(':scope > summary').click();await page.locator('#standards-check').click();await includes(page,'#standards-context-status','latitude');
+  check(await page.locator('#standards-lat').evaluate(el=>document.activeElement===el&&el.closest('details').open),'a rejected value in the closed fold is opened and focused '+width);
+  await page.locator('#standards-lat').fill('51.5074');await page.locator('#standards-at').fill('1900-01-01T00:30:00Z');await page.locator('#standards-zone').fill('Pacific/Honolulu');await page.locator('#standards-check').click();await includes(page,'#standards-context-status','civil date');
   check((await page.locator('#standards-context-status').innerText()).startsWith('Check these inputs:'),'observer-local year boundary is rejected '+width);
   await page.locator('a[href="#standards-specialists-heading"]').click();
   check(await page.locator('#standards-specialists-heading').evaluate(el=>document.activeElement===el),'direct specialist link moves keyboard focus '+width);
@@ -90,7 +92,7 @@ async function connections(width){
   await page.locator('#obs-update').click();await host.locator('.ce-frame').first().waitFor();
   check((await host.locator('.ce-context').innerText()).includes('2026-10-30'),'updated dependency evidence reflects new moment '+width);
   await page.clock.install({time:new Date('2026-10-29T12:00:00Z')});
-  await page.goto(base);await page.waitForFunction(()=>document.querySelectorAll('#weekThis .home-day').length===7);
+  await page.goto(base+'pages/today.html');await page.waitForFunction(()=>document.querySelectorAll('#weekThis .home-day').length===7);
   check(await page.locator('#homeComparisonEvidence .ce-frame').count()===0,'home connection calculations remain lazy '+width);
   await page.locator('#homeConnections > summary').click();await page.locator('#homeComparisonEvidence .ce-frame').first().waitFor();
   const homeSummary=page.locator('#homeComparisonEvidence [data-ce-key="map"] > summary');
@@ -98,7 +100,7 @@ async function connections(width){
   await page.clock.fastForward(61000);
   await page.waitForFunction(old=>document.querySelector('#homeComparisonEvidence .ce-context')?.textContent!==old,previousContext);
   check(await homeSummary.evaluate(el=>document.activeElement===el)&&await page.locator('#homeComparisonEvidence [data-ce-key="map"]').getAttribute('open')!==null,'live minute refresh preserves disclosure and keyboard focus '+width);
-  await page.locator('#homeDate').fill('2026-11-02');
+  await page.locator('#homeChange').click();await page.locator('#homeDate').fill('2026-11-02');
   check(await page.locator('#homeComparisonEvidence .ce-frame').count()===0,'home context edit clears open connection evidence '+width);
   await page.locator('#homeRefresh').click();await page.locator('#homeComparisonEvidence .ce-frame').first().waitFor();
   await layout(page,'home connection inspector '+width);

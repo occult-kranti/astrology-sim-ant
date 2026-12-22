@@ -65,7 +65,7 @@ $('standards-context').addEventListener('input',()=>{contextFields.forEach(id=>$
 $('standards-context').addEventListener('submit',async event=>{
  event.preventDefault();const token=revision,button=$('standards-check');button.disabled=true;contextFields.forEach(id=>$(id).removeAttribute('aria-invalid'));$('standards-context-status').textContent='Checking this context with the local comparison engine…';
  try{const result=await snapshot();if(token!==revision)return;$('standards-context-status').textContent=`Input accepted by the comparison engine: ${result.context.dateISO} · ${result.context.timeZone} · local date ${result.context.localDate}. Run a standard example to inspect or export its result.`;}
- catch(error){if(token!==revision)return;const field=error.fieldId||(/year|civil date|1900|2100/i.test(error.message)?'standards-at':null);$('standards-context-status').textContent=`Check these inputs: ${error.message}`;if(field){$(field).setAttribute('aria-invalid','true');$(field).focus();}else{$('standards-context-status').tabIndex=-1;$('standards-context-status').focus();}}
+ catch(error){if(token!==revision)return;const field=error.fieldId||(/year|civil date|1900|2100/i.test(error.message)?'standards-at':null);$('standards-context-status').textContent=`Check these inputs: ${error.message}`;if(field){$(field).setAttribute('aria-invalid','true');const fold=$(field).closest('details');if(fold)fold.open=true;$(field).focus();}else{$('standards-context-status').tabIndex=-1;$('standards-context-status').focus();}}
  finally{button.disabled=false;}
 });
 
