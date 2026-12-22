@@ -1,4 +1,20 @@
-# The Astrologer's Workbench — Calendar Observatory
+# The Astrologer's Workbench
+
+A free astrology workbench that runs in the browser: charts, calendars, oracles and old books, drawn as an engraved almanac on paper. Nothing to install, no account, and birth details stay on the reader's device.
+
+![The solar system, the year ahead and the chart wheel, each with its turning, zoom and note buttons](docs/site-2026-12.webp)
+
+The places of the Sun, Moon and planets are calculated astronomy. What they are said to mean is belief and tradition, and each tradition is named and kept apart.
+
+- **[The sky now](index.html)** and **[My chart](pages/my-chart.html)**: one birthday and town, used by every tool.
+- **[The solar system](pages/solar-system.html)** and **[The timeline](pages/timeline.html)**: layered paper models of tonight's planets, the year ahead and four thousand years of history.
+- **Every chart, calendar and 3D view** turns all the way round, zooms, fills the screen, and has an (i) button that explains whatever is in front.
+- **Three looks**: Paper (the default), Night and Blue paper, chosen from the half-circle button at the top.
+- **Pictures** are public domain or openly licensed; each is credited on [its own page](pages/gallery.html).
+
+The site is plain HTML, CSS and JavaScript with no build step. A push to `main` runs every test and puts the site online only if they pass. The site as it was before December 2026 is kept on the branch `backup/site-before-paper-ink`.
+
+## Notes on each part
 
 [Astrocartography](pages/astrocartography.html) maps apparent geocentric MC, IC, rising and setting lines for a UTC instant, with [calculation notes](pages/astrocartography-method.html). It runs locally and does not claim relocation or predictive validity. Choose a body, enter and apply UTC, then toggle the four angles on the map. Use the one-hour controls to compare nearby times, hide the grid or land outlines in Display settings, or export the visible coordinate samples as CSV. Unapplied time edits keep the previous map labelled and disable export. The input is not saved to the browser; the CSV contains the selected UTC instant.
 
@@ -14,7 +30,7 @@ The [private birth reader](pages/birth-reading.html) includes an interactive cha
 
 Season and Moon markers now extend the timeline sliders: four annual equinox/solstice presets, calculated phase icons, exact-event cards and explicit local bookmarks. See the [design](.design/celestial-bookmarks.md) and [methods and verification](docs/2026-11-celestial-bookmarks.md).
 
-Use **Appearance** in the masthead to choose Black, Parchment or Mineral. Black is the default and includes the chart canvases. The selection is stored only in this browser and applies across the collection. Eight page-family accents distinguish observatory, Western, Vedic, oracle, library, research, practice and connection pages; traditional result colors keep their named meanings.
+Use the half-circle button at the top to choose Paper, Night or Blue paper. Paper is the default, and the choice includes the chart canvases. The selection is stored only in this browser and applies across the collection. Eight page-family accents distinguish observatory, Western, Vedic, oracle, library, research, practice and connection pages; traditional result colors keep their named meanings.
 
 The [Black chart studio](.design/black-chart-studio.md) adds stable body/aspect/calendar-ring colors, motion filters, orb/body sorting, legend filters and keyboard pair navigation. SVG downloads retain the displayed palette and held chart context. See [verification](docs/2026-10-black-chart-verification.md).
 
