@@ -93,6 +93,7 @@ export function initBirthReading(){
       const b=r.birth;if(Object.keys(b).some(k=>!['date','timeKnown','time','timeZone','lat','lon','disambiguation'].includes(k)))throw Error('Birth record contains unsupported fields.');
       // Recompute from input. Archived results and source prose are never trusted.
       for(const [id,key]of [['br-date','date'],['br-time','time'],['br-zone','timeZone'],['br-lat','lat'],['br-lon','lon']])$(id).value=b[key];
+      $('br-lat').dispatchEvent(new Event('wb:sync'));
       $('br-asof').value=new Intl.DateTimeFormat('en-CA',{timeZone:b.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(r.asOf));calculate(r);
     }catch(error){invalidate();status('Import failed: '+error.message);}
   });

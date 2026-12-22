@@ -2,14 +2,29 @@
 // Real worker messages may be held/reordered at this test-owned browser boundary.
 import assert from 'node:assert/strict';
 import { readFile, readdir, mkdir, writeFile, access } from 'node:fs/promises';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { gzipSync } from 'node:zlib';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, process.env.TIMELINE_SEARCH_OUTPUT || 'test-results/timeline-search');
-const base = (process.env.BASE || 'http://127.0.0.1:8003/').replace(/\/?$/, '/');
+// Serves this checkout under the Pages project path, unless BASE names a running copy.
+const prefix = '/astrology-sim-ant/';
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const server = process.env.BASE ? null : createServer(async (request, response) => {
+  try {
+    const { pathname } = new URL(request.url, 'http://localhost');
+    if (!pathname.startsWith(prefix)) return void response.writeHead(404).end();
+    const path = decodeURIComponent(pathname.slice(prefix.length) || 'index.html'), file = resolve(root, path);
+    if (!file.startsWith(root + sep) || path.split('/').some(part => part.startsWith('.'))) return void response.writeHead(403).end();
+    const body = await readFile(file);
+    response.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body);
+  } catch { response.writeHead(404).end(); }
+});
+if (server) await new Promise(done => server.listen(0, '127.0.0.1', done));
+const base = (process.env.BASE || 'http://127.0.0.1:' + server.address().port + prefix).replace(/\/?$/, '/');
 const origin = new URL(base).origin;
 const widths = (process.env.TIMELINE_SEARCH_WIDTHS || '320,390,1440,1920').split(',').map(Number);
 const selected = (process.env.TIMELINE_SEARCH_JOURNEYS || '').split(',').filter(Boolean);
@@ -329,8 +344,8 @@ async function missingClocks(page) {
   data = await exportScan(page, 'Autumn repeated clock');
   check(data.counts.ambiguous === 1 && data.rows[3].slot.candidates.length === 2 && data.rows[3].sampleUTC === null, 'Rejected fold preserves both candidate UTC instants and no chosen instant');
   await page.locator('#ts-filter').selectOption('unavailable'); await page.locator('#ts-table .ts-date-button').click();
-  const foldText = await page.locator('#ts-inspector').innerText();
-  check(data.rows[3].slot.candidates.every(candidate => foldText.includes(candidate.dateISO)), 'Fold inspector visibly exposes both canonical UTC candidates');
+  const foldTimes = await page.locator('#ts-inspector li time').evaluateAll(els => els.map(el => ({ iso: el.dateTime, tip: el.title, text: el.textContent, shown: el.checkVisibility() })));
+  check(data.rows[3].slot.candidates.every(({ dateISO }) => foldTimes.some(time => time.iso === dateISO && time.tip === dateISO && time.shown && time.text.includes(dateISO.slice(11, 16)))) && new Set(foldTimes.map(time => time.text)).size === 2, 'Fold inspector visibly exposes both canonical UTC candidates', foldTimes);
   await settings(page, { fold: 'later' }); await frameReady(page); await scan(page); data = await scanJSON(page, 'Explicit later clock');
   check(data.counts.available === 7 && data.rows[3].sampleUTC === '2026-11-01T06:30:00.000Z' && data.statistics.grid.status === 'unavailable', 'Explicit fold choice resolves sample while unequal DST spacing stays ineligible');
   await screenshot(page, 'irregular-grid', '#ts-statistics');
@@ -359,7 +374,7 @@ async function handoff(page, context) {
   const receiver = await opened; await receiver.waitForSelector('#ag-transfer-apply:not([hidden])'); await mapReady(receiver);
   const openedURL = new URL(await receiver.evaluate(() => window.__searchInitialURL));
   check(/^#timeline-transfer=[a-f0-9]{32}$/.test(openedURL.hash) && openedURL.search === '', 'Initial receiver URL contains only a random opaque transfer token');
-  check(receiver.url() === base + 'pages/astrocartography.html' && navigations.every(url => !url.includes('35.6812') && !url.includes('139.7671') && !url.includes('2026-01-01')), 'Handoff navigation carries no chart/place/date values and strips opaque fragment');
+  check(receiver.url() === base + 'pages/astro-places.html' && navigations.every(url => !url.includes('35.6812') && !url.includes('139.7671') && !url.includes('2026-01-01')), 'Handoff navigation carries no chart/place/date values and strips opaque fragment');
   check((await receiver.locator('#ag-context-summary').innerText()).includes('2024-03-20') && await receiver.locator('#ag-date').inputValue() === '2024-03-20', 'Received preview preserves current example map and inputs until explicit apply');
   const preview = await receiver.locator('#ag-transfer-summary').innerText();
   check(preview.includes('2026-01-01') && preview.includes('35.6812') && preview.includes('139.7671') && preview.includes('Asia/Tokyo') && preview.includes('whole'), 'Receiver preview exposes exact transferred observer, moment and conventions');
@@ -394,7 +409,7 @@ async function invalidHandoff(page, context) {
     }, { nonce, kind });
     const receiver = await context.newPage();
     if (kind === 'unsupported') await receiver.addInitScript(() => Object.defineProperty(window, 'BroadcastChannel', { value: undefined }));
-    await receiver.goto(base + 'pages/astrocartography.html#timeline-transfer=' + (nonce || (kind === 'unsupported' ? 'c'.repeat(32) : 'invalid')));
+    await receiver.goto(base + 'pages/astro-places.html#timeline-transfer=' + (nonce || (kind === 'unsupported' ? 'c'.repeat(32) : 'invalid')));
     await mapReady(receiver); await receiver.waitForSelector('#ag-transfer:not([hidden])');
     check(await receiver.locator('#ag-transfer-apply').isHidden() && /existing map inputs were kept/i.test(await receiver.locator('#ag-transfer-status').innerText()), kind + ' gives recoverable status without apply');
     check(!receiver.url().includes('#') && await receiver.locator('#ag-date').inputValue() === '2024-03-20' && (await receiver.locator('#ag-context-summary').innerText()).includes('2024-03-20'), kind + ' preserves prior calculated map and removes token');
@@ -408,7 +423,7 @@ async function cancelledHandoff(page, context) {
   // Delay only the receiver's real ready handshake. Accelerate only its 60s
   // expiry callback to exercise recovery without waiting a full minute.
   await context.addInitScript(() => {
-    if (!location.pathname.endsWith('/astrocartography.html')) return;
+    if (!location.pathname.endsWith('/astro-places.html')) return;
     const Native = window.BroadcastChannel, nativeTimeout = window.setTimeout;
     window.__qaReady = [];
     window.BroadcastChannel = class extends Native { postMessage(value) { if (value?.type === 'ready') window.__qaReady.push(() => super.postMessage(value)); else super.postMessage(value); } };
@@ -423,9 +438,9 @@ async function cancelledHandoff(page, context) {
 }
 
 try {
-  const pkg = process.env.PLAYWRIGHT_PKG || '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
-  const { chromium } = await import(pathToFileURL(pkg).href);
-  browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || '/home/agent/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome', args: ['--no-sandbox'] });
+  const pkg = await import(process.env.PLAYWRIGHT_PKG ? pathToFileURL(resolve(process.env.PLAYWRIGHT_PKG)).href : 'playwright');
+  const executablePath = process.env.CHROMIUM_PATH || process.env.CHROME_PATH;
+  browser = await (pkg.chromium || pkg.default.chromium).launch({ headless: true, ...(executablePath ? { executablePath } : {}), args: ['--no-sandbox'] });
   receipt.environment.browser = browser.version();
   for (const width of widths) await journey('responsive', width, mainJourney);
   await journey('worker-lifecycle', 390, races);
@@ -437,6 +452,7 @@ try {
 } catch (error) { receipt.failures.push({ name: 'harness', message: error.message, stack: error.stack }); }
 finally {
   await browser?.close();
+  if (server) { server.closeAllConnections(); await new Promise(done => server.close(done)); }
   const after = await manifest();
   receipt.source.afterSHA256 = sha(JSON.stringify(after));
   receipt.source.changedFiles = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(path => before[path] !== after[path]);

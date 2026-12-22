@@ -33,7 +33,9 @@ const serve=async(req,res)=>{try{const url=new URL(req.url,'http://localhost');i
 async function shot(page,name,selector){await page.mouse.move(0,0);if(selector)await page.locator(selector).scrollIntoViewIfNeeded();const bytes=selector?await page.locator(selector).screenshot({animations:'disabled',style:'header.site,.br-jumps,.ob-mobile-nav{visibility:hidden!important}'}):await page.screenshot({animations:'disabled'});const filename=journey+'-'+name+'.png';await writeFile(resolve(output,filename),bytes);receipt.screenshots.push({journey,filename,bytes:bytes.length,sha256:sha(bytes),capture:selector?'Element; external sticky/fixed site chrome hidden only during capture to avoid tall-element compositing overlap':'Unmodified viewport'});}
 async function download(page,selector,label){const event=page.waitForEvent('download',{timeout:30000});await page.locator(selector).click();const item=await event;check(await item.failure()===null,label+' native download completes');const bytes=await readFile(await item.path()),compressed=gzipSync(bytes),filename=String(++downloadCount).padStart(2,'0')+'-'+item.suggestedFilename()+'.gz';await writeFile(resolve(output,filename),compressed);receipt.downloads.push({journey,label,filename,bytes:bytes.length,sha256:sha(bytes),compressedBytes:compressed.length,compressedSHA256:sha(compressed)});return bytes;}
 async function privateState(page){return page.evaluate(()=>({url:location.href,local:{...localStorage},session:{...sessionStorage}}));}
-async function fill(page){for(const[id,value]of Object.entries({'br-date':birth.birth.date,'br-time':birth.birth.time,'br-zone':birth.birth.timeZone,'br-lat':String(birth.birth.lat),'br-lon':String(birth.birth.lon),'br-asof':'2026-11-02'}))await page.locator('#'+id).fill(value);}
+// The town box fills these; the exact numbers and the zone sit in a fold beside it.
+async function openPlace(page){const fold=page.locator('#br-form details',{has:page.locator('#br-zone')});await fold.waitFor();if(!await fold.evaluate(e=>e.open))await fold.locator('summary').click();}
+async function fill(page){await openPlace(page);for(const[id,value]of Object.entries({'br-date':birth.birth.date,'br-time':birth.birth.time,'br-zone':birth.birth.timeZone,'br-lat':String(birth.birth.lat),'br-lon':String(birth.birth.lon),'br-asof':'2026-11-02'}))await page.locator('#'+id).fill(value);}
 async function ready(page){await page.waitForFunction(()=>!document.querySelector('#br-export-json').disabled&&!document.querySelector('#br-results').hidden&&!!document.querySelector('#br-chart svg'),null,{timeout:120000});}
 async function cast(page){await page.locator('#br-form button[type="submit"]').click();await ready(page);}
 async function reflow(page,label){const size=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));check(size.scrollWidth<=size.width+2,label+' has no document horizontal overflow',size);}
@@ -89,7 +91,7 @@ async function mobileJourney(page,width){await fill(page);await cast(page);await
 async function astroJourney(page, width) {
   await page.goto(base+'pages/astrocartography.html',{waitUntil:'networkidle'});
   await page.locator('header.site').waitFor();
-  check(await page.locator('nav.main[aria-label] a[aria-current="page"][href$="astrocartography.html"]').count()===1,'Astrocartography has shared navigation and a current route');
+  check(await page.locator('#site-nav nav[aria-label] a[aria-current="page"][href$="astrocartography.html"]').count()===1,'Astrocartography has shared navigation and a current route');
   check(await page.locator('a.skip-link[href="#content"]').count()===1,'Skip link targets the map main landmark');
   const before=await privateState(page);
   const instant=page.locator('#ac-instant'), status=page.locator('#ac-status'), csv=page.locator('#ac-csv');
@@ -200,6 +202,7 @@ async function astroJourney(page, width) {
     await page.getByRole('link',{name:'Edit time'}).click();
     check(new URL(page.url()).hash==='#ac-controls-heading','Mobile map links back to the time controls');
   }
+  await page.getByText('About this page',{exact:true}).click();
   await page.getByRole('link',{name:'Read the calculation method'}).click();
   await page.locator('header.site').waitFor();
   await reflow(page,'Method at '+width+'px');

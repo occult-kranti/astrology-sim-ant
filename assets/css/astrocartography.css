@@ -64,7 +64,7 @@ body.observatory-shell .ac-page { max-width: 1320px; padding-bottom: 3rem; color
 .ac-method-grid li + li { margin-top: .65rem; }
 @media(max-width: 760px) {
   .ac-workspace, .ac-method-grid { grid-template-columns: 1fr; }
-  .ac-page .ac-mobile-jump { display: inline-flex; font-weight:600; }
+  .ac-page .ac-mobile-jump { display: inline-flex; align-items: center; min-height: 44px; font-weight:600; }
   .ac-intro { gap: .35rem; margin-bottom: .7rem; }
 }
 @media(max-width: 480px) { .ac-page .ac-layers { grid-template-columns: repeat(2,minmax(0,1fr)); } }
@@ -91,6 +91,7 @@ body.observatory-shell .ac-page { max-width: 1320px; padding-bottom: 3rem; color
 .ac-align-panel { border-top:1px solid var(--ui-border); }
 .ac-align-panel form fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; min-width:0; border:0; padding:.3rem 0; margin:0; }
 .ac-align-panel form legend { font-weight:600; }
+.ac-align-panel fieldset > .ep { grid-column: 1 / -1; }
 .ac-align-panel form label { min-width:0; color:var(--ui-muted); font-size:.96rem; }
 .ac-page .ac-align-panel input { min-height:44px; width:100%; min-width:0; box-sizing:border-box; font-size:1rem; background:var(--ui-surface); color:var(--ui-ink); border:1px solid var(--ui-border); border-radius: 2px; padding:.4rem .55rem; }
 @media(max-width:760px){.ac-research-grid{grid-template-columns:1fr}}
