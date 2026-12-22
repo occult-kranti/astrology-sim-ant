@@ -9,7 +9,7 @@ import {buildWorkbenchEvidence,WORKBENCH_RAG_MANIFEST} from '../assets/js/core/w
 import {buildDesktopStudy} from '../assets/js/core/desktop-workbench.js';
 import {normalizeWorkbenchInputs,normalizeWorkbenchActions} from '../assets/js/core/workbench-chat-actions.js';
 import {exportReadingLab,exportReadingCase} from '../assets/js/core/reading-lab.js';
-import {exportAstrocartography,exportAstrocartographyPlace} from '../assets/js/core/astrocartography.js';
+import {exportAstrocartography,exportAstrocartographyPlace} from '../assets/js/core/astro-places.js';
 import {buildWorkbenchModelMessages,workbenchPromptProfile} from './model-prompt.mjs';
 import {providerFetch} from './provider-http.mjs';
 
