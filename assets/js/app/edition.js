@@ -1,22 +1,25 @@
 /* A reader who comes back after a new edition is put online can still hold the last
    edition's scripts and styles in the browser's offline copy, and new pages do not
-   work with old scripts. So on the first visit after a change of edition this drops
-   that one copy and opens the page again, once, before anything is drawn.
+   work with old scripts. When such a copy is found, this drops it and opens the page
+   again, once. Someone new to the site has no such copy, and nothing is stored.
    Nothing the reader saved is touched: charts, notes, places and the downloaded
-   offline library all stay. Change EDITION together with VERSION in sw.js. */
+   offline library all stay. EDITION is the date and name in VERSION in sw.js. */
 (() => {
-  const EDITION = 'paper-and-ink-2026-12-22', KEY = 'wb:edition', root = document.documentElement;
-  try {
+  const EDITION = '2026-12-22-paper-and-ink', KEY = 'wb:edition', root = document.documentElement;
+  if (!navigator.serviceWorker?.controller || !window.caches) return;
+  const mine = 'awb-' + encodeURIComponent(new URL('../../../', document.currentScript.src).pathname) + '-';
+  const old = name => name.startsWith(mine) && name.endsWith('-runtime') && !name.startsWith(mine + EDITION);
+  const show = () => { root.style.visibility = ''; };
+  (async () => {
     if (localStorage.getItem(KEY) === EDITION) return;
+    const names = (await caches.keys()).filter(old);
+    if (!names.length) return;
     localStorage.setItem(KEY, EDITION);
-    if (localStorage.getItem(KEY) !== EDITION) return;           // storage refused: never risk a loop
-    if (!navigator.serviceWorker?.controller || !window.caches) return;  // first visit: nothing old to drop
-    const base = new URL('../../../', document.currentScript.src).pathname;
-    const mine = name => name.startsWith('awb-' + encodeURIComponent(base) + '-') && name.endsWith('-runtime');
+    if (localStorage.getItem(KEY) !== EDITION) return;   // storage refused: never risk a loop
     root.style.visibility = 'hidden';
-    const show = setTimeout(() => { root.style.visibility = ''; }, 4000);
-    caches.keys().then(names => Promise.all(names.filter(mine).map(name => caches.delete(name))))
-      .then(() => { try { history.scrollRestoration = 'manual'; } catch { /* the place on the page is a nicety */ } location.reload(); })
-      .catch(() => { clearTimeout(show); root.style.visibility = ''; });
-  } catch { root.style.visibility = ''; /* storage unavailable: carry on as before */ }
+    setTimeout(show, 4000);
+    await Promise.all(names.map(name => caches.delete(name)));
+    history.scrollRestoration = 'manual';
+    location.reload();
+  })().catch(show);
 })();
