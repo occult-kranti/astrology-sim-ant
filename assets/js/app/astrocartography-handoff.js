@@ -1,6 +1,6 @@
 // Explicit, one-shot, same-origin chart transfer. The URL carries only a random
 // channel identifier; chart/place inputs never enter a URL or browser storage.
-import { normalizeAstrocartographyInputs } from '../core/astrocartography.js';
+import { normalizeAstrocartographyInputs } from '../core/astro-places.js';
 import { validateLocation, validateZone } from '../core/cultural-calendars.js';
 import { ASTROCARTOGRAPHY_CITIES } from '../core/data/astrocartography-data.js';
 
@@ -51,7 +51,7 @@ export function offerAstrocartographyHandoff(raw, { onStatus = () => {} } = {}) 
       finish('received', 'The map tab received the inputs. Review them there, then choose Calculate transferred map.');
     }
   };
-  const url = new URL('../../../pages/astrocartography.html', import.meta.url);
+  const url = new URL('../../../pages/astro-places.html', import.meta.url);
   url.hash = FRAGMENT.slice(1) + nonce;
   try {
     window.open(url.href, '_blank', 'noopener,noreferrer');

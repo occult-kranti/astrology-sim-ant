@@ -2,7 +2,7 @@
 import { normalizeCalendarTimelineRequest, buildCalendarTimelineGrid, CALENDAR_TIMELINE_SOURCES } from './calendar-timeline.js';
 import { SEARCH_CRITERIA_CATALOG, CALENDAR_SEARCH_SOURCES, normalizeCalendarSearchCriteria, buildCalendarSearchSample, evaluateCalendarSearchSample } from './calendar-search.js';
 import { ATLAS_VARIANTS } from './calendar-atlas.js';
-import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS, getAstrocartographyBodyPositions, lineGeometryForBody, distanceToAstrocartographyLine } from './astrocartography.js';
+import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS, getAstrocartographyBodyPositions, lineGeometryForBody, distanceToAstrocartographyLine } from './astro-places.js';
 import { ASTROCARTOGRAPHY_SOURCES } from './data/astrocartography-data.js';
 import { parseExplicitInstant } from './instant-boundary.js';
 import { analyzeTimelineStatistics, TIMELINE_STATISTICS_SOURCES } from './timeline-statistics.js';

@@ -1,7 +1,7 @@
 /** Offline date-search interface. Calculations and statistical inference belong to
  * the canonical worker. This view never writes private criteria to storage/URLs. */
 import { SEARCH_CRITERIA_CATALOG } from '../core/calendar-search.js';
-import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS } from '../core/astrocartography.js';
+import { ASTROCARTOGRAPHY_BODY_IDS, ASTROCARTOGRAPHY_ANGLE_IDS } from '../core/astro-places.js';
 import { downloadBlob } from './state.js';
 
 const PAGE_SIZE = 12, MAX_KEPT = 24;
