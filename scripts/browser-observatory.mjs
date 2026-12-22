@@ -83,7 +83,7 @@ try{
    check(await page.locator('#weekThis .home-day time').first().getAttribute('datetime')==='2026-10-19','homepage Monday week alignment '+width);
    const initial=await jsonDownload(page,'#homeDownload');check(initial.rows.length===14&&initial.calendarWeekAlignment.includes('Monday'),'actual 14-day export '+width);
    check(initial.rows.every(x=>x.status==='available'&&x.snapshot.context.localTime.startsWith('12:00')),'every day is local-noon calculated snapshot '+width);
-   await page.clock.fastForward(61000);await includes(page,'#homeStatus','2026-10-26');
+   await page.clock.fastForward(61000);await includes(page,'#homeStatus','26 Oct 2026');
    check(await page.locator('#weekThis .home-day time').first().getAttribute('datetime')==='2026-10-26','automatic midnight/Monday week rollover '+width);
    const permissions=await page.evaluate(()=>window.__obsPermissions);check(Object.values(permissions).every(x=>x===0),'no implicit permissions '+width,permissions);
    await noOverflow(page,'homepage '+width);await screenshot(page,'journey-'+width+'-home');
