@@ -340,6 +340,8 @@ html[data-ui-theme] body.atlas .calc:has(.btn[type="submit"]) .btn:not([type="su
 body.atlas .sidebar .brand { font-size: 1.12rem; line-height: 1.15; } .sb-fold { display: none; }
 body.atlas main table.data { font-size: 1rem; } body.atlas main table.data th { font: italic 400 1rem var(--title); }
 body.atlas main .tag, body.atlas main .label { font: italic 400 1.02rem var(--title); }
+@media (max-width: 860px) { .cover { gap: .5rem; padding-block: .7rem .2rem; } .cv-w img { max-height: 132px; max-width: 76vw; } body.atlas .calc :is(.ep, .cf) { flex: 1 1 100%; grid-column: 1 / -1; min-width: 0; } body.atlas .dw-title-actions { display: flex !important; width: 100% !important; max-width: none !important; gap: .5rem; flex-wrap: wrap; justify-content: flex-start; } body.atlas .dw-titlebar { display: block; padding-top: 0; min-height: 0; } body.atlas .dw-title:empty, body.atlas .dw-title:not(:has(h1)) { display: none; } body.atlas .dw-title-actions > :is(a, button) { width: auto !important; max-width: none !important; flex: 0 1 auto; padding-inline: .8rem !important; white-space: nowrap; } .pl-nav a span, .sg-nav a span { white-space: nowrap; overflow-wrap: normal; word-break: normal; } .pl-nav a, .sg-nav a { font-size: .95rem !important; } }
+html[data-ui-theme="mineral"] body.atlas :is(.tt-anno-yr, .tt-deity) { color: #4f3a08; } html[data-ui-theme="mineral"] body.atlas .ag-body-glyph { color: var(--ui-ink) !important; }
 @media (max-width: 1099px) { .cv-t .fold-row > details[open] { text-align: left; } }
 @media (min-width: 1100px) {
   :root { --side: 236px; --bar: 54px; --gut: clamp(1.6rem, 2.6vw, 2.8rem); } body.atlas { --maxw: 1280px; font-size: 1.03rem; }
