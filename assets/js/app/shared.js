@@ -31,6 +31,7 @@ export function mountChrome(activeKey = '') {
   const { top: header, main: mainEl } = mountFrame();
   initAppearance({ mount: header.querySelector('.wrap') });
   if (mainEl) import('./dim.js').then(m => m.watchCharts(mainEl)).catch(() => { /* the flat wheel remains */ });
+  if (mainEl) import('./easy-place.js').then(m => (document.readyState === 'complete' ? m.watchPlaces(mainEl) : addEventListener('load', () => m.watchPlaces(mainEl)))).catch(() => { /* the plain boxes remain */ });
   // Per-tool assistance is discovery-only until the visitor prepares a prompt.
   // It never scrapes chart results, persisted births or provider configuration.
   // Use the registry's actual route mapping, including nested Pages paths.
@@ -133,7 +134,7 @@ export function mountChrome(activeKey = '') {
           const shortcut = document.createElement('p');
           shortcut.className = 'small tool-guide-shortcut';
           const link = document.createElement('a');
-          link.href = '#tool-assistant'; link.textContent = 'Tool guide · AI & MCP';
+          link.href = '#tool-assistant'; link.textContent = 'Use this with an AI';
           link.addEventListener('click', event => {
             const panel = host.querySelector('details');
             if (panel) {
@@ -146,7 +147,7 @@ export function mountChrome(activeKey = '') {
             }
           });
           shortcut.append(link);
-          const plate = heading.closest('.ph-text'); if (plate) plate.append(shortcut); else heading.after(shortcut);
+          const row = mainEl.querySelector('.fold-row'); if (row) row.append(shortcut); else heading.after(shortcut);
         }
         window.addEventListener('pageshow', event => {
           if (event.persisted) api.invalidate?.('Returned to this tool. Prepare a new preview before copying.');

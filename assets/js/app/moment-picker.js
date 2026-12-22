@@ -34,6 +34,8 @@
 
 import { CITIES, nowLocalFields } from './shared.js';
 import { attachGeolocate, nearestCity } from './location.js';
+import { searchCities, cityLabel, nearestTown } from '../core/cities.js';
+import { getMe } from './me.js';
 import { eraAccuracy } from '../core/calendar.js';
 import { civilFields, resolveZonedTime } from '../core/time.js';
 
@@ -227,52 +229,40 @@ export function mountMomentPicker(container, opts = {}) {
   const fs = document.createElement('fieldset');
   fs.className = 'mp';
   fs.innerHTML = `
-    <legend>${opts.label || 'The moment &amp; place'}</legend>
-    <div class="mp-group mp-place">
-      <span class="mp-label" id="${uid}-placelbl">Place</span>
-      <div class="mp-place-row">
-        <div class="mp-combo">
-          <input id="${uid}-city" class="mp-city" type="search" role="combobox" autocomplete="off"
-                 aria-expanded="false" aria-controls="${uid}-list" aria-autocomplete="list"
-                 aria-labelledby="${uid}-placelbl" placeholder="🔍 place…">
+    <legend>${opts.label || 'When and where'}</legend>
+    <div class="mp-quick" id="${uid}-quick"></div>
+    <div class="mp-main">
+      <div class="field"><label for="${uid}-date">Date</label><input id="${uid}-date" type="date"></div>
+      <div class="field"><label for="${uid}-time">Time there</label><input id="${uid}-time" type="time"></div>
+      <div class="field mp-place"><label for="${uid}-city" id="${uid}-placelbl">Town or city</label>
+        <div class="mp-combo cf-b">
+          <input id="${uid}-city" class="mp-city" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="${uid}-list" aria-autocomplete="list" placeholder="Start typing a name">
           <ul id="${uid}-list" class="mp-listbox" role="listbox" aria-label="Places" hidden></ul>
-        </div>
-        <button type="button" class="btn-secondary sm mp-geo" id="${uid}-geo">📍 Use my location</button>
-        <span class="small muted mp-geo-status" id="${uid}-geostatus"></span>
-      </div>
-      <div class="mp-chips" id="${uid}-chips" aria-label="Recent places"></div>
-      <details class="mp-coords" id="${uid}-coords">
-        <summary class="small">coordinates &amp; offset</summary>
-        <div class="mp-coords-row">
-          <div class="field"><label for="${uid}-lat">Lat °N</label><input id="${uid}-lat" type="number" step="0.0001" inputmode="decimal" style="width:7rem"></div>
-          <div class="field"><label for="${uid}-lon">Lon °E</label><input id="${uid}-lon" type="number" step="0.0001" inputmode="decimal" style="width:7rem"></div>
-          <div class="field"><label for="${uid}-off">UTC offset</label>
-            <select id="${uid}-off" style="width:22rem;max-width:100%"></select>
-            <input id="${uid}-offnum" type="number" step="0.25" hidden style="width:6rem" aria-label="Custom UTC offset (decimal hours)">
-          </div>
-        </div>
-      </details>
+        </div></div>
     </div>
-    <div class="mp-group mp-when">
-      <span class="mp-label" id="${uid}-whenlbl">When</span>
-      <div class="mp-when-row">
-        <div class="field"><label for="${uid}-date">Date</label><input id="${uid}-date" type="date"><button type="button" class="btn-secondary sm" id="${uid}-historical">Type historical date</button></div>
-        <div class="field"><label for="${uid}-time">Time (local)</label><input id="${uid}-time" type="time"></div>
-        ${showNow ? `<button type="button" class="btn-secondary sm mp-now" id="${uid}-now">⏱ Now</button>` : ''}
-      </div>
-      <div class="field-row" style="margin-top:.7rem;flex-wrap:wrap">
-        <div class="field"><label for="${uid}-zonemode">Clock convention</label><select id="${uid}-zonemode"><option value="offset">Explicit UTC offset</option><option value="iana">Named time zone (historical DST)</option></select></div>
-        <div class="field" id="${uid}-zonebox" hidden><label for="${uid}-zone">IANA time zone</label><input id="${uid}-zone" type="text" placeholder="Europe/London" autocomplete="off" spellcheck="false" aria-describedby="${uid}-zonereadout"></div>
-        <div class="field" id="${uid}-foldbox" hidden><label for="${uid}-fold">Repeated clock time</label><select id="${uid}-fold"><option value="reject">Require a unique time</option><option value="earlier">Earlier occurrence</option><option value="later">Later occurrence</option></select></div>
-      </div>
-      <p class="small muted" id="${uid}-zonereadout">The UTC offset must match the selected place and historical date. A named zone can resolve daylight-saving changes; pre-1970 records may be incomplete.</p>
-    </div>
+    <div class="mp-chips" id="${uid}-chips" aria-label="Recent places"></div>
     <p class="mp-hint" id="${uid}-hint" hidden></p>
-    <p class="mp-error" id="${uid}-error" role="alert" hidden></p>`;
+    <p class="mp-error" id="${uid}-error" role="alert" hidden></p>
+    <details class="mp-coords" id="${uid}-coords">
+      <summary>Exact coordinates, time zone and old dates</summary>
+      <div class="mp-coords-row">
+        <div class="field"><label for="${uid}-lat">Latitude, north +</label><input id="${uid}-lat" type="number" step="0.0001" inputmode="decimal"></div>
+        <div class="field"><label for="${uid}-lon">Longitude, east +</label><input id="${uid}-lon" type="number" step="0.0001" inputmode="decimal"></div>
+        <div class="field"><label for="${uid}-zonemode">Clock rule</label><select id="${uid}-zonemode"><option value="offset">A fixed offset I choose</option><option value="iana">The town’s own time zone</option></select></div>
+        <div class="field"><label for="${uid}-off">Hours from UTC</label><select id="${uid}-off"></select>
+          <input id="${uid}-offnum" type="number" step="0.25" hidden aria-label="Custom UTC offset (decimal hours)"></div>
+        <div class="field" id="${uid}-zonebox" hidden><label for="${uid}-zone">Time zone name</label><input id="${uid}-zone" type="text" placeholder="Europe/London" autocomplete="off" spellcheck="false" aria-describedby="${uid}-zonereadout"></div>
+        <div class="field" id="${uid}-foldbox" hidden><label for="${uid}-fold">If the clock showed this time twice</label><select id="${uid}-fold"><option value="reject">Ask me</option><option value="earlier">Use the first</option><option value="later">Use the second</option></select></div>
+      </div>
+      <p class="small muted" id="${uid}-zonereadout"></p>
+      <button type="button" class="btn-secondary sm" id="${uid}-historical">Type a date before the year 1</button>
+    </details>`;
   container.appendChild(fs);
   container.dataset.mpMode = mode;
 
   const $ = sel => fs.querySelector(sel);
+  { const q = $(`#${uid}-quick`), me = getMe();
+    q.innerHTML = `${me ? `<button type="button" class="chiplink mp-mine" id="${uid}-mine">Use my birthday</button>` : ''}${showNow ? `<button type="button" class="chiplink mp-now" id="${uid}-now">Now</button>` : ''}<button type="button" class="chiplink mp-geo" id="${uid}-geo">${showNow ? 'Here and now' : 'Where I am'}</button><span class="small muted mp-geo-status" id="${uid}-geostatus" role="status"></span>`; }
   const cityInput = $(`#${uid}-city`);
   const listbox = $(`#${uid}-list`);
   const chipsEl = $(`#${uid}-chips`);
@@ -303,7 +293,7 @@ export function mountMomentPicker(container, opts = {}) {
   function syncZone() {
     if (resolvingZone) return true;
     resolvedInstant = null;
-    if (zoneMode.value !== 'iana') { zoneEl.setCustomValidity(''); zoneReadout.textContent = 'Explicit UTC offset: verify that it matches the place and date, including historical daylight saving.'; return true; }
+    if (zoneMode.value !== 'iana') { zoneEl.setCustomValidity(''); zoneReadout.textContent = 'With a fixed offset, check that it fits the place and the date, summer time included.'; return true; }
     try {
       const r = resolveZonedTime(dateEl.value, timeEl.value, zoneEl.value.trim(), { disambiguation: foldEl.value });
       resolvedInstant = r.instant;
@@ -311,11 +301,11 @@ export function mountMomentPicker(container, opts = {}) {
       selectOffset(r.offsetHours);
       resolvingZone = false;
       zoneEl.setCustomValidity(''); showError('');
-      zoneReadout.textContent = `${zoneEl.value.trim()} · ${formatOffset(r.offsetHours)} · ${r.instant.toISOString()}${r.ambiguous ? ' · explicit ' + foldEl.value + ' occurrence' : ''}. Browser time-zone data; check historical records, especially before 1970.`;
+      zoneReadout.textContent = `${zoneEl.value.trim()}, ${formatOffset(r.offsetHours)}. In UTC that is ${r.instant.toISOString().slice(0, 16).replace('T', ' ')}${r.ambiguous ? `, the ${foldEl.value === 'later' ? 'second' : 'first'} time the clock showed it` : ''}. Zone records before 1970 can be incomplete.`;
       return true;
     } catch (e) {
       resolvingZone = false;
-      zoneEl.setCustomValidity(e.message); showError(e.message + ' Previous results have not been recalculated.');
+      zoneEl.setCustomValidity(e.message); if (e.code === 'AMBIGUOUS_TIME') coords.open = true; showError(e.code === 'AMBIGUOUS_TIME' ? 'The clocks went back that night, so this time came twice. Choose the first or the second below.' : e.message);
       return false;
     }
   }
@@ -364,6 +354,13 @@ export function mountMomentPicker(container, opts = {}) {
   if (legacy.time.value) timeEl.value = legacy.time.value;
   if (legacy.offset.value !== '') selectOffset(Number(legacy.offset.value));
 
+  // --- a town from the full list: its zone gives the offset for that date ----
+  function chooseTown(c) {
+    cityInput.value = cityLabel(c); latEl.value = c.lat; lonEl.value = c.lon;
+    muted = true; setLegacy('lat', c.lat); setLegacy('lon', c.lon);
+    zoneMode.value = 'iana'; zoneEl.value = c.timeZone; $(`#${uid}-zonebox`).hidden = false; $(`#${uid}-foldbox`).hidden = false; offSel.disabled = true; offNum.disabled = true;
+    muted = false; showHint(''); closeList(); onChange();
+  }
   // --- choose a city: fill fields + DST hint --------------------------------
   function chooseCity(row) {
     const [name, lat, lon] = row;
@@ -387,28 +384,15 @@ export function mountMomentPicker(container, opts = {}) {
   }
 
   // --- the combobox listbox -------------------------------------------------
-  let activeIdx = -1, currentRows = [];
-  function buildRows(q) {
-    const query = (q || '').trim().toLowerCase();
-    const rows = [];
-    for (const r of readRecents()) {
-      if (!query || (r.name || '').toLowerCase().includes(query)) rows.push({ kind: 'recent', place: r, label: r.name });
-    }
-    for (const c of CITIES) {
-      if (!query || c[0].toLowerCase().includes(query)) rows.push({ kind: 'city', row: c, label: c[0] });
-    }
-    rows.push({ kind: 'coords', label: 'Use coordinates…' });
-    return rows.slice(0, 40);
-  }
-  function renderList(q) {
-    currentRows = buildRows(q);
-    activeIdx = -1;
-    listbox.innerHTML = currentRows.map((r, i) => {
-      const badge = r.kind === 'recent' ? '<span class="mp-opt-badge">recent</span>' : (r.kind === 'coords' ? '<span class="mp-opt-badge">▸</span>' : '');
-      return `<li id="${uid}-opt-${i}" role="option" class="mp-opt mp-opt--${r.kind}" aria-selected="false">${badge}<span>${escapeHtml(r.label)}</span></li>`;
-    }).join('');
-    listbox.hidden = currentRows.length === 0;
-    cityInput.setAttribute('aria-expanded', String(!listbox.hidden));
+  let activeIdx = -1, currentRows = [], turn = 0;
+  async function renderList(q) {
+    const my = ++turn, query = (q || '').trim(), rows = readRecents().filter(r => !query || (r.name || '').toLowerCase().includes(query.toLowerCase())).slice(0, 4).map(r => ({ kind: 'recent', place: r, label: r.name }));
+    for (const c of query ? await searchCities(query, 8) : []) rows.push({ kind: 'town', town: c, label: cityLabel(c) });
+    if (my !== turn) return;
+    if (query.length > 2 && !rows.length) rows.push({ kind: 'coords', label: 'Not in the list. Type coordinates instead' });
+    currentRows = rows; activeIdx = -1;
+    listbox.innerHTML = rows.map((r, i) => `<li id="${uid}-opt-${i}" role="option" class="mp-opt mp-opt--${r.kind}" aria-selected="false"><span>${escapeHtml(r.label)}</span>${r.kind === 'recent' ? '<small>recent</small>' : ''}</li>`).join('');
+    listbox.hidden = !rows.length; cityInput.setAttribute('aria-expanded', String(!listbox.hidden));
   }
   function openList() { renderList(cityInput.value); }
   function closeList() { listbox.hidden = true; cityInput.setAttribute('aria-expanded', 'false'); cityInput.removeAttribute('aria-activedescendant'); activeIdx = -1; }
@@ -425,7 +409,7 @@ export function mountMomentPicker(container, opts = {}) {
     const r = currentRows[i];
     if (!r) return;
     if (r.kind === 'recent') choosePlace(r.place);
-    else if (r.kind === 'city') chooseCity(r.row);
+    else if (r.kind === 'town') chooseTown(r.town);
     else { closeList(); coords.open = true; latEl.focus(); }
   }
 
@@ -435,7 +419,7 @@ export function mountMomentPicker(container, opts = {}) {
     if (listbox.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) openList();
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(activeIdx + 1, currentRows.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(activeIdx - 1, 0)); }
-    else if (e.key === 'Enter') { if (activeIdx >= 0) { e.preventDefault(); commitRow(activeIdx); } }
+    else if (e.key === 'Enter') { if (!listbox.hidden && currentRows.length) { e.preventDefault(); commitRow(Math.max(0, activeIdx)); } }
     else if (e.key === 'Escape') { if (!listbox.hidden) { e.preventDefault(); closeList(); } }
   });
   listbox.addEventListener('mousedown', e => {   // mousedown so blur doesn't beat it
@@ -448,9 +432,9 @@ export function mountMomentPicker(container, opts = {}) {
 
   // --- recents chips --------------------------------------------------------
   function renderChips() {
-    const recents = readRecents();
-    if (!recents.length) { chipsEl.innerHTML = ''; return; }
-    chipsEl.innerHTML = `<span class="mp-chips-label small muted">recent:</span>` + recents.map((p, i) =>
+    const recents = readRecents().slice(0, 4);
+    if (recents.length < 2) { chipsEl.innerHTML = ''; return; }
+    chipsEl.innerHTML = `<span class="mp-chips-label small muted">Lately:</span>` + recents.map((p, i) =>
       `<span class="mp-chip" data-i="${i}"><button type="button" class="mp-chip-pick">${escapeHtml(p.name || '')}</button><button type="button" class="mp-chip-x" aria-label="Remove ${escapeHtml(p.name || '')}">×</button></span>`).join('');
   }
   chipsEl.addEventListener('click', e => {
@@ -465,9 +449,11 @@ export function mountMomentPicker(container, opts = {}) {
   // --- geolocate ------------------------------------------------------------
   attachGeolocate($(`#${uid}-geo`), latEl, lonEl, $(`#${uid}-geostatus`), ({ lat, lon }) => {
     setLegacy('lat', lat); setLegacy('lon', lon);
+    if (mode === 'birth') { nearestTown(lat, lon).then(c => { if (c) { chooseTown({ ...c, lat, lon }); } }); return; }
     const near = nearestCity(lat, lon);
     if (near) selectOffset(near.offset);
-    if (mode !== 'birth') {   // "here AND now" — never for a birth moment
+    nearestTown(lat, lon).then(c => { if (c) cityInput.value = `Near ${cityLabel(c)}`; });
+    {   // "here AND now" — never for a birth moment
       useDeviceClock(); // clock and offset must both come from the DEVICE zone
     }
     onChange();
@@ -537,6 +523,11 @@ export function mountMomentPicker(container, opts = {}) {
     } finally { muted = false; }
     if (notify) onChange();
   }
+  // --- my birthday: one tap, and on a birth form it is filled in already -----
+  function useMine() { const m = getMe(); if (!m) return; cityInput.value = m.place || ''; setFields({ lat: m.lat, lon: m.lon, date: m.date, time: m.time, offset: m.offset, timeZone: m.timeZone || null, disambiguation: 'earlier' }, { notify: true }); showHint(m.timeKnown === false ? 'You said the time isn’t known, so this uses noon. The rising sign and the houses are then a guess.' : ''); }
+  const mine = $(`#${uid}-mine`); if (mine) mine.onclick = useMine;
+  if (mode === 'birth' && getMe() && !location.search) setTimeout(useMine, 0);
+  else if (latEl.value && lonEl.value && !cityInput.value) nearestTown(Number(latEl.value), Number(lonEl.value)).then(c => { if (c && !cityInput.value) cityInput.value = c.km < 25 ? cityLabel(c) : `Near ${cityLabel(c)}`; }).catch(() => {});
   muted = false;
 
   // ---- public API ----------------------------------------------------------
@@ -553,7 +544,7 @@ export function mountMomentPicker(container, opts = {}) {
       const lat = Number(latEl.value), lon = Number(lonEl.value);
       if (Number.isNaN(lat) || Number.isNaN(lon)) return;
       const offset = offSel.value === 'custom' ? Number(offNum.value) : Number(offSel.value);
-      pushRecent({ name: cityInput.value || `${lat}, ${lon}`, lat, lon, offset });
+      pushRecent({ name: cityInput.value.replace(/^Near /, '') || `${lat}, ${lon}`, lat, lon, offset });
       renderChips();
     },
     refresh() { renderChips(); },

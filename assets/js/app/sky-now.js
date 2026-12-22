@@ -27,11 +27,8 @@ export function sheet(title, html, { cls = '', hue = '' } = {}) {
 }
 
 export async function placePicker(host, onSet) {
-  const [{ CITIES }, loc] = await Promise.all([import('./shared.js'), import('./location.js')]), p = getPlace();
-  host.innerHTML = `<label class="field"><span>Your place, for sunrise and planetary hours</span><select><option value="">Not set</option>${CITIES.map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join('')}</select></label><p><button type="button" class="btn-secondary">Use my location</button> <span class="muted" role="status">${p ? `Set to ${esc(p.name)}. Kept in this browser only.` : 'Kept in this browser only.'}</span></p>`;
-  const sel = host.querySelector('select'), say = host.querySelector('[role=status]'), i = p ? CITIES.findIndex(c => c[0] === p.name) : -1; if (i >= 0) sel.value = i;
-  sel.onchange = () => { const c = CITIES[sel.value]; setPlace(c ? { name: c[0], lat: c[1], lon: c[2] } : null); say.textContent = c ? `Set to ${c[0]}.` : 'Not set.'; onSet?.(); };
-  host.querySelector('button').onclick = async () => { say.textContent = 'Asking your device…'; try { const g = await loc.useMyLocation(); const c = loc.nearestCity(g.lat, g.lon); setPlace({ name: 'near ' + c.name, lat: g.lat, lon: g.lon }); say.textContent = 'Set from your device.'; onSet?.(); } catch { say.textContent = 'Your device did not share a location. Pick a city instead.'; } };
+  const { cityField } = await import('./me.js'), p = getPlace();
+  cityField(host, { label: 'Where are you?', near: true, value: p ? { label: p.name, lat: p.lat, lon: p.lon } : null, onPick: c => { setPlace({ name: c.name, lat: c.lat, lon: c.lon }); onSet?.(); } });
 }
 
 export function openSky(onChange) {
@@ -40,7 +37,7 @@ export function openSky(onChange) {
   const ph = nextPhases(t, 2);
   const d = sheet('The sky now', `
     <div class="sky-top">${moonSVG(n.moon.phase, 92)}<div><b class="sky-name">${phaseName(n.moon.phase)}</b><p>${Math.round(n.moon.lit * 100)}% lit, in ${n.moon.sign}</p><p class="muted">${ph[0].name} ${fmtDay(ph[0].date)}, ${fmtTime(ph[0].date)}</p></div></div>
-    <p>${voc ? `The Moon is void of course until ${fmtDay(exitAt)}, ${fmtTime(exitAt)}: Lilly would tell you to wait before starting anything new.` : `The Moon makes another aspect before it leaves ${n.moon.sign} on ${fmtDay(exitAt)} at ${fmtTime(exitAt)}.`}</p>
+    <p>${voc ? `The Moon is “void”: it meets no other planet until it changes sign on ${fmtDay(exitAt)} at ${fmtTime(exitAt)}. Lilly would wait before starting anything new.` : `The Moon still meets another planet before it leaves ${n.moon.sign} on ${fmtDay(exitAt)} at ${fmtTime(exitAt)}.`}</p>
     <ul class="sky-list">${BODIES.map(b => { const p = bodyPosition(b, t); return `<li><button type="button" data-p="${b}" style="--c:var(--chart-body-${b.toLowerCase()})"><i>${PLANET_GLYPHS[b]}</i><b>${b}</b><span>${degText(p.lon)}${p.retrograde ? ', backward' : ''}</span></button></li>`; }).join('')}</ul>
     <h3>Planetary hour</h3><div class="sky-hours"></div><div class="sky-place"></div>`);
   const hours = () => {

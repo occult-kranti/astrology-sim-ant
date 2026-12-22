@@ -2,65 +2,65 @@
    named meanings; a theme is presentation, never a recalculated judgement. */
 html[data-ui-theme="parchment"] {
   color-scheme: light;
-  --ui-canvas: #ffffff; --ui-surface: #ffffff; --ui-surface-2: #f1f2f4;
-  --ui-ink: #1b1d27; --ui-muted: #565a6a; --ui-border: #c5c9d4;
-  --ui-accent: #b23a22; --ui-accent-ink: #952c17; --ui-accent-wash: #fcebe6;
-  --ui-action: #b23a22; --ui-on-action: #ffffff; --ui-focus: #14629c;
-  --ui-success: #286044; --ui-success-wash: #e3eee3;
-  --ui-warning: #815511; --ui-warning-wash: #f7edcf;
-  --ui-danger: #a0392d; --ui-danger-wash: #f7e4df;
-  --ui-info: #265e88; --ui-info-wash: #e5eef6;
-  --ui-night: #1b1d27; --ui-night-2: #2a2d3b;
-  --ui-shadow: 0 18px 60px #25332f29;
+  --ui-canvas: #fbfbf9; --ui-surface: #ffffff; --ui-surface-2: #f1f0ed;
+  --ui-ink: #17171a; --ui-muted: #5e5c58; --ui-border: #dcdad5;
+  --ui-accent: #17171a; --ui-accent-ink: #17171a; --ui-accent-wash: #ecebe7;
+  --ui-action: #17171a; --ui-on-action: #ffffff; --ui-focus: #2a6db9;
+  --ui-success: #2c7044; --ui-success-wash: #e6f1e8;
+  --ui-warning: #8a5a06; --ui-warning-wash: #fbf0d5;
+  --ui-danger: #b52c22; --ui-danger-wash: #fae6e3;
+  --ui-info: #255f9f; --ui-info-wash: #e4eef8;
+  --ui-night: #17171a; --ui-night-2: #2a2a2e;
+  --ui-shadow: 0 18px 60px #17171a26;
 }
 :root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
   color-scheme: dark;
-  --ui-canvas: #08090f; --ui-surface: #10121b; --ui-surface-2: #181b27;
-  --ui-ink: #f3ecdf; --ui-muted: #b6b2b4; --ui-border: #3a4055;
-  --ui-accent: #f2765a; --ui-accent-ink: #ffa28c; --ui-accent-wash: #2a1514;
-  --ui-action: #f2765a; --ui-on-action: #1a0905; --ui-focus: #8fd0ff;
-  --ui-success: #7fd0a8; --ui-success-wash: #10251c;
-  --ui-warning: #e9bd62; --ui-warning-wash: #28200f;
-  --ui-danger: #ff8f87; --ui-danger-wash: #2e1414;
-  --ui-info: #8fbdf0; --ui-info-wash: #111e2e;
-  --ui-night: #08090f; --ui-night-2: #10121b;
-  --ui-shadow: 0 24px 70px #000c;
+  --ui-canvas: #131315; --ui-surface: #1c1c1f; --ui-surface-2: #26262a;
+  --ui-ink: #f3f1ec; --ui-muted: #b3b0aa; --ui-border: #3a3a3f;
+  --ui-accent: #f3f1ec; --ui-accent-ink: #f3f1ec; --ui-accent-wash: #2c2c30;
+  --ui-action: #f3f1ec; --ui-on-action: #17171a; --ui-focus: #8fbdf0;
+  --ui-success: #83c998; --ui-success-wash: #17281c;
+  --ui-warning: #f0bf5e; --ui-warning-wash: #2b2312;
+  --ui-danger: #f28b80; --ui-danger-wash: #311917;
+  --ui-info: #8fbdf0; --ui-info-wash: #16222f;
+  --ui-night: #131315; --ui-night-2: #1c1c1f;
+  --ui-shadow: 0 24px 70px #000a;
 }
 html[data-ui-theme="mineral"] {
   color-scheme: light;
-  --ui-canvas: #e9f1ef; --ui-surface: #f8fcfb; --ui-surface-2: #dbe8e5;
-  --ui-ink: #16302e; --ui-muted: #486361; --ui-border: #adc4c0;
-  --ui-accent: #0f6a63; --ui-accent-ink: #0b5750; --ui-accent-wash: #d5ebe7;
-  --ui-action: #0f6a63; --ui-on-action: #ffffff; --ui-focus: #7b3e8e;
-  --ui-success: #286044; --ui-success-wash: #e1eee7;
-  --ui-warning: #815511; --ui-warning-wash: #f7edcf;
-  --ui-danger: #a0392d; --ui-danger-wash: #f7e4df;
-  --ui-info: #265e88; --ui-info-wash: #dfeef7;
-  --ui-night: #172c39; --ui-night-2: #244152;
-  --ui-shadow: 0 18px 60px #23394429;
+  --ui-canvas: #eceae5; --ui-surface: #f7f6f3; --ui-surface-2: #dfddd7;
+  --ui-ink: #1b1a18; --ui-muted: #55524c; --ui-border: #c6c2b9;
+  --ui-accent: #1b1a18; --ui-accent-ink: #1b1a18; --ui-accent-wash: #d9d6cf;
+  --ui-action: #1b1a18; --ui-on-action: #f7f6f3; --ui-focus: #2a6db9;
+  --ui-success: #27633c; --ui-success-wash: #e6f1e8;
+  --ui-warning: #7a4f05; --ui-warning-wash: #fbf0d5;
+  --ui-danger: #a32a20; --ui-danger-wash: #fae6e3;
+  --ui-info: #255f9f; --ui-info-wash: #e4eef8;
+  --ui-night: #17171a; --ui-night-2: #2a2a2e;
+  --ui-shadow: 0 18px 60px #17171a26;
 }
 
 /* Chart paints identify bodies, methods and geometry. They carry no outcome
    ranking. Light palettes retain the original engraved-paper vocabulary. */
 html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
-  --chart-bg: #fbfbfa; --chart-surface: #ffffff; --chart-sector-fill: #f0f1f4;
-  --chart-ink: #1b1d27; --chart-muted: #565a6a; --chart-grid: #c5c9d4;
-  --chart-line: #a9afc0; --chart-strong: #8a5a12; --chart-accent: #b23a22;
-  --chart-selection: #263b36; --chart-selection-fill: #f6f1e7;
-  --chart-star: #56615b; --chart-focus: #246a8b;
-  --chart-body-sun: #9a482e; --chart-body-moon: #263b36;
-  --chart-body-mercury: #566f76; --chart-body-venus: #76586c;
-  --chart-body-mars: #a04434; --chart-body-jupiter: #776123;
-  --chart-body-saturn: #385e51; --chart-body-uranus: #3c6b78;
-  --chart-body-neptune: #5b608b; --chart-body-pluto: #795d48;
-  --chart-body-rahu: #725018; --chart-body-ketu: #6c4967; --chart-body-earth: #385e51;
-  --chart-aspect-conjunction: #285a6a; --chart-aspect-sextile: #4c5d55;
-  --chart-aspect-square: #725018; --chart-aspect-trine: #3a5f85;
-  --chart-aspect-opposition: #6c4967; --chart-aspect-reception: #73503c;
-  --chart-aspect-drishti: #285a6a;
-  --chart-ring-1: #285a6a; --chart-ring-2: #6c4967; --chart-ring-3: #725018;
-  --chart-ring-4: #3a5f85; --chart-ring-5: #4c5d55; --chart-ring-6: #73503c;
-  --chart-ring-7: #555980; --chart-ring-8: #3e6b63;
+  --chart-bg: var(--ui-canvas); --chart-surface: var(--ui-surface); --chart-sector-fill: var(--ui-surface-2);
+  --chart-ink: var(--ui-ink); --chart-muted: var(--ui-muted); --chart-grid: var(--ui-border);
+  --chart-line: #a9a69f; --chart-strong: #8a5a06; --chart-accent: #c5352a;
+  --chart-selection: var(--ui-ink); --chart-selection-fill: var(--ui-surface-2);
+  --chart-star: #5e5c58; --chart-focus: var(--ui-focus);
+  --chart-body-sun: #c98a00; --chart-body-moon: #5b6472;
+  --chart-body-mercury: #1f7f7d; --chart-body-venus: #a83a70;
+  --chart-body-mars: #c5352a; --chart-body-jupiter: #6b4197;
+  --chart-body-saturn: #7d5a2e; --chart-body-uranus: #1c74a0;
+  --chart-body-neptune: #4048a0; --chart-body-pluto: #7a3f78;
+  --chart-body-rahu: #5d6d14; --chart-body-ketu: #8a4a1c; --chart-body-earth: #2f7f48;
+  --chart-aspect-conjunction: #17171a; --chart-aspect-sextile: #2f7f48;
+  --chart-aspect-square: #c5352a; --chart-aspect-trine: #255f9f;
+  --chart-aspect-opposition: #7f4a9f; --chart-aspect-reception: #7d5a2e;
+  --chart-aspect-drishti: #1f7f7d;
+  --chart-ring-1: #1f7f7d; --chart-ring-2: #a83a70; --chart-ring-3: #8a5a06;
+  --chart-ring-4: #255f9f; --chart-ring-5: #2f7f48; --chart-ring-6: #c5352a;
+  --chart-ring-7: #6b4197; --chart-ring-8: #7d5a2e;
   --chart-record-claim: #315d50; --chart-record-source: #8b543a;
   --chart-record-person: #5d617e; --chart-record-tradition: #776e39; --chart-record-entity: #506f74;
   --chart-glow-opacity: 0; --chart-aspect-opacity-boost: 0; --chart-depth-opacity: .04; --chart-depth-color: #acbac2;
@@ -68,29 +68,29 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
   --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: var(--chart-bg);
 }
 :root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
-  --chart-bg: #08090f; --chart-surface: #0b0d15; --chart-sector-fill: #10131d;
-  --chart-ink: #f6efe2; --chart-muted: #b9bccb; --chart-grid: #434a63;
-  --chart-line: #5a627e; --chart-strong: #e9bd62; --chart-accent: #ffd35c;
-  --chart-selection: #ffffff; --chart-selection-fill: #1a1e2c;
-  --chart-star: #d8e4ff; --chart-focus: #8fd0ff;
-  --chart-body-sun: #ffd35c; --chart-body-moon: #eef2ff;
-  --chart-body-mercury: #5fe0c8; --chart-body-venus: #ff9ac2;
-  --chart-body-mars: #ff6a55; --chart-body-jupiter: #b69bff;
-  --chart-body-saturn: #d9b072; --chart-body-uranus: #62cfff;
-  --chart-body-neptune: #7f94ff; --chart-body-pluto: #c07be8;
-  --chart-body-rahu: #8eff88; --chart-body-ketu: #ffab56; --chart-body-earth: #67f0a7;
-  --chart-aspect-conjunction: #7fe3f0; --chart-aspect-sextile: #5fd6a5;
-  --chart-aspect-square: #ffae5a; --chart-aspect-trine: #6fb0ff;
-  --chart-aspect-opposition: #ff6f91; --chart-aspect-reception: #c792ff;
-  --chart-aspect-drishti: #67f5e5;
-  --chart-ring-1: #7fe3f0; --chart-ring-2: #ff6f91; --chart-ring-3: #ffae5a;
-  --chart-ring-4: #6fb0ff; --chart-ring-5: #5fd6a5; --chart-ring-6: #e9bd62;
-  --chart-ring-7: #b69bff; --chart-ring-8: #8fd0ff;
-  --chart-record-claim: #41ffc0; --chart-record-source: #ffad42;
-  --chart-record-person: #b5a0ff; --chart-record-tradition: #ffe070; --chart-record-entity: #35e9ff;
-  --chart-glow-opacity: .22; --chart-aspect-opacity-boost: .18; --chart-depth-opacity: .25; --chart-depth-color: #16304a;
+  --chart-bg: #131315; --chart-surface: #18181b; --chart-sector-fill: #1f1f23;
+  --chart-ink: #f3f1ec; --chart-muted: #b3b0aa; --chart-grid: #3a3a3f;
+  --chart-line: #5c5c63; --chart-strong: #f0bf5e; --chart-accent: #f7d046;
+  --chart-selection: #ffffff; --chart-selection-fill: #2c2c30;
+  --chart-star: #e6e3dc; --chart-focus: #8fbdf0;
+  --chart-body-sun: #f7d046; --chart-body-moon: #dfe3ea;
+  --chart-body-mercury: #4fc3bd; --chart-body-venus: #ee86b4;
+  --chart-body-mars: #f0695c; --chart-body-jupiter: #b48ad6;
+  --chart-body-saturn: #d8b076; --chart-body-uranus: #6bbde4;
+  --chart-body-neptune: #8f97f0; --chart-body-pluto: #cf8fcb;
+  --chart-body-rahu: #c3d65c; --chart-body-ketu: #f29b66; --chart-body-earth: #74c98c;
+  --chart-aspect-conjunction: #f3f1ec; --chart-aspect-sextile: #74c98c;
+  --chart-aspect-square: #f0695c; --chart-aspect-trine: #7db4ee;
+  --chart-aspect-opposition: #c79be4; --chart-aspect-reception: #d8b076;
+  --chart-aspect-drishti: #4fc3bd;
+  --chart-ring-1: #4fc3bd; --chart-ring-2: #ee86b4; --chart-ring-3: #f0bf5e;
+  --chart-ring-4: #7db4ee; --chart-ring-5: #74c98c; --chart-ring-6: #f0695c;
+  --chart-ring-7: #b48ad6; --chart-ring-8: #d8b076;
+  --chart-record-claim: #74c98c; --chart-record-source: #f0bf5e;
+  --chart-record-person: #b48ad6; --chart-record-tradition: #f7d046; --chart-record-entity: #4fc3bd;
+  --chart-glow-opacity: 0; --chart-aspect-opacity-boost: 0; --chart-depth-opacity: 0; --chart-depth-color: #16304a;
   --chart-planet-core: #000000; --chart-planet-highlight: #ffffff; --chart-planet-detail-opacity: .7;
-  --chart-planet-surface-opacity: 1; --chart-planet-selected-glyph: var(--chart-ink);
+  --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: var(--chart-bg);
 }
 /* The validated bootstrap applies before CSS, so even the first body paint
    uses the selected canvas while the calculation modules are loading. */

@@ -73,7 +73,7 @@ async function mountKutaHeat(ak) {
 export function initKuta() {
   for (const p of ['ka', 'kb']) {
     wireCitySelect($(p + '-city'), $(p + '-lat'), $(p + '-lon'), $(p + '-offset'));
-    attachPersonPicker($(p + '-picker-anchor'), fieldsOf(p));
+    attachPersonPicker($(p + '-picker-anchor'), fieldsOf(p), { mine: false });
   }
   $('ku-form').addEventListener('submit', e => { e.preventDefault(); compute(); });
   $('ku-variant').addEventListener('change', () => { if ($('ku-ashtakuta').dataset.ready) compute(); });

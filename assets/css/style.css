@@ -178,29 +178,29 @@ fieldset .field { min-width: 0; }
 
 /* ---- Chart wheel SVG ---- */
 .chart-wheel { display:block; margin: 0 auto; max-width: 100%; height: auto; }
-.wheel-ring { fill: #fffdf6; stroke: #cbbd9c; stroke-width: 1; }
-.wheel-ring:first-of-type { fill: #fbf4e3; }
-.sign-div { stroke: #cbbd9c; stroke-width: 1; }
-.cusp { stroke: #c2b48f; stroke-width: 1; stroke-dasharray: 3 3; }
-.cusp-angle { stroke: #8a6a2a; stroke-width: 1.8; }
-.sign-glyph { font-size: 17px; }
+svg:not(.chart-wheel) .wheel-ring { fill: #fffdf6; stroke: #cbbd9c; stroke-width: 1; }
+svg:not(.chart-wheel) .wheel-ring:first-of-type { fill: #fbf4e3; }
+svg:not(.chart-wheel) .sign-div { stroke: #cbbd9c; stroke-width: 1; }
+svg:not(.chart-wheel) .cusp { stroke: #c2b48f; stroke-width: 1; stroke-dasharray: 3 3; }
+svg:not(.chart-wheel) .cusp-angle { stroke: #8a6a2a; stroke-width: 1.8; }
+svg:not(.chart-wheel) .sign-glyph { font-size: 17px; }
 .elem-fire { fill: var(--fire); } .elem-earth { fill: var(--earth); }
 .elem-air { fill: var(--air); } .elem-water { fill: var(--water); }
-.house-num { font-size: 11px; fill: #6d6247; font-family: var(--sans); }
-.angle-label { font-size: 10px; fill: #6b5a2a; font-family: var(--sans); font-weight: 700; letter-spacing:.05em; }
-.planet-tick { stroke: #c7b88f; stroke-width: .8; }
-.planet-glyph { font-size: 19px; fill: #2a2419; }
-.planet-deg { font-size: 9px; fill: #6b6354; font-family: var(--sans); }
-.planet.benefic .planet-glyph { fill: var(--benefic); }
-.planet.malefic .planet-glyph { fill: var(--malefic); }
-.planet.lum .planet-glyph { fill: var(--lum); }
-.planet.neutral .planet-glyph { fill: var(--neutral); }
-.planet.point .planet-glyph { fill: #7b6f8f; font-size: 16px; }
-.aspect-line { stroke-width: 1.1; opacity: .6; fill: none; }
-.aspect-line.asp-soft { stroke: #2f7d4f; }
-.aspect-line.asp-hard { stroke: #b23b2e; }
-.aspect-line.asp-conj { stroke: #8a6a2a; }
-.aspect-line.separating { stroke-dasharray: 4 4; opacity: .4; }
+svg:not(.chart-wheel) .house-num { font-size: 11px; fill: #6d6247; font-family: var(--sans); }
+svg:not(.chart-wheel) .angle-label { font-size: 10px; fill: #6b5a2a; font-family: var(--sans); font-weight: 700; letter-spacing:.05em; }
+svg:not(.chart-wheel) .planet-tick { stroke: #c7b88f; stroke-width: .8; }
+svg:not(.chart-wheel) .planet-glyph { font-size: 19px; fill: #2a2419; }
+svg:not(.chart-wheel) .planet-deg { font-size: 9px; fill: #6b6354; font-family: var(--sans); }
+svg:not(.chart-wheel) .planet.benefic .planet-glyph { fill: var(--benefic); }
+svg:not(.chart-wheel) .planet.malefic .planet-glyph { fill: var(--malefic); }
+svg:not(.chart-wheel) .planet.lum .planet-glyph { fill: var(--lum); }
+svg:not(.chart-wheel) .planet.neutral .planet-glyph { fill: var(--neutral); }
+svg:not(.chart-wheel) .planet.point .planet-glyph { fill: #7b6f8f; font-size: 16px; }
+svg:not(.chart-wheel) .aspect-line { stroke-width: 1.1; opacity: .6; fill: none; }
+svg:not(.chart-wheel) .aspect-line.asp-soft { stroke: #2f7d4f; }
+svg:not(.chart-wheel) .aspect-line.asp-hard { stroke: #b23b2e; }
+svg:not(.chart-wheel) .aspect-line.asp-conj { stroke: #8a6a2a; }
+svg:not(.chart-wheel) .aspect-line.separating { stroke-dasharray: 4 4; opacity: .4; }
 
 /* ---- Chart results layout ---- */
 .chart-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
@@ -1140,9 +1140,9 @@ button .icon, a .icon { margin-right: .35em; }
 
 /* -- hover/focus state on any data figure (dataviz §2; opacity-only, RM-safe) -- */
 .chart-wheel.has-focus .aspect-line:not(.is-hot),
-.chart-wheel.has-focus .asp-conj-bracket:not(.is-hot) { opacity: .12; }
-.chart-wheel.has-focus .planet:not(.is-hot) { opacity: .35; }
-.chart-wheel .aspect-line.is-hot { opacity: .95; }
+.chart-wheel.has-focus .asp-conj-bracket:not(.is-hot) { opacity: .1 !important; }
+.chart-wheel.has-focus .planet:not(.is-hot) { opacity: .3; }
+.chart-wheel .aspect-line.is-hot { opacity: 1 !important; }
 [data-el].is-hot { outline: none; }
 table.has-focus .grid-cell:not(.is-hot) { opacity: .45; }
 

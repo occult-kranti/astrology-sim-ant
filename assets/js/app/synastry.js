@@ -49,7 +49,7 @@ const motionOK = () => { try { return matchMedia('(prefers-reduced-motion: no-pr
 export function initSynastry() {
   for (const p of ['sa', 'sb']) {
     wireCitySelect($(p + '-city'), $(p + '-lat'), $(p + '-lon'), $(p + '-offset'));
-    attachPersonPicker($(p + '-picker-anchor'), fieldsOf(p));
+    attachPersonPicker($(p + '-picker-anchor'), fieldsOf(p), { mine: p === 'sa' });
   }
   $('sy-form').addEventListener('submit', e => { e.preventDefault(); doCompute(); });
   const swap = $('sy-swap'); if (swap) swap.addEventListener('click', () => { swapAB(); compute(); });

@@ -6,6 +6,7 @@
 //  Picatrix layers.
 // ============================================================================
 import { listPersons, savePerson, removePerson } from './state.js';
+import { getMe } from './me.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -16,20 +17,14 @@ export function attachPersonPicker(anchorEl, fields, opts = {}) {
   if (!anchorEl || !anchorEl.insertAdjacentElement) return null;
   const box = document.createElement('div');
   box.className = 'person-picker small';
-  box.style.margin = '.5rem 0 .2rem';
 
   const val = el => (el && el.value != null ? el.value : '');
 
   function render(selId = '') {
     const persons = listPersons();
-    box.innerHTML =
-      `<label style="display:inline-flex;align-items:center;gap:.35rem">👤 <b>Saved people</b>
-        <select class="person-sel"><option value="">— none —</option>${persons.map(p =>
-          `<option value="${esc(p.id)}"${p.id === selId ? ' selected' : ''}>${esc(p.name)}${p.bdate ? ' · ' + esc(p.bdate) : ''}</option>`).join('')}</select></label>
-       <span style="margin-left:.6rem;white-space:nowrap"><input class="person-name" type="text" placeholder="name to save as" style="width:9rem">
-         <button type="button" class="btn-secondary sm person-save">Save this birth moment</button></span>
-       ${selId ? '<a href="#" class="person-remove" style="margin-left:.5rem">remove</a>' : ''}
-       <span class="person-status muted" style="margin-left:.5rem"></span>`;
+    box.innerHTML = `<label class="field">Saved people<select class="person-sel"><option value="">${persons.length ? 'Choose' : 'No one yet'}</option>${persons.map(p => `<option value="${esc(p.id)}"${p.id === selId ? ' selected' : ''}>${esc(p.name)}${p.bdate ? ', ' + esc(p.bdate) : ''}</option>`).join('')}</select></label>
+      <details class="person-add"><summary>Save this birth</summary><span><input class="person-name" type="text" placeholder="Name" aria-label="Name to save this birth under"><button type="button" class="btn-secondary sm person-save">Save</button></span></details>
+      ${selId ? '<button type="button" class="lk person-remove">Remove</button>' : ''}<span class="person-status muted" role="status"></span>`;
 
     const status = m => { const s = box.querySelector('.person-status'); if (s) s.textContent = m || ''; };
 
@@ -39,7 +34,7 @@ export function attachPersonPicker(anchorEl, fields, opts = {}) {
       if (!p) return;
       const set = (el, v) => { if (el && v != null && v !== '') el.value = v; };
       set(fields.bdate, p.bdate); set(fields.btime, p.btime); set(fields.boffset, p.boffset);
-      set(fields.blat, p.blat); set(fields.blon, p.blon);
+      set(fields.blat, p.blat); set(fields.blon, p.blon); fields.blat?.dispatchEvent(new Event('wb:sync'));
       status(`Loaded ${p.name}.`);
       if (typeof opts.onSelect === 'function') { try { opts.onSelect(p); } catch (e) { /* non-fatal */ } }
     });
@@ -68,5 +63,12 @@ export function attachPersonPicker(anchorEl, fields, opts = {}) {
 
   render();
   anchorEl.insertAdjacentElement('afterend', box);
+  // the birthday typed once under "You" fills an empty birth form by itself
+  const me = getMe();
+  if (me && !location.search && opts.mine !== false) setTimeout(() => {
+    const p = listPersons().find(x => x.bdate === me.date && x.btime === me.time); if (p) box.querySelector('.person-sel').value = p.id;
+    for (const [k, v] of [['bdate', me.date], ['btime', me.time], ['boffset', me.offset], ['blat', me.lat], ['blon', me.lon]]) if (fields[k]) fields[k].value = v;
+    fields.blat?.dispatchEvent(new Event('wb:sync')); try { opts.onSelect?.({ name: me.name || 'Me', bdate: me.date, btime: me.time, boffset: String(me.offset), blat: String(me.lat), blon: String(me.lon) }); } catch { /* the form is filled either way */ }
+  }, 0);
   return box;
 }

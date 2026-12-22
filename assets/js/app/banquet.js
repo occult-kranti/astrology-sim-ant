@@ -2,7 +2,7 @@
 // they really are today.
 import { mountChrome } from './shared.js';
 import { DISHES, SIDES } from '../core/banquet.js';
-import { figure } from '../core/planet-figures.js';
+import { planetDisc } from '../core/disc.js';
 import { castChart, signOf, SIGN_GLYPHS } from '../core/astro.js';
 import { openPlanet } from './planet-card.js';
 import { esc, R } from './chrome.js';
@@ -12,7 +12,7 @@ const TALL = innerWidth < 700, [W, H, CX, CY, RX, RY] = TALL ? [700, 940, 350, 4
 let pick = signOf(c.planets.Sun.lon).index;
 const seats = (() => { const a = at.map(q => ({ ...q, s: q.lon })).sort((x, y) => x.s - y.s); for (let k = 0; k < 60; k++) for (let i = 0; i < a.length; i++) { const b = a[(i + 1) % a.length], gap = ((b.s - a[i].s) % 360 + 360) % 360; if (gap < 19) { a[i].s -= (19 - gap) / 2; b.s += (19 - gap) / 2; } } return a; })();
 function table() {
-  const figs = seats.map(q => { const [x, y] = pos(q.s, TALL ? 1.1 : 1.12), s = (y < CY ? 104 : 124) * (TALL ? 1.24 : 1); return { y, h: `<g class="bq-g" data-p="${q.n}" tabindex="0" role="button" aria-label="${q.n}, sitting at ${DISHES[q.i].sign}" transform="translate(${(x - s / 2).toFixed(1)} ${(y - s * (y < CY ? .92 : .4)).toFixed(1)})">${figure(q.n, s)}</g>` }; });
+  const figs = seats.map(q => { const [x, y] = pos(q.s, TALL ? 1.1 : 1.12), s = (y < CY ? 104 : 124) * (TALL ? 1.24 : 1); return { y, h: `<g class="bq-g" data-p="${q.n}" tabindex="0" role="button" aria-label="${q.n}, sitting at ${DISHES[q.i].sign}" transform="translate(${(x - s / 2).toFixed(1)} ${(y - s * (y < CY ? .92 : .4)).toFixed(1)})">${planetDisc(q.n, q.lon, s)}</g>` }; });
   $('bq-table').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="A round table with twelve dishes. The seven planets sit at the signs they are in today.">${figs.filter(f => f.y < CY).sort((a, b) => a.y - b.y).map(f => f.h).join('')}
     <ellipse cx="${CX}" cy="${CY + 16}" rx="${RX}" ry="${RY}" fill="#5e3a20"/><ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="#f3ecdf"/><ellipse cx="${CX}" cy="${CY}" rx="${RX - 14}" ry="${RY - 10}" fill="none" stroke="#b23a22" stroke-width="2.500"/><ellipse cx="${CX}" cy="${CY}" rx="${RX - 22}" ry="${RY - 16}" fill="none" stroke="#b23a22" stroke-width="1"/>
     <g transform="translate(${CX - 72} ${CY - 74})">${pudding()}</g>

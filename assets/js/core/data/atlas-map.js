@@ -1,22 +1,19 @@
 // atlas-map.js — the one map of the site. The side bar, search, breadcrumbs,
 // home page, "Connected" panels and the connections web all read from here.
+// Eight rooms, each with one color. A '#…' line starts a named shelf inside a
+// room, so that traditions which only share a subject are never run together.
 // Each item: [key, path, title, one plain line, tags]. A child list follows
 // where a wing has rooms of its own. Tags tie pages to planets and topics.
-export const GROUPS = [
-  { id: 'today', label: 'Today', hue: 'ochre', icon: 'sun', line: 'What the sky is doing now', items: [
-    ['home', 'index.html', 'Home', 'The sky at this moment, in 3D'],
-    ['today', 'pages/today.html', 'Your fortnight', 'This week and next, with every calendar’s name for the day', 'calendar moon hours'],
+const ROOMS = [
+  { id: 'today', label: 'Today', hue: 'today', icon: 'sun', line: 'What the sky is doing now', items: [
+    ['home', 'index.html', 'Home', 'The sky at this moment, in 3D', ''],
+    ['today', 'pages/today.html', 'This fortnight', 'This week and next, with every calendar’s name for the day', 'calendar moon hours'],
     ['now', 'pages/now.html', 'Right now', 'The live sky and what each rulebook makes of it', 'planets moon hours election'],
     ['phours', 'pages/book1/planetary-hours.html', 'Planetary hours', 'Which planet rules this hour, and the next', 'hours planets lilly'],
     ['worldevents', 'pages/world-events.html', 'World events', 'The next two months of dates, with historical readings', 'calendar history'],
   ] },
-  { id: 'charts', label: 'Charts', hue: 'coral', icon: 'wheel', line: 'Cast one, turn it, read it', items: [
-    ['sphere', 'pages/sphere.html', 'The celestial sphere', 'Any moment as a globe you can turn', 'planets signs houses aspects 3d'],
-    ['workbench', 'pages/workbench.html', 'The Workbench', 'One moment through every calculation', 'planets signs houses aspects dignity'],
-    ['desktop', 'pages/desktop.html', 'Chart studio', 'Keep charts, set two side by side', 'planets aspects'],
-    ['birthreading', 'pages/birth-reading.html', 'Private birth reading', 'One birth in three frames, kept on your device', 'planets houses vedic'],
-    ['nativity', 'pages/book3/nativity.html', 'Birth chart', 'Lilly’s judgment of a nativity', 'planets houses lilly birth'],
-    ['horary', 'pages/book2/horary.html', 'Ask a question', 'A horary chart for the moment you ask', 'planets houses lilly aspects'],
+  { id: 'you', label: 'You', hue: 'you', icon: 'wheel', line: 'Your chart, and what the years do to it', items: [
+    ['mychart', 'pages/my-chart.html', 'My chart', 'Your birth chart in plain words', 'planets signs houses aspects birth'],
     ['transits', 'pages/transits.html', 'Transits', 'Today’s planets against a birth chart', 'planets aspects birth time'],
     ['synastry', 'pages/synastry.html', 'Two charts', 'Every aspect between two people', 'aspects birth venus mars'],
     ['timelords', 'pages/timelords.html', 'Time lords', 'Which planet rules which years of a life', 'planets birth time'],
@@ -25,15 +22,48 @@ export const GROUPS = [
       ['astroplaces', 'pages/astro-places.html', 'Compare places', 'Cities, distances and crossings'],
       ['astromethod', 'pages/astrocartography-method.html', 'How the lines work', 'The geometry, step by step'],
     ]],
-    ['dignities', 'pages/book1/dignities.html', 'Dignity calculator', 'How strong is this planet here?', 'planets signs dignity lilly'],
+    ['sphere', 'pages/sphere.html', 'The celestial sphere', 'Any moment as a globe you can turn', 'planets signs houses aspects 3d'],
+    '#The books’ own methods',
+    ['nativity', 'pages/book3/nativity.html', 'Birth chart', 'Lilly’s judgment of a nativity', 'planets houses lilly birth'],
+    ['birthreading', 'pages/birth-reading.html', 'Private birth reading', 'One birth in three frames, kept on your device', 'planets houses vedic'],
+    '#The Indian tradition',
+    ['vedic', 'pages/vedic/index.html', 'Vedic chart', 'Sidereal signs, divisions, strengths and periods', 'planets houses vedic', [
+      ['vedicyogas', 'pages/vedic/yogas.html', 'Yogas', 'Combinations found in a chart'],
+      ['vedicdelineation', 'pages/vedic/delineation.html', 'House readings', 'Two texts, side by side'],
+      ['vediccourse', 'pages/vedic/course.html', 'A course in Jyotiṣa', 'The theory in order'],
+    ]],
+    ['tajika', 'pages/tajika.html', 'Tājika year', 'The Indo-Persian annual chart', 'sun vedic time birth'],
+    ['tithipravesha', 'pages/tithi-pravesha.html', 'Tithi-praveśa', 'Your lunar birthday', 'moon sun vedic birth'],
+    ['kuta', 'pages/kuta.html', 'Kūṭa matching', 'The eight-point marriage score', 'moon vedic birth'],
+    '#Workbenches',
+    ['workbench', 'pages/workbench.html', 'The Workbench', 'One moment through every calculation', 'planets signs houses aspects dignity'],
+    ['desktop', 'pages/desktop.html', 'Chart studio', 'Keep charts, set two side by side', 'planets aspects'],
     ['handcalc', 'pages/handcalc.html', 'Cast one by hand', 'Tables, pencil and logarithms', 'math houses history'],
-    ['studio', 'pages/studio.html', 'Live symbol studio', 'Charts, squares and name traces from one live moment', 'planets kamea letters'],
     ['readinglab', 'pages/reading-lab.html', 'Reading lab', 'Two schools read the same chart', 'planets vedic compare'],
+  ] },
+  { id: 'ask', label: 'Ask', hue: 'ask', icon: 'cards', line: 'Cards, coins and question charts', items: [
+    ['tarot', 'pages/tarot.html', 'Tarot', 'Lay a spread', 'oracle planets signs'],
+    ['iching', 'pages/iching.html', 'I Ching', 'Six lines from three coins', 'oracle'],
+    ['runes', 'pages/runes.html', 'Runes', 'The Elder Futhark', 'oracle letters'],
+    ['geomancy', 'pages/geomancy.html', 'Geomancy', 'Sixteen figures and a shield', 'oracle houses planets'],
+    '#Charts for a question',
+    ['horary', 'pages/book2/horary.html', 'Ask a question', 'A horary chart for the moment you ask', 'planets houses lilly aspects'],
+    ['prasna', 'pages/prasna.html', 'Praśna and KP', 'Questions, the Indian way', 'houses vedic planets'],
+    '#With an assistant',
     ['autopilot', 'pages/autopilot.html', 'Grand Orchestrator', 'One question to every engine, with your own AI key', 'ai'],
   ] },
-  { id: 'calendars', label: 'Calendars and time', hue: 'sky', icon: 'calendar', line: 'Thirteen ways to name a day', items: [
+  { id: 'choose', label: 'Pick a time', hue: 'choose', icon: 'hourglass', line: 'Find a good day, by old rules', items: [
+    ['election', 'pages/picatrix/election.html', 'Election', 'Score a moment for a purpose', 'election moon hours lilly picatrix'],
+    ['moments', 'pages/moments.html', 'Moment scanner', 'Every rulebook on one timeline', 'election time moon'],
+    ['talisman', 'pages/picatrix/talisman.html', 'Talisman workshop', 'Moment, metal, image and prayer', 'election planets picatrix kamea'],
+    '#The Indian tradition',
+    ['muhurta', 'pages/muhurta.html', 'Muhūrta', 'The Indian way to choose a time', 'election vedic moon'],
+  ] },
+  { id: 'calendars', label: 'Calendars', hue: 'calendars', icon: 'calendar', line: 'Many ways to name one day', items: [
     ['calendarwheel', 'pages/calendar-wheel.html', 'The calendar wheel', 'Turn eight calendars like a brass volvelle', 'calendar 3d moon hours'],
     ['yeartunnel', 'pages/year-tunnel.html', 'The year tunnel', 'Fly through a year of planets', 'calendar 3d planets dignity time moon'],
+    ['calendars', 'pages/calendars.html', 'Convert, pray, face', 'Date converter, prayer times and directions', 'calendar map'],
+    ['calendarcompare', 'pages/calendar-compare.html', 'Compare one moment', 'The same instant in every tradition', 'calendar vedic moon'],
     ['calendaratlas', 'pages/calendar-atlas.html', 'Calendar atlas', 'Every calendar on one sky chart', 'calendar planets', [
       ['atlaswestern', 'pages/calendars/western.html', 'Western', 'Gregorian, Julian, Easter and Lilly'],
       ['atlasvedic', 'pages/calendars/vedic.html', 'Indian', 'Tithi, nakshatra and the solar year'],
@@ -41,27 +71,47 @@ export const GROUPS = [
       ['atlashebrew', 'pages/calendars/hebrew.html', 'Hebrew', 'Moon months in a Sun year'],
       ['atlaschinese', 'pages/calendars/chinese.html', 'Chinese', 'Twenty-four solar terms'],
     ]],
-    ['calendarcompare', 'pages/calendar-compare.html', 'Compare one moment', 'The same instant in every tradition', 'calendar vedic moon'],
     ['calendartimeline', 'pages/calendar-timeline.html', 'Chart timeline', 'One slider moves every chart and calendar', 'calendar planets time'],
-    ['calendars', 'pages/calendars.html', 'Convert, pray, face', 'Date converter, prayer times and directions', 'calendar map'],
     ['calendarsearch', 'pages/calendar-search.html', 'Date search lab', 'Find days that match a pattern, and test it', 'calendar research moon'],
     ['eventhorizon', 'pages/event-horizon.html', 'Event horizon', 'Every date to 2031', 'calendar time research'],
+    '#History by date',
     ['cycles', 'pages/cycles.html', 'Cycles of history', 'Great conjunctions and eclipses', 'jupiter saturn sun moon history time'],
-    ['thelemictimes', 'pages/thelemic-times.html', 'Thelemic times', 'Era Legis and the four daily stations', 'calendar sun esoteric'],
     ['countrycalendars', 'pages/country-calendars.html', 'Country histories', 'Founding dates and what is not known about them', 'calendar history research'],
     ['newtonchronology', 'pages/newton-chronology.html', 'Newton’s numbers', '2060, and how he got there', 'calendar history math'],
     ['eschatologyatlas', 'pages/eschatology-atlas.html', 'End-times atlas', 'Claims about the last days, traced to their sources', 'history research'],
+    ['thelemictimes', 'pages/thelemic-times.html', 'Thelemic times', 'Era Legis and the four daily stations', 'calendar sun esoteric'],
   ] },
-  { id: 'moments', label: 'Choose a moment', hue: 'rose', icon: 'hourglass', line: 'The art of picking a time', items: [
-    ['election', 'pages/picatrix/election.html', 'Election', 'Score a moment for a purpose', 'election moon hours lilly picatrix'],
-    ['muhurta', 'pages/muhurta.html', 'Muhūrta', 'The Indian way to choose a time', 'election vedic moon'],
-    ['moments', 'pages/moments.html', 'Moment scanner', 'Every rulebook on one timeline', 'election time moon'],
-    ['talisman', 'pages/picatrix/talisman.html', 'Talisman workshop', 'Moment, metal, image and prayer', 'election planets picatrix kamea'],
-  ] },
-  { id: 'lilly', label: 'William Lilly, 1647', hue: 'ochre', icon: 'quill', line: 'Christian Astrology, book by book', items: [
+  { id: 'symbols', label: 'Symbols', hue: 'symbols', icon: 'seal', line: 'Planets, signs, seals and scents', items: [
     ['planets', 'pages/planets.html', 'The seven planets', 'Rulerships, places now, dates and lessons for each', 'planets dignity 3d'],
     ['signs', 'pages/signs.html', 'The twelve signs', 'Each sign with its star card, ruler and terms', 'signs dignity'],
     ['houses', 'pages/houses.html', 'The twelve houses', 'What each part of the chart is about', 'houses'],
+    ['dignities', 'pages/book1/dignities.html', 'Dignity calculator', 'How strong is this planet here?', 'planets signs dignity lilly'],
+    ['connections', 'pages/connections.html', 'The web of connections', 'Planets, signs, stones, letters and pages in one net', '3d planets signs'],
+    '#Image magic',
+    ['picatrix', 'pages/picatrix/index.html', 'Picatrix', 'The great book of star magic, as history', 'picatrix moon planets', [
+      ['mansions', 'pages/picatrix/mansions.html', '28 lunar mansions', 'The Moon’s lodging for each night'],
+      ['faces', 'pages/picatrix/faces.html', '36 faces', 'A figure for every ten degrees'],
+      ['stars', 'pages/picatrix/stars.html', '15 fixed stars', 'Their stones, herbs and seals'],
+      ['correspondences', 'pages/picatrix/correspondences.html', 'Correspondences', 'Metals, stones, scents and colors'],
+      ['kameas', 'pages/picatrix/kameas.html', 'Magic squares', 'Seven planetary squares and their sigils'],
+      ['prayers', 'pages/picatrix/prayers.html', 'Prayers and spirits', 'What was said to each planet'],
+    ]],
+    ['incense', 'pages/incense.html', 'Incense', 'What was burned, for whom, and when', 'planets hours picatrix'],
+    ['sigilstudio', 'pages/sigil-studio.html', 'Sigil studio', 'Turn a phrase into a drawing', 'letters kamea'],
+    ['studio', 'pages/studio.html', 'Live symbol studio', 'Charts, squares and name traces from one live moment', 'planets kamea letters'],
+    '#The Tree of Life',
+    ['kabbalah', 'pages/kabbalah.html', 'Tree of Life', 'Ten spheres, twenty-two paths and letter sums', 'planets letters 3d'],
+    '#The Indian tradition',
+    ['rasa', 'pages/rasa.html', 'Rasaśāstra', 'Mercury alchemy and number squares', 'mercury kamea vedic math'],
+    ['abhichara', 'pages/abhichara/index.html', 'Abhicāra', 'Indian ritual magic, described as history', 'vedic history', [
+      ['abhi-ath', 'pages/abhichara/atharvan.html', 'The Atharvan roots', 'The oldest layer'],
+      ['abhi-six', 'pages/abhichara/six-acts.html', 'The six acts', 'What the texts list'],
+      ['abhi-src', 'pages/abhichara/sources.html', 'Texts and scholars', 'Where this comes from'],
+    ]],
+  ] },
+  { id: 'library', label: 'Library', hue: 'library', icon: 'book', line: 'Old books, and the people behind them', items: [
+    ['gallery', 'pages/gallery.html', 'The picture room', 'Every old picture here, with its story and source', 'history art'],
+    '#William Lilly, 1647',
     ['book1', 'pages/book1/index.html', 'Book I: the grammar', 'Planets, signs, houses and strength', 'planets signs houses dignity lilly', [
       ['book1ref', 'pages/book1/reference.html', 'Signs, planets, houses', 'Lilly’s own descriptions'],
       ['book1deg', 'pages/book1/degrees.html', 'Degree tables', 'Lucky, pitted and lame degrees'],
@@ -77,53 +127,11 @@ export const GROUPS = [
     ]],
     ['read', 'pages/read.html', 'Read the original', 'Chapter list and free scans', 'books lilly'],
     ['banquet', 'pages/banquet.html', 'Lilly’s Christmas table', 'A 1653 joke with a dish for every sign', 'signs history fun'],
-  ] },
-  { id: 'magic', label: 'Image and spirit', hue: 'verdigris', icon: 'seal', line: 'Picatrix, squares and the Tree', items: [
-    ['picatrix', 'pages/picatrix/index.html', 'Picatrix', 'The great book of star magic, as history', 'picatrix moon planets', [
-      ['mansions', 'pages/picatrix/mansions.html', '28 lunar mansions', 'The Moon’s lodging for each night'],
-      ['faces', 'pages/picatrix/faces.html', '36 faces', 'A figure for every ten degrees'],
-      ['stars', 'pages/picatrix/stars.html', '15 fixed stars', 'Their stones, herbs and seals'],
-      ['correspondences', 'pages/picatrix/correspondences.html', 'Correspondences', 'Metals, stones, scents and colors'],
-      ['kameas', 'pages/picatrix/kameas.html', 'Magic squares', 'Seven planetary squares and their sigils'],
-      ['prayers', 'pages/picatrix/prayers.html', 'Prayers and spirits', 'What was said to each planet'],
-    ]],
-    ['incense', 'pages/incense.html', 'Incense', 'What was burned, for whom, and when', 'planets hours picatrix'],
-    ['kabbalah', 'pages/kabbalah.html', 'Tree of Life', 'Ten spheres, twenty-two paths and letter sums', 'planets letters 3d'],
-    ['sigilstudio', 'pages/sigil-studio.html', 'Sigil studio', 'Turn a phrase into a drawing', 'letters kamea'],
-    ['abhichara', 'pages/abhichara/index.html', 'Abhicāra', 'Indian ritual magic, described as history', 'vedic history', [
-      ['abhi-ath', 'pages/abhichara/atharvan.html', 'The Atharvan roots', 'The oldest layer'],
-      ['abhi-six', 'pages/abhichara/six-acts.html', 'The six acts', 'What the texts list'],
-      ['abhi-src', 'pages/abhichara/sources.html', 'Texts and scholars', 'Where this comes from'],
-    ]],
-    ['rasa', 'pages/rasa.html', 'Rasaśāstra', 'Mercury alchemy and number squares', 'mercury kamea vedic math'],
-  ] },
-  { id: 'india', label: 'Indian astrology', hue: 'saffron', icon: 'lotus', line: 'The sidereal sky', items: [
-    ['vedic', 'pages/vedic/index.html', 'Vedic chart', 'Sidereal signs, divisions, strengths and periods', 'planets houses vedic', [
-      ['vedicyogas', 'pages/vedic/yogas.html', 'Yogas', 'Combinations found in a chart'],
-      ['vedicdelineation', 'pages/vedic/delineation.html', 'House readings', 'Two texts, side by side'],
-      ['vediccourse', 'pages/vedic/course.html', 'A course in Jyotiṣa', 'The theory in order'],
-    ]],
-    ['prasna', 'pages/prasna.html', 'Praśna and KP', 'Questions, the Indian way', 'houses vedic planets'],
-    ['tajika', 'pages/tajika.html', 'Tājika year', 'The Indo-Persian annual chart', 'sun vedic time birth'],
-    ['tithipravesha', 'pages/tithi-pravesha.html', 'Tithi-praveśa', 'Your lunar birthday', 'moon sun vedic birth'],
-    ['kuta', 'pages/kuta.html', 'Kūṭa matching', 'The eight-point marriage score', 'moon vedic birth'],
-  ] },
-  { id: 'oracles', label: 'Oracles', hue: 'rose', icon: 'cards', line: 'Cast, draw, read', items: [
-    ['tarot', 'pages/tarot.html', 'Tarot', 'Lay a spread', 'oracle planets signs'],
-    ['iching', 'pages/iching.html', 'I Ching', 'Six lines from three coins', 'oracle'],
-    ['geomancy', 'pages/geomancy.html', 'Geomancy', 'Sixteen figures and a shield', 'oracle houses planets'],
-    ['runes', 'pages/runes.html', 'Runes', 'The Elder Futhark', 'oracle letters'],
-  ] },
-  { id: 'library', label: 'Books and people', hue: 'violet', icon: 'book', line: 'Who wrote it, and what they said', items: [
-    ['connections', 'pages/connections.html', 'The web of connections', 'Planets, signs, stones, letters and pages in one net', '3d planets signs'],
-    ['gallery', 'pages/gallery.html', 'The picture room', 'Every old picture here, with its story and source', 'history art'],
-    ['confluence', 'pages/confluence.html', 'The Great Confluence', 'How the books traveled', 'history books'],
-    ['chronology', 'pages/chronology/index.html', 'Hermetic chronology', 'From Egypt to now', 'history books', [
-      ['ch-alch', 'pages/chronology/alchemy.html', 'Alchemy', 'The great work in stages'],
-      ['ch-field', 'pages/chronology/field-guide.html', 'Field guide', 'Reported folk practice'],
-      ['ch-herm', 'pages/chronology/hermetica.html', 'The Hermetica', 'What the dialogues ask of a reader'],
-      ['ch-lib', 'pages/chronology/library.html', 'Its library', 'Editions and scans'],
-      ['ch-rit', 'pages/chronology/rituals.html', 'Starter practices', 'Quiet ones'],
+    '#Books and authors',
+    ['library', 'pages/library/index.html', 'Practitioners’ library', 'The people and their books', 'books', [
+      ['lib-w', 'pages/library/western.html', 'Western', 'Traditional astrologers'],
+      ['lib-i', 'pages/library/indian.html', 'Indian', 'Jyotiṣa authors'],
+      ['lib-e', 'pages/library/esoteric.html', 'Esoteric', 'Diviners and magicians'],
     ]],
     ['greatworks', 'pages/greatworks/index.html', 'Great works', 'Author, book, chapter', 'books history', [
       ['gw-agr', 'pages/greatworks/agrippa.html', 'Agrippa', 'Three Books of Occult Philosophy'],
@@ -137,10 +145,13 @@ export const GROUPS = [
       ['gw-viv', 'pages/greatworks/vivekananda.html', 'Vivekananda', 'Raja Yoga'],
       ['gw-yog', 'pages/greatworks/yogananda.html', 'Yogananda', 'Autobiography of a Yogi'],
     ]],
-    ['library', 'pages/library/index.html', 'Practitioners’ library', 'The people and their books', 'books', [
-      ['lib-w', 'pages/library/western.html', 'Western', 'Traditional astrologers'],
-      ['lib-i', 'pages/library/indian.html', 'Indian', 'Jyotiṣa authors'],
-      ['lib-e', 'pages/library/esoteric.html', 'Esoteric', 'Diviners and magicians'],
+    ['confluence', 'pages/confluence.html', 'The Great Confluence', 'How the books traveled', 'history books'],
+    ['chronology', 'pages/chronology/index.html', 'Hermetic chronology', 'From Egypt to now', 'history books', [
+      ['ch-alch', 'pages/chronology/alchemy.html', 'Alchemy', 'The great work in stages'],
+      ['ch-field', 'pages/chronology/field-guide.html', 'Field guide', 'Reported folk practice'],
+      ['ch-herm', 'pages/chronology/hermetica.html', 'The Hermetica', 'What the dialogues ask of a reader'],
+      ['ch-lib', 'pages/chronology/library.html', 'Its library', 'Editions and scans'],
+      ['ch-rit', 'pages/chronology/rituals.html', 'Starter practices', 'Quiet ones'],
     ]],
     ['opgraph', 'pages/opgraph.html', 'What the books tell you to do', 'A graph of instructions, and how sound they are', 'books research'],
     ['jung', 'pages/jung/index.html', 'Jung and astrology', 'The psychologist among the horoscopes', 'history birth', [
@@ -150,6 +161,7 @@ export const GROUPS = [
       ['ju-ti', 'pages/jung/timeline.html', 'Fifty years', 'His astrology by date'],
       ['ju-so', 'pages/jung/sources.html', 'Sources', 'Where to read it'],
     ]],
+    '#Scripture and practice',
     ['yoga', 'pages/yoga/index.html', 'Yoga Sūtras', 'Patañjali, line by line', 'books vedic', [
       ['yo-1', 'pages/yoga/pada1.html', 'I. Concentration', '51 sūtras'],
       ['yo-2', 'pages/yoga/pada2.html', 'II. The means', '55 sūtras'],
@@ -169,24 +181,28 @@ export const GROUPS = [
       ['pr-mu', 'pages/practices/mudras.html', 'Mudrās', 'Hand seals, text by text'],
     ]],
   ] },
-  { id: 'learn', label: 'Learn and check', hue: 'slate', icon: 'lamp', line: 'Start here, or test us', items: [
+  { id: 'learn', label: 'Learn', hue: 'learn', icon: 'lamp', line: 'Start here, or test us', items: [
     ['basics', 'pages/basics.html', 'The basics', 'Every idea in plain words', 'learn planets signs houses aspects'],
     ['learn', 'pages/learn.html', 'A course', 'Astrology and the mathematics', 'learn math'],
     ['interpret', 'pages/interpret.html', 'Read your results', 'What the numbers and colors mean', 'learn'],
     ['glossary', 'pages/glossary.html', 'Glossary', 'Every term', 'learn'],
+    '#How it works',
     ['howitworks', 'pages/how-it-works.html', 'How it’s calculated', 'Each step, shown', 'learn math'],
     ['structure', 'pages/structure.html', 'Hidden symmetry', 'The patterns inside the tables', 'math dignity signs'],
     ['experiment', 'pages/experiment.html', 'Test it yourself', 'A fair trial of a horoscope', 'research'],
     ['about', 'pages/about/index.html', 'Sources and science', 'Where it comes from, and what science says', 'research books'],
     ['standards', 'pages/standards.html', 'Standards', 'What each tool promises, with examples', 'research'],
-    ['compare', 'pages/compare.html', 'This site and others', 'An honest survey', 'research'],
-    ['workflow', 'pages/workflow.html', 'Chapter map', 'Which chapter each tool comes from', 'learn lilly'],
+    '#Lists and tools',
     ['tools', 'pages/tools.html', 'All tools', 'The full list', ''],
     ['contents', 'pages/contents.html', 'Master index', 'Everything by concept', ''],
-    ['roadmap', 'pages/roadmap.html', 'Roadmap', 'What was planned', ''],
+    ['workflow', 'pages/workflow.html', 'Chapter map', 'Which chapter each tool comes from', 'learn lilly'],
+    ['compare', 'pages/compare.html', 'This site and others', 'An honest survey', 'research'],
     ['mcp', 'pages/mcp.html', 'Connect an AI', 'The calculators as tools for an assistant', 'ai'],
+    ['roadmap', 'pages/roadmap.html', 'Roadmap', 'What was planned', ''],
   ] },
 ];
+// what most pages want: the items alone. shelves: the same list, cut at its '#' lines
+export const GROUPS = ROOMS.map(g => { const shelves = [{ name: '', items: [] }]; for (const i of g.items) typeof i === 'string' ? shelves.push({ name: i.slice(1), items: [] }) : shelves.at(-1).items.push(i); return { ...g, items: g.items.filter(i => typeof i !== 'string'), shelves }; });
 
 const flat = [];
 for (const g of GROUPS) for (const it of g.items) {

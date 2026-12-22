@@ -77,7 +77,7 @@ function fillJung(prefix) {
 export function initJungTool() {
   for (const p of ['ja', 'jb']) {
     wireCitySelect($(p + '-city'), $(p + '-lat'), $(p + '-lon'), $(p + '-offset'));
-    attachPersonPicker($(p + '-picker-anchor'), fieldsOf(p));
+    attachPersonPicker($(p + '-picker-anchor'), fieldsOf(p), { mine: false });
   }
   $('ja-usejung').addEventListener('click', () => { fillJung('ja'); runHoroscope(); });
   $('jt-horoscope-form').addEventListener('submit', e => { e.preventDefault(); runHoroscope(); });

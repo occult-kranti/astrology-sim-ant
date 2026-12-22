@@ -1,6 +1,6 @@
-// chrome.js — the frame round every page: grouped side bar, top bar with the
-// live sky, phone dock, page plate with its picture, page outline, and the
-// "Connected" panel. shared.js calls mountFrame() and keeps the old exports.
+// chrome.js — the frame round every page: the side bar of eight rooms, the top
+// bar, the phone dock, the cover with its engraving, the folded small print,
+// the page outline and the "Connected" panel. shared.js calls mountFrame().
 import { GROUPS, ITEMS, byKey, groupById, childrenOf, itemForPath, related } from '../core/data/atlas-map.js';
 import { artFor, artById } from '../core/data/art-credits.js';
 
@@ -13,6 +13,7 @@ export const store = {
 };
 
 const P = {
+  person: '<circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
   sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
   wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6"/>',
   calendar: '<path d="M4 6h16v14H4zM4 10.5h16M8 3.5V8M16 3.5V8"/><circle cx="9" cy="15" r="1.2"/><circle cx="15" cy="15" r="1.2"/>',
@@ -39,19 +40,15 @@ export const phaseName = a => { a = ((a % 360) + 360) % 360; const q = Math.roun
 
 function sideHTML(current) {
   const open = current?.group || 'today';
-  return GROUPS.map(g => {
-    const on = g.id === open;
-    return `<details class="sb-group" name="sb" data-hue="${g.hue}"${on ? ' open' : ''}><summary><span class="sb-ic">${icon(g.icon)}</span><span class="sb-lb">${esc(g.label)}</span><span class="sb-ch">${icon('chev', 14)}</span></summary><ul>${g.items.map(([key, href, title]) => {
+  return GROUPS.map(g => `<details class="sb-group" name="sb" data-hue="${g.hue}"${g.id === open ? ' open' : ''}><summary><span class="sb-ic">${icon(g.icon, 20)}</span><span class="sb-lb">${esc(g.label)}</span><span class="sb-ch">${icon('chev', 14)}</span></summary><div class="sb-in">${g.shelves.map(sh => `${sh.name ? `<span>${esc(sh.name)}</span>` : ''}<ul>${sh.items.map(([key, href, title]) => {
       const here = current && (current.key === key || current.parent === key), kids = here ? childrenOf(key) : [];
       return `<li><a href="${R(href)}"${current?.key === key ? ' aria-current="page"' : here ? ' class="is-wing"' : ''}>${esc(title)}</a>${kids.length ? `<ul class="sb-kids">${kids.map(k => `<li><a href="${R(k.href)}"${current.key === k.key ? ' aria-current="page"' : ''}>${esc(k.title)}</a></li>`).join('')}</ul>` : ''}</li>`;
-    }).join('')}</ul></details>`;
-  }).join('');
+    }).join('')}</ul>`).join('')}</div></details>`).join('');
 }
 
 const footHTML = () => `<div class="ft-in">
-  <div class="ft-say"><b>The Astrologer’s Workbench</b><p>The planet positions are real astronomy, worked out on your device. What they are said to mean is belief, kept here as history and for reflection. Astrology has no demonstrated power to predict, and nothing here is medical, legal or money advice.</p></div>
-  <nav aria-label="Main sections"><ul>${GROUPS.map(g => `<li><a href="${R(g.items[0][1] === 'index.html' ? 'index.html' : g.items[0][1])}">${esc(g.label)}</a></li>`).join('')}</ul></nav>
-  <nav aria-label="About"><ul><li><a href="${R('pages/about/index.html')}">Sources and science</a></li><li><a href="${R('pages/gallery.html')}">Pictures and credits</a></li><li><a href="${R('pages/contents.html')}">Master index</a></li><li><a href="${R('pages/glossary.html')}">Glossary</a></li></ul></nav></div>`;
+  <div class="ft-say"><p>Where the planets are is astronomy, worked out on your device. What they are said to mean is old belief, kept here as history and for reflection. It has never been shown to predict anything, so don’t use it for medical, legal or money decisions.</p></div>
+  <nav aria-label="About"><ul><li><a href="${R('pages/about/index.html')}">Sources and science</a></li><li><a href="${R('pages/gallery.html')}">Picture credits</a></li><li><a href="${R('pages/glossary.html')}">Glossary</a></li><li><a href="${R('pages/contents.html')}">Every page, by topic</a></li></ul></nav></div>`;
 
 export function mountFrame() {
   const cur = itemForPath(location.pathname), group = cur ? groupById(cur.group) : null;
@@ -68,21 +65,21 @@ export function mountFrame() {
   const parent = cur?.parent ? byKey(cur.parent) : null;
   top.innerHTML = `<div class="wrap">
     <button class="tb-btn tb-menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="site-nav">${icon('menu')}</button>
-    <a class="brand" href="${R('index.html')}"><span class="mark" aria-hidden="true">✶</span><b><span class="tb-the">The Astrologer’s </span>Workbench</b></a>
+    <a class="brand" href="${R('index.html')}"><span class="mark" aria-hidden="true"></span><b><span class="tb-the">The Astrologer’s </span>Workbench</b></a>
     <nav class="tb-crumb" aria-label="You are here">${group && cur.key !== 'home' ? `<span>${esc(group.label)}</span>${parent ? `<a href="${R(parent.href)}">${esc(parent.title)}</a>` : ''}<span aria-current="page">${esc(cur.title)}</span>` : ''}</nav>
+    <button class="cmdk-btn tb-btn" type="button" aria-label="Search the site, or ask for a date">${icon('search', 20)}<span>Search, or “next full moon”</span></button>
     <button class="tb-sky" type="button" aria-haspopup="dialog" aria-label="The sky now"><span class="tb-moon"></span><span class="tb-sky-t"></span></button>
-    <button class="cmdk-btn tb-btn" type="button" aria-label="Search the site">${icon('search')}<span>Search</span></button>
-    <nav class="main" hidden></nav></div>`;
+    <nav class="main" hidden></nav><button class="tb-btn tb-me" type="button" aria-haspopup="dialog" aria-label="Your birthday and place">${icon('person')}</button></div>`;
 
   const side = document.createElement('aside');
   side.className = 'sidebar'; side.id = 'site-nav'; side.setAttribute('aria-label', 'All pages');
-  side.innerHTML = `<div class="sb-head"><a class="brand" href="${R('index.html')}"><span class="mark" aria-hidden="true">✶</span><span><b>The Astrologer’s</b><b>Workbench</b></span></a><button class="tb-btn sb-close" type="button" aria-label="Close the menu">${icon('close')}</button></div><nav class="sb-nav" aria-label="Primary">${sideHTML(cur)}</nav>`;
+  side.innerHTML = `<div class="sb-head"><a class="brand" href="${R('index.html')}"><span class="mark" aria-hidden="true"></span><span><b>The Astrologer’s</b><b>Workbench</b></span></a><button class="tb-btn sb-close" type="button" aria-label="Close the menu">${icon('close')}</button></div><nav class="sb-nav" aria-label="Primary">${sideHTML(cur)}</nav>`;
   const veil = document.createElement('div'); veil.className = 'sb-veil';
 
   const dock = document.createElement('nav');
   dock.className = 'ob-mobile-nav dock'; dock.setAttribute('aria-label', 'Quick navigation');
-  dock.innerHTML = [['index.html', 'Now', 'home', 'sun'], ['pages/calendar-wheel.html', 'Calendar', 'calendarwheel', 'calendar'], ['pages/sphere.html', 'Chart', 'sphere', 'wheel'], ['pages/connections.html', 'Web', 'connections', 'web']]
-    .map(([h, l, k, i]) => `<a href="${R(h)}"${cur?.key === k ? ' aria-current="page"' : ''}>${icon(i)}<span>${l}</span></a>`).join('') + `<button type="button" class="dock-menu" aria-controls="site-nav" aria-expanded="false">${icon('menu')}<span>Menu</span></button>`;
+  dock.innerHTML = [['index.html', 'Today', 'today'], ['pages/my-chart.html', 'You', 'you'], ['pages/tarot.html', 'Ask', 'ask'], ['pages/calendar-wheel.html', 'Calendar', 'calendars']]
+    .map(([h, l, g]) => `<a href="${R(h)}" data-hue="${g}"${cur?.group === g ? ' aria-current="page"' : ''}><i>${icon(groupById(g).icon)}</i><span>${l}</span></a>`).join('') + `<button type="button" class="dock-menu" aria-controls="site-nav" aria-expanded="false"${cur && !['today', 'you', 'ask', 'calendars'].includes(cur.group) ? ` data-hue="${cur.group}" aria-current="true"` : ''}><i>${icon('menu')}</i><span>All</span></button>`;
 
   body.prepend(skip, side, veil, top);
   body.append(dock);
@@ -99,33 +96,36 @@ export function mountFrame() {
   const here = side.querySelector('[aria-current="page"]');
   if (here) requestAnimationFrame(() => { const n = side.querySelector('.sb-nav'); n.scrollTop = Math.max(0, here.offsetTop - n.clientHeight / 2); });
 
-  if (main) { hangPlate(main, cur); foldLede(main); outline(main); }
+  const wide = () => document.documentElement.style.setProperty('--mw', `${body.clientWidth - parseFloat(getComputedStyle(body).paddingLeft)}px`);
+  wide(); new ResizeObserver(wide).observe(document.documentElement);
+  if (main) { cover(main, cur); outline(main); }
   const foot = document.createElement('footer'); foot.className = 'site'; foot.innerHTML = footHTML();
   if (cur) body.append(connected(cur));
   body.append(foot);
   skyStrip(top.querySelector('.tb-sky'));
+  top.querySelector('.tb-me').onclick = async () => (await import('./me.js')).openMe();
   return { top, side, foot, main, cur };
 }
 
-// ---- the page plate: the picture that belongs to this page, beside its title
-function hangPlate(main, cur) {
-  const plate = main.querySelector('.plate-head');
-  if (!plate || plate.querySelector('.plate-art')) return;
-  const a = artFor(cur);
-  if (!a) return;
-  const fig = document.createElement('figure'); fig.className = 'plate-art' + (a.w > a.h * 1.15 ? ' is-wide' : '');
-  fig.innerHTML = `<a href="${R('pages/gallery.html')}#${a.id}"><img src="${R('assets/img/art/' + a.file)}" width="${a.w}" height="${a.h}" alt="${esc(a.alt)}" decoding="async"></a><figcaption>${esc(a.short)}</figcaption>`;
-  plate.append(fig);
-}
-// Long introductions fold to three lines so the tool itself is on the first screen.
-function foldLede(main) {
-  const l = main.querySelector('.plate-head .lede'); if (!l) return;
-  requestAnimationFrame(() => {
-    if (l.scrollHeight < 150) return;
-    l.classList.add('is-folded'); const b = document.createElement('button'); b.type = 'button'; b.className = 'lede-more'; b.textContent = 'Read more'; b.setAttribute('aria-expanded', 'false');
-    b.onclick = () => { const on = l.classList.toggle('is-folded'); b.textContent = on ? 'Read more' : 'Show less'; b.setAttribute('aria-expanded', String(!on)); };
-    l.after(b);
-  });
+// ---- the cover: a flat field in the room's colour, the title, one plain line
+// and the page's own engraving printed on it. Whatever else stood in the old
+// heading goes into a fold just below, so the tool is on the first screen.
+const FOCUS = { 'lilly-portrait': '50% 18%', 'zodiac-man': '50% 22%' };
+function cover(main, cur) {
+  if (!cur || cur.key === 'home' || main.querySelector('.cover')) return;
+  const plate = main.querySelector('.plate-head'), h1 = (plate || main).querySelector('h1'); if (!h1) return;
+  const a = artFor(cur), v = [...cur.key].reduce((n, c) => n * 7 + c.charCodeAt(0), 3) % 4, c = document.createElement('div');
+  c.className = 'cover bleed' + (a ? '' : ' no-art'); c.dataset.v = v; if (h1.textContent.trim().length > 21) h1.classList.add('is-long');
+  c.innerHTML = `<div class="cv-t"><p>${esc(cur.line)}.</p></div><div class="cv-a">${a ? `<a class="cv-w" href="${R('pages/gallery.html')}#${a.id}" title="${esc(a.short)}"><img src="${R('assets/img/art/' + a.file)}" width="${a.w}" height="${a.h}" style="--op:${FOCUS[a.id] || (a.h > a.w * 1.15 ? '50% 24%' : '50% 50%')}" alt="${esc(a.alt)}" decoding="async"></a>` : ''}<i class="cv-1"></i><i class="cv-2"></i></div>`;
+  c.querySelector('.cv-t').prepend(h1); main.prepend(c);
+  const row = document.createElement('div'); row.className = 'fold-row';
+  if (plate) {
+    const rest = plate.querySelector('.ph-text') || plate; rest.querySelectorAll('.crumb,.ac-crumb,[class$="-kicker"],[class$="-eyebrow"],[class$="-overline"],.eyebrow').forEach(x => x.remove());
+    if (rest.textContent.trim()) { const d = document.createElement('details'); d.className = 'about-page'; d.innerHTML = '<summary>About this page</summary><div></div>'; d.lastChild.append(...rest.childNodes); row.append(d); }
+    plate.replaceWith(row);
+  } else c.after(row);
+  const note = row.nextElementSibling; if (note?.matches?.('details.callout.science')) { note.querySelector('summary').textContent = 'What’s fact, what’s belief'; row.append(note); }
+  if (!row.children.length) row.remove();
 }
 // ---- "On this page": a list of the sections, for pages long enough to need it
 function outline(main) {
@@ -153,7 +153,8 @@ function connected(cur) {
   const rel = related(cur.parent ? byKey(cur.parent) : cur, wing.length ? 4 : 6);
   const i = wing.indexOf(cur), next = wing.length ? (i >= 0 ? wing[i + 1] : wing[0]) : null;
   if (!next && !rel.length) { s.hidden = true; return s; }
-  s.innerHTML = `<h2>Connected</h2><ul>${next ? `<li class="is-next" data-hue="${groupById(next.group).hue}"><a href="${R(next.href)}"><small>Next in this part</small><b>${esc(next.title)}</b><span>${esc(next.line)}</span></a></li>` : ''}${rel.map(r => `<li data-hue="${groupById(r.group).hue}"><a href="${R(r.href)}"><small>${esc(groupById(r.group).label)}</small><b>${esc(r.title)}</b><span>${esc(r.line)}</span></a></li>`).join('')}</ul>`;
+  const li = r => `<li data-hue="${r.group}"><a href="${R(r.href)}"><i>${icon(groupById(r.group).icon, 22)}</i><b>${esc(r.title)}</b><span>${esc(r.line)}</span></a></li>`;
+  s.innerHTML = `<h2>Goes with this</h2><ul>${next ? li(next) : ''}${rel.map(li).join('')}</ul>`;
   return s;
 }
 // ---- the live sky in the top bar
