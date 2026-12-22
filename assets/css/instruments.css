@@ -98,3 +98,9 @@ body.atlas main .hm-words h1 { font-size: clamp(3.1rem, 1.6rem + 5vw, 6rem); lin
 .gl-i img, .card-art, .gl-big { border-radius: 14px !important; } .wc-panel section { border-left: 0 !important; padding: 0 !important; } .wc-panel section h3::before { content: ''; display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--s); margin-right: .5rem; }
 .sp-flat { max-width: 640px; }
 @media (max-width: 760px) { .pl-a header { grid-template-columns: 1fr !important; } .pl-old { width: 180px; height: 180px; } .pl-nav, .sg-nav { display: flex !important; overflow-x: auto; margin-inline: calc(-1 * var(--gut)); padding: 0 var(--gut) .5rem; gap: 1.1rem !important; scrollbar-width: none; } .sg-pic { aspect-ratio: 1.1; } }
+
+body.atlas main .hm-words h1 { max-width: 9.6ch; } .hm-say { max-width: 34ch; }
+@media (min-width: 861px) { .hm-words { width: min(100%, 360px); } body.atlas main .hm-words h1 { width: max-content; max-width: min(9.6ch, 46vw); } }
+@media (max-width: 860px) { .hm-hero .stage { margin-bottom: .4rem; } }
+@media (max-width: 620px) { .hm-facts > a:nth-of-type(2) { grid-column: 1 / -1; grid-template: auto auto / 132px 1fr; column-gap: 1.1rem; align-content: center; align-items: end; } .hm-facts > a:nth-of-type(2) .hf-a { grid-row: 1 / 3; } .hm-facts > a:nth-of-type(2) > span:last-child { align-self: start; } }
+@media (max-width: 860px) { body.atlas main .hm-words h1 { max-width: none; text-wrap: wrap; } }

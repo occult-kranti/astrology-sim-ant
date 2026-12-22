@@ -20,11 +20,17 @@ const card = async (n, c) => (await import('./planet-card.js')).openPlanet(n, c)
 let api = null, off = 0, playing = 0, base = new Date(), chart = null;
 const at = () => new Date(+base + off * 60000), cast = d => { const p = place(); return castChart(d, p.lat, p.lon); };
 const town = p => p.name.replace(/^near /i, '').replace(/,.*$/, '');
+// Times are the chosen town's own, wherever the device is.
+const zoneOf = p => { try { new Intl.DateTimeFormat('en', { timeZone: p.timeZone }); return p.timeZone || undefined; } catch { return undefined; } };
+const clock = d => d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZone: zoneOf(place()) });
+const dayOf = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: zoneOf(place()) });
+const dateNo = d => new Intl.DateTimeFormat('en', { day: 'numeric', timeZone: zoneOf(place()) }).format(d);
+const the = n => n === 'Sun' || n === 'Moon' ? 'the ' + n : n;
 const list = a => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 function words() {
   const d = at(), p = place(), up = SEVEN.slice(2).filter(n => chart.planets[n].house >= 7), sun = chart.planets.Sun.house >= 7;
-  $('hm-when').textContent = `${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}, ${fmtTime(d)}`;
+  $('hm-when').textContent = `${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', timeZone: zoneOf(p) })}, ${clock(d)}`;
   $('hm-title').textContent = p.guess && !p.zone ? 'The sky, now' : `The sky over ${town(p)}`;
   $('hm-say').textContent = `${sun ? 'The Sun is up' : 'It’s night'}, and ${signOf(chart.asc).name} is rising in the east. ${up.length ? `${list(up)} ${up.length === 1 ? 'is' : 'are'} above the horizon${sun ? ', hidden by daylight' : ''}.` : 'No planet is above the horizon.'}`;
   $('hm-place').textContent = p.guess ? `Not in ${town(p)}?` : 'Change town';
@@ -45,17 +51,17 @@ $('hm-in').onclick = e => { const on = e.target.getAttribute('aria-pressed') !==
 
 // ---- four things worth knowing today, each with its own small drawing
 function facts() {
-  const t = new Date(), p = place(), a = moonPhase(t), ph = nextPhases(t, 2), next = ph.find(x => x.quarter % 2 === 0) || ph[0], moon = cast(t).planets.Moon, zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const t = new Date(), p = place(), a = moonPhase(t), ph = nextPhases(t, 2), next = ph.find(x => x.quarter % 2 === 0) || ph[0], moon = cast(t).planets.Moon, zone = zoneOf(p) || Intl.DateTimeFormat().resolvedOptions().timeZone;
   let h = null; try { h = planetaryHour(t, p.lat, p.lon, { timeZone: zone }); } catch { /* the Sun may not rise there today */ }
   const now = cast(t), rul = h && now.planets[h.ruler], end = h && new Date((() => { const day = h.isNight ? [h.sunset, h.nextSunrise] : [h.sunrise, h.sunset], k = h.isNight ? h.hourNumber - 13 : h.hourNumber - 1; return +day[0] + (day[1] - day[0]) * (Math.max(0, k) + 1) / 12; })());
   const rise = h && (+h.sunset < +t && h.nextSunrise ? h.nextSunrise : h.sunrise);
   $('hm-facts').innerHTML = `
-   <button type="button" data-go="moon"><span class="hf-a">${moonSVG(a, 132)}</span><b>${phaseName(a)}</b><span>In ${signOf(moon.lon).name}, ${Math.round(moonLit(t) * 100)}% lit. ${next.name.replace('Full Moon', 'Full').replace('New Moon', 'New')} ${fmtDay(next.date)} at ${fmtTime(next.date)}.</span></button>
-   ${h ? `<a href="${R('pages/today.html')}"><span class="hf-a">${dayArc(+h.sunrise, +h.sunset, +t)}</span><b>${+t < +h.sunrise || +t > +h.sunset ? `Sunrise ${fmtTime(rise)}` : `Sunset ${fmtTime(h.sunset)}`}</b><span>${(m => `${Math.floor(m / 60)} hours ${m % 60} minutes of daylight${` in ${town(p)}`}.`)(Math.round((h.sunset - h.sunrise) / 6e4))}</span></a>
-   <a href="${R('pages/book1/planetary-hours.html')}"><span class="hf-a">${planetDisc(h.ruler, rul.lon, 132)}</span><b>The hour of ${h.ruler}</b><span>Until ${fmtTime(end)}, on the day of ${h.dayRuler}. An old way to share out the day.</span></a>` : ''}
+   <button type="button" data-go="moon"><span class="hf-a">${moonSVG(a, 132)}</span><b>${phaseName(a)}</b><span>In ${signOf(moon.lon).name}, ${Math.round(moonLit(t) * 100)}% lit. ${next.name.replace('Full Moon', 'Full').replace('New Moon', 'New')} ${dayOf(next.date)} at ${clock(next.date)}.</span></button>
+   ${h ? `<a href="${R('pages/today.html')}"><span class="hf-a">${dayArc(+h.sunrise, +h.sunset, +t)}</span><b>${+t < +h.sunrise || +t > +h.sunset ? `Sunrise ${clock(rise)}` : `Sunset ${clock(h.sunset)}`}</b><span>${(m => `${Math.floor(m / 60)} hours ${m % 60} minutes of daylight${` in ${town(p)}`}.`)(Math.round((h.sunset - h.sunrise) / 6e4))}</span></a>
+   <a href="${R('pages/book1/planetary-hours.html')}"><span class="hf-a">${planetDisc(h.ruler, rul.lon, 132)}</span><b>The hour of ${the(h.ruler)}</b><span>Until ${clock(end)}, on ${the(h.dayRuler)}’s day. An old way to share out the day.</span></a>` : ''}
    <div class="hf-d"><span class="hf-a"><ol id="hm-dates"></ol></span><b>Coming up</b><span><a href="${R('pages/calendar-wheel.html')}">Open the calendar</a></span></div>`;
   $('hm-facts').querySelector('[data-go]').onclick = async () => (await import('./sky-now.js')).openSky();
-  setTimeout(() => { const ev = eventsBetween(t, new Date(+t + 40 * 864e5)).filter(e => e.type !== 'phase' || e.quarter % 2 === 0).slice(0, 4); $('hm-dates').innerHTML = ev.map(e => { const c = e.sign >= 0 ? signColor(e.sign) : 'var(--ui-surface-2)'; return `<li><i style="background:${c};color:${e.sign >= 0 ? inkOn(c) : 'inherit'}">${e.date.getDate()}</i><span>${e.type === 'phase' || e.type === 'eclipse' ? esc(e.text) : `${e.body} ${esc(e.text)}`}</span></li>`; }).join(''); }, 60);
+  setTimeout(() => { const ev = eventsBetween(t, new Date(+t + 40 * 864e5)).filter(e => e.type !== 'phase' || e.quarter % 2 === 0).slice(0, 4); $('hm-dates').innerHTML = ev.map(e => { const c = e.sign >= 0 ? signColor(e.sign) : 'var(--ui-surface-2)'; return `<li><i style="background:${c};color:${e.sign >= 0 ? inkOn(c) : 'inherit'}">${dateNo(e.date)}</i><span>${e.type === 'phase' || e.type === 'eclipse' ? esc(e.text) : `${e.body} ${esc(e.text)}`}</span></li>`; }).join(''); }, 60);
 }
 // ---- your chart: the form, or the three things people ask about first
 function you() {
