@@ -58,8 +58,9 @@ export async function run() {
     assert.ok(runTool('mansionOf', { lon: 210 }).num > 0);
   });
   test('Election request of zero hours stays one instant; bounded scans reject before work', () => {
-    const result = runTool('findNextElection', { ...place, operationKey: 'healing', hoursAhead: 0 });
-    assert.equal(result.length, 1); assert.equal(+result[0].start, +chart.date); assert.equal(+result[0].end, +chart.date);
+    const at = '2026-10-12T00:00:00.000Z';
+    const result = runTool('findNextElection', { ...place, date: at, lat: -13.8333, lon: -171.75, operationKey: 'healing', hoursAhead: 0 });
+    assert.equal(result.length, 1); assert.equal(+result[0].start, Date.parse(at)); assert.equal(+result[0].end, Date.parse(at));
     for (const extra of [{ hoursAhead: -1 }, { hoursAhead: 169 }, { hoursAhead: NaN }, { stepMinutes: 0 }, { stepMinutes: Infinity }, { hoursAhead: 168, stepMinutes: 1 }]) {
       assert.throws(() => runTool('findNextElection', { operationKey: 'healing', ...extra }, ctx));
     }

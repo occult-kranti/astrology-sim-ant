@@ -82,7 +82,10 @@ export function dayRuler(date) {
 
 // Full table of 24 planetary hours for a day, for display.
 export function hoursTable(date, lat, lon, options = {}) {
-  const dayStart = new Date(date); dayStart.setUTCHours(0, 0, 0, 0);
+  // Begin at LOCAL midnight. Starting at 0h UTC handed eastern Asia, Australia and
+  // New Zealand (where the Sun rises before 0h UTC) the following day's hours.
+  const shift = lon / 15 * 3600000;
+  const dayStart = new Date(Math.floor((+new Date(date) + shift) / 86400000) * 86400000 - shift);
   const sunrise = riseSet('rise', dayStart, lat, lon);
   const sunset = sunrise ? riseSet('set', new Date(sunrise.getTime() + 3600000), lat, lon) : null;
   const nextRise = sunrise ? riseSet('rise', new Date(sunrise.getTime() + 18 * 3600000), lat, lon) : null;

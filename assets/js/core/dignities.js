@@ -6,7 +6,7 @@
 import { signOf, norm360 } from './astro.js';
 import {
   DOMICILE, DETRIMENT, EXALTATION, EXALT_BY_SIGN, TRIPLICITY_BY_SIGN, DIGNITY_SCORES,
-  termRulerAt, faceRulerAt, FIXED_STARS, SOLAR, ORBS
+  termRulerAt, faceRulerAt, FIXED_STARS, starLongitude, SOLAR, ORBS
 } from './data/dignities-data.js';
 
 // --- Essential dignity of a planet at a longitude, given chart sect (isDay) ---
@@ -87,19 +87,46 @@ export function accidentalDignity(planet, chart) {
 
   // Combustion / cazimi / under the beams (not for the Sun itself)
   if (planet !== 'Sun' && planet !== 'NorthNode' && planet !== 'SouthNode' && planet !== 'Fortune') {
-    const sep = Math.abs(((p.lon - sun.lon + 540) % 360) - 180); // angular distance 0..180
-    const dist = 180 - sep; // distance from the Sun, 0..180
     const fromSun = Math.min(norm360(p.lon - sun.lon), norm360(sun.lon - p.lon));
     if (fromSun <= SOLAR.cazimi) add('Cazimi (heart of the Sun)', +5);
-    else if (fromSun <= SOLAR.combust) add('Combust', -5);
+    // Lilly: combust "when in the same Signe where the Sun is in" and within 8°30'.
+    else if (fromSun <= SOLAR.combust && signOf(p.lon).index === signOf(sun.lon).index) add('Combust', -5);
     else if (fromSun <= SOLAR.underBeams) add('Under the Sun’s beams', -4);
     else add('Free from combustion & the Sun’s beams', +5);
   }
 
-  // Fixed-star conjunctions (Lilly's three table stars)
+  // Oriental (rising before the Sun) or occidental (setting after him)
+  if (ORIENTALITY[planet]) {
+    const before = norm360(sun.lon - p.lon) < 180; // behind the Sun in the zodiac, so up before him
+    const good = ORIENTALITY[planet] === (before ? 'oriental' : 'occidental');
+    add(before ? 'Oriental of the Sun' : 'Occidental of the Sun', good ? +2 : -2);
+  }
+
+  // Partile (same whole degree) aspects to the fortunes, the infortunes and the nodes
+  if (planet !== 'Fortune') for (const [other, scores] of Object.entries(PARTILE)) {
+    const o = chart.planets[other];
+    if (!o || other === planet || NODES.has(other) && NODES.has(planet)) continue;
+    const apart = Math.abs(((p.lon - o.lon + 540) % 360) - 180);
+    if (Math.floor(p.lon % 30) !== Math.floor(o.lon % 30)) continue;
+    for (const [angle, score] of scores) if (Math.abs(apart - angle) < 1) add(`Partile ${ASPECT_WORD[angle]} ${LABEL[other] || other}`, score);
+  }
+
+  // Besieged: between the bodies of Saturn and Mars, with no other planet between
+  if (!['Saturn', 'Mars', 'NorthNode', 'SouthNode', 'Fortune'].includes(planet)) {
+    const { Saturn: sa, Mars: ma } = chart.planets;
+    if (sa && ma) {
+      const [from, to] = norm360(p.lon - sa.lon) < norm360(p.lon - ma.lon) ? [sa, ma] : [ma, sa];
+      const span = norm360(to.lon - from.lon);
+      const inside = q => norm360(q.lon - from.lon) < span;
+      const alone = !['Sun', 'Moon', 'Mercury', 'Venus', 'Jupiter'].some(q => q !== planet && chart.planets[q] && inside(chart.planets[q]));
+      if (span <= 30 && inside(p) && alone) add('Besieged by Saturn & Mars', -5);
+    }
+  }
+
+  // Fixed-star conjunctions (Lilly's three table stars), at the chart's own date
   for (const star of FIXED_STARS) {
-    const orb = star.name.includes('Algol') ? 5 : 2;
-    if (Math.min(norm360(p.lon - star.lon), norm360(star.lon - p.lon)) <= orb)
+    const orb = star.name.includes('Algol') ? 5 : 2, at = starLongitude(star, chart.date);
+    if (Math.min(norm360(p.lon - at), norm360(at - p.lon)) <= orb)
       add(`Conjunct ${star.name}`, star.score);
   }
 
@@ -107,8 +134,21 @@ export function accidentalDignity(planet, chart) {
   return { rows, total };
 }
 
-// Mean daily motion (degrees/day) used for the swift/slow accidental test.
-const MEAN_SPEED = { Saturn: 0.034, Jupiter: 0.083, Mars: 0.524, Venus: 1.2, Mercury: 1.383, Moon: 13.176 };
+// Mean daily motion (degrees/day) for the swift/slow test, as Lilly prints it:
+// Saturn 2'1", Jupiter 4'59", Mars 31'27", Venus and Mercury 59'8" (the Sun's
+// own mean motion, which they share), Moon 13°10'36".
+const MEAN_SPEED = { Saturn: 0.0336, Jupiter: 0.0831, Mars: 0.5242, Venus: 0.9856, Mercury: 0.9856, Moon: 13.1767 };
+
+// Lilly, Christian Astrology p.115: the rest of his table of fortitudes and debilities.
+const ORIENTALITY = { Saturn: 'oriental', Jupiter: 'oriental', Mars: 'oriental', Venus: 'occidental', Mercury: 'occidental' };
+const NODES = new Set(['NorthNode', 'SouthNode']);
+const PARTILE = {
+  Jupiter: [[0, +5], [120, +4], [60, +3]], Venus: [[0, +5], [120, +4], [60, +3]],
+  Saturn: [[0, -5], [180, -4], [90, -3]], Mars: [[0, -5], [180, -4], [90, -3]],
+  NorthNode: [[0, +4]], SouthNode: [[0, -4]],
+};
+const ASPECT_WORD = { 0: 'conjunction with', 60: 'sextile to', 90: 'square to', 120: 'trine to', 180: 'opposition to' };
+const LABEL = { NorthNode: 'the North Node', SouthNode: 'the South Node' };
 
 function ordinal(n) {
   return { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', 5: '5th', 6: '6th', 7: '7th', 8: '8th', 9: '9th', 10: '10th', 11: '11th', 12: '12th' }[n];

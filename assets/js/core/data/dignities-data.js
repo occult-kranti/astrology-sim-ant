@@ -153,10 +153,16 @@ export const SOLAR = {
 //  Fixed stars used in Lilly's accidental-dignity table (1647 longitudes)
 // ---------------------------------------------------------------------------
 export const FIXED_STARS = [
-  { name: 'Regulus (Cor Leonis)', lon: 144, score: +6, note: '24° Leo — royal star of Mars/Jupiter nature' },
-  { name: 'Spica', lon: 198, score: +5, note: '18° Libra — fortunate, of Venus/Mars nature' },
-  { name: 'Caput Algol', lon: 50, score: -5, note: "20° Taurus — most violent star; orb 5°" }
+  { name: 'Regulus (Cor Leonis)', lon: 144, j2000: 149.829, score: +6, note: '24° Leo — royal star of Mars/Jupiter nature' },
+  { name: 'Spica', lon: 198, j2000: 203.841, score: +5, note: '18° Libra — fortunate, of Venus/Mars nature' },
+  { name: 'Caput Algol', lon: 50, j2000: 56.169, score: -5, note: "20° Taurus — most violent star; orb 5°" }
 ];
+// The stars drift about 1° in 72 years against the tropical zodiac, so a chart
+// needs them at its own date. lon above is what Lilly printed for 1647.
+export const starLongitude = (star, date) => {
+  const years = date ? (+new Date(date) - Date.UTC(2000, 0, 1, 12)) / 31557600000 : -353;
+  return ((star.j2000 + years * 0.0139697 + 360) % 360);
+};
 
 // ---------------------------------------------------------------------------
 //  Joys of the planets — the house each planet rejoices in.

@@ -4,24 +4,49 @@
 //  is radical (fit to be judged). Lilly intends these as flags for reflection,
 //  NOT as automatic bars to judgement — so we report them as advisories.
 // ============================================================================
-import { norm360, signOf } from './astro.js';
-import { aspectBetween } from './aspects.js';
+import { norm360, signOf, bodyPosition } from './astro.js';
 import { DOMICILE } from './data/dignities-data.js';
 
 const VOC_EXCEPTION = ['Taurus', 'Cancer', 'Sagittarius', 'Pisces']; // Moon "performs somewhat" here
 
-// Is the Moon void of course? — makes no more applying Ptolemaic aspect to a
-// planet before leaving her present sign.
-export function moonVoidOfCourse(chart) {
-  const moon = chart.planets.Moon;
-  const degLeft = 30 - signOf(moon.lon).degInSign; // degrees until sign change
-  for (const name of ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']) {
-    const a = aspectBetween('Moon', moon, name, chart.planets[name]);
-    if (a && a.applying && a.orb <= degLeft + 0.5) return false; // perfects before leaving sign
+// Is the Moon void of course? Lilly: a planet is void "when he is separated
+// from a Planet, nor doth forthwith, during his being in that Signe, apply to
+// any other". So the test is whether she completes any Ptolemaic aspect before
+// she leaves her present sign, however wide that aspect is now.
+// The Moon always outruns the other six, so her distance from each only grows:
+// compare it now and at the moment she changes sign, and see whether it passed
+// through 0, 60, 90, 120 or 180 degrees on the way.
+// (Before December 2026 this looked only at aspects already within orb, and
+// disagreed with the ephemeris in about one chart in six.)
+const VOC_BODIES = ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
+const VOC_POINTS = [0, 60, 90, 120, 180, 240, 270, 300, 360];
+export function moonSignExit(chart) {
+  const moon = chart.planets.Moon, target = (signOf(moon.lon).index + 1) * 30;
+  let t = +new Date(chart.date), lon = moon.lon, speed = Math.abs(moon.speed) || 13.18;
+  for (let i = 0; i < 6; i++) {
+    const gap = ((target - lon + 540) % 360) - 180;
+    if (Math.abs(gap) < 1e-5) break;
+    t += gap / speed * 86400000;
+    const p = bodyPosition('Moon', new Date(t)); lon = p.lon; speed = p.speed;
   }
-  // also consider applying aspects that will perfect within the remaining arc
-  return true;
+  return new Date(t);
 }
+export function moonNextAspects(chart) {
+  const moon = chart.planets.Moon, exact = chart.date && Number.isFinite(+new Date(chart.date));
+  const exit = exact ? moonSignExit(chart) : null;
+  const days = exact ? (exit - new Date(chart.date)) / 86400000 : (30 - signOf(moon.lon).degInSign) / (Math.abs(moon.speed) || 13.18);
+  const out = [];
+  for (const name of VOC_BODIES) {
+    const p = chart.planets[name]; if (!p) continue;
+    const from = norm360(moon.lon - p.lon);
+    const moonGain = (30 - signOf(moon.lon).degInSign);
+    const planetGain = exact ? ((bodyPosition(name, exit).lon - p.lon + 540) % 360) - 180 : (p.speed || 0) * days;
+    const to = from + moonGain - planetGain;
+    for (const point of VOC_POINTS) if (point > from && point <= to) out.push({ planet: name, angle: point > 180 ? 360 - point : point, inDays: days * (point - from) / (to - from) });
+  }
+  return out.sort((a, b) => a.inDays - b.inDays);
+}
+export function moonVoidOfCourse(chart) { return moonNextAspects(chart).length === 0; }
 
 // Via combusta: Moon between 15° Libra and 15° Scorpio (195°–225°).
 export function moonInViaCombusta(chart) {

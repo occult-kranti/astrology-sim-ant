@@ -64,7 +64,7 @@ export async function run() {
     assert.ok(rankNow(chart).every(r => r.hour === null));
   });
   test('Election scan preserves civil weekday and valid zero-hour single sample', () => {
-    const start = new Date('2026-10-05T00:00:00Z');
+    const start = new Date('2026-10-12T00:00:00Z');
     const windows = findNextElection('healing', start, -13.8333, -171.75, {
       hoursAhead: 0, timeZone: 'Pacific/Apia', system: 'whole', planetaryHour: { dayRuler: 'Saturn', ruler: 'Saturn' },
     });
@@ -73,7 +73,7 @@ export async function run() {
     assert.equal(nextAuspiciousTime(start, 0, 0, { hoursAhead: 0 }), null);
   });
   test('Sub-step horizons never sample after the requested end', () => {
-    const start = new Date('2026-10-05T00:00:00Z');
+    const start = new Date('2026-10-12T00:00:00Z');
     const windows = findNextElection('healing', start, -13.8333, -171.75,
       { hoursAhead: 0.1, stepMinutes: 20, utcOffset: 13, system: 'whole' });
     assert.equal(windows.length, 1); assert.equal(windows[0].end.getTime(), start.getTime());
