@@ -34,7 +34,7 @@ export const icon = (n, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height
 export function moonSVG(angle, size = 22) {
   const r = 10, k = Math.cos(angle * Math.PI / 180), wax = angle < 180, x = Math.abs(k) * r;
   const outer = wax ? 1 : 0, inner = (k > 0) === wax ? 0 : 1;
-  return `<svg viewBox="-12 -12 24 24" width="${size}" height="${size}" aria-hidden="true"><circle r="${r}" fill="var(--moon-dark)" stroke="var(--line-2)" stroke-width=".8"/><path d="M0 ${-r}A${r} ${r} 0 0 ${outer} 0 ${r}A${x.toFixed(2)} ${r} 0 0 ${inner} 0 ${-r}Z" fill="var(--moon-lit)"/></svg>`;
+  return `<svg viewBox="-12 -12 24 24" width="${size}" height="${size}" aria-hidden="true"><circle r="${r}" fill="var(--moon-dark)" stroke="var(--ui-ink)" stroke-width="1"/><path d="M0 ${-r}A${r} ${r} 0 0 ${outer} 0 ${r}A${x.toFixed(2)} ${r} 0 0 ${inner} 0 ${-r}Z" fill="var(--moon-lit)"/></svg>`;
 }
 export const phaseName = a => { a = ((a % 360) + 360) % 360; const q = Math.round(a / 90) % 4, near = Math.abs(((a - q * 90 + 540) % 360) - 180) < 7; return near ? ['New Moon', 'First quarter', 'Full Moon', 'Last quarter'][q] : ['Waxing crescent', 'Waxing gibbous', 'Waning gibbous', 'Waning crescent'][Math.floor(a / 90)]; };
 
@@ -125,9 +125,9 @@ function cover(main, cur) {
     plate.replaceWith(row);
   } else c.after(row);
   // On a page with a tool, the reading matter in front of it goes in the fold too.
-  if (main.querySelector('form,.calc,input:not([type="search"])')) {
+  if (main.querySelector('form,.calc,textarea,input:not([type="search"])')) {
     let n = row.nextSibling; const move = [];
-    while (n) { const nx = n.nextSibling; if (n.nodeType === 1) { if (n.matches('details.callout.science,details.ep-note') || (n.matches('details') && /^\s*honest/i.test(n.querySelector('summary')?.textContent || ''))) { row.append(n); n = nx; continue; } if (!n.matches('p,ul,.callout,.ep-strip,blockquote,style') || n.querySelector('button,input,select,.btn') || (n.id && n.matches('div'))) break; } else if (n.nodeType === 3 && n.textContent.trim()) break; move.push(n); n = nx; }
+    while (n) { const nx = n.nextSibling; if (n.nodeType === 1) { if (n.matches('details.callout.science,details.ep-note') || (n.matches('details') && /^\s*honest/i.test(n.querySelector('summary')?.textContent || ''))) { row.append(n); n = nx; continue; } if (!n.matches('p,ul,.callout,.ep-strip,blockquote,style') || n.querySelector('button,input,select') || (n.querySelector('.btn') && n.textContent.trim().length < 80) || (n.id && n.matches('div'))) break; } else if (n.nodeType === 3 && n.textContent.trim()) break; move.push(n); n = nx; }
     const real = move.filter(x => x.nodeType === 1 && x.tagName !== 'STYLE' && x.textContent.trim()); if (real.length) { let d = row.querySelector('.about-page'); if (!d) { d = document.createElement('details'); d.className = 'about-page'; d.innerHTML = '<summary>About this page</summary><div></div>'; row.prepend(d); } d.lastChild.append(...real); }
   }
   const note = row.nextElementSibling; if (note?.matches?.('details.callout.science')) row.append(note);
@@ -186,7 +186,7 @@ function plainTimes(main) {
 // ---- a result box with only its heading in it stays away until the tool fills it
 function hideEmpty(main) {
   if (!main.querySelector('form,button,input')) return; let due = 0;
-  const bare = s => { if (s.querySelector('svg,canvas,img,input,select,textarea,button,iframe,a,summary,li,td')) return false; const h = s.querySelector('h2,h3'); return !!h && s.textContent.trim() === h.textContent.trim(); };
+  const bare = s => { if (s.querySelector('svg,canvas,img,input,select,textarea,button,iframe,a,summary,li,td')) return false; const h = s.querySelector('h2,h3'); return !!h && /^(Enter a birth (moment|date)[^.]*\.)?$/.test(s.textContent.trim().slice(h.textContent.trim().length).trim()); };
   const run = () => main.querySelectorAll('section').forEach(s => { const b = bare(s); if (b !== s.classList.contains('is-bare')) s.classList.toggle('is-bare', b); });
   run(); new MutationObserver(() => { clearTimeout(due); due = setTimeout(run, 60); }).observe(main, { childList: true, subtree: true });
 }

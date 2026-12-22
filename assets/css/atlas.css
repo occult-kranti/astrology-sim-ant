@@ -305,3 +305,23 @@ html[data-ui-theme] body.atlas main .gw-path { border-radius: 22px; background: 
 .ai-fold > summary { font: 400 1.25rem/1.4 var(--sans); min-height: 44px; }
 html[data-ui-theme] body.atlas main :is(.home-fact-label, .home-fact .home-fact-label) { color: var(--ui-muted); font-weight: 400; }
 main .is-bare { display: none !important; }
+
+body.atlas main .cover :is(h1, p) :is(span, a, em, i, small, b) { color: inherit; } body.atlas main .cover :is(.badge, .chron-badge) { color: var(--on) !important; background: rgb(255 255 255 / .2); border: 0; }
+body.atlas .topbar { font-size: 18px; } body.atlas .topbar .brand b { font-size: 1.2rem; }
+html[data-ui-theme] body.atlas main :is(.calc, .panel, .card, form) fieldset { background: none; padding: 0; margin: .6rem 0 1rem; }
+body.atlas main :is(section, .panel, .home-context, .we-controls, .ac-sheet, .br-input-section, .obs-input-section, .standards-context, .gw-path, .dw-panel, header, .home-section-head) > :is(h2, h3, header, div):first-child, body.atlas main section > :is(header, div):first-child > :is(h2, h3):first-child { margin-top: 0; padding-top: 0; }
+body.atlas main .casting-stage .tarot-cname { padding: 0 .15rem; overflow-wrap: anywhere; font-size: 1rem; }
+body.atlas main :is(.calendar-nav, .atlas-nav, nav) a[aria-current] { border-radius: 24px; background: var(--ui-ink); color: var(--ui-surface); padding-inline: .9rem; }
+.ph-now { display: flex; gap: 1.6rem; align-items: center; margin: 2rem 0 1.4rem; flex-wrap: wrap; } .ph-now h2 { margin: 0 0 .3rem; } .ph-now p { margin: 0; } .ph-now > div { flex: 1 1 240px; }
+.ph-strip { display: flex; height: 64px; border-radius: 20px; overflow: hidden; margin: 1rem 0; } .ph-strip i { display: grid; place-items: center; font-style: normal; min-width: 0; overflow: hidden; } .ph-strip .n { filter: brightness(.72); } .ph-strip .on { flex-grow: 90 !important; font-size: 1.6rem; }
+.ph-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem 3rem; } .ph-cols ol { list-style: none; margin: 0; padding: 0; } .ph-cols li { display: flex; align-items: center; gap: .9rem; padding: .35rem 0; border-bottom: 1px solid var(--ui-border); } .ph-cols li b { font-weight: 400; } .ph-cols li span { margin-left: auto; } .ph-cols li[aria-current] b, .ph-cols li[aria-current] span { font-weight: 600; }
+@media (max-width: 760px) { .ph-strip { height: 52px; border-radius: 16px; } .ph-strip i:not(.on) { font-size: 0; } }
+
+html[data-ui-theme] body.atlas main .sky-toolbar { border: 0; gap: .5rem; } html[data-ui-theme] body.atlas main .sky-toolbar button { border: 0; border-radius: 24px; min-height: 44px; padding: 0 1.1rem; background: var(--ui-surface-2); color: var(--ui-ink); font: 400 1.05rem var(--sans); } html[data-ui-theme] body.atlas main .sky-toolbar button[aria-pressed="true"] { background: var(--ui-ink); color: var(--ui-surface); }
+body.atlas .dw-app, body.atlas .dw-app :is(p, span, small, label, button, td, th, div) { font-size: 1rem; text-transform: none; letter-spacing: 0; } body.atlas .dw-app :is(.dw-local, .dw-section-label > span, .dw-panel-head > span) { display: none; }
+body.atlas .dw-app button { white-space: nowrap; padding-inline: .9rem; }
+.printed, body.atlas .sky-printed-moment { font-family: var(--sans) !important; }
+body.atlas .dw-legend span { color: var(--ui-muted); }
+body.atlas main h1 span[class*="edition"] { display: none; } .dw-library-actions, .dw-library > div:has(> button + button) { display: flex; flex-wrap: wrap; gap: .5rem; }
+body.atlas .cfl-node[data-label] { opacity: 1 !important; } body.atlas .cfl-node[data-label] .cfl-label { color: var(--ui-ink); opacity: 1; } body.atlas .cfl-node.is-quiet:not(:hover, :focus-visible, .is-selected) .cfl-label { opacity: 0; }
+html:not([data-ui-theme="midnight"]) body.atlas main :is(.ys-badge-bhoja, .bud-refrain-label, .bud-ruse-tag) { color: #1f5f86; }

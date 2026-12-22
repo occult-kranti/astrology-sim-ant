@@ -163,7 +163,7 @@ function render() {
       <b>pseudoscientific</b> tradition; it does not advise or predict. Magical material is historical only.
       New here? <a href="../docs/LOCAL-LLM.html">How the assistant works →</a></div>
 
-    <fieldset style="border:1px solid #2a3350;border-radius:.5rem;padding:.7rem .8rem;margin:.6rem 0">
+    <fieldset style="padding:.7rem .8rem;margin:.6rem 0">
       <legend class="small" style="padding:0 .4rem">Connect an AI (your own key)</legend>
       <div class="field-row" style="align-items:flex-end;flex-wrap:wrap;gap:.6rem">
         <div class="field" style="flex:1 1 240px"><label for="wb-asst-provider">Provider</label>
@@ -199,7 +199,7 @@ function render() {
       model translate each found window — book meaning → literal real-life terms, honest frame first; <b>Interpret</b>
       synthesises; the <b>Codex</b> is image-rich. Replies are cite-bound ([F#]) and each has a <b>⤓ save</b> link.</p>
 
-    <fieldset style="border:1px solid #2a3350;border-radius:.5rem;padding:.7rem .8rem;margin:.2rem 0 .6rem">
+    <fieldset style="padding:.7rem .8rem;margin:.2rem 0 .6rem">
       <legend class="small" style="padding:0 .4rem">Plan a working (agentic)</legend>
       <p class="small muted" style="margin:.1rem 0 .4rem">Ask the Workbench to plan a historical working. The model maps your aim to a catalogued
         operation, finds the next favourable window (with the engine tools on Claude, or from the embedded data otherwise), and lays out the procedure.</p>
@@ -210,7 +210,7 @@ function render() {
       <div id="wb-asst-op-recent" class="small" style="margin-top:.35rem"></div>
     </fieldset>
 
-    <div id="wb-asst-log" class="small chat" style="max-height:24rem;overflow:auto;border:1px solid #2a3350;border-radius:.4rem;padding:.6rem;background:#0c0f1a"></div>
+    <div id="wb-asst-log" class="small chat" style="max-height:24rem;overflow:auto;padding:.6rem;background:#0c0f1a"></div>
     <div class="field-row" style="margin-top:.5rem;gap:.4rem">
       <textarea id="wb-asst-input" rows="2" placeholder="Ask about this reading… (e.g. “explain the chart-health verdict”)" style="flex:1 1 320px;min-width:240px"></textarea>
       <button type="button" class="btn" id="wb-asst-send">Send</button>

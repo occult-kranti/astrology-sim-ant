@@ -1,7 +1,7 @@
 {
   "kind": "event-horizon-preset",
   "schemaVersion": 1,
-  "datasetId": "horizon-2031-08e62e5849fe-cd492448ba96",
+  "datasetId": "horizon-2031-e5a759cb1a55-c20e578f06b8",
   "request": {
     "startDate": "2026-10-30",
     "endDate": "2031-01-01",
@@ -103,7 +103,7 @@
       },
       {
         "path": "assets/js/core/data/mcp-tool-contracts.js",
-        "sha256": "a6381accd307d29bd121a57b607d5e280de63d559ab8272ac5d4e18b63a77e37"
+        "sha256": "47f8bdb5adecd6323bf657db1ddbeef77b9d50fc022a4b6e9a8c90bf661a672a"
       },
       {
         "path": "assets/js/core/data/muhurta-data.js",
@@ -246,7 +246,7 @@
         "sha256": "f081f2ed06e0c5086ee1d60238e40a58b714e608feed49ae5f931b4d14d5ec0d"
       }
     ],
-    "sha256": "08e62e5849feb93c5e3ac5511b327302d6a7e12f6f38960a231e6afed3681848"
+    "sha256": "e5a759cb1a55a4938dcab42a462d9ee0d42baf6071ba7b8508ee049eccc59963"
   },
   "catalogueHashes": {
     "sourcesSHA256": "1628baad7582055759e073451266ca9938f600996a850bd6b2b7044d7b7d49c3",
@@ -2830,9 +2830,9 @@
       "canonicalCalls": 4575,
       "guidanceCalls": 4575,
       "purposeBatchEvaluations": 4575,
-      "elapsedMs": 38617.517387,
-      "sampleMs": 33288.363029,
-      "astronomyMs": 5321.366816000002
+      "elapsedMs": 48221.9715,
+      "sampleMs": 41692.017817,
+      "astronomyMs": 6522.457989999995
     },
     "provenance": {
       "calculation": "Locally calculated canonical engines",
@@ -2844,7 +2844,7 @@
         "cldr": "48.0",
         "tz": "2026e"
       },
-      "generatedAt": "2026-12-22T04:54:02.420Z",
+      "generatedAt": "2026-12-22T06:17:28.433Z",
       "privateBirthIncluded": false,
       "modelUsed": false
     }

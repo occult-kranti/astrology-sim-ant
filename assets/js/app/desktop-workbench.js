@@ -41,7 +41,7 @@ export function initDesktopWorkbench(){
   function render(){
     for(const frame of ['primary','secondary']){$(`dw-${frame}-name`).textContent=profiles[frame].name;$(`dw-${frame}-context`).textContent=profileContext(profiles[frame]);}
     $('dw-secondary-row').hidden=!study.secondary;
-    $('dw-chart-convention').textContent=`${study.inputs.zodiac==='tropical'?'TROPICAL':'LINEAR LAHIRI'} / ${houseNames[study.primary.actualSystem].toUpperCase()}${study.secondary?' / A INNER · B OUTER':''}`;
+    $('dw-chart-convention').textContent=`${study.inputs.zodiac==='tropical'?'Tropical zodiac':'Indian zodiac (Lahiri)'}, ${houseNames[study.primary.actualSystem]} houses${study.secondary?' / A INNER · B OUTER':''}`;
     $('dw-time-target').textContent=`Moves chart ${study.secondary?'B; chart A stays fixed':'A'} · UTC increments`;
     const frame=study.secondary?'secondary':'primary';
     const days=(Date.parse(study[frame].dateISO)-Date.parse(normalizeDesktopProfile(reference[frame]).dateISO))/86400000;

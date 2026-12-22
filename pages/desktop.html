@@ -27,7 +27,7 @@
   </header>
   <div class="dw-workspace">
     <aside class="dw-library" aria-label="Chart library">
-      <div class="dw-section-label"><h2>Chart library</h2><span>LOCAL</span></div>
+      <div class="dw-section-label"><h2>Chart library</h2></div>
       <button type="button" id="dw-new" class="dw-new">＋ New chart</button>
       <label class="dw-search-label" for="dw-library-search">Find a saved chart</label><input id="dw-library-search" type="search" placeholder="Search your library…" autocomplete="off">
       <p id="dw-library-status" class="dw-small" role="status">Saved charts stay in this browser.</p>
@@ -51,7 +51,7 @@
       <div id="dw-status" class="dw-status" role="status" aria-live="polite">Preparing the chart workspace…</div>
       <div id="dw-results" class="dw-results">
         <div class="dw-viewbar"><div class="dw-segmented" aria-label="Chart view"><button type="button" data-dw-view="wheel" aria-pressed="true">Wheel</button><button type="button" data-dw-view="positions" aria-pressed="false">Positions</button><button type="button" data-dw-view="aspects" aria-pressed="false">Aspect grid</button></div><div class="dw-layers"><label><input id="dw-show-aspects" type="checkbox" checked> Aspects</label><label><input id="dw-show-houses" type="checkbox" checked> Houses</label></div></div>
-        <div id="dw-wheel-view" class="dw-view"><div class="dw-chart-caption"><span id="dw-chart-convention">TROPICAL / GEOCENTRIC</span><span>SELECT A PLANET TO INSPECT</span></div><div id="dw-chart" class="dw-chart"></div><div class="dw-legend"><span class="dw-key-conjunction">☌ Conjunction</span><span class="dw-key-sextile">⚹ Sextile</span><span class="dw-key-square">□ Square</span><span class="dw-key-trine">△ Trine</span><span class="dw-key-opposition">☍ Opposition</span></div></div>
+        <div id="dw-wheel-view" class="dw-view"><div class="dw-chart-caption"><span id="dw-chart-convention">Tropical, seen from Earth</span><span>Tap a planet to read it</span></div><div id="dw-chart" class="dw-chart"></div><div class="dw-legend"><span class="dw-key-conjunction">☌ Conjunction</span><span class="dw-key-sextile">⚹ Sextile</span><span class="dw-key-square">□ Square</span><span class="dw-key-trine">△ Trine</span><span class="dw-key-opposition">☍ Opposition</span></div></div>
         <div id="dw-positions-view" class="dw-view dw-table-view" hidden><div id="dw-positions"></div></div>
         <div id="dw-aspects-view" class="dw-view dw-table-view" hidden><p class="dw-small">Choose a filled cell to inspect the exact separation and orb. A/B comparisons use A along the rows and B along the columns.</p><div id="dw-aspect-grid"></div></div>
       </div>
@@ -61,7 +61,7 @@
       </section>
     </section>
     <aside class="dw-inspection" aria-label="Chart inspector">
-      <div class="dw-section-label"><h2>Inspector</h2><span>LIVE CALCULATION</span></div>
+      <div class="dw-section-label"><h2>Inspector</h2></div>
       <div id="dw-inspector" class="dw-inspector"><p>Select a planet in the wheel or position table.</p></div>
       <details class="dw-close-aspects" open><summary>Closest angular contacts <span id="dw-aspect-count"></span></summary><div id="dw-aspect-list"></div></details>
       <details class="dw-methods"><summary>Calculation &amp; source notes</summary><div id="dw-methods"></div><a href="../docs/2026-10-calculation-methods.md">Calculation methods ↗</a></details>

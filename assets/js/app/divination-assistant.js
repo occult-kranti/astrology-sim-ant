@@ -107,7 +107,7 @@ function render() {
   const host = el('dv-assistant');
   if (!host) return;
   const savedProv = defaultProv();
-  host.innerHTML = `<details class="ai-fold"><summary>Ask an AI about this ${esc(subjectWord())}</summary>
+  host.innerHTML = `<details class="ai-fold"><summary>${esc(subjectWord() === 'periods' ? 'Ask an AI about these periods' : /^the /.test(subjectWord()) ? `Ask an AI about ${subjectWord()}` : `Ask an AI about this ${subjectWord()}`)}</summary>
     <div class="callout science" style="margin-top:0"><span class="label">${esc(cp('aboutLabel', 'About this diviner'))}</span>
       ${cp('aboutHtml', `It interprets the <b>computed, cited</b> ${esc(subjectWord())} above using an LLM called directly from your browser with
       <b>your own API key</b> (nothing is proxied; no key is bundled). It narrates in the voice of a learned

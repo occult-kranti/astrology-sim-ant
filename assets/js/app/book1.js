@@ -3,7 +3,12 @@
 //  the Table of Essential Dignities, the Dignity Calculator, the Planetary
 //  Hours tool, and renderers for the signs/planets/houses reference pages.
 // ============================================================================
-import { signOf, formatLon, norm360, PLANET_GLYPHS, SIGN_GLYPHS, SIGNS as SIGNNAMES } from '../core/astro.js';
+import { getPlace } from './sky-now.js';
+import { nearestTown } from '../core/cities.js';
+import { planetDisc } from '../core/disc.js';
+import { lonColor, inkOn } from '../core/hue.js';
+import { esc } from './chrome.js';
+import { bodyPosition, signOf, formatLon, norm360, PLANET_GLYPHS, SIGN_GLYPHS, SIGNS as SIGNNAMES } from '../core/astro.js';
 import { essentialDignity, almuten } from '../core/dignities.js';
 import {
   DOMICILE, DETRIMENT, EXALT_BY_SIGN, TRIPLICITY_BY_SIGN, TERMS, FACES, ORBS, ORBS_ALT, JOYS
@@ -80,35 +85,35 @@ function runDignity() {
 //  Planetary Hours tool
 // ---------------------------------------------------------------------------
 export function initPlanetaryHours() {
-  const n = nowLocalFields();
-  $('ph-date').value = n.date; $('ph-lat').value = 51.5074; $('ph-lon').value = -0.1278;
+  const n = nowLocalFields(), p = getPlace();
+  $('ph-date').value = n.date; $('ph-lat').value = p ? p.lat : 51.5074; $('ph-lon').value = p ? p.lon : -0.1278;
   wireCitySelect($('ph-city'), $('ph-lat'), $('ph-lon'), null);
   $('ph-form').addEventListener('submit', e => { e.preventDefault(); runHours(); });
   $('ph-now').addEventListener('click', () => { $('ph-date').value = nowLocalFields().date; runHours(); });
-  runHours();
+  document.addEventListener('wb:place', e => { const v = e.detail; if (v?.guess && Number.isFinite(v.lat)) { $('ph-lat').value = v.lat; $('ph-lon').value = v.lon; $('ph-lat').dispatchEvent(new Event('wb:sync')); runHours(); } });
+  runHours(); setInterval(() => { if (!document.hidden) runHours(); }, 60000);
 }
-function runHours() {
-  const [y, mo, d] = $('ph-date').value.split('-').map(Number);
+let hoursTurn = 0;
+async function runHours() {
+  const my = ++hoursTurn, [y, mo, d] = $('ph-date').value.split('-').map(Number);
   const lat = parseFloat($('ph-lat').value), lon = parseFloat($('ph-lon').value);
-  const noon = new Date(Date.UTC(y, mo - 1, d, 12, 0));
-  const now = new Date();
-  const tbl = hoursTable(noon, lat, lon);
-  const cur = planetaryHour(now, lat, lon);
-  if (!tbl) { $('ph-result').innerHTML = '<p class="muted">No sunrise/sunset for this latitude/date (polar).</p>'; return; }
-  const fmt = dt => dt.toISOString().slice(11, 16) + 'Z';
-  $('ph-current').innerHTML = cur
-    ? `<div class="callout"><span class="label">Right now</span> The planetary hour is ruled by
-       <b>${G(cur.ruler)} ${cur.ruler}</b> — hour ${cur.hourNumber} of a <b>${cur.dayRuler}</b> day
-       (${cur.isNight ? 'night' : 'day'} hour). Each hour ≈ ${cur.hourLengthMinutes.toFixed(0)} min.</div>`
-    : '';
-  let rows = '';
-  for (const r of tbl.rows) {
-    rows += `<tr${r.ruler === tbl.dayRuler && r.hour === 1 ? ' style="font-weight:600"' : ''}>
-      <td class="num">${r.hour}</td><td>${r.night ? 'Night' : 'Day'}</td><td class="l">${fmt(r.start)}</td><td>${G(r.ruler)} ${r.ruler}</td></tr>`;
-  }
-  $('ph-result').innerHTML = `<p class="small muted">Day ruler: <b>${G(tbl.dayRuler)} ${tbl.dayRuler}</b> ·
-    sunrise ${fmt(tbl.sunrise)} · sunset ${fmt(tbl.sunset)} (times in UTC)</p>
-    <table class="data" style="max-width:520px"><thead><tr><th class="num">Hour</th><th>Part</th><th class="l">Begins</th><th>Ruler</th></tr></thead><tbody>${rows}</tbody></table>`;
+  // Clock times are the town's own; the nearest listed town gives the time zone.
+  let town = null; try { town = await nearestTown(lat, lon); } catch { /* the times stay in UTC */ }
+  if (my !== hoursTurn) return;
+  const zone = town?.timeZone || 'UTC', now = new Date(), noon = new Date(Date.UTC(y, mo - 1, d, 12, 0));
+  const tbl = hoursTable(noon, lat, lon, { timeZone: zone });
+  let cur = null; try { cur = planetaryHour(now, lat, lon, { timeZone: zone }); } catch { /* no sunrise there today */ }
+  if (!tbl) { $('ph-current').innerHTML = ''; $('ph-result').innerHTML = '<p>The Sun does not both rise and set there on that day, so the old rule has no hours to give.</p>'; return; }
+  const fmt = t => t.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZone: zone }), at = n => bodyPosition(n, now).lon;
+  const the = x => x === 'Sun' || x === 'Moon' ? 'the ' + x : x, ends = tbl.rows.map((r, i) => tbl.rows[i + 1]?.start || tbl.nextRise), live = tbl.rows.findIndex((r, i) => now >= r.start && now < ends[i]);
+  const span = cur && (cur.isNight ? [cur.sunset, cur.nextSunrise] : [cur.sunrise, cur.sunset]), end = cur && new Date(+span[0] + (span[1] - span[0]) * ((cur.hourNumber - 1) % 12 + 1) / 12);
+  let next = null; if (end) try { next = planetaryHour(new Date(+end + 6e4), lat, lon, { timeZone: zone }); } catch { /* no next hour to name */ }
+  $('ph-current').innerHTML = cur ? `<div class="ph-now">${planetDisc(cur.ruler, at(cur.ruler), 116)}<div><h2>The hour of ${the(cur.ruler)}</h2>
+    <p>Until ${fmt(end)}${next ? `, then ${the(next.ruler)}` : ''}. Hour ${cur.hourNumber} of ${the(cur.dayRuler)}’s day, ${cur.hourLengthMinutes.toFixed(0)} minutes long.${live < 0 ? ' The table below is for the day you chose, which starts at sunrise.' : ''}</p></div></div>` : '';
+  const total = tbl.nextRise - tbl.sunrise;
+  $('ph-result').innerHTML = `<div class="ph-strip" aria-hidden="true">${tbl.rows.map((r, i) => `<i class="${r.night ? 'n' : ''}${i === live ? ' on' : ''}" style="flex:${(ends[i] - r.start) / total * 1000};background:${lonColor(at(r.ruler))};color:${inkOn(lonColor(at(r.ruler)))}">${G(r.ruler)}</i>`).join('')}</div>
+    <p class="muted">Sunrise ${fmt(tbl.sunrise)}, sunset ${fmt(tbl.sunset)}, ${town ? `clock time in ${esc(town.name)}` : 'times in UTC'}. ${the(tbl.dayRuler).replace(/^t/, 'T')} rules the day because it rules the first hour.</p>
+    <div class="ph-cols">${[0, 12].map(k => `<section><h3>${k ? 'Night' : 'Day'}</h3><ol start="${k + 1}">${tbl.rows.slice(k, k + 12).map((r, i) => `<li value="${r.hour}"${k + i === live ? ' aria-current="time"' : ''}>${planetDisc(r.ruler, at(r.ruler), 36)}<b>${r.ruler}</b><span>${fmt(r.start)}</span></li>`).join('')}</ol></section>`).join('')}</div>`;
 }
 
 // ---------------------------------------------------------------------------
