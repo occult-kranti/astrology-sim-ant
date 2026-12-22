@@ -202,7 +202,7 @@ function plainTimes(main) {
   };
   const one = t => {
     const p = t.parentElement; if (seen.get(t)?.text === t.data) return; seen.delete(t);
-    if (t.data.includes('T') && ISO.test(t.data) && !p?.closest('pre,code,textarea,script,style,metadata,[contenteditable],[data-exact]')) {
+    if (t.data.includes('T') && ISO.test(t.data) && !p?.closest('pre,code,textarea,script,style,metadata,svg title,svg desc,[contenteditable],[data-exact]')) {
       const exact = []; t.data = t.data.replace(ISO, (m, y, mo, d, h, i, z) => { exact.push(m); return `${+d} ${MON[mo - 1]} ${y}, ${h}:${i}${z === 'Z' ? ' UTC' : z ? ` (${z} from UTC)` : ''}`; }); seen.set(t, { text: t.data, exact });
     }
     ISO.lastIndex = 0; if (p && (seen.has(t) || p.dataset.exactTime)) keep(p);
