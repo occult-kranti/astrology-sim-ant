@@ -101,6 +101,9 @@ export function mountFrame() {
   const here = side.querySelector('[aria-current="page"]');
   if (here) requestAnimationFrame(() => { const n = side.querySelector('.sb-nav'); n.scrollTop = Math.max(0, here.offsetTop - n.clientHeight / 2); });
 
+  // a box the browser won't accept may sit in a closed fold: open it, or the button seems dead
+  document.addEventListener('invalid', e => { for (let d = e.target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; }, true);
+
   const wide = () => document.documentElement.style.setProperty('--mw', `${body.clientWidth - parseFloat(getComputedStyle(body).paddingLeft)}px`);
   wide(); new ResizeObserver(wide).observe(document.documentElement);
   if (main) { cover(main, cur); outline(main); plainTimes(main); hideEmpty(main); }
