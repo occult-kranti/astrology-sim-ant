@@ -249,6 +249,14 @@ export function svgToString(svgEl) {
   if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   if (!clone.getAttribute('xmlns:xlink')) clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
   freezeSVGPaint(svgEl, clone);
+  // The wheel is drawn straight on the page. Its copy carries that ground along,
+  // or Night's cream ink would land on a white sheet.
+  const ground = svgEl.classList?.contains('chart-wheel') && svgEl.ownerDocument?.defaultView?.getComputedStyle(svgEl).getPropertyValue('--chart-bg').trim();
+  if (ground) {
+    const box = svgEl.viewBox?.baseVal, rect = svgEl.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    for (const [name, value] of [['x', box?.x || 0], ['y', box?.y || 0], ['width', box?.width || '100%'], ['height', box?.height || '100%'], ['fill', ground], ['data-chart-ground', '']]) rect.setAttribute(name, value);
+    clone.prepend(rect);
+  }
   // A detached, already self-styled symbol needs no computed-style access.
   // Other detached SVGs must not silently export unresolved theme variables.
   for (const element of [clone, ...clone.querySelectorAll('*')]) {

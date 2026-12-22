@@ -42,7 +42,7 @@ const WHEEL_STYLE = `
 .chart-wheel .stars{fill:var(--chart-ink,#24170e);opacity:.42}
 .chart-wheel .deg-tick{stroke:var(--chart-ink,#24170e);stroke-width:.8;opacity:.75}
 .chart-wheel .deg-tick.t10{stroke-width:1.2;opacity:1}
-.chart-wheel .sign-wash{opacity:.5}
+.chart-wheel .sign-wash{opacity:var(--chart-wash-opacity,.5)}
 .chart-wheel .sign-seg{fill:none;stroke:var(--chart-ink,#24170e);stroke-width:1.1}
 .chart-wheel .sign-glyph{fill:var(--chart-ink,#24170e)}
 .chart-wheel .cusp{stroke:var(--chart-ink,#24170e);stroke-width:.7;opacity:.55}
@@ -51,10 +51,10 @@ const WHEEL_STYLE = `
 .chart-wheel .angle-tri{fill:var(--chart-accent,#98291b);stroke:none}
 .chart-wheel .angle-label{fill:var(--chart-accent,#98291b)}
 .chart-wheel .planet-leader{fill:none;stroke:var(--chart-ink,#24170e);stroke-width:.9}
-.chart-wheel .planet-back{fill:var(--chart-bg,#efe3c8)}
+.chart-wheel .planet-back{fill:var(--chart-disc-ground,var(--chart-bg,#efe3c8))}
 .chart-wheel .planet-disc{stroke:var(--chart-ink,#24170e);stroke-width:1.5}
 .chart-wheel .planet-glyph{fill:#24170e}
-.chart-wheel .planet-deg{fill:var(--chart-ink,#24170e);paint-order:stroke;stroke:var(--chart-bg,#efe3c8);stroke-width:3.2;stroke-linejoin:round;stroke-opacity:.9}
+.chart-wheel .planet-deg{fill:var(--chart-ink,#24170e);paint-order:stroke;stroke:var(--chart-bg,#efe3c8);stroke-width:3.2;stroke-linejoin:round}
 .chart-wheel .planet:focus-visible{outline:none}
 .chart-wheel .planet:focus-visible .planet-disc{stroke:var(--chart-accent,#98291b);stroke-width:4}
 .chart-wheel .aspect-line{fill:none;stroke-linecap:round}

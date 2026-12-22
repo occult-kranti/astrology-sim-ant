@@ -79,6 +79,8 @@ html[data-ui-theme="mineral"] {
 }
 :root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell .night-isle {
   --chart-bg: #1b191c; --chart-surface: #242126; --chart-sector-fill: #2c282e;
+  /* the wheel's planets stay slips of paper, so their black signs read at night */
+  --chart-disc-ground: #eadfc8; --chart-wash-opacity: .4;
   --chart-ink: #eadfc8; --chart-muted: #b5a88f; --chart-grid: #453d35;
   --chart-line: #7d705d; --chart-strong: #eadfc8; --chart-accent: #e08a6c;
   --chart-selection: #fff6df; --chart-selection-fill: #3a332f;
@@ -310,7 +312,7 @@ html[data-ui-theme="midnight"] :is(.calendar-timeline #ct-slider,.newton-workben
     --chart-record-tradition: CanvasText; --chart-record-entity: CanvasText;
     --chart-glow-opacity: 0; --chart-aspect-opacity-boost: 0; --chart-depth-opacity: 0;
     --chart-planet-detail-opacity: 0; --chart-planet-core: Canvas; --chart-planet-highlight: CanvasText;
-    --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: Canvas;
+    --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: Canvas; --chart-disc-ground: #efe3c8;
   }
   html[data-ui-theme] .date-nav [data-kind] { --dn-kind: CanvasText; --dn-tint: Canvas; }
   html[data-ui-theme] .chart-relations { --cr-paper: Canvas; --cr-ink: CanvasText; --cr-muted: CanvasText; --cr-rule: CanvasText; --cr-action: Highlight; }
