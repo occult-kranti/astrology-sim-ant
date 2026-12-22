@@ -100,7 +100,7 @@ async function journeyFor(page,width){
   check((await host.innerText()).match(/Earth|Moon|Sun/),'Eclipse detail retains its participating bodies');
   await shot(page,'eclipse-atlas','.os-events');
   const selectedDate=await host.getAttribute('data-os-selected-date');
-  check((await page.locator('[data-os-reading]').innerText()).includes(selectedDate),'Selected event reading is calculated for its exact UTC with a printed scope');
+  check(await keepsInstant(page,'[data-os-reading]',selectedDate),'Selected event reading is calculated for its exact UTC with a printed scope');
   check(!!selectedDate&&Number.isFinite(Date.parse(selectedDate)),'Event selection exposes an exact solved UTC');
   const links=await page.locator('[data-os-reading] a[href]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href))]),localLinks=links.filter(href=>new URL(href).origin===origin);
   check(localLinks.length>0&&localLinks.every(href=>href.startsWith(base)),'Every local source reference resolves from the application root',localLinks);
@@ -125,8 +125,8 @@ async function journeyFor(page,width){
   await page.locator('[data-os-next]').click();await page.locator('[data-os-prev]').click();
   check(await host.getAttribute('data-os-selected-date')===next,'Previous/next event navigation is reversible');
   const beforeCast=await host.getAttribute('data-os-selected-date');
-  await page.locator('[data-os-cast]').click();await page.waitForFunction(iso=>document.querySelector('#sky-printed-moment')?.textContent.includes(iso),beforeCast,{timeout:60000});
-  check((await page.locator('#sky-printed-moment').innerText()).includes(beforeCast),'Cast action updates the atlas to the exact solved instant without rounding to a day');
+  await page.locator('[data-os-cast]').click();await page.waitForFunction(iso=>{const el=document.querySelector('#sky-printed-moment');return!!el&&[el,...el.querySelectorAll('*')].some(e=>(e.dataset.exactTime||'').split(' ').includes(iso));},beforeCast,{timeout:60000});
+  check(await keepsInstant(page,'#sky-printed-moment',beforeCast),'Cast action updates the atlas to the exact solved instant without rounding to a day');
   const readingText=await page.locator('[data-os-reading]').innerText();
   check(/Source reading .* at/.test(readingText)&&/Lilly|Agrippa|Jyoti/.test(readingText),'Orbital view exposes the held source-attributed reading');
   check(/not physical safety ratings|not.*physical|not.*fortune score/.test(await host.innerText()),'Traditional classifications remain qualified separately from physical geometry');
@@ -146,6 +146,8 @@ async function journeyFor(page,width){
   await reflow(page,'Final stale-state layout');
 
 }
+// A moment is written the way people read it; the box around it keeps the exact solved UTC.
+async function keepsInstant(page,selector,iso){return page.locator(selector).first().evaluate((el,iso)=>{const d=new Date(iso),plain=`${d.getUTCDate()} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${iso.slice(11,16)} UTC`;return[el,...el.querySelectorAll('*')].some(e=>(e.dataset.exactTime||'').split(' ').includes(iso)&&e.textContent.includes(plain)&&e.title.includes(iso));},iso);}
 async function run(width){journey='orbital-'+width;const context=await browser.newContext({viewport:{width,height:1000},serviceWorkers:'block',acceptDownloads:true,reducedMotion:'reduce'});const page=await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>receipt.errors.push({journey,message:e.message}));page.on('console',m=>{if(m.type()==='error')receipt.errors.push({journey,message:m.text(),kind:'console'});});context.on('response',r=>{if(r.status()>=400)receipt.missing.push({journey,url:r.url(),status:r.status()});});await context.route('**/*',r=>{const url=new URL(r.request().url());if(url.origin===origin||['blob:','data:'].includes(url.protocol))return r.continue();receipt.externalRequests.push({journey,url:url.href});return r.abort('blockedbyclient');});try{await journeyFor(page,width);}catch(error){receipt.failures.push({journey,message:error.message,stack:error.stack});await shot(page,'failure').catch(()=>{});}finally{await context.close();}}
 try{
   server=createServer(serve);await new Promise(done=>server.listen(0,'127.0.0.1',done));origin='http://127.0.0.1:'+server.address().port;base=origin+prefix;
