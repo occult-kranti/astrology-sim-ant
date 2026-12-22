@@ -15,7 +15,7 @@
   .hx-half { flex:0 0 43%; }
   .hx-gap { flex:0 0 14%; }
   .hx-changing .hx-bar { background:var(--link); }
-  .hx-mark { position:absolute; right:-1.1rem; font-size:.8rem; color:var(--link); }
+  .hx-mark { position:absolute; right:-1.1rem; font-size:.96rem; color:var(--link); }
   .hx-pair { display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; justify-content:center; }
   .hx-col { display:flex; flex-direction:column; align-items:center; gap:.3rem; text-align:center; }
   .hx-name { line-height:1.15; }
@@ -28,7 +28,7 @@
   .ich-hex-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(13rem, 1fr)); gap:.4rem; }
   .ich-mline-row { display:flex; align-items:center; gap:.6rem; margin:.2rem 0; }
   .ich-mline { min-width:6rem; border:1px solid var(--rule); border-radius:.3rem; padding:.25rem .6rem; background:var(--card); cursor:pointer; }
-  .ich-mline.yang { border-left:4px solid var(--ink); } .ich-mline.yin { border-left:4px solid var(--rule); }
+  .ich-mline.yang { border-left:0 solid var(--ink); } .ich-mline.yin { border-left:0 solid var(--rule); }
   .ich-mline.old { border-color:var(--gold); }
   .ich-explain { margin-top:.2rem; }
   /* --- casting-stage (WP3): the hexagram is drawn on the night stage. The bars are
@@ -36,7 +36,7 @@
      re-inked light; the six lines build BOTTOM-UP via the DS2 .stage-figure rise
      (--stage-i keyed to each line's height). The reference grids keep their dark
      bars on parchment (they are outside #ich-figure). Reduced-motion is instant. */
-  .stage-verdict { font-family: var(--sans); font-size: .82rem; letter-spacing: .03em; margin: .1rem 0 .7rem; min-height: 1em; }
+  .stage-verdict { font-family: var(--sans); font-size: .96rem; letter-spacing:0; margin: .1rem 0 .7rem; min-height: 1em; }
   #ich-stage .stage-verdict { color: var(--text-inverse-muted); }
   #ich-figure .hx-bar { background: var(--text-inverse); }
   #ich-figure .hx-changing .hx-bar { background: var(--gold-300); }

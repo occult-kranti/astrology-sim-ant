@@ -422,7 +422,7 @@ export function nodeFaceHTML(n, model, idx) {
     if (n.doNotQuote) cls.push('og-dnq');
     bits.push(`<span class="og-grade">${esc(GRADE_GLYPH[g] || '·')}<span class="og-vh"> ${esc(g)}</span></span>`);
     if (arr(n.harm).length) bits.push('<span class="og-harm">⚠<span class="og-vh"> harm-flagged</span></span>');
-    if (n.doNotQuote) bits.push('<span class="og-dnq-mark">⛔<span class="og-vh"> flagged do-not-quote</span></span>');
+    if (n.doNotQuote) bits.push('<span class="og-dnq-mark"><span class="og-vh"> flagged do-not-quote</span></span>');
     sub = [txt(n.typeTerm), g, txt(n.completenessBasis)].filter(Boolean).join(' · ');
     aria = `${txt(n.typeTerm) || 'procedure'} in ${idx.label(n.workId)} — completeness ${g}, basis ${txt(n.completenessBasis) || 'unstated'}, weight ${two(n.weight)}`;
   } else if (n.type === 'relation-claim') {
@@ -723,7 +723,7 @@ export function dossierHTML(n, ctx) {
     if (txt(n.gradeWithheld)) dl.push(kv('Why no grade is asserted', `<b>${esc(txt(n.gradeWithheld))}</b> <span class="small muted">— a withheld grade is a result, not a gap. Asserting <i>complete</i> about a book nobody opened would be the worse error.</span>`));
     if (txt(n.incompletenessKind)) dl.push(kv('Kind of incompleteness', `<b>${esc(n.incompletenessKind)}</b> <span class="small muted">— ${esc(INCOMPLETENESS_GLOSS[n.incompletenessKind] || '')}</span>`));
     if (n.unverified) dl.push(kv('Flag', '<span class="badge badge--warn">unverified</span> <span class="small muted">the underlying witness was not read at page level in the round that filed this row.</span>'));
-    if (n.doNotQuote) dl.push(kv('Flag', '<span class="badge badge--bad">⛔ do-not-quote</span> <span class="small muted">this claim is recorded and is <b>not</b> available for quotation anywhere on this site; it could not be confirmed at page level.</span>'));
+    if (n.doNotQuote) dl.push(kv('Flag', '<span class="badge badge--bad">do-not-quote</span> <span class="small muted">this claim is recorded and is <b>not</b> available for quotation anywhere on this site; it could not be confirmed at page level.</span>'));
   }
 
   // ---- relation-claim -----------------------------------------------------

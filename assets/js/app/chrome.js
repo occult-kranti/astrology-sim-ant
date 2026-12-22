@@ -124,7 +124,14 @@ function cover(main, cur) {
     if (rest.textContent.trim()) { const d = document.createElement('details'); d.className = 'about-page'; d.innerHTML = '<summary>About this page</summary><div></div>'; d.lastChild.append(...rest.childNodes); row.append(d); }
     plate.replaceWith(row);
   } else c.after(row);
-  const note = row.nextElementSibling; if (note?.matches?.('details.callout.science')) { note.querySelector('summary').textContent = 'What’s fact, what’s belief'; row.append(note); }
+  // On a page with a tool, the reading matter in front of it goes in the fold too.
+  if (main.querySelector('form,.calc,input:not([type="search"])')) {
+    let n = row.nextSibling; const move = [];
+    while (n) { const nx = n.nextSibling; if (n.nodeType === 1) { if (n.matches('details.callout.science,details.ep-note') || (n.matches('details') && /^\s*honest/i.test(n.querySelector('summary')?.textContent || ''))) { row.append(n); n = nx; continue; } if (!n.matches('p,ul,.callout,.ep-strip,blockquote,style') || n.querySelector('button,input,select,.btn') || (n.id && n.matches('div'))) break; } else if (n.nodeType === 3 && n.textContent.trim()) break; move.push(n); n = nx; }
+    const real = move.filter(x => x.nodeType === 1 && x.tagName !== 'STYLE' && x.textContent.trim()); if (real.length) { let d = row.querySelector('.about-page'); if (!d) { d = document.createElement('details'); d.className = 'about-page'; d.innerHTML = '<summary>About this page</summary><div></div>'; row.prepend(d); } d.lastChild.append(...real); }
+  }
+  const note = row.nextElementSibling; if (note?.matches?.('details.callout.science')) row.append(note);
+  row.querySelectorAll(':scope > details:not(.about-page) > summary').forEach(x => { x.textContent = 'What’s fact, what’s belief'; x.parentElement.className = 'callout science'; });
   if (!row.children.length) row.remove();
 }
 // ---- "On this page": a list of the sections, for pages long enough to need it

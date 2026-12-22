@@ -63,7 +63,7 @@ function figureCard(f, label, extra = '', si = null, cls = '') {
     <div class="geo-fname">${esc(f.english)}<br><span class="muted small">${esc(f.latin)} · ${esc(f.points)}pt</span></div>
     ${extra}</div>`;
 }
-function explainChip(text) { return `<button type="button" class="btn sm geo-explain" data-q="${esc(text)}">✶ explain</button>`; }
+function explainChip(text) { return `<button type="button" class="btn sm geo-explain" data-q="${esc(text)}">explain</button>`; }
 
 export function initGeomancy() {
   try { renderCastHour('cast-hour'); } catch { /* non-fatal */ }
@@ -104,7 +104,7 @@ export function initGeomancy() {
 }
 
 // --- the oracle action bar (ui3-spec §8): [Cast again][Copy link][⤓ Download MD]
-// [✶ Ask the diviner]. The old in-form share/download buttons MOVED here (same
+// [Ask the diviner]. The old in-form share/download buttons MOVED here (same
 // handlers — copyShareLink still writes the shareable link, restore is unchanged).
 let oracleBar = null;
 const oracleMotionOK = () => { try { return matchMedia('(prefers-reduced-motion: no-preference)').matches; } catch { return false; } };
@@ -119,7 +119,7 @@ async function mountOracleBar() {
       { id: 'geo-ab-recast', label: 'Cast again' },
       { id: 'geo-ab-copylink', label: 'Copy link' },
       { id: 'geo-ab-md', label: '⤓ Download MD' },
-      { id: 'geo-ab-diviner', label: '✶ Ask the diviner' },
+      { id: 'geo-ab-diviner', label: 'Ask the diviner' },
     ],
     summary: () => ({ verdict: '', text: judgement ? `The tradition reads the matter ${judgement.tone}.` : '' }),
   });

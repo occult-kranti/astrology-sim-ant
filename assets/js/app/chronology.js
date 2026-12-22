@@ -39,7 +39,7 @@ function castBlock(cast) {
     ? `${dmy(cast.y, cast.m, cast.d)} (Julian, as recorded) = ${dmy(g.y, g.m, g.d)} (proleptic Gregorian, used for computation)`
     : `${dmy(cast.y, cast.m, cast.d)} (Gregorian, as recorded)`;
   const title = `${both} — ${cast.note} · Era accuracy: ${acc.label}.`;
-  return `<p class="small chron-cast">✶ <a href="${esc(href)}" title="${esc(title)}">Cast this moment in the Workbench</a>
+  return `<p class="small chron-cast"><a href="${esc(href)}" title="${esc(title)}">Cast this moment in the Workbench</a>
     <span class="chron-tier" title="${esc(acc.note)}">${esc(acc.label)}</span><br>
     <span class="muted">${esc(both)} · ${esc(cast.place)}. ${esc(cast.note)}</span></p>`;
 }

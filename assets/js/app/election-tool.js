@@ -288,8 +288,8 @@ function renderHeatmap() {
         rows.push({ dow: DOW[localDow], cells });
       }
       const opLabel = (OPERATIONS.find(o => o.key === op) || {}).label || op;
-      const head = '<th class="l" style="font-size:.7rem">day＼h</th>' +
-        Array.from({ length: 24 }, (_, h) => `<th style="font-size:.62rem;font-weight:400;padding:0 1px">${h}</th>`).join('');
+      const head = '<th class="l" style="font-size:.96rem">day＼h</th>' +
+        Array.from({ length: 24 }, (_, h) => `<th style="font-size:.96rem;font-weight:400;padding:0 1px">${h}</th>`).join('');
       const body = rows.map(r => `<tr><td class="l small" style="white-space:nowrap;padding-right:.4rem">${esc(r.dow)}</td>` +
         r.cells.map(c => `<td title="${esc(r.dow)} ${c.h}:00 — ${esc(c.v)} (score ${c.sc})" style="background:${VCOLOR[c.v] || '#777'};width:16px;height:16px;border:1px solid rgba(0,0,0,.15)"></td>`).join('') + '</tr>').join('');
       box.innerHTML =

@@ -51,7 +51,7 @@ function hexFigure(hexOrLines, changing, stageStart = null) {
   }).join('');
   return `<div class="hx-figure" aria-hidden="true">${rows}</div>`;
 }
-function explainChip(text) { return `<button type="button" class="btn sm ich-explain" data-q="${esc(text)}">✶ explain</button>`; }
+function explainChip(text) { return `<button type="button" class="btn sm ich-explain" data-q="${esc(text)}">explain</button>`; }
 
 export function initIching() {
   try { renderCastHour('cast-hour'); } catch { /* non-fatal */ }
@@ -77,7 +77,7 @@ export function initIching() {
 }
 
 // --- the oracle action bar (ui3-spec §8): [Cast again][Copy link][⤓ Download MD]
-// [✶ Ask the diviner]. The old in-form share/download buttons MOVED here (same
+// [Ask the diviner]. The old in-form share/download buttons MOVED here (same
 // handlers — copyShareLink still writes the shareable link, restore is unchanged).
 let oracleBar = null;
 const oracleMotionOK = () => { try { return matchMedia('(prefers-reduced-motion: no-preference)').matches; } catch { return false; } };
@@ -92,7 +92,7 @@ async function mountOracleBar() {
       { id: 'ich-ab-recast', label: 'Cast again' },
       { id: 'ich-ab-copylink', label: 'Copy link' },
       { id: 'ich-ab-md', label: '⤓ Download MD' },
-      { id: 'ich-ab-diviner', label: '✶ Ask the diviner' },
+      { id: 'ich-ab-diviner', label: 'Ask the diviner' },
     ],
     summary: () => ({ verdict: '', text: reading ? `${reading.primary.num}. ${reading.primary.name}.` : '' }),
   });

@@ -6,7 +6,7 @@ import { DESKTOP_TOOLS } from '../core/data/desktop-tools.js';
 import { normalizeWorkbenchAction } from '../core/workbench-chat-actions.js';
 
 const IDS = READING_FRAMEWORKS.map(row => row.id);
-const STYLE = {egyptian:['Egyptian','☥','#eac780'],mayan:['Maya','◈','#95dcba'],dee:['Dee','☉','#c0b4ee'],lilly:['Lilly / Christian','✦','#e7b493'],vedic:['Vedic','✧','#efc173'],chinese:['Chinese','◎','#f0a5a0'],hebrew:['Hebrew','✡︎','#97c9ef'],jung:['Jung','◐','#b8b0ee'],plato:['Plato','△','#9acdc5']};
+const STYLE = {egyptian:['Egyptian','☥','#eac780'],mayan:['Maya','◈','#95dcba'],dee:['Dee','☉','#c0b4ee'],lilly:['Lilly / Christian','','#e7b493'],vedic:['Vedic','✧','#efc173'],chinese:['Chinese','◎','#f0a5a0'],hebrew:['Hebrew','✡︎','#97c9ef'],jung:['Jung','◐','#b8b0ee'],plato:['Plato','△','#9acdc5']};
 const $ = id => document.getElementById(id);
 const clone = value => JSON.parse(JSON.stringify(value));
 const elem = (tag, text, className) => { const node = document.createElement(tag); if (text !== undefined && text !== null) node.textContent = String(text); if (className) node.className = className; return node; };

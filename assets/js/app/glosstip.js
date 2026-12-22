@@ -48,7 +48,7 @@ function ensureCSS() {
   .glosstip[hidden] { display: none; }
   .glosstip .gt-term { font-weight: 700; }
   .glosstip .gt-cat { font-family: var(--font-sans); font-size: var(--fs-badge);
-    text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted);
+    text-transform:none; letter-spacing: .06em; color: var(--text-muted);
     border: 1px solid var(--border); border-radius: var(--rad-1);
     padding: .05rem .35rem; margin-left: .35rem; vertical-align: middle; }
   .glosstip .gt-def { margin: var(--sp-2) 0 var(--sp-2); color: var(--text-soft); }

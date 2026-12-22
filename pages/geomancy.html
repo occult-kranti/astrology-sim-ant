@@ -13,10 +13,10 @@
   .geo-row { display:flex; gap:.45rem; justify-content:center; min-height:.8rem; }
   .geo-dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--ink); display:inline-block; }
   .geo-figure { display:inline-flex; flex-direction:column; align-items:center; gap:.3rem; text-align:center;
-    border:1px solid var(--rule); border-left:4px solid var(--rule); border-radius:.5rem; padding:.5rem .7rem;
+    border:1px solid var(--rule); border-left:0 solid var(--rule); border-radius:.5rem; padding:.5rem .7rem;
     background:var(--card); min-width:7.2rem; }
-  .geo-slot { font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
-  .geo-fname { font-size:.86rem; line-height:1.15; }
+  .geo-slot { font-size:.96rem; letter-spacing:0; text-transform:none; color:var(--muted); }
+  .geo-fname { font-size:.96rem; line-height:1.15; }
   .geo-favorable { border-left-color:var(--benefic); }
   .geo-unfavorable { border-left-color:var(--malefic); }
   .geo-neutral, .geo-mixed { border-left-color:var(--gold); }
@@ -37,12 +37,12 @@
   @media (max-width: 460px) {
     #geo-houses { gap:.35rem; }
     .geo-house { padding:.4rem .25rem; }
-    .geo-house .geo-explain { font-size:.68rem; padding:.15rem .3rem; }
+    .geo-house .geo-explain { font-size:.96rem; padding:.15rem .3rem; }
   }
-  .geo-house-n { font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+  .geo-house-n { font-size:.96rem; text-transform:none; letter-spacing:0; color:var(--muted); }
   .geo-querent { outline:2px solid var(--air); }
   .geo-quesited { outline:2px solid var(--gold); }
-  .geo-ref-card { display:flex; gap:.7rem; align-items:flex-start; border:1px solid var(--rule); border-left:4px solid var(--rule);
+  .geo-ref-card { display:flex; gap:.7rem; align-items:flex-start; border:1px solid var(--rule); border-left:0 solid var(--rule);
     border-radius:.5rem; padding:.5rem .7rem; background:var(--card); }
   .geo-ref-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:.6rem; }
   .geo-mpad { display:inline-flex; flex-direction:column; gap:.3rem; align-items:center; margin:.3rem .6rem .3rem 0; }
@@ -55,7 +55,7 @@
      pulse. Reduced-motion: no pulse, and (via the DS2 rule) an instant reveal. */
   #geo-stage .geo-tier h3 { color: var(--text-inverse); }
   #geo-stage .geo-tier h3 .muted, #geo-stage .stage-verdict { color: var(--text-inverse-muted); }
-  .stage-verdict { font-family: var(--sans); font-size: .82rem; letter-spacing: .03em; margin: .1rem 0 .7rem; min-height: 1em; }
+  .stage-verdict { font-family: var(--sans); font-size: .96rem; letter-spacing:0; margin: .1rem 0 .7rem; min-height: 1em; }
   .geo-figure.stage-judge { position: relative; }
   @media (prefers-reduced-motion: no-preference) {
     #geo-stage.is-staged .stage-judge::after {
@@ -101,7 +101,7 @@
     <div class="field-row" style="margin-top:.6rem;align-items:flex-end">
       <div class="field" style="flex:1 1 280px"><label for="geo-topic">The house the question is about</label>
         <select id="geo-topic"></select></div>
-      <button type="submit" class="btn" id="geo-cast">✶ Cast the figures</button>
+      <button type="submit" class="btn" id="geo-cast">Cast the figures</button>
       <span id="geo-share-status" class="small muted"></span>
     </div>
     <details style="margin-top:.7rem">

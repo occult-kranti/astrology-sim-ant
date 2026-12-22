@@ -147,7 +147,7 @@ export function mountChrome(activeKey = '') {
             }
           });
           shortcut.append(link);
-          const row = mainEl.querySelector('.fold-row'); if (row) row.append(shortcut); else heading.after(shortcut);
+          mainEl.querySelector('.about-page > div')?.append(shortcut);
         }
         window.addEventListener('pageshow', event => {
           if (event.persisted) api.invalidate?.('Returned to this tool. Prepare a new preview before copying.');
@@ -177,7 +177,7 @@ export function mountChrome(activeKey = '') {
       if (typeof open === 'function') { try { open(); return; } catch (e2) { /* fall through */ } }
       document.dispatchEvent(new CustomEvent('ui3:open-palette'));
     });
-  }).catch(() => { /* palette absent — the mega-menu + 🔍 button stay inert but present */ });
+  }).catch(() => { /* palette absent — the mega-menu + button stay inert but present */ });
 
   // ---- R28 P: register the offline service worker (PWA). Guarded dynamic
   // import — absent/failed registration never touches the page; the worker
@@ -260,7 +260,7 @@ export const CITIES = [
 export { offsetToUTC as toUTC } from '../core/time.js';
 
 // Populate a <select> with the city list; on change set lat/lon/offset inputs.
-// Also injects a "📍 Use my location" button + a nearest-city status line right
+// Also injects a "Use my location" button + a nearest-city status line right
 // after the select, so every tool that wires a place picker gets device
 // geolocation for free (offline nearest-city lookup; nothing leaves the page).
 //
@@ -284,7 +284,7 @@ export function wireCitySelect(sel, latIn, lonIn, offIn, timeFields = null) {
     if (sel.dataset) sel.dataset.geoWired = '1';
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'btn-secondary sm geo-btn';
-    btn.textContent = timeFields ? '📍 Use my location & time' : '📍 Use my location';
+    btn.textContent = timeFields ? 'Use my location & time' : 'Use my location';
     const status = document.createElement('span');
     status.className = 'small muted geo-status'; status.style.marginLeft = '.5rem';
     sel.insertAdjacentElement('afterend', status);

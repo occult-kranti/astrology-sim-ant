@@ -352,7 +352,7 @@ export function createVedicPanel(opts = {}) {
   const card = document.createElement('section');
   card.className = 'card vedic-panel';
   card.innerHTML = `<h2 style="margin-top:0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-      <label style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;cursor:pointer"><input type="checkbox" class="vedic-toggle"${opts.defaultOn ? ' checked' : ''}> 🕉 Jagannath Hora — Vedic (sidereal) view</label>
+      <label style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;cursor:pointer"><input type="checkbox" class="vedic-toggle"${opts.defaultOn ? ' checked' : ''}> Jagannath Hora — Vedic (sidereal) view</label>
       <span class="small muted">another system · toggle to view side by side</span></h2>
     <div class="vedic-body"${opts.defaultOn ? '' : ' style="display:none"'}></div>`;
   const toggle = card.querySelector('.vedic-toggle');

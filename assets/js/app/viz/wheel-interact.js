@@ -37,16 +37,16 @@ export function wireWheel(svg, reading = {}, aspects = []) {
     card(el) {
       const id = el.getAttribute('data-el');
       const m = wheelInspectModel(rd, id);
-      // ✶ assistant prefill button, only where the host wired one (chart-ux §8)
+      // assistant prefill button, only where the host wired one (chart-ux §8)
       let footer = '';
       if (reading.assistantPrefill && typeof reading.assistantPrefill === 'function') {
-        footer = `<div class="vpc-foot"><button class="btn-secondary sm vpc-ask" type="button">✶ Ask the diviner</button></div>`;
+        footer = `<div class="vpc-foot"><button class="btn-secondary sm vpc-ask" type="button">Ask the diviner</button></div>`;
       }
       return { ...m, footer, _prefill: reading.assistantPrefill, _id: id };
     },
   });
 
-  // wire the ✶ button after each pin (event-delegated on the card)
+  // wire the button after each pin (event-delegated on the card)
   document.addEventListener('viz:pin', e => {
     if (!e.detail || e.detail.fig !== root) return;
     const fn = e.detail.model && e.detail.model._prefill;

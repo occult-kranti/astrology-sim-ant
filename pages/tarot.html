@@ -9,35 +9,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
-  .tarot-board { position:relative; width:100%; max-width:46rem; margin:.5rem auto; border:1px dashed var(--rule);
+  .tarot-board { position: relative; width: 100%; max-width: 46rem; margin: .5rem auto; --tw: 4.5rem; } .tarot-board.is-few { --tw: clamp(6rem, 24vw, 8.4rem); }
+  .tarot-slot { width: calc(var(--tw) + 1.2rem); text-align: center; line-height: 1.12; } .tarot-pos { color: var(--ui-muted); margin-bottom: .35rem; font-size: 1rem; }
+  .tarot-card-inner { width: var(--tw); margin: 0 auto .35rem; } .tface { width: 100%; height: auto; display: block; } .tarot-cname { font-size: 1.02rem; }
+  .tarot-positions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.4rem 2rem; margin-top: 1rem; } .tarot-pos-row, .tarot-ref-card { display: grid; grid-template-columns: 5.2rem 1fr; gap: 1rem; align-items: start; } .tarot-pos-h { margin-bottom: .2rem; } .tarot-explain { margin-left: .3rem; }
+  .tarot-ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.2rem 1.6rem; margin-top: .8rem; }
     border-radius:.6rem; background:var(--ui-surface-2); }
-  .tarot-slot { width:5rem; }
-  .tarot-pos { text-align:center; margin-bottom:.2rem; line-height:1.05; max-width:5.4rem; }
-  .tarot-card { width:4.8rem; height:7rem; border:1.5px solid var(--rule); border-radius:.45rem; background:var(--card);
     display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(20,20,40,.12); margin:0 auto; }
-  .tarot-card-inner { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; padding:.25rem; text-align:center; }
-  .tarot-badge { font-size:1.25rem; line-height:1; }
-  .tarot-cname { font-size:.66rem; line-height:1.05; font-weight:600; }
-  .tarot-suit { font-size:.58rem; color:var(--muted); }
-  .tarot-el-fire { border-color:var(--fire); } .tarot-el-water { border-color:var(--water); }
-  .tarot-el-air { border-color:var(--air); } .tarot-el-earth { border-color:var(--earth); }
-  .tarot-el-none { border-color:var(--gold); }
-  .tarot-positions { display:grid; grid-template-columns:repeat(auto-fill, minmax(17rem, 1fr)); gap:.5rem; margin-top:.4rem; }
-  .tarot-pos-row { border:1px solid var(--rule); border-radius:.5rem; padding:.5rem .6rem; background:var(--card); }
-  .tarot-pos-h { margin-bottom:.2rem; }
-  .tarot-explain { margin-left:.3rem; }
-  .tarot-ref-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(14rem, 1fr)); gap:.5rem; margin-top:.5rem; }
-  .tarot-ref-card { border:1px solid var(--rule); border-left:4px solid var(--gold); border-radius:.4rem; padding:.4rem .6rem; background:var(--card); }
-  .tarot-ref-card.tarot-el-fire { border-left-color:var(--fire); } .tarot-ref-card.tarot-el-water { border-left-color:var(--water); }
-  .tarot-ref-card.tarot-el-air { border-left-color:var(--air); } .tarot-ref-card.tarot-el-earth { border-left-color:var(--earth); }
   /* --- casting-stage (WP3): the spread is laid on the night stage. The board keeps
      its own parchment cloth (so the cards read normally); only the h2 and the live
      verdict line sit on the dark surface. Cards flip up in reading order via the
      DS2 .stage-figure rise (an inner wrapper, so the slot's centring transform is
      untouched); reduced-motion renders instantly. */
-  .stage-verdict { font-family: var(--sans); font-size: .82rem; letter-spacing: .03em; margin: .1rem 0 .7rem; min-height: 1em; }
-  #tarot-stage .stage-verdict { color: var(--text-inverse-muted); }
-  #tarot-stage .tarot-board { box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .stage-verdict { font-family: var(--sans); font-size: .96rem; letter-spacing:0; margin: .1rem 0 .7rem; min-height: 1em; }
 </style>
 <link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
 <link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
@@ -72,7 +56,7 @@
     <div class="field-row" style="margin-top:.6rem;align-items:flex-end">
       <div class="field" style="flex:1 1 260px"><label for="tarot-spread">Spread</label><select id="tarot-spread"></select></div>
       <label class="small" style="display:flex;align-items:center;gap:.3rem"><input type="checkbox" id="tarot-reversals" checked> include reversals</label>
-      <button type="submit" class="btn" id="tarot-draw">🔀 Shuffle &amp; draw</button>
+      <button type="submit" class="btn" id="tarot-draw">Shuffle &amp; draw</button>
       <span id="tarot-share-status" class="small muted"></span>
     </div>
     <p id="tarot-spread-desc" class="small muted" style="margin:.4rem 0 0"></p>

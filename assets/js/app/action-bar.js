@@ -64,7 +64,7 @@ export function computeFlow(btn, statusEl, fn, { banner, firstPanel } = {}) {
 //                  so the host re-wires the SAME handlers by id)
 //    oracleActions:[{ id, label }]  → buttons rendered inline (oracle variant)
 //    copyLinkId:   string  → renders a "Copy link" button with that id
-//    askAI:        fn      → renders "✶ Ask the AI"; hidden when absent
+//    askAI:        fn      → renders "Ask the AI"; hidden when absent
 //    summary:      (reading) => { verdict, text }  → fills the chip + one-liner
 //    top:          boolean (default true) → renders the "↑ Top" button
 // ---------------------------------------------------------------------------
@@ -84,7 +84,7 @@ export function mountActionBar(host, opts = {}) {
       <span class="ab-menu" role="menu" hidden>${menuItems}</span></span>` : ''}
     ${oracleBtns}
     ${copyLinkId ? `<button type="button" class="btn-quiet sm" id="${copyLinkId}">Copy link</button>` : ''}
-    ${askAI ? `<button type="button" class="btn-quiet sm ab-ai" data-ab-ai>✶ Ask the AI</button>` : ''}
+    ${askAI ? `<button type="button" class="btn-quiet sm ab-ai" data-ab-ai>Ask the AI</button>` : ''}
     ${top ? `<button type="button" class="btn-quiet sm ab-top" aria-label="Back to top">↑ Top</button>` : ''}
   </div>`;
 
@@ -110,7 +110,7 @@ export function mountActionBar(host, opts = {}) {
     document.addEventListener('click', e => { if (!barEl.contains(e.target)) openMenu(false); });
   }
 
-  // ✶ Ask the AI
+  // Ask the AI
   const aiBtn = barEl.querySelector('[data-ab-ai]');
   if (aiBtn && askAI) aiBtn.addEventListener('click', askAI);
 

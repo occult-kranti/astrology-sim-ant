@@ -1,6 +1,6 @@
 // ============================================================================
 //  app/narrate.js — "Read this chart aloud", the guided-reading control.
-//  DOM only (app layer). Renders a "🔊 Read this chart aloud ▶" toggle under the
+//  DOM only (app layer). Renders a "Read this chart aloud ▶" toggle under the
 //  chart wheel; opening it reveals a numbered rail of steps (from the PURE
 //  core/explain/narrate.js sequence). Stepping through the rail lights the
 //  matching wheel element via its `data-el` stamp (opacity only — the others dim
@@ -45,7 +45,7 @@ function ensureCSS() {
   .narrate-steps { list-style: none; counter-reset: nstep; margin: var(--sp-2) 0 0; padding: 0; }
   .narrate-steps li { margin: 0; }
   .narrate-step { counter-increment: nstep; display: block; width: 100%; text-align: left;
-    background: transparent; border: 1px solid transparent; border-left: 3px solid transparent;
+    background: transparent; border: 1px solid transparent; border-left: 0 solid transparent;
     border-radius: var(--rad-1); padding: var(--sp-2) var(--sp-3); margin: var(--sp-1) 0;
     color: var(--text-soft); cursor: pointer; font: inherit; }
   .narrate-step:hover { background: var(--surface-wash); }
@@ -94,7 +94,7 @@ export function renderNarrate(mountEl, steps, opts = {}) {
 
   mountEl.innerHTML =
     `<div class="narrate">
-      <button type="button" class="btn-secondary sm narrate-toggle" aria-expanded="false">🔊 Read this chart aloud ▶</button>
+      <button type="button" class="btn-secondary sm narrate-toggle" aria-expanded="false">Read this chart aloud ▶</button>
       <section class="narrate-rail" hidden aria-label="Read this chart aloud — a guided reading">
         <div class="narrate-head">
           <span class="nr-title">Read this chart aloud</span>

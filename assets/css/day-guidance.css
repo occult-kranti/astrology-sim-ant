@@ -6,28 +6,28 @@
 .day-guidance h5 { font: 600 1rem/1.45 var(--sans, sans-serif); }
 .day-guidance h6 { font: 600 .95rem/1.5 var(--sans, sans-serif); }
 .day-guidance p { margin-block: .55rem; overflow-wrap: anywhere; }
-.dg-context { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.dg-context { font-size: .96rem; font-variant-numeric: tabular-nums; }
 .dg-intro { max-width: 78ch; }
 .dg-overview { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; margin-block: 1rem; }
-.dg-tradition { border-top: 3px solid var(--ob-line, #d8d9cf); padding-top: .35rem; min-width: 0; }
+.dg-tradition { border-top: 0 solid var(--ob-line, #d8d9cf); padding-top: .35rem; min-width: 0; }
 .dg-compact-item { padding-block: .65rem; }
 .dg-compact-item + .dg-compact-item { border-top: 1px solid var(--ob-line, #d8d9cf); }
-.dg-class { display: inline-block; font: 600 .8rem/1.5 var(--sans,sans-serif); }
+.dg-class { display: inline-block; font: 600 .96rem/1.5 var(--sans,sans-serif); }
 .dg-favorable { color: color-mix(in srgb, #43b167 45%, var(--ui-ink)); }
 .dg-caution { color: color-mix(in srgb, #bc5b39 45%, var(--ui-ink)); }
 .dg-neutral { color: var(--ui-muted); }
 .dg-unavailable { color: color-mix(in srgb, #b17a43 45%, var(--ui-ink)); }
-.dg-action { border-inline-start: 3px solid var(--ob-line, #d8d9cf); padding-inline-start: .65rem; }
-.dg-note { color: var(--ob-soft, #59615b); font-size: .875rem; line-height: 1.65; }
-.dg-tension { padding: .75rem; background: var(--ui-surface-2); border-inline-start: 3px solid #8a692d; }
+.dg-action { border-inline-start: 0 solid var(--ob-line, #d8d9cf); padding-inline-start: .65rem; }
+.dg-note { color: var(--ob-soft, #59615b); font-size: .96rem; line-height: 1.65; }
+.dg-tension { padding: .75rem; background: var(--ui-surface-2); border-inline-start: 0 solid #8a692d; }
 .dg-error, .dg-unavailable-note { color: color-mix(in srgb, #bb553a 45%, var(--ui-ink)); padding: .75rem; background: var(--ui-surface-2); }
 .day-guidance details { margin-block: .65rem; border: 1px solid var(--ob-line, #d8d9cf); border-radius: 4px; padding: .65rem .85rem; min-width: 0; }
 .day-guidance summary { min-height: 32px; cursor: pointer; padding-block: .35rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
 .day-guidance summary:focus-visible { outline: 3px solid var(--ob-focus, #246a8b); outline-offset: 3px; }
-.dg-measurements { display: grid; grid-template-columns: minmax(8rem, .6fr) minmax(0, 1.4fr); margin-block: .5rem 1rem; gap: .35rem .8rem; font-size: .875rem; }
+.dg-measurements { display: grid; grid-template-columns: minmax(8rem, .6fr) minmax(0, 1.4fr); margin-block: .5rem 1rem; gap: .35rem .8rem; font-size: .96rem; }
 .dg-measurements dt { font-weight: 600; overflow-wrap: anywhere; }
 .dg-measurements dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.dg-source-list { font-size: .875rem; padding-inline-start: 1.25rem; }
+.dg-source-list { font-size: .96rem; padding-inline-start: 1.25rem; }
 .dg-source-list li { margin-block: .5rem; overflow-wrap: anywhere; }
 .dg-hour > summary { font-variant-numeric: tabular-nums; }
 .dg-hourly-results[aria-busy="true"] { min-height: 2rem; }

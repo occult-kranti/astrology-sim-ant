@@ -10,6 +10,7 @@
 // ============================================================================
 import { tarotReading, SPREADS, SPREAD_KEYS } from '../core/tarot.js';
 import { TAROT_DECK, DECK_IDS, SUITS } from '../core/data/tarot-deck.js';
+import { cardSVG } from '../core/tarot-face.js';
 import { autolinkResultPanels } from './shared.js';
 import { initDivinationAssistant } from './divination-assistant.js';
 import { renderCastHour } from './cast-hour.js';
@@ -17,8 +18,6 @@ import { copyShareLink, readStateFromURL, downloadText } from './state.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
-const SUIT_GLYPH = { wands: '🜂', cups: '🜄', swords: '🜁', pentacles: '🜃' };
 const REL_LABEL = { reinforce: 'reinforce', strengthen: 'strengthen', weaken: 'weaken', neutral: 'neutral' };
 
 let reading = null, spreadKey = 'three', question = '', reversalsOn = true;
@@ -72,7 +71,7 @@ export function initTarot() {
 }
 
 // --- the oracle action bar (ui3-spec §8): [Cast again][Copy link][⤓ Download MD]
-// [✶ Ask the diviner]. The old in-form share/download buttons MOVED here (same
+// [Ask the diviner]. The old in-form share/download buttons MOVED here (same
 // handlers — copyShareLink still writes the shareable link, restore is unchanged).
 let oracleBar = null;
 const oracleMotionOK = () => { try { return matchMedia('(prefers-reduced-motion: no-preference)').matches; } catch { return false; } };
@@ -87,7 +86,7 @@ async function mountOracleBar() {
       { id: 'tarot-ab-recast', label: 'Cast again' },
       { id: 'tarot-ab-copylink', label: 'Copy link' },
       { id: 'tarot-ab-md', label: '⤓ Download MD' },
-      { id: 'tarot-ab-diviner', label: '✶ Ask the diviner' },
+      { id: 'tarot-ab-diviner', label: 'Ask the diviner' },
     ],
     summary: () => ({ verdict: '', text: reading ? `${reading.spread.name} laid.` : '' }),
   });
@@ -176,23 +175,14 @@ function computeFromDraws(draws) {
 // --- rendering --------------------------------------------------------------
 function cardFace(c, opts = {}) {
   const card = c.card;
-  const isMajor = card.arcana === 'major';
-  const suit = card.suit;
-  const elClass = card.element ? 'tarot-el-' + card.element.toLowerCase() : 'tarot-el-none';
-  const badge = isMajor ? (ROMAN[card.number] || card.number) : `${SUIT_GLYPH[suit] || ''} ${card.number <= 10 ? card.number : ''}`;
-  const transform = `${opts.rotated ? 'rotate(90deg) ' : ''}${c.reversed ? 'scaleY(-1)' : ''}`;
-  return `<div class="tarot-card ${elClass}" ${opts.style || ''}>
-    <div class="tarot-card-inner" style="transform:${transform || 'none'}">
-      <div class="tarot-badge">${esc(badge)}</div>
-      <div class="tarot-cname">${esc(card.name)}</div>
-      <div class="tarot-suit small">${isMajor ? 'Major' : esc((SUITS[suit] && SUITS[suit].name) || suit)}${c.reversed ? ' · reversed' : ''}</div>
-    </div></div>`;
+  return `<div class="tarot-card"><div class="tarot-card-inner" style="transform:${`${opts.rotated ? 'rotate(90deg) ' : ''}${c.reversed ? 'rotate(180deg)' : ''}` || 'none'}">${cardSVG(card)}</div>
+    <div class="tarot-cname">${esc(card.name)}${c.reversed ? '<span class="muted">, reversed</span>' : ''}</div></div>`;
 }
 
 function render() {
   const r = reading;
   // the laid-out board
-  const tall = spreadKey === 'celticCross' ? 30 : (spreadKey === 'horseshoe' ? 22 : 17);
+  const tall = spreadKey === 'celticCross' ? 44 : (spreadKey === 'horseshoe' ? 30 : 20);
   // Each slot is absolutely positioned (its own translate centres it); the card +
   // label ride an inner `.stage-figure` so the DS2 casting-stage can reveal them in
   // reading order (`--stage-i` = position index) without disturbing that centring.
@@ -200,10 +190,10 @@ function render() {
     const style = `style="position:absolute; left:${(c.x * 100).toFixed(1)}%; top:${(c.y * 100).toFixed(1)}%; transform:translate(-50%,-50%);"`;
     return `<div class="tarot-slot" ${style}>
       <div class="stage-figure" style="--stage-i:${c.n - 1}">
-        <div class="tarot-pos small muted">${esc(c.n)}. ${esc(c.position)}</div>
+        <div class="tarot-pos">${esc(c.position)}</div>
         ${cardFace(c, { rotated: c.rotated })}</div></div>`;
   }).join('');
-  $('tarot-board').innerHTML = `<div class="tarot-board" style="height:${tall}rem">${board}</div>`;
+  $('tarot-board').innerHTML = `<div class="tarot-board${r.cards.length <= 3 ? ' is-few' : ''}" style="height:${tall}rem">${board}</div>`;
 
   // arm the staged reveal (idempotent; DS2 CSS is instant under reduced-motion)
   // and announce the keynote card on the live region.
@@ -217,12 +207,12 @@ function render() {
     ${r.summaryLines.length ? `<p class="small"><b>The spread at a glance:</b></p><ul class="clean small">${r.summaryLines.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
     <div class="tarot-positions">${r.cards.map(c => {
       const chip = `Read the card ${c.card.name}${c.reversed ? ' (reversed)' : ''} in the position "${c.position}" (${c.positionMeaning}): its Golden Dawn correspondence ${c.card.astro || ''}${c.card.hebrew ? ', Hebrew letter ' + c.card.hebrew : ''}, and how the tradition reads it here. Describe as history; do not forecast.`;
-      return `<div class="tarot-pos-row">
+      return `<div class="tarot-pos-row"><div class="tarot-mini"${c.reversed ? ' style="rotate:180deg"' : ''}>${cardSVG(c.card)}</div><div>
         <div class="tarot-pos-h"><b>${esc(c.n)}. ${esc(c.position)}</b> — ${esc(c.card.name)}${c.reversed ? ' <span class="muted">(reversed)</span>' : ''}
-          <button type="button" class="btn sm tarot-explain" data-q="${esc(chip)}">✶ explain</button></div>
+          <button type="button" class="btn sm tarot-explain" data-q="${esc(chip)}">Ask about it</button></div>
         <div class="small muted">${esc(c.positionMeaning)}</div>
         <div class="small"><b>${esc((c.text || []).join(', '))}.</b> ${esc(c.meaning)}</div>
-      </div>`;
+      </div></div>`;
     }).join('')}</div>
     ${r.dignities.length ? `<p class="small" style="margin-top:.6rem"><b>Elemental dignities</b> (Golden Dawn — how neighbours strengthen or weaken):</p>
       <ul class="clean small">${r.dignities.map(d => `<li><b>${esc(REL_LABEL[d.relation] || d.relation)}</b> — ${esc(d.between[0])} &amp; ${esc(d.between[1])} (${esc(d.positions.join(' / '))}): ${esc(d.note)}</li>`).join('')}</ul>` : ''}
@@ -236,9 +226,9 @@ function renderReference() {
   const byArc = { major: TAROT_DECK.filter(c => c.arcana === 'major'), wands: [], cups: [], swords: [], pentacles: [] };
   for (const c of TAROT_DECK) if (c.arcana === 'minor') byArc[c.suit].push(c);
   const section = (title, cards) => `<details class="small"><summary><b>${esc(title)}</b> (${cards.length})</summary>
-    <div class="tarot-ref-grid">${cards.map(c => `<div class="tarot-ref-card ${c.element ? 'tarot-el-' + c.element.toLowerCase() : ''}">
+    <div class="tarot-ref-grid">${cards.map(c => `<div class="tarot-ref-card"><div class="tarot-mini">${cardSVG(c)}</div><div>
       <b>${esc(c.name)}</b> <span class="muted">${esc(c.astro || '')}${c.hebrew ? ' · ' + esc(c.hebrew) : ''}</span>
-      <div class="small">↑ ${esc((c.upright || []).join(', '))}<br>↓ ${esc((c.reversed || []).join(', '))}</div></div>`).join('')}</div></details>`;
+      <div class="small">${esc((c.upright || []).join(', '))}.<br>Reversed: ${esc((c.reversed || []).join(', '))}.</div></div></div>`).join('')}</div></details>`;
   $('tarot-reference').innerHTML =
     section('Major Arcana', byArc.major) +
     section('Wands (Fire)', byArc.wands) + section('Cups (Water)', byArc.cups) +

@@ -20,7 +20,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c =>
 // (so 'Sect (Diurnal / Nocturnal)' shows as 'Sect', matching autolink's phrase).
 function chipLabel(term) {
   return String(term).replace(/\([^)]*\)/g, '')
-    .replace(/[☉☽☿♀♂♃♄☊☋⊕△□⚹☌☍✶]/g, '').replace(/\s+/g, ' ').trim();
+    .replace(/[☉☽☿♀♂♃♄☊☋⊕△□⚹☌☍]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 let cssInjected = false;
@@ -32,13 +32,13 @@ function ensureCSS() {
   s.textContent = `
   .explain-block { margin: var(--sp-3) 0 var(--sp-4); }
   .plain-words { position: relative; background: var(--surface-wash);
-    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border: 1px solid var(--border); border-left: 0 solid var(--accent);
     border-radius: var(--rad-2); padding: var(--sp-3) var(--sp-4); }
   .plain-words--ok   { border-left-color: var(--ok); }
   .plain-words--warn { border-left-color: var(--warn); }
   .plain-words--bad  { border-left-color: var(--bad); }
   .plain-words .pw-label { display: block; font-family: var(--font-sans);
-    font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase;
+    font-size: var(--fs-label); letter-spacing: .12em; text-transform:none;
     font-weight: 700; color: var(--text-muted); margin-bottom: var(--sp-1); }
   .plain-words .pw-text { margin: 0; color: var(--text); }
   .explain-terms { display: flex; flex-wrap: wrap; gap: var(--sp-1);
@@ -61,7 +61,7 @@ function ensureCSS() {
   .layer-mechanics .lm-body { padding: var(--sp-3); color: var(--text-soft); }
   .layer-mechanics .lm-body p { margin: 0 0 var(--sp-2); }
   .layer-mechanics .lm-cite { margin: var(--sp-2) 0 0; }
-  .lm-contested { border-left: 3px solid var(--warn); background: var(--warn-wash);
+  .lm-contested { border-left: 0 solid var(--warn); background: var(--warn-wash);
     padding: var(--sp-2) var(--sp-3); border-radius: var(--rad-1); margin: var(--sp-2) 0; }
   .lm-contested .lm-claim { font-weight: 700; display: block; }
   .figure-legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3);

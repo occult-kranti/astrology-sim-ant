@@ -39,7 +39,7 @@ const PAGE_OF_EAST = { varahamihira: 'varahamihira', yogananda: 'yogananda', viv
 function indexCard(a) {
   const page = PAGE_OF_EAST[a.id] || a.id;
   return `<a class="card gw-authcard" href="${esc(page)}.html">
-    <span class="gw-glyph" aria-hidden="true">${esc(a.glyph || '✶')}</span>
+    <span class="gw-glyph" aria-hidden="true">${esc(a.glyph || '')}</span>
     <h3>${esc(a.name)}</h3>
     <span class="gw-count">${(a.works || []).length} work${(a.works || []).length === 1 ? '' : 's'} · ${chapterCount(a)} chapters · ${esc(a.dates)}</span>
     <p class="small" style="margin:.4rem 0 0">${esc(a.who)}</p>

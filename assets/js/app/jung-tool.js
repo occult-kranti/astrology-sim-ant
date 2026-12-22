@@ -106,11 +106,11 @@ function mountJungAssistant() {
         + 'honest, as he was, that his own statistical test of astrology came out null. <b>Claude is recommended</b> for the '
         + 'full, extremely detailed reading (a free Groq key also works, but gives a shorter reply). Your own key; nothing is '
         + 'proxied, no key is bundled.',
-      interpretLabel: '📖 Have Jung read the whole horoscope',
+      interpretLabel: 'Have Jung read the whole horoscope',
       interpretHint: 'First <b>compute a horoscope above</b>; the button hands Jung the whole computed figure and asks him to '
         + 'read it <b>step by step</b> — the frame, Sol, Luna, the coniunctio, Mercurius, the four functions, the shadow, and '
         + 'the individuation task. Each reply has a <b>⤓ save</b> link.',
-      interpretUserMsg: '📖 C. G. Jung — read the whole psychological horoscope, step by step',
+      interpretUserMsg: 'C. G. Jung — read the whole psychological horoscope, step by step',
       placeholder: 'Ask Jung about this horoscope… (e.g. “what is my inferior function, and why does it matter?”)',
       emptyText: 'Compute a psychological horoscope above first.',
     },

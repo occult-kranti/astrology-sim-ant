@@ -9,7 +9,7 @@
 //
 //  Shares the provider/key storage with the Workbench assistant, so a key pasted
 //  once works everywhere. Exposes `prefill(text)` so a per-figure / per-card
-//  "✶ explain this" button can drop a question into the box and focus it.
+//  "explain this" button can drop a question into the box and focus it.
 //
 //  VERIFY-GATE: no network request fires on load; every fetch is on an explicit
 //  click and wrapped so a failure updates the panel, never throws.
@@ -137,7 +137,7 @@ function render() {
     </fieldset>
 
     <div class="field-row" style="gap:.4rem;margin:.2rem 0 .3rem;flex-wrap:wrap">
-      <button type="button" class="btn sm" id="dv-asst-interpret">${esc(cp('interpretLabel', `🔮 Interpret this ${subjectWord()} — the whole reading`))}</button>
+      <button type="button" class="btn sm" id="dv-asst-interpret">${esc(cp('interpretLabel', `Interpret this ${subjectWord()} — the whole reading`))}</button>
     </div>
     <p class="small muted" style="margin:.1rem 0 .6rem">${cp('interpretHint', `First <b>cast above</b>; the button sends the <b>whole computed
       ${esc(subjectWord())} as data</b> so the model reads the real figures. Each reply has a <b>⤓ save</b> link.`)}</p>
@@ -202,7 +202,7 @@ function appendMsg(role, text) {
   turn.className = `chat-turn ${role === 'user' ? 'chat-user' : 'chat-bot'}`;
   const label = document.createElement('div');
   label.className = 'chat-role';
-  label.innerHTML = `<span aria-hidden="true">${role === 'user' ? '🜨' : '✶'}</span> ${role === 'user' ? 'You' : cp('botLabel', provName() === 'anthropic' ? 'Claude' : 'The diviner')}`;
+  label.innerHTML = `<span aria-hidden="true">${role === 'user' ? '🜨' : ''}</span> ${role === 'user' ? 'You' : cp('botLabel', provName() === 'anthropic' ? 'Claude' : 'The diviner')}`;
   const body = document.createElement('div');
   body.className = 'chat-body'; body.textContent = text;
   turn.appendChild(label); turn.appendChild(body);
@@ -266,7 +266,7 @@ async function send() {
 async function interpret() {
   if (!preflight()) return;
   const { system } = buildCtx(currentReading, true);
-  const label = cp('interpretUserMsg', `🔮 Interpret this ${subjectWord()} — the whole reading (data sent)`);
+  const label = cp('interpretUserMsg', `Interpret this ${subjectWord()} — the whole reading (data sent)`);
   appendMsg('user', label);
   // record a compact user turn so a follow-up send() never starts the message
   // array with an assistant turn (the Anthropic API rejects that with a 400)

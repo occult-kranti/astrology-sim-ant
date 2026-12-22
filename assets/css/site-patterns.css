@@ -63,15 +63,15 @@ body[data-page-family] main > h2::before {
 body[data-page-family] :is(.wing-hero, .home-intro, .atlas-head, .ct-heading,
   .ch-heading, .nw-heading, .ea-header, .eh-heading, .we-heading, .sg-heading,
   .cs-heading, .studio-intro, .standards-heading) {
-  border-block-start: 3px solid var(--ui-family-accent);
+  border-block-start: 0 solid var(--ui-family-accent);
   padding-block-start: clamp(1rem, 2.5vw, 2rem);
 }
 body[data-page-family] :is(.atlas-kicker, .ct-kicker, .ch-kicker, .nw-kicker,
   .ea-kicker, .eh-kicker, .we-eyebrow, .sg-eyebrow, .cs-overline,
   .studio-kicker, .standards-heading .eyebrow, .home-intro .eyebrow) {
   color: var(--ui-family-accent);
-  font-size: .72rem;
-  letter-spacing: .13em;
+  font-size: .96rem;
+  letter-spacing:0;
 }
 body[data-page-family] .wing-hero { border-radius: 8px; }
 
@@ -161,7 +161,7 @@ body[data-page-family="observatory"] .home-intro {
   min-height: 44px;
   padding: .65rem .2rem;
   color: var(--ui-family-accent);
-  font: 600 .84rem/1.6 var(--sans);
+  font: 600 .96rem/1.6 var(--sans);
 }
 .home-intro .home-discovery[open] > summary {
   border-block-end: 1px solid var(--ui-border);
@@ -170,7 +170,7 @@ body[data-page-family="observatory"] .home-intro {
 .home-intro .home-discovery > p {
   margin: 0;
   padding: .7rem .65rem;
-  font: .85rem/1.7 var(--sans);
+  font: .96rem/1.7 var(--sans);
 }
 .home-intro .home-discovery > p + p { border-block-start: 1px solid var(--ui-border); }
 .home-context {
@@ -261,7 +261,7 @@ body[data-page-family="observatory"] .home-intro {
 .country-history .ch-record-label,
 .newton-workbench .nw-claim-summary,
 .evidence-atlas .ea-reading-context {
-  border-inline-start: 3px solid var(--ui-family-accent);
+  border-inline-start: 0 solid var(--ui-family-accent);
   padding-inline-start: 1rem;
 }
 .newton-workbench .nw-equation {
@@ -318,7 +318,7 @@ body[data-page-family="practice"] .ys-bhashya {
   border-inline-start-color: var(--ui-family-accent);
 }
 body[data-page-family="library"] .gw-authcard {
-  border-block-start: 3px solid var(--ui-family-accent);
+  border-block-start: 0 solid var(--ui-family-accent);
 }
 body[data-page-family="practice"] :is(.ys-tr, .ys-note, .ys-iast),
 body[data-page-family="library"] :is(.record p, .gw-work p) {
@@ -346,10 +346,10 @@ body[data-page-family="practice"] .ys-num {
 body[data-page-family="western"] main > form.calc,
 body[data-page-family="vedic"] main > form.calc,
 body[data-page-family="oracles"] main > form.calc {
-  border-block-start: 3px solid var(--ui-family-accent);
+  border-block-start: 0 solid var(--ui-family-accent);
 }
 body[data-page-family="vedic"] .vedic-toggle {
-  border-inline-start: 3px solid var(--ui-family-accent);
+  border-inline-start: 0 solid var(--ui-family-accent);
 }
 body[data-page-family="vedic"] :is(.vt-family, .vt-record) {
   border-radius: 7px;
@@ -387,14 +387,14 @@ body[data-page-family="vedic"] :is(.stat-num, .stat-value) {
 .studio .studio-section-head { border-block-end-color: var(--ui-family-line); }
 .standards-page .standard-card {
   border-radius: 7px;
-  border-block-start: 3px solid var(--ui-family-line);
+  border-block-start: 0 solid var(--ui-family-line);
 }
 .standards-page .standard-card h2 { text-wrap: balance; }
 .mcp-connection .mcp-endpoint {
-  border-inline-start: 3px solid var(--ui-family-accent);
+  border-inline-start: 0 solid var(--ui-family-accent);
   overflow-wrap: anywhere;
 }
-.tool-card { border-block-start: 3px solid var(--ui-family-line); }
+.tool-card { border-block-start: 0 solid var(--ui-family-line); }
 .tool-card .glyph-badge { color: var(--ui-family-accent); }
 .tool-card .what { line-height: 1.7; }
 

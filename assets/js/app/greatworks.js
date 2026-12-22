@@ -39,7 +39,7 @@ const GW_CSS = `
 .gw-authcard { display:flex; flex-direction:column; }
 .gw-authcard .gw-glyph { font-size:1.8rem; line-height:1; color:var(--gold); }
 .gw-authcard h3 { margin:.3rem 0 .1rem; }
-.gw-authcard .gw-count { font-family:var(--sans); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.gw-authcard .gw-count { font-family:var(--sans); font-size:.96rem; letter-spacing:.06em; text-transform:none; color:var(--muted); }
 .gw-legend { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
 .gw-author { margin:2rem 0; }
 .gw-author > h2 .gw-glyph { color:var(--gold); margin-right:.35rem; }
@@ -49,7 +49,7 @@ const GW_CSS = `
 .gw-layout .workrail { display:none; }
 .gw-layout .workrail .wr-author > a { border-left:0; padding-left:0; color:var(--ink); font-weight:700; }
 .gw-layout .workrail ol ol { padding-left:.7rem; margin:.15rem 0 .5rem; }
-.gw-layout .workrail ol ol a { font-size:.82rem; }
+.gw-layout .workrail ol ol a { font-size:.96rem; }
 @media (min-width:1100px) {
   .gw-layout { display:grid; grid-template-columns:minmax(0,1fr) 14rem; gap:2rem; align-items:start; }
   .gw-layout .workrail { display:block; }
@@ -60,22 +60,22 @@ details.gw-work > summary { cursor:pointer; padding:.75rem .1rem; font-family:va
 details.gw-work > summary::-webkit-details-marker { display:none; }
 details.gw-work > summary::before { content:"▸"; color:var(--gold); margin-right:.5rem; font-size:.9em; }
 details.gw-work[open] > summary::before { content:"▾"; }
-.gw-sub { font-family:var(--sans); font-weight:400; font-size:.8rem; color:var(--muted); }
-.gw-badge { display:inline-block; font-family:var(--sans); font-size:.62rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:.12rem .45rem; border-radius:99px; margin-left:.4rem; vertical-align:middle; }
+.gw-sub { font-family:var(--sans); font-weight:400; font-size:.96rem; color:var(--muted); }
+.gw-badge { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:700; letter-spacing:.05em; text-transform:none; padding:.12rem .45rem; border-radius:99px; margin-left:.4rem; vertical-align:middle; }
 .gw-badge.quote { background:color-mix(in srgb, #4cb143 16%, var(--ui-surface)); color:color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
 .gw-badge.cite { background:color-mix(in srgb, #c9492c 16%, var(--ui-surface)); color:color-mix(in srgb, #cc4529 45%, var(--ui-ink)); }
 .gw-badge.spurious { background:color-mix(in srgb, #d57c20 16%, var(--ui-surface)); color:color-mix(in srgb, #d6761f 45%, var(--ui-ink)); }
-.gw-pd { border-left:4px solid var(--air); background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.5rem 0; font-size:.9rem; }
+.gw-pd { border-left:0 solid var(--air); background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.5rem 0; font-size:.96rem; }
 .gw-pd.cite { border-color:#b5482f; background:var(--ui-surface-2); }
-.gw-flag { border-left:4px solid var(--gold); background:color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); padding:.4rem .7rem; border-radius:0 8px 8px 0; margin:.35rem 0; font-size:.86rem; }
+.gw-flag { border-left:0 solid var(--gold); background:color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); padding:.4rem .7rem; border-radius:0 8px 8px 0; margin:.35rem 0; font-size:.96rem; }
 .gw-flag.crit { border-color:#b5482f; background:var(--ui-surface-2); }
-.gw-magic { border-left:4px solid #7a5cad; background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.6rem 0; font-size:.88rem; }
-.gw-magic .gw-mlabel { font-family:var(--sans); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, #6b43b1 45%, var(--ui-ink)); display:block; margin-bottom:.2rem; }
-.gw-chip { display:inline-block; font-family:var(--sans); font-size:.68rem; font-weight:600; padding:.14rem .5rem; margin:.12rem .18rem .12rem 0; border-radius:6px; background:var(--ui-surface-2); color:color-mix(in srgb, #4379b1 45%, var(--ui-ink)); text-decoration:none; border:1px solid var(--ui-border); }
+.gw-magic { border-left:0 solid #7a5cad; background:var(--ui-surface-2); padding:.55rem .8rem; border-radius:0 8px 8px 0; margin:.6rem 0; font-size:.96rem; }
+.gw-magic .gw-mlabel { font-family:var(--sans); font-size:.96rem; letter-spacing:.1em; text-transform:none; font-weight:700; color:color-mix(in srgb, #6b43b1 45%, var(--ui-ink)); display:block; margin-bottom:.2rem; }
+.gw-chip { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:600; padding:.14rem .5rem; margin:.12rem .18rem .12rem 0; border-radius:6px; background:var(--ui-surface-2); color:color-mix(in srgb, #4379b1 45%, var(--ui-ink)); text-decoration:none; border:1px solid var(--ui-border); }
 a.gw-chip:hover { background:color-mix(in srgb, #2c7ac9 16%, var(--ui-surface)); border-color:#2b4a6b; }
-.gw-tools { font-size:.82rem; color:var(--muted); margin-top:.2rem; }
-.gw-cflag { font-size:.82rem; color:var(--ui-warning); margin-top:.2rem; }
-.gw-src { font-size:.86rem; margin:.15rem 0; }
+.gw-tools { font-size:.96rem; color:var(--muted); margin-top:.2rem; }
+.gw-cflag { font-size:.96rem; color:var(--ui-warning); margin-top:.2rem; }
+.gw-src { font-size:.96rem; margin:.15rem 0; }
 .gw-path { margin-top:.7rem; }
 .gw-path ol { padding-left:1.3rem; }
 .gw-path li { margin:.55rem 0; }
@@ -163,7 +163,7 @@ export function authorSection(author) {
     `<a class="gw-chip" href="${esc(href(l.path))}">${esc(l.label)} ↗</a>`).join('');
   const works = author.works.map(workBlock).join('');
   return `<section class="gw-author" id="gw-a-${esc(author.id)}">
-    <h2><span class="gw-glyph">${esc(author.glyph || '✶')}</span>${esc(author.name)}
+    <h2><span class="gw-glyph">${esc(author.glyph || '')}</span>${esc(author.name)}
       <span class="gw-sub">${esc(author.dates)}</span></h2>
     <p>${esc(author.line)}</p>
     ${links ? `<p>${links}</p>` : ''}
@@ -183,7 +183,7 @@ const PAGE_OF = { hall: 'hall', hermetica: 'hermetica', crowley: 'crowley', dee:
 function indexCard(a) {
   const page = PAGE_OF[a.id] || a.id;
   return `<a class="card gw-authcard" href="${esc(page)}.html">
-    <span class="gw-glyph" aria-hidden="true">${esc(a.glyph || '✶')}</span>
+    <span class="gw-glyph" aria-hidden="true">${esc(a.glyph || '')}</span>
     <h3>${esc(a.name)}</h3>
     <span class="gw-count">${a.works.length} work${a.works.length === 1 ? '' : 's'} · ${chapterCount(a)} chapters · ${esc(a.dates)}</span>
     <p class="small" style="margin:.4rem 0 0">${esc(a.who)}</p>

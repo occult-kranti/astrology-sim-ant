@@ -100,7 +100,7 @@ export function prefill(text) {
   input.focus();
 }
 
-// --- per-panel "✶ explain this" chips ----------------------------------------
+// --- per-panel "explain this" chips ----------------------------------------
 // Each Workbench result panel gets a chip in its heading that pre-fills a
 // scoped, grounded question. The chip only NAMES the panel — the values come
 // from the already-grounded context, so nothing can be misquoted.
@@ -123,7 +123,7 @@ function injectExplainChips() {
     const h2 = card.querySelector('h2'); if (!h2 || h2.querySelector('.wb-explain')) continue;
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'btn sm wb-explain'; btn.style.marginLeft = '.5rem';
-    btn.textContent = '✶ explain';
+    btn.textContent = 'explain';
     btn.addEventListener('click', () => prefill(q));
     h2.appendChild(btn);
   }
@@ -186,18 +186,18 @@ function render() {
     </fieldset>
 
     <div class="field-row" style="gap:.4rem;margin:.2rem 0 .3rem;flex-wrap:wrap">
-      <button type="button" class="btn sm" id="wb-asst-plain">🗣 Plain words — explain every result simply</button>
-      <button type="button" class="btn sm" id="wb-asst-moment">🎯 Auspicious moment — scan ahead &amp; translate</button>
-      <button type="button" class="btn sm" id="wb-asst-synth">🔎 Interpret &amp; advise — everything, together</button>
-      <button type="button" class="btn sm" id="wb-asst-codex">📜 Codex of this Hour — evocative</button>
+      <button type="button" class="btn sm" id="wb-asst-plain">Plain words — explain every result simply</button>
+      <button type="button" class="btn sm" id="wb-asst-moment">Auspicious moment — scan ahead &amp; translate</button>
+      <button type="button" class="btn sm" id="wb-asst-synth">Interpret &amp; advise — everything, together</button>
+      <button type="button" class="btn sm" id="wb-asst-codex">Codex of this Hour — evocative</button>
     </div>
     <p class="small muted" style="margin:.1rem 0 .6rem">First <b>compute a reading above</b>; each button then sends the
       <b>whole computed reading as JSON</b> so the model interprets the real figures across <b>both systems</b> (Western + Vedic)
-      and the Picatrix layer. <b>🗣 Plain words</b> walks every panel for a beginner — what it means in simple terms, the good
-      points, the hard points, the concerns, and one theme to reflect on (a mirror, never advice); <b>🎯 Auspicious
+      and the Picatrix layer. <b>Plain words</b> walks every panel for a beginner — what it means in simple terms, the good
+      points, the hard points, the concerns, and one theme to reflect on (a mirror, never advice); <b>Auspicious
       moment</b> has the <b>engine</b> scan the next 72 hours for the chosen aim (deterministic, 30-minute steps) and the
-      model translate each found window — book meaning → literal real-life terms, honest frame first; <b>🔎 Interpret</b>
-      synthesises; the <b>📜 Codex</b> is image-rich. Replies are cite-bound ([F#]) and each has a <b>⤓ save</b> link.</p>
+      model translate each found window — book meaning → literal real-life terms, honest frame first; <b>Interpret</b>
+      synthesises; the <b>Codex</b> is image-rich. Replies are cite-bound ([F#]) and each has a <b>⤓ save</b> link.</p>
 
     <fieldset style="border:1px solid #2a3350;border-radius:.5rem;padding:.7rem .8rem;margin:.2rem 0 .6rem">
       <legend class="small" style="padding:0 .4rem">Plan a working (agentic)</legend>
@@ -289,7 +289,7 @@ function appendMsg(role, text) {
   turn.className = `wb-chat-turn chat-turn ${role === 'user' ? 'wb-chat-user chat-user' : 'wb-chat-bot chat-bot'}`;
   const label = document.createElement('div');
   label.className = 'wb-chat-role chat-role';
-  label.innerHTML = `<span aria-hidden="true">${role === 'user' ? '🜨' : '✶'}</span> ${role === 'user' ? 'You' : provName() === 'anthropic' ? 'Claude' : 'AI'}`;
+  label.innerHTML = `<span aria-hidden="true">${role === 'user' ? '🜨' : ''}</span> ${role === 'user' ? 'You' : provName() === 'anthropic' ? 'Claude' : 'AI'}`;
   const body = document.createElement('div');
   body.className = 'wb-chat-body chat-body';
   body.textContent = text;
@@ -411,14 +411,14 @@ async function oneClick(label, body, saveName, maxTokens = 6144) {
 // numbered facts in the system prompt already ground the reading there.
 const withData = prompt => prompt + (isFree() ? '' : dataBlockFor(currentReading));
 
-const generateSynthesis = () => oneClick('🔎 Interpret & advise — the whole reading, together (data sent as JSON)',
+const generateSynthesis = () => oneClick('Interpret & advise — the whole reading, together (data sent as JSON)',
   withData(buildSynthesisPrompt(currentReading)), 'interpretation');
-const generateCodex = () => oneClick('📜 Codex of this Hour (deep interpretation, both systems; data sent as JSON)',
+const generateCodex = () => oneClick('Codex of this Hour (deep interpretation, both systems; data sent as JSON)',
   withData(buildCodexPrompt(currentReading)), 'codex');
-const generatePlain = () => oneClick('🗣 Plain words — every result explained simply: the good, the hard, the concerns, what to reflect on',
+const generatePlain = () => oneClick('Plain words — every result explained simply: the good, the hard, the concerns, what to reflect on',
   withData(buildPlainReadingPrompt(currentReading)), 'plain-words', 8192);
 
-// 🎯 The auspicious-moment automation: the ENGINE finds the windows
+// The auspicious-moment automation: the ENGINE finds the windows
 // (findNextElection — deterministic, 72 h ahead at 30-minute steps); the model
 // only translates them, codebooked: book meaning → literal real-life terms,
 // honest frame first. The scan runs here in the app, never in the model.
@@ -430,7 +430,7 @@ function generateMoment() {
     windows = findNextElection(inp.operationKey || 'talisman', new Date(inp.date), inp.latitude, inp.longitude,
       { hoursAhead: 72, stepMinutes: 30, system: inp.system });
   } catch { windows = []; }
-  oneClick('🎯 Auspicious moment — the engine scans 72 h ahead for the chosen aim; every window explained, book meaning → real life',
+  oneClick('Auspicious moment — the engine scans 72 h ahead for the chosen aim; every window explained, book meaning → real life',
     buildMomentFinderPrompt(currentReading, windows), 'auspicious-moment', 8192);
 }
 

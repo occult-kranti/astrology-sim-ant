@@ -721,7 +721,7 @@ function renderReference() {
   for (const e of REGISTRY) (byBook[e.book] = byBook[e.book] || []).push(e);
   let html = '';
   for (const [book, entries] of Object.entries(byBook)) {
-    html += `<h3 class="small" style="margin:.8rem 0 .3rem;text-transform:uppercase;letter-spacing:.04em">${esc(book)}</h3><ul class="clean small">`;
+    html += `<h3 class="small" style="margin:.8rem 0 .3rem;text-transform:none;letter-spacing:.04em">${esc(book)}</h3><ul class="clean small">`;
     for (const e of entries) {
       const links = [];
       if (e.howItWorks) links.push(`<a href="${esc(rel(e.howItWorks))}">how it's calculated</a>`);

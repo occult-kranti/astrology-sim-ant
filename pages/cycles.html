@@ -9,21 +9,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
-  .cy-tri { display:inline-block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.06em;
-    text-transform:uppercase; padding:.1rem .55rem; border-radius:99px; color:#fff; white-space:nowrap; }
+  .cy-tri { display:inline-block; font-family:var(--sans); font-size:.96rem; font-weight:700; letter-spacing:0;
+    text-transform:none; padding:.1rem .55rem; border-radius:99px; color:#fff; white-space:nowrap; }
   .cy-tri-fire { background:var(--fire); } .cy-tri-earth { background:var(--earth); }
   .cy-tri-air { background:var(--air); } .cy-tri-water { background:var(--water); }
-  table.data tr.cy-shift td { background:color-mix(in srgb, #d6ac1f 16%, var(--ui-surface)) !important; border-top:2px solid var(--gold); }
-  .cy-event { font-family:var(--sans); font-size:.72rem; color:var(--ui-warning); font-weight:700; }
+  table.data tr.cy-shift td { background:color-mix(in srgb, #d6ac1f 16%, var(--ui-surface)) !important; border-top:0 solid var(--gold); }
+  .cy-event { font-family:var(--sans); font-size:.96rem; color:var(--ui-warning); font-weight:700; }
   .cy-event.rev { color:var(--muted); font-weight:600; }
   .cy-retro { color:var(--malefic); font-weight:700; }
-  .cy-hist { border-left:4px solid var(--gold); }
+  .cy-hist { border-left:0 solid var(--gold); }
   /* epistemic status labels (.cy-status) and the eclipse verdict (.cy-verdict)
      migrated to the site-wide .badge system (plan §1.2.4 / DEPRECATION LEDGER). */
   .cy-syzygy { border:1px solid var(--rule); border-radius:.6rem; padding: .7rem .9rem; background:var(--card); }
   .cy-syzygy h3 { margin-top:0; }
-  .cy-cite { font-size:.78rem; color:var(--muted); margin-top:.4rem; }
-  .cy-agree { font-family:var(--sans); font-size:.78rem; }
+  .cy-cite { font-size:.96rem; color:var(--muted); margin-top:.4rem; }
+  .cy-agree { font-family:var(--sans); font-size:.96rem; }
 </style>
 <link rel="stylesheet" href="../assets/css/observatory.css" data-observatory-style="true">
 <link rel="stylesheet" href="../assets/css/site-themes.css" data-site-design="site-themes">
@@ -59,7 +59,7 @@
         <input id="cy-from" type="number" min="-1999" max="3000" step="1" value="1500" class="w-coord"></div>
       <div class="field"><label for="cy-to">To year</label>
         <input id="cy-to" type="number" min="-1999" max="3000" step="1" value="2100" class="w-coord"></div>
-      <button type="submit" class="btn" id="cy-scan">✶ Scan for conjunctions</button>
+      <button type="submit" class="btn" id="cy-scan">Scan for conjunctions</button>
       <span id="cy-scan-status" class="small muted"></span>
     </div>
     <div class="field-row" style="margin-top:.6rem">

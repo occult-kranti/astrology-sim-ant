@@ -115,7 +115,7 @@ export function renderDesktopWheel(container,study,options={}){
   // Hub intentionally labels the working frames; no fabricated score or destiny.
   svg.append(node('circle',{cx:500,cy:500,r:80,fill:'#080d13',stroke:'#25343f','stroke-width':1}));
   svg.append(node('text',{x:500,y:473,fill:'#94a7b8','font-size':11,'letter-spacing':2.4},comparison?'CHART COMPARISON':'CHART STUDY'));
-  svg.append(node('text',{x:500,y:508,fill:'#e7eef5','font-size':30,'font-family':symbolFont},comparison?'A ↔ B':selected?(selected.glyph||GLYPHS[bodyID(selected)]||'✦'):'A'));
+  svg.append(node('text',{x:500,y:508,fill:'#e7eef5','font-size':30,'font-family':symbolFont},comparison?'A ↔ B':selected?(selected.glyph||GLYPHS[bodyID(selected)]||''):'A'));
   svg.append(node('text',{x:500,y:539,fill:'#a2b2c1','font-size':11,'letter-spacing':1},comparison?'INNER / OUTER':'PRIMARY · A'));
   // Body markers. Their leaders end at true ticks, and preserve original data.
   for(const[frame,value]of frames){

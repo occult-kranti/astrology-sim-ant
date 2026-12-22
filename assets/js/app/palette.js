@@ -1,7 +1,7 @@
 // ============================================================================
 //  palette.js — the command palette (flow §2.6, D10, C7). The fourth wayfinding
 //  organ: type-to-find over the data the site already has. Opens on Ctrl/⌘-K or
-//  the header 🔍 button (NO global "/" — D10/C10). Index = NAV_GROUPS + REGISTRY
+//  the header button (NO global "/" — D10/C10). Index = NAV_GROUPS + REGISTRY
 //  + ~40 curated aliases; glossary/atlas terms are NOT indexed (C7).
 //
 //  searchIndex is a PURE 30-line subsequence scorer (Fuse.js rejected) —
@@ -174,7 +174,7 @@ export function searchFullText(q, docs, limit = 6) {
 
 // ===========================================================================
 //  mountPalette — the <dialog> UI. Returns { open, close, el }. shared.js
-//  mounts this on every page (dynamic import) and points the header 🔍 button
+//  mounts this on every page (dynamic import) and points the header button
 //  at .open(). No transition (reduced-motion parity is trivial — none needed).
 // ===========================================================================
 export function mountPalette() {

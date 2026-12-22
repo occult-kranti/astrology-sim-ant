@@ -14,34 +14,34 @@
     border-radius: 12px; padding: .7rem 1rem; margin: 1.1rem 0 1.4rem; box-shadow: 0 1px 3px rgba(40,30,10,.06); }
   .learn-module, .learn-node { scroll-margin-top: calc(var(--sticky-top, 4.5rem) + .6rem); }
   .learn-progress-top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
-  .learn-progress-label { font-family: var(--sans); font-weight: 700; font-size: .9rem; color: var(--ink); }
+  .learn-progress-label { font-family: var(--sans); font-weight: 700; font-size: .96rem; color: var(--ink); }
   .learn-bar { height: .5rem; background: var(--parchment-2); border-radius: 999px; overflow: hidden; margin-top: .55rem; }
   .learn-bar-fill { height: 100%; width: 0; background: var(--gold); border-radius: 999px; transition: width .25s ease; }
-  .learn-reset { font-family: var(--sans); font-size: .74rem; color: var(--link); background: none;
+  .learn-reset { font-family: var(--sans); font-size: .96rem; color: var(--link); background: none;
     border: 1px solid var(--rule); border-radius: 6px; padding: .28rem .65rem; cursor: pointer; }
   .learn-reset:hover { border-color: var(--gold); }
 
-  .learn-toc { columns: 2; column-gap: 2rem; font-size: .9rem; margin: .5rem 0 0; }
+  .learn-toc { columns: 2; column-gap: 2rem; font-size: .96rem; margin: .5rem 0 0; }
   .learn-toc li { break-inside: avoid; margin: .1rem 0; }
 
-  .learn-mathnote { border-left: 4px solid var(--gold); background: color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); padding: .8rem 1rem;
+  .learn-mathnote { border-left: 0 solid var(--gold); background: color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); padding: .8rem 1rem;
     border-radius: 0 8px 8px 0; margin: 1rem 0; }
-  .learn-mathnote blockquote { margin: .4rem 0; padding-left: .9rem; border-left: 2px solid var(--gold-2);
+  .learn-mathnote blockquote { margin: .4rem 0; padding-left: .9rem; border-left: 0 solid var(--gold-2);
     font-style: italic; color: var(--ink); }
-  .learn-mathnote cite { display: block; font-style: normal; font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+  .learn-mathnote cite { display: block; font-style: normal; font-size: .96rem; color: var(--muted); margin-top: .2rem; }
 
   .learn-module { margin: 2.4rem 0 0; }
   .learn-modhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .9rem;
     border-bottom: 2px solid var(--gold); padding-bottom: .3rem; }
   .learn-modhead h2 { margin: 0; }
-  .learn-modcount { font-family: var(--sans); font-size: .7rem; font-weight: 700; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--muted); background: color-mix(in srgb, #b5943f 16%, var(--ui-surface)); border-radius: 999px; padding: .16rem .6rem; }
+  .learn-modcount { font-family: var(--sans); font-size: .96rem; font-weight: 700; letter-spacing:0;
+    text-transform:none; color: var(--muted); background: color-mix(in srgb, #b5943f 16%, var(--ui-surface)); border-radius: 999px; padding: .16rem .6rem; }
   .learn-modintro { color: var(--muted); font-size: .96rem; margin: .55rem 0 1.2rem; max-width: 72ch; }
 
   .learn-node { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 0 0 1.5rem; position: relative; }
   .learn-medallion { grid-row: 1 / 99; align-self: start; width: 2.7rem; height: 2.7rem; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-weight: 700;
-    font-size: .8rem; color: var(--gold); background: var(--card); border: 2px solid var(--gold); position: relative; z-index: 1; }
+    font-size: .96rem; color: var(--gold); background: var(--card); border: 2px solid var(--gold); position: relative; z-index: 1; }
   .learn-node::before { content: ""; position: absolute; left: 1.35rem; top: 2.7rem; bottom: 0; width: 2px; background: var(--rule); }
   .learn-node:last-of-type::before { display: none; }
   .learn-node.is-done .learn-medallion { background: var(--gold); color: #fffdf8; }
@@ -51,33 +51,33 @@
   .learn-body h3 { margin: .25rem 0 .4rem; }
   .learn-body p { max-width: 72ch; }
   .learn-meta { display: flex; flex-wrap: wrap; gap: .35rem .5rem; align-items: center; margin-bottom: .45rem; }
-  .learn-prereq { font-family: var(--sans); font-size: .67rem; color: color-mix(in srgb, #4379b1 45%, var(--ui-ink)); background: var(--ui-surface-2);
+  .learn-prereq { font-family: var(--sans); font-size: .96rem; color: color-mix(in srgb, #4379b1 45%, var(--ui-ink)); background: var(--ui-surface-2);
     border-radius: 999px; padding: .12rem .55rem; }
   .learn-prereq a { color: color-mix(in srgb, #4379b1 45%, var(--ui-ink)); text-decoration: underline; }
-  .learn-time { font-family: var(--sans); font-size: .67rem; color: var(--muted); }
+  .learn-time { font-family: var(--sans); font-size: .96rem; color: var(--muted); }
   .chip.learn-mathchip { background: color-mix(in srgb, #b59040 16%, var(--ui-surface)); color: color-mix(in srgb, #d69c1f 45%, var(--ui-ink)); }
 
-  .learn-math { border-left: 3px solid var(--gold); background: color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); border-radius: 0 8px 8px 0;
-    padding: .55rem .85rem; margin: .6rem 0; font-size: .93rem; max-width: 72ch; }
+  .learn-math { border-left: 0 solid var(--gold); background: color-mix(in srgb, #d6a31f 16%, var(--ui-surface)); border-radius: 0 8px 8px 0;
+    padding: .55rem .85rem; margin: .6rem 0; font-size: .96rem; max-width: 72ch; }
   .learn-math code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
-  .learn-math-label { display: block; font-family: var(--sans); font-size: .6rem; letter-spacing: .14em;
-    text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: .25rem; }
+  .learn-math-label { display: block; font-family: var(--sans); font-size: .96rem; letter-spacing:0;
+    text-transform:none; font-weight: 700; color: var(--gold); margin-bottom: .25rem; }
 
   .learn-pair { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin: .6rem 0 .2rem; }
-  .learn-pair-label { font-family: var(--sans); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  .learn-pair-label { font-family: var(--sans); font-size: .96rem; letter-spacing:0; text-transform:none;
     font-weight: 700; color: var(--muted); margin-right: .1rem; }
   .learn-pair .chip { text-decoration: none; }
 
   .learn-checkbox { margin: .5rem 0 .1rem; }
-  .learn-checkbox > summary { font-family: var(--sans); font-size: .78rem; font-weight: 700; color: var(--link); cursor: pointer; }
-  .learn-checkbox ul, .learn-checkbox ol { margin: .4rem 0 .3rem 1.1rem; font-size: .9rem; }
+  .learn-checkbox > summary { font-family: var(--sans); font-size: .96rem; font-weight: 700; color: var(--link); cursor: pointer; }
+  .learn-checkbox ul, .learn-checkbox ol { margin: .4rem 0 .3rem 1.1rem; font-size: .96rem; }
 
   .learn-mark { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--sans);
-    font-size: .82rem; margin-top: .55rem; cursor: pointer; color: var(--ink); }
+    font-size: .96rem; margin-top: .55rem; cursor: pointer; color: var(--ink); }
   .learn-check { width: 1.05rem; height: 1.05rem; accent-color: var(--gold); cursor: pointer; }
 
   .learn-milestone { display: flex; align-items: center; gap: .75rem; background: color-mix(in srgb, #4cb143 16%, var(--ui-surface)); border: 1px solid var(--benefic);
-    border-left: 6px solid var(--benefic); border-radius: 8px; padding: .7rem 1rem; margin: .2rem 0 1.8rem; color: color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
+    border-left: 0 solid var(--benefic); border-radius: 8px; padding: .7rem 1rem; margin: .2rem 0 1.8rem; color: color-mix(in srgb, #3ebb3a 45%, var(--ui-ink)); }
   .learn-milestone .learn-ms-glyph { font-size: 1.5rem; line-height: 1; }
   .learn-milestone b { font-family: var(--sans); }
 
@@ -85,7 +85,7 @@
   @media (max-width: 560px) {
     .learn-toc { columns: 1; }
     .learn-node { gap: .7rem; }
-    .learn-medallion { width: 2.3rem; height: 2.3rem; font-size: .72rem; }
+    .learn-medallion { width: 2.3rem; height: 2.3rem; font-size: .96rem; }
     .learn-node::before { left: 1.15rem; top: 2.3rem; }
   }
 </style>
@@ -114,7 +114,7 @@
     arithmetic are real and reproducible</b>; the <em>interpretations</em> are the tradition's, <b>described, never
     prescribed</b>. Magical and ritual material is recorded as history only, never as instruction.</div></details>
 
-  <div class="learn-mathnote"><span class="label" style="font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold);display:block;margin-bottom:.25rem">✶ Why the math comes first</span>
+  <div class="learn-mathnote"><span class="label" style="font-family:var(--sans);font-size:.96rem;letter-spacing:0;text-transform:none;font-weight:700;color:var(--gold);display:block;margin-bottom:.25rem">Why the math comes first</span>
     In 1570 John Dee prefaced the first English <i>Euclid</i> with a case that the whole art rests on number. He filed
     astrology itself under the mathematical arts:
     <blockquote>"Astrologie is an Arte Mathematicall, which reasonably demonstrateth the operations and effectes of the
@@ -310,7 +310,7 @@
     </div>
   </section>
 
-  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true">✶</span>
+  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true"></span>
     <span><b>Milestone.</b> You understand the sky the chart is a snapshot of, and can turn a moment and place into a
       rising degree. Now populate that frame with the alphabet of the art.</span></div>
 
@@ -413,7 +413,7 @@
     </div>
   </section>
 
-  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true">✶</span>
+  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true"></span>
     <span><b>Milestone.</b> You can now cast a figure and read its planets, houses and aspects. Next, look under the
       hood at the arithmetic that produced every number.</span></div>
 
@@ -685,7 +685,7 @@
     </div>
   </section>
 
-  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true">✶</span>
+  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true"></span>
     <span><b>Milestone.</b> You can now judge a figure by all three of Lilly's books — Book I strength, Book II
       questions, Book III lives — and elect a moment. Now cross into the second tradition and the symbol systems.</span></div>
 
@@ -714,7 +714,7 @@
         <div class="learn-pair"><span class="learn-pair-label">Read &amp; drive</span>
           <a class="chip tool" href="basics.html#vedic">read: the Vedic system</a>
           <a class="chip tool" href="vedic/index.html">drive: Jagannath Hora (sidereal)</a>
-          <a class="chip tool" href="workbench.html">drive: toggle the 🕉 Vedic view</a>
+          <a class="chip tool" href="workbench.html">drive: toggle the Vedic view</a>
         </div>
         <details class="learn-checkbox"><summary>Check yourself</summary>
           <ul><li>Write the sidereal-longitude formula.</li>
@@ -737,7 +737,7 @@
           the <b>Vimśottarī daśā</b>, a <b>120-year</b> cycle of planetary periods (mahā) and sub-periods (antar).
         </div>
         <div class="learn-pair"><span class="learn-pair-label">Read &amp; drive</span>
-          <a class="chip tool" href="interpret.html">read: reading the 🕉 panel</a>
+          <a class="chip tool" href="interpret.html">read: reading the panel</a>
           <a class="chip tool" href="vedic/index.html">drive: the Vedic chart</a>
         </div>
         <details class="learn-checkbox"><summary>Check yourself</summary>
@@ -1010,7 +1010,7 @@
     </div>
   </section>
 
-  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true">✶</span>
+  <div class="learn-milestone"><span class="learn-ms-glyph" aria-hidden="true"></span>
     <span><b>The honest close.</b> You have walked from the celestial sphere to every wing of the Workbench, with the
       mathematics first-class the whole way. The astronomy is real and reproducible; the interpretation is the
       tradition's, described never prescribed — and the evidence for its predictive power stands where it began: at

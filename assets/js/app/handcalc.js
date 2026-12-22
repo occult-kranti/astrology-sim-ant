@@ -127,7 +127,7 @@ function renderLST(f, birthUT) {
       <tr><td>+ UT interval since midnight</td><td class="hc-num hc-mono">${formatHMS(interval)}</td><td class="small muted">Station 1's UT, minus 0h</td></tr>
       <tr class="hc-hand"><td>+ Acceleration @ ${handSel.rate} s/h</td><td class="hc-num hc-mono">+${handSel.accelSeconds.toFixed(1)} s</td><td class="small muted">${esc(accelExplain)}</td></tr>
       <tr><td>${lonDeg < 0 ? '−' : '+'} Longitude ÷ 15</td><td class="hc-num hc-mono">${handSel.parts.longitude}</td><td class="small muted">${esc(formatDMS(Math.abs(lonDeg)))} ÷ 15 (${lonDir})</td></tr>
-      <tr style="border-top:2px solid var(--rule)"><td><b>= Local Sidereal Time (by hand)</b></td><td class="hc-num hc-mono"><b>${formatHMS(handSel.lstHours)}</b></td><td class="small muted">${handSel.wrapped ? 'reduced below 24h' : ''}</td></tr>
+      <tr style="border-top:0 solid var(--rule)"><td><b>= Local Sidereal Time (by hand)</b></td><td class="hc-num hc-mono"><b>${formatHMS(handSel.lstHours)}</b></td><td class="small muted">${handSel.wrapped ? 'reduced below 24h' : ''}</td></tr>
       <tr><td>Engine LST = RAMC ÷ 15</td><td class="hc-num hc-mono">${formatHMS(eng)}</td><td class="small muted">RAMC ${ramc.toFixed(3)}° = GAST + longitude</td></tr>
     </tbody></table></div>`;
 

@@ -67,11 +67,11 @@
 
 /* ---------- the how-to-read legend ----------------------------------------- */
 .opg-page .opg-key-title { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong); margin:0 0 .3rem; }
+  letter-spacing:0; text-transform:none; color:var(--accent-strong); margin:0 0 .3rem; }
 .opg-page .opg-swatch { display:inline-block; width:.8em; height:.8em; vertical-align:baseline;
   border:1px solid var(--border-strong); margin-right:.2rem; background:var(--surface-inset); }
 .opg-page .opg-swatch.opg-sw-work { border-radius:var(--rad-1); background:var(--surface-card);
-  border-left:3px solid var(--accent); }
+  border-left:0 solid var(--accent); }
 .opg-page .opg-swatch.opg-sw-op { border-radius:var(--rad-pill); background:var(--cg-partial); }
 .opg-page .opg-swatch.opg-sw-rel { transform:rotate(45deg); background:var(--ep-doc-wash); }
 
@@ -84,11 +84,11 @@
 .opg-page .og-fgroup { border:1px solid var(--border); border-radius:var(--rad-2);
   background:var(--surface-card); padding:.4rem .6rem; }
 .opg-page .og-fgroup > summary { font-family:var(--font-sans); font-size:var(--fs-label);
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong); cursor:pointer;
+  letter-spacing:0; text-transform:none; color:var(--accent-strong); cursor:pointer;
   font-weight:700; }
 .opg-page .og-fbody { max-height:15rem; overflow-y:auto; margin-top:.35rem; }
-.opg-page .og-flabel { font-family:var(--font-sans); font-size:var(--fs-label); letter-spacing:.06em;
-  text-transform:uppercase; color:var(--accent-strong); font-weight:700; margin:.2rem 0 .3rem; }
+.opg-page .og-flabel { font-family:var(--font-sans); font-size:var(--fs-label); letter-spacing:0;
+  text-transform:none; color:var(--accent-strong); font-weight:700; margin:.2rem 0 .3rem; }
 .opg-page .og-check { display:flex; gap:.4rem; align-items:flex-start; font-size:var(--fs--1);
   padding:.12rem 0; line-height:1.35; }
 .opg-page .og-check input { margin-top:.28rem; flex:0 0 auto; }
@@ -107,7 +107,7 @@
 .opg-page .og-index-row { min-width:0; border:1px solid var(--border); border-radius:var(--rad-2);
   background:var(--surface-card); padding:.5rem .7rem; overflow-wrap:anywhere; }
 .opg-page .og-index-label { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong); margin:0 0 .3rem; }
+  letter-spacing:0; text-transform:none; color:var(--accent-strong); margin:0 0 .3rem; }
 .opg-page .og-count-strip { display:flex; flex-wrap:wrap; gap:.25rem .55rem; }
 /* a count chip never sets the page's width: a long culture name wraps rather
    than pushing the document sideways at 390 px */
@@ -147,7 +147,7 @@
   grid-template-columns:1fr auto auto auto; grid-template-rows:auto auto;
   gap:0 .35rem; text-align:left; font:inherit; font-size:var(--fs--1);
   background:var(--surface-card); color:var(--text);
-  border:1px solid var(--border-strong); border-left:4px solid var(--og-accent, var(--border-strong));
+  border:1px solid var(--border-strong); border-left:0 solid var(--og-accent, var(--border-strong));
   border-radius:var(--rad-1); padding:.2rem .35rem; cursor:pointer; overflow:hidden; }
 .opg-page .og-node:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
 .opg-page .og-node:hover { background:var(--surface-wash); }
@@ -216,24 +216,24 @@
 .opg-page .og-dl { margin:0; }
 .opg-page .og-kv { margin:0 0 var(--sp-2); }
 .opg-page .og-kv dt { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong); }
+  letter-spacing:0; text-transform:none; color:var(--accent-strong); }
 .opg-page .og-kv dd { margin:.1rem 0 0; font-size:var(--fs--1); overflow-wrap:anywhere; }
 .opg-page .og-drawer code, .opg-page .og-drawer cite { overflow-wrap:anywhere; }
-.opg-page .og-evidence { margin:.2rem 0; padding:.35rem .6rem; border-left:3px solid var(--accent-soft);
+.opg-page .og-evidence { margin:.2rem 0; padding:.35rem .6rem; border-left:0 solid var(--accent-soft);
   background:var(--surface-wash); font-style:normal; font-size:var(--fs--1); }
 .opg-page .og-stages, .opg-page .og-eds, .opg-page .og-claimlist { margin:.2rem 0 .2rem 1.1rem; padding:0; }
-.opg-page .og-harm-block { border:1px solid var(--bad); border-left:5px solid var(--bad);
+.opg-page .og-harm-block { border:1px solid var(--bad); border-left:0 solid var(--bad);
   background:var(--bad-wash); color:var(--bad-ink); border-radius:var(--rad-2);
   padding:.5rem .7rem; margin:0 0 var(--sp-3); }
 .opg-page .og-harm-title { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; margin:0 0 .2rem; }
+  letter-spacing:0; text-transform:none; margin:0 0 .2rem; }
 .opg-page .og-contested { border:1px dashed var(--ep-disp); background:var(--ep-disp-wash);
   border-radius:var(--rad-2); padding:.5rem .7rem; margin:0 0 var(--sp-3); }
 .opg-page .og-contested-title { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--ep-disp-ink); margin:0 0 .2rem; }
+  letter-spacing:0; text-transform:none; color:var(--ep-disp-ink); margin:0 0 .2rem; }
 .opg-page .og-razor { border-top:1px solid var(--border); margin-top:var(--sp-3); padding-top:var(--sp-2); }
 .opg-page .og-razor-title { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin:0 0 .2rem; }
+  letter-spacing:0; text-transform:none; color:var(--text-muted); margin:0 0 .2rem; }
 .opg-page .og-axes { width:100%; border-collapse:collapse; font-size:var(--fs--1); }
 .opg-page .og-axes th, .opg-page .og-axes td { border:1px solid var(--border); padding:.2rem .4rem;
   text-align:left; vertical-align:top; }
@@ -254,7 +254,7 @@
 .opg-page .og-table th, .opg-page .og-table td { border:1px solid var(--border);
   padding:.28rem .45rem; text-align:left; vertical-align:top; }
 .opg-page .og-table thead th { background:var(--surface-inset); font-family:var(--font-sans);
-  font-size:var(--fs-badge); letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+  font-size:var(--fs-badge); letter-spacing:0; text-transform:none; white-space:nowrap; }
 .opg-page .og-table tbody tr:nth-child(even) { background:var(--surface-wash); }
 .opg-page .og-row-struck th, .opg-page .og-row-struck td { color:var(--text-muted); }
 .opg-page .og-row-struck th { text-decoration:line-through; }

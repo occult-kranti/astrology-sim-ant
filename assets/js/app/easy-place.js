@@ -6,7 +6,8 @@ import { cityLabel, nearestTown } from '../core/cities.js';
 import { resolveZonedTime } from '../core/time.js';
 
 const $ = id => document.getElementById(id);
-const wrap = el => el.closest('.field') || el.closest('label') || el;
+// the box with its label: a .field, a label round it, a cell of its own, or both parts gathered up
+const wrap = el => { const w = el.closest('.field') || el.closest('label'); if (w) return w; const p = el.parentElement, l = el.id && document.querySelector(`label[for="${el.id}"]`); if (p.querySelectorAll('input,select,textarea,button').length === 1 && p.children.length < 5 && !p.matches('form,fieldset')) return p; if (!l) return el; const d = document.createElement('div'); d.className = 'field'; el.before(d); d.append(l, el); return d; };
 const fire = els => { for (const e of els) if (e) for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); };
 
 export function easyPlaces(root) {

@@ -55,28 +55,28 @@ body.observatory-shell {
 .observatory-shell .glyph-badge { color: var(--ob-rust); }
 .observatory-shell .panel { margin-block: 1.25rem; }
 .observatory-shell .panel-title { font-family: var(--serif); }
-.observatory-shell .callout { background: var(--ui-surface-2); border-left: 3px solid #a18956; padding: 1.1rem 1.2rem; }
+.observatory-shell .callout { background: var(--ui-surface-2); border-left: 0 solid #a18956; padding: 1.1rem 1.2rem; }
 .observatory-shell .callout h2 { margin-top: 0; }
 .observatory-shell .callout.science { background: var(--ui-surface-2); border-left-color: var(--ob-green); }
 .observatory-shell .callout.lilly { background: var(--ui-surface-2); }
 .observatory-shell :is(.btn, .btn-primary, button[type="submit"]) {
   background: var(--ob-rust); color: #fffefa; border: 1px solid var(--ob-rust);
-  min-height: 44px; border-radius: 4px; padding: .7rem 1.1rem; font-size: .9rem;
+  min-height: 44px; border-radius: 4px; padding: .7rem 1.1rem; font-size: .96rem;
   line-height: 1.3; display: inline-flex; justify-content: center; align-items: center; gap: .4rem;
 }
 .observatory-shell :is(.btn, .btn-primary, button[type="submit"]):hover { background: #71331f; color: #fffefa; transform: none; }
-.observatory-shell :is(.btn-secondary, .btn.ghost) { color: var(--ob-ink); background: transparent; border: 1px solid #7b8974; border-radius: 4px; min-height: 44px; padding: .65rem 1rem; font-size: .9rem; }
+.observatory-shell :is(.btn-secondary, .btn.ghost) { color: var(--ob-ink); background: transparent; border: 1px solid #7b8974; border-radius: 4px; min-height: 44px; padding: .65rem 1rem; font-size: .96rem; }
 .observatory-shell :is(.btn-secondary, .btn.ghost):hover { color: var(--ob-ink); background: var(--ui-surface-2); }
 .observatory-shell :is(button, .btn, input, select, textarea):disabled { opacity: .6; cursor: not-allowed; }
 .observatory-shell :is(input, select, textarea) { max-width: 100%; font-size: 1rem; min-height: 44px; color: var(--ob-ink); border: 1px solid #84917e; border-radius: 4px; background: var(--ob-sheet); padding: .6rem .65rem; }
 .observatory-shell :is(input[type="checkbox"], input[type="radio"]) { min-height: auto; padding: 0; accent-color: var(--ob-rust); }
-.observatory-shell :is(.field label, legend) { color: var(--ui-muted); font-family: var(--sans); font-size: .77rem; letter-spacing: .035em; }
+.observatory-shell :is(.field label, legend) { color: var(--ui-muted); font-family: var(--sans); font-size: .96rem; letter-spacing:0; }
 .observatory-shell :is(.field, fieldset, .field-row, .grid, .panel, .card, .calc, main, main > *) { min-width: 0; }
 .observatory-shell .field input, .observatory-shell .field select { font-size: 1rem; min-height: 44px; }
 .observatory-shell details > summary { padding-block: .65rem; min-height: 44px; cursor: pointer; color: var(--ob-ink); }
-.observatory-shell table.data { font-size: .87rem; border-color: var(--ob-line); }
+.observatory-shell table.data { font-size: .96rem; border-color: var(--ob-line); }
 .observatory-shell table.data :is(td, th) { padding: .65rem .75rem; border-color: var(--ob-line); }
-.observatory-shell table.data th { color: var(--ui-muted); background: var(--ui-surface-2); font-size: .72rem; }
+.observatory-shell table.data th { color: var(--ui-muted); background: var(--ui-surface-2); font-size: .96rem; }
 .observatory-shell table.data tr:nth-child(even) td { background: var(--ui-surface-2); }
 .observatory-shell pre { max-width: 100%; overflow-x: auto; }
 .observatory-shell .hero { background: var(--ui-surface-2); border-bottom: 1px solid var(--ob-line); padding-block: clamp(2rem, 5vw, 4.3rem); color: var(--ob-ink); }
@@ -127,7 +127,7 @@ body.observatory-shell {
 @media (max-width: 560px) {
   .observatory-shell #jt-reading { min-width: 0 !important; flex-basis: 100% !important; }
 }
-.observatory-shell table.tbl { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.observatory-shell table.tbl { border-collapse: collapse; width: 100%; font-size: .96rem; }
 .observatory-shell table.tbl :is(th,td) { border-bottom: 1px solid var(--ob-line); padding: .65rem .75rem; text-align: start; }
 .observatory-shell table.tbl th { background: var(--ui-surface-2); color: var(--ui-muted); }
 @media (max-width: 880px) {

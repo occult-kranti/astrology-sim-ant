@@ -126,7 +126,7 @@
 
 /* sensitive-note: tradition-not-advice callout */
 .vt-sensitive {
-  border-left: 3px solid var(--bad);
+  border-left: 0 solid var(--bad);
   background: var(--bad-wash);
   color: var(--bad-ink);
   border-radius: var(--rad-1);
@@ -223,7 +223,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
 .vt-agree--single     { background: var(--surface-inset); color: var(--text-muted); border: 1px solid var(--border); }
 
 .vt-contradiction {
-  border-left: 3px solid var(--ep-disp, var(--accent));
+  border-left: 0 solid var(--ep-disp, var(--accent));
   background: var(--ep-disp-wash, var(--accent-wash));
   border-radius: var(--rad-1);
   padding: var(--sp-2) var(--sp-3);
@@ -311,7 +311,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
 
 /* the classical-citation block under each unit's concept prose */
 .vt-cite {
-  border-left: 3px solid var(--border);
+  border-left: 0 solid var(--border);
   background: var(--surface-inset);
   border-radius: var(--rad-1);
   padding: var(--sp-2) var(--sp-3);
@@ -324,8 +324,8 @@ table.vt-grid thead th, table.vt-grid tbody th {
   display: block;
   font-weight: 700;
   font-size: var(--fs-badge);
-  text-transform: uppercase;
-  letter-spacing: .06em;
+  text-transform:none;
+  letter-spacing:0;
   margin-bottom: var(--sp-1);
 }
 .vt-cite-label { color: var(--text-muted); }
@@ -334,7 +334,7 @@ table.vt-grid thead th, table.vt-grid tbody th {
 
 /* the per-unit honest-frame note (one per unit, varied not boilerplate) */
 .vt-frame {
-  border-left: 3px solid var(--accent);
+  border-left: 0 solid var(--accent);
   background: var(--accent-wash);
   border-radius: var(--rad-1);
   padding: var(--sp-2) var(--sp-3);

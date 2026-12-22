@@ -57,12 +57,12 @@
 
 /* ---------- how-to-read legend --------------------------------------------- */
 .cfl-legend .cfl-key-title { font-family:var(--font-sans); font-size:var(--fs-label);
-  font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong);
+  font-weight:700; letter-spacing:0; text-transform:none; color:var(--accent-strong);
   margin:0 0 .3rem; }
 .cfl-legend .cfl-dot { display:inline-block; width:.7em; height:.7em; border-radius:50%;
   background:var(--lane, var(--accent)); vertical-align:baseline; margin-right:.3rem; }
 .cfl-lane-legend { display:flex; flex-wrap:wrap; gap:.3rem .8rem; }
-.cfl-lane-legend span { white-space:nowrap; font-size:.82rem; }
+.cfl-lane-legend span { white-space:nowrap; font-size:.96rem; }
 
 /* ---------- the atlas toolbar ---------------------------------------------- */
 /* The base .filterbar sticks at top:0 — but the site header (header.site) is
@@ -74,8 +74,8 @@
 .cfl-toolbar { gap:var(--sp-2) var(--sp-3); top:var(--sticky-top); z-index:var(--z-sticky); }
 .cfl-toolbar .cfl-group { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; }
 .cfl-toolbar .cfl-group-label { font-family:var(--font-sans); font-size:var(--fs-label);
-  text-transform:uppercase; letter-spacing:.06em; color:var(--text-faint); margin-right:.15rem; }
-.cfl-toolbar select { font:inherit; font-size:.82rem; padding:.25rem .4rem; border:1px solid var(--border);
+  text-transform:none; letter-spacing:0; color:var(--text-faint); margin-right:.15rem; }
+.cfl-toolbar select { font:inherit; font-size:.96rem; padding:.25rem .4rem; border:1px solid var(--border);
   border-radius:var(--rad-1); background:var(--surface-card); color:var(--text); }
 .cfl-toolbar .cfl-era-current { font-family:var(--font-sans); font-size:var(--fs--1);
   color:var(--accent-strong); font-weight:700; white-space:nowrap; }
@@ -158,7 +158,7 @@
 .cfl-node[data-cert="century"] .cfl-shape { stroke-dasharray:3 2; }
 
 .cfl-label { position:absolute; left:26px; top:50%; transform:translateY(-50%);
-  width:calc(var(--cfl-lane-w) - 30px); font-family:var(--font-sans); font-size:.66rem;
+  width:calc(var(--cfl-lane-w) - 30px); font-family:var(--font-sans); font-size:.96rem;
   line-height:1.15; color:var(--text-soft); text-align:left; text-wrap:balance;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
   pointer-events:none; }
@@ -182,22 +182,22 @@
 
 /* ---------- era headers + lane headers (over layer) ------------------------ */
 .cfl-era-head { position:absolute; left:0; font-family:var(--font-sans); font-size:var(--fs-label);
-  letter-spacing:.04em; text-transform:uppercase; color:var(--text-soft);
+  letter-spacing:0; text-transform:none; color:var(--text-soft);
   padding:.2rem var(--sp-3); border-top:1px solid var(--border); pointer-events:none; }
 .cfl-era-head .cfl-era-scale { color:var(--text-faint); text-transform:none; letter-spacing:0; }
 .cfl-lane-head { position:absolute; top:0; display:flex; flex-direction:column; align-items:center;
   gap:.05rem; text-align:center; padding:.25rem 2px; cursor:pointer; background:var(--surface-page);
   border-bottom:3px solid var(--lane, var(--accent)); }
 .cfl-lane-head .cfl-lane-glyph { font-size:1rem; line-height:1; color:var(--lane, var(--accent)); }
-.cfl-lane-head .cfl-lane-name  { font-family:var(--font-sans); font-size:.72rem; line-height:1.1; color:var(--text); }
-.cfl-lane-head .cfl-lane-count { font-family:var(--font-sans); font-size:.62rem; color:var(--text-faint);
+.cfl-lane-head .cfl-lane-name  { font-family:var(--font-sans); font-size:.96rem; line-height:1.1; color:var(--text); }
+.cfl-lane-head .cfl-lane-count { font-family:var(--font-sans); font-size:.96rem; color:var(--text-faint);
   font-variant-numeric:tabular-nums; }
 .cfl-lane-head[aria-pressed="false"] { opacity:.5; }
 
 /* ---------- tooltip -------------------------------------------------------- */
 .cfl-tip { position:fixed; z-index:var(--z-menu); max-width:18rem; pointer-events:none;
   background:var(--surface-card); border:1px solid var(--border); border-radius:var(--rad-2);
-  box-shadow:var(--shadow-2); padding:.4rem .55rem; font-family:var(--font-sans); font-size:.78rem;
+  box-shadow:var(--shadow-2); padding:.4rem .55rem; font-family:var(--font-sans); font-size:.96rem;
   color:var(--text); line-height:1.35; }
 .cfl-tip[hidden] { display:none; }
 .cfl-tip .cfl-tip-meta { color:var(--text-muted); }
@@ -214,22 +214,22 @@
 .cfl-drawer .cfl-script { font-size:var(--fs-1); color:var(--text-soft); margin:.15rem 0 .4rem; }
 .cfl-drawer [lang][dir="rtl"] { font-family:var(--font-arab); }
 .cfl-lanechip { display:inline-flex; align-items:center; gap:.3rem; font-family:var(--font-sans);
-  font-size:var(--fs-badge); font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+  font-size:var(--fs-badge); font-weight:700; text-transform:none; letter-spacing:0;
   padding:.1rem .45rem; border-radius:var(--rad-1); border:1px solid var(--lane, var(--border));
   color:var(--text-muted); background:var(--surface-inset); }
 .cfl-tech { border:1px dashed var(--border); border-radius:var(--rad-2); background:var(--surface-wash);
   padding:.5rem .7rem; margin:var(--sp-3) 0; }
 .cfl-tech .cfl-tech-head { font-family:var(--font-sans); font-size:var(--fs-label); font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--accent-strong); }
+  letter-spacing:0; text-transform:none; color:var(--accent-strong); }
 .cfl-journeys { list-style:none; margin:var(--sp-2) 0; padding:0; }
-.cfl-journeys li { padding:.35rem 0; border-bottom:1px dashed var(--border); font-size:.9rem; }
-.cfl-journeys .cfl-jkind { font-family:var(--font-sans); font-size:.7rem; text-transform:uppercase;
-  letter-spacing:.04em; color:var(--text-muted); }
+.cfl-journeys li { padding:.35rem 0; border-bottom:1px dashed var(--border); font-size:.96rem; }
+.cfl-journeys .cfl-jkind { font-family:var(--font-sans); font-size:.96rem; text-transform:none;
+  letter-spacing:0; color:var(--text-muted); }
 .cfl-jlink { font-family:var(--font-serif); color:var(--link); }
 .cfl-jlink:hover { color:var(--link-hover); }
 .cfl-follow { margin-left:.4rem; }
 .cfl-contested { margin:var(--sp-3) 0; }
-.cfl-contested .cfl-pos { margin:.4rem 0; padding-left:.6rem; border-left:2px solid var(--ep-disp); }
+.cfl-contested .cfl-pos { margin:.4rem 0; padding-left:.6rem; border-left:0 solid var(--ep-disp); }
 .cfl-contested .cfl-pos cite { display:block; font-size:var(--fs--1); color:var(--text-muted); font-style:normal; }
 .cfl-drawer .cfl-src { margin-top:var(--sp-3); padding-top:var(--sp-2); border-top:1px dashed var(--border);
   font-size:var(--fs--1); color:var(--text-muted); }
@@ -272,7 +272,7 @@
    the app as the toolbar's measured height (the 3.1rem token is only a fallback
    for a no-JS render). */
 .cfl-ledger-era { position:sticky; top:calc(var(--sticky-top) + var(--cfl-toolbar-h)); z-index:1; background:var(--surface-page);
-  font-family:var(--font-sans); font-size:var(--fs-label); text-transform:uppercase; letter-spacing:.04em;
+  font-family:var(--font-sans); font-size:var(--fs-label); text-transform:none; letter-spacing:0;
   color:var(--text-soft); padding:.35rem 0; border-bottom:1px solid var(--border); margin-top:var(--sp-3); }
 .cfl-ledger-era .cfl-era-scale { color:var(--text-faint); text-transform:none; letter-spacing:0; }
 .cfl-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; width:100%; text-align:left;
@@ -354,7 +354,7 @@
 .cfl-century-bracket { position:absolute; left:2px; width:8px; border-left:1px solid var(--dg-tick, #b3a37e);
   border-top:1px solid var(--dg-tick, #b3a37e); border-bottom:1px solid var(--dg-tick, #b3a37e); opacity:.5; }
 .cfl-century-label { position:absolute; left:10px; top:50%; transform:translateY(-50%) rotate(-90deg);
-  transform-origin:left center; font-family:var(--font-sans); font-size:8px; letter-spacing:.04em;
+  transform-origin:left center; font-family:var(--font-sans); font-size:8px; letter-spacing:0;
   color:var(--dg-label, #6d6247); white-space:nowrap; }
 @media (max-width:1139.9px) {
   .cfl-minimap { display:none; }
@@ -374,7 +374,7 @@
 .cfl-node.is-selected .cfl-mark svg { filter: drop-shadow(0 0 7px var(--accent)); }
 .cfl-shape { shape-rendering:geometricPrecision; }
 .cfl-era-whisper { position:absolute; left:0; text-align:center; font-family:var(--font-sans);
-  font-size:var(--fs-label); letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint);
+  font-size:var(--fs-label); letter-spacing:0; text-transform:none; color:var(--text-faint);
   pointer-events:none; }
 
 /* ---------- cluster pills (§7.2) ------------------------------------------- */
@@ -408,7 +408,7 @@
   background:none; cursor:pointer; color:var(--text-muted); font-size:1rem; line-height:1; border-radius:var(--rad-1); }
 .cfl-card-pin:hover { color:var(--accent-strong); background:var(--surface-wash); }
 .cfl-card-title { font-family:var(--font-serif); font-size:var(--fs-1); font-weight:700; padding-right:1.4rem; }
-.cfl-card-kind { font-family:var(--font-sans); font-size:.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.03em; }
+.cfl-card-kind { font-family:var(--font-sans); font-size:.96rem; color:var(--text-muted); text-transform:none; letter-spacing:0; }
 .cfl-card-orig { display:block; font-family:var(--font-serif); color:var(--text-soft); font-size:var(--fs-0); }
 .cfl-card-meta { font-family:var(--font-sans); font-size:var(--fs--1); color:var(--text-muted); margin:.15rem 0; }
 .cfl-spark { display:block; margin:.3rem 0 0; }
@@ -416,13 +416,13 @@
 .cfl-spark-self { stroke:var(--accent); stroke-width:3; }
 .cfl-spark-out, .cfl-spark-in { stroke:var(--dg-edge, #c2b48f); stroke-width:2; }
 .cfl-spark-more { fill:var(--text-faint); font-family:var(--font-sans); font-size:8px; }
-.cfl-spark-cap { display:block; font-family:var(--font-sans); font-size:8px; color:var(--dg-label, #6d6247); letter-spacing:.02em; }
-.cfl-card-excerpt { margin:.35rem 0 0; font-size:.86rem; color:var(--text); line-height:1.4; }
-.cfl-card-journeys { margin:.3rem 0 0; font-family:var(--font-sans); font-size:.74rem; color:var(--text-muted); }
+.cfl-spark-cap { display:block; font-family:var(--font-sans); font-size:8px; color:var(--dg-label, #6d6247); letter-spacing:0; }
+.cfl-card-excerpt { margin:.35rem 0 0; font-size:.96rem; color:var(--text); line-height:1.4; }
+.cfl-card-journeys { margin:.3rem 0 0; font-family:var(--font-sans); font-size:.96rem; color:var(--text-muted); }
 .cfl-card-foot { display:flex; align-items:center; gap:.4rem; margin-top:.4rem; flex-wrap:wrap; }
-.cfl-card-hint { font-size:.7rem; color:var(--text-faint); }
+.cfl-card-hint { font-size:.96rem; color:var(--text-faint); }
 @media (pointer:coarse) { .cfl-card-hint { display:none; } }
-.cfl-card-list { list-style:none; margin:.3rem 0 0; padding:0; font-size:.84rem; }
+.cfl-card-list { list-style:none; margin:.3rem 0 0; padding:0; font-size:.96rem; }
 .cfl-card-list li { padding:.12rem 0; font-family:var(--font-serif); border-bottom:1px dashed var(--border); }
 
 /* ---------- edge dash-flow (§8.5) — motion only --------------------------- */
@@ -438,7 +438,7 @@
 .cfl-era-current { display:inline-flex; align-items:center; gap:.4rem; padding:.15rem .5rem;
   background:var(--surface-inset); border:1px solid var(--border); border-radius:var(--rad-pill, 99px); }
 .cfl-era-current .cfl-era-name { font-family:var(--font-sans); font-size:var(--fs-label);
-  text-transform:uppercase; letter-spacing:.05em; color:var(--accent-strong); font-weight:700; white-space:nowrap; }
+  text-transform:none; letter-spacing:0; color:var(--accent-strong); font-weight:700; white-space:nowrap; }
 .cfl-era-dots { display:inline-flex; gap:3px; }
 .cfl-era-dot { width:5px; height:5px; border-radius:50%; background:var(--border); }
 .cfl-era-dot.is-on { background:var(--accent); }
@@ -447,7 +447,7 @@
 /* ---------- search (§10) --------------------------------------------------- */
 .cfl-search-group { position:relative; }
 .cfl-search-wrap { position:relative; }
-.cfl-search { font:inherit; font-size:.82rem; padding:.3rem .5rem; min-height:2.1rem; min-width:11rem;
+.cfl-search { font:inherit; font-size:.96rem; padding:.3rem .5rem; min-height:2.1rem; min-width:11rem;
   border:1px solid var(--border); border-radius:var(--rad-1); background:var(--surface-card); color:var(--text); }
 .cfl-search:focus-visible { outline:2px solid var(--focus); outline-offset:1px; }
 .cfl-search-list { position:absolute; top:calc(100% + 2px); left:0; z-index:var(--z-menu); margin:0; padding:.2rem;
@@ -497,9 +497,9 @@
 
 /* edge hover-card label row + best-citation line */
 .cfl-card-label { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin:.3rem 0 0; }
-.cfl-card-labelnote { font-family:var(--font-sans); font-size:.68rem; color:var(--text-faint);
-  text-transform:uppercase; letter-spacing:.04em; }
-.cfl-card-cite { margin:.35rem 0 0; font-size:.72rem; color:var(--text-muted); line-height:1.35; }
+.cfl-card-labelnote { font-family:var(--font-sans); font-size:.96rem; color:var(--text-faint);
+  text-transform:none; letter-spacing:0; }
+.cfl-card-cite { margin:.35rem 0 0; font-size:.96rem; color:var(--text-muted); line-height:1.35; }
 .cfl-card-cite b { color:var(--text-soft); }
 
 /* drawer / ledger Journeys — each line carries its epistemic badge + witness */

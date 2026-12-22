@@ -66,10 +66,10 @@ body.observatory-shell {
 .observatory-shell .panel-meta { line-height: 1.5; }
 .observatory-shell .card .tag {
   color: var(--ui-accent-ink, var(--accent-strong));
-  letter-spacing: .1em;
+  letter-spacing:0;
 }
 .observatory-shell a.card {
-  border-block-start: 3px solid var(--ui-family-line, var(--ui-border, var(--border)));
+  border-block-start: 0 solid var(--ui-family-line, var(--ui-border, var(--border)));
   box-shadow: none;
 }
 .observatory-shell a.card:hover {
@@ -82,9 +82,9 @@ body.observatory-shell {
   background: var(--surface-card);
   border: 1px solid var(--border);
   border-radius: var(--ui-radius);
-  border-block-start: 3px solid var(--ui-family-accent, var(--ui-accent, var(--accent)));
+  border-block-start: 0 solid var(--ui-family-accent, var(--ui-accent, var(--accent)));
 }
-.observatory-shell .stat-label { font-size: .75rem; line-height: 1.5; letter-spacing: .06em; }
+.observatory-shell .stat-label { font-size: .96rem; line-height: 1.5; letter-spacing:0; }
 .observatory-shell .stat-num { margin-block-end: .3rem; }
 
 /* Forms share the same baseline and touch size without changing their layout. */
@@ -135,9 +135,9 @@ body.observatory-shell {
 .observatory-shell .field-row { gap: 1rem; }
 .observatory-shell .field { gap: .4rem; min-inline-size: 0; }
 .observatory-shell .field label {
-  font-size: .77rem;
+  font-size: .96rem;
   line-height: 1.45;
-  letter-spacing: .035em;
+  letter-spacing:0;
   color: var(--text-soft);
 }
 .observatory-shell fieldset { border-color: var(--border); border-radius: var(--ui-radius); }
@@ -163,7 +163,7 @@ body.observatory-shell {
 .observatory-shell :is(.btn, .btn-secondary, .btn-quiet) {
   border-radius: var(--ui-radius-sm);
   padding: .65rem 1rem;
-  font-size: .88rem;
+  font-size: .96rem;
   font-weight: 650;
   text-decoration: none;
   text-align: center;
@@ -220,7 +220,7 @@ body.observatory-shell {
   background: transparent;
   color: var(--text-soft);
   padding: .5rem .8rem;
-  font-size: .8rem;
+  font-size: .96rem;
   text-decoration: none;
 }
 .observatory-shell .seg :is(.active, [aria-current="page"], [aria-pressed="true"]) {
@@ -242,7 +242,7 @@ body.observatory-shell {
   line-height: 1.5;
   color: var(--text-soft);
 }
-.observatory-shell main summary::marker { color: var(--ui-accent, var(--accent)); font-size: .85em; }
+.observatory-shell main summary::marker { color: var(--ui-accent, var(--accent)); font-size: .9em; }
 .observatory-shell main details[open] > summary { color: var(--text); }
 .observatory-shell :is(.acc, main > details, .card > details, .panel > details, .calc > details) {
   border: 1px solid var(--border);
@@ -255,17 +255,17 @@ body.observatory-shell {
   border-color: var(--border-strong);
 }
 .observatory-shell .acc > summary {
-  font-size: .8rem;
-  letter-spacing: .025em;
+  font-size: .96rem;
+  letter-spacing:0;
   color: var(--text-soft);
 }
 
 /* Meaning stays attached to existing names and symbols, alongside the color. */
 .observatory-shell :is(.badge, .pill, .verdict) {
   border-radius: .35rem;
-  font-size: .74rem;
+  font-size: .96rem;
   line-height: 1.5;
-  letter-spacing: .025em;
+  letter-spacing:0;
   white-space: normal;
   max-inline-size: 100%;
 }
@@ -285,7 +285,7 @@ body.observatory-shell {
   background: var(--warn-wash);
   color: var(--text);
   border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--warn);
+  border-inline-start: 0 solid var(--warn);
   border-radius: var(--ui-radius-sm);
   padding: 1rem 1.2rem;
   box-shadow: none;
@@ -299,10 +299,10 @@ body.observatory-shell {
   background: var(--surface-wash);
   border-inline-start-color: var(--ui-accent, var(--accent));
 }
-.observatory-shell .callout .label { font-size: .74rem; letter-spacing: .06em; margin-block-end: .4rem; }
+.observatory-shell .callout .label { font-size: .96rem; letter-spacing:0; margin-block-end: .4rem; }
 .observatory-shell blockquote.lilly {
   color: var(--text-soft);
-  border-inline-start: 3px solid var(--ui-accent, var(--accent));
+  border-inline-start: 0 solid var(--ui-accent, var(--accent));
   padding: .5rem 0 .5rem 1.1rem;
   margin-inline: 0;
 }
@@ -319,13 +319,13 @@ body.observatory-shell {
 .observatory-shell :is(.verdict-banner, .record-src) { line-height: 1.6; }
 
 /* Numerical tables retain their component-specific scroll and sticky scopes. */
-.observatory-shell table.data { font-size: .9rem; color: var(--text); background: var(--surface-card); }
+.observatory-shell table.data { font-size: .96rem; color: var(--text); background: var(--surface-card); }
 .observatory-shell table.data :is(th, td) { border-color: var(--border); padding: .65rem .75rem; line-height: 1.5; }
 .observatory-shell table.data th {
   color: var(--text-soft);
   background: var(--surface-inset);
-  letter-spacing: .04em;
-  font-size: .72rem;
+  letter-spacing:0;
+  font-size: .96rem;
 }
 .observatory-shell table.data tr:nth-child(even) td { background: var(--surface-wash); }
 .observatory-shell table.data td :is(.num, code) { font-variant-numeric: tabular-nums; }

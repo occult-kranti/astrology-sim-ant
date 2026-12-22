@@ -26,7 +26,7 @@ const KALA_LABELS = { rahu: 'Rāhu-kāla', yama: 'Yamaghaṇṭa', gulika: 'Guli
 
 export function initMoments() {
   // defaults: here-and-now (the browser's clock & zone), London as the preset
-  // place; the 📍 button switches to the user's location, the city select to
+  // place; the button switches to the user's location, the city select to
   // anywhere else.
   const f = nowLocalFields();
   $('mo-date').value = f.date; $('mo-time').value = f.time; $('mo-offset').value = f.offset;

@@ -13,7 +13,7 @@ html[data-ui-theme="parchment"] {
   --ui-night: #17171a; --ui-night-2: #2a2a2e;
   --ui-shadow: 0 18px 60px #17171a26;
 }
-:root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
+:root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.ag-map-stage,.night-isle) {
   color-scheme: dark;
   --ui-canvas: #131315; --ui-surface: #1c1c1f; --ui-surface-2: #26262a;
   --ui-ink: #f3f1ec; --ui-muted: #b3b0aa; --ui-border: #3a3a3f;
@@ -67,7 +67,7 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
   --chart-planet-core: #14191f; --chart-planet-highlight: #ffffff; --chart-planet-detail-opacity: .7;
   --chart-planet-surface-opacity: 0; --chart-planet-selected-glyph: var(--chart-bg);
 }
-:root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
+:root, html[data-ui-theme="midnight"], html[data-ui-theme] body.observatory-shell :is(.ag-map-stage,.night-isle) {
   --chart-bg: #131315; --chart-surface: #18181b; --chart-sector-fill: #1f1f23;
   --chart-ink: #f3f1ec; --chart-muted: #b3b0aa; --chart-grid: #3a3a3f;
   --chart-line: #5c5c63; --chart-strong: #f0bf5e; --chart-accent: #f7d046;
@@ -97,7 +97,7 @@ html[data-ui-theme="parchment"], html[data-ui-theme="mineral"] {
 html { background: var(--ui-canvas); color: var(--ui-ink); }
 body { background: var(--ui-canvas); color: var(--ui-ink); }
 html[data-ui-theme="midnight"] :is(h1,h2,h3,h4) { color: var(--ui-ink); }
-html[data-ui-theme="midnight"] body.observatory-shell, html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
+html[data-ui-theme="midnight"] body.observatory-shell, html[data-ui-theme] body.observatory-shell :is(.ag-map-stage,.night-isle) {
   --dg-fill: var(--chart-bg); --dg-fill-2: var(--chart-sector-fill);
   --dg-frame: var(--chart-line); --dg-grid: var(--chart-grid);
   --dg-strong: var(--chart-strong); --dg-label: var(--chart-muted);
@@ -115,7 +115,7 @@ html[data-ui-theme="midnight"] body.observatory-shell, html[data-ui-theme] body.
    map, the day-and-night bar. Inside them the night colours apply again. */
 /* Explicit legacy aliases are required because the older shell and each
    specialist page declared their own local palette. */
-html[data-ui-theme] body.observatory-shell, html[data-ui-theme] body.observatory-shell :is(.casting-stage,.ag-map-stage,.ts-density,.inc-now,.dw-chart,.sg-bars,.night-isle) {
+html[data-ui-theme] body.observatory-shell, html[data-ui-theme] body.observatory-shell :is(.ag-map-stage,.night-isle) {
   --ob-paper: var(--ui-canvas); --ob-sheet: var(--ui-surface);
   --ob-ink: var(--ui-ink); --ob-soft: var(--ui-muted); --ob-line: var(--ui-border);
   --ob-rust: var(--ui-accent); --ob-rust-wash: var(--ui-accent-wash);

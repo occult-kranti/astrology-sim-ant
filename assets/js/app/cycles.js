@@ -223,7 +223,7 @@ function renderMeanSeries(fromY, toY) {
 function castLink(dateIso, time, lat, lon, place, year) {
   const acc = eraAccuracy(year);
   const url = `workbench.html?date=${encodeURIComponent(dateIso)}&time=${encodeURIComponent(time)}&offset=0&lat=${lat}&lon=${lon}`;
-  return `<p style="margin-bottom:0"><a class="btn sm" href="${url}">✶ Cast this moment (${esc(place)})</a>
+  return `<p style="margin-bottom:0"><a class="btn sm" href="${url}">Cast this moment (${esc(place)})</a>
     <span class="pill" title="${esc(acc.note)}">${esc(acc.label)}</span></p>`;
 }
 

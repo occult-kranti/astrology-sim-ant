@@ -22,7 +22,7 @@ export function slugTerm(t) {
 // the bare phrase to match in text (strip parentheticals and glyphs)
 function matchPhrase(t) {
   return t.replace(/\([^)]*\)/g, '')
-    .replace(/[☉☽☿♀♂♃♄☊☋⊕△□⚹☌☍✶]/g, '')
+    .replace(/[☉☽☿♀♂♃♄☊☋⊕△□⚹☌☍]/g, '')
     .replace(/\s+/g, ' ').trim();
 }
 

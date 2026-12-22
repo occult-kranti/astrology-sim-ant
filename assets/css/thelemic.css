@@ -50,7 +50,7 @@
   font-size: var(--fs-4);
   line-height: 1;
   color: var(--gold-500);
-  letter-spacing: 0.02em;
+  letter-spacing:0;
   white-space: nowrap;
 }
 .tt-anno-doc { font-weight: 700; }
@@ -67,7 +67,7 @@
 /* the contested-window flag */
 .tt-contested {
   background: var(--warn-wash);
-  border-left: 3px solid var(--warn);
+  border-left: 0 solid var(--warn);
   padding: var(--sp-3) var(--sp-4);
   border-radius: var(--rad-1);
   font-size: var(--fs--1);
@@ -76,7 +76,7 @@
 .tt-flag {
   display: inline-block;
   font-variant: small-caps;
-  letter-spacing: 0.04em;
+  letter-spacing:0;
   font-weight: 700;
   color: var(--warn-ink);
   margin-right: var(--sp-2);

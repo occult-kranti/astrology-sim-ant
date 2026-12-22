@@ -127,7 +127,7 @@ export function renderSigns(el) {
 }
 export function renderPlanets(el) {
   el.innerHTML = PLANET_LIST.map(p => `<div class="card">
-    <h3><span class="glyph-badge">${p.glyph}</span> ${p.name} <span class="muted" style="font-size:.9rem">— ${p.title}</span></h3>
+    <h3><span class="glyph-badge">${p.glyph}</span> ${p.name} <span class="muted" style="font-size:.96rem">— ${p.title}</span></h3>
     <p class="small"><b>Nature:</b> ${p.nature}</p>
     <p class="small"><b>Rules:</b> ${p.houses} · <b>Exalt.:</b> ${p.exaltation} · <b>Detri.:</b> ${p.detriment} · <b>Fall:</b> ${p.fall} · <b>Joy:</b> ${p.joy}</p>
     <p class="small"><b>Well dignified:</b> ${p.wellDignified}</p>

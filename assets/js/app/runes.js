@@ -103,7 +103,7 @@ export function initRunes() {
 }
 
 // --- the oracle action bar (ui3-spec §8): [Cast again][Copy link][⤓ Download MD]
-// [✶ Ask the diviner]. The old in-form share/download buttons MOVED here (same
+// [Ask the diviner]. The old in-form share/download buttons MOVED here (same
 // handlers — copyShareLink still writes the shareable link, restore is unchanged).
 let oracleBar = null;
 const oracleMotionOK = () => { try { return matchMedia('(prefers-reduced-motion: no-preference)').matches; } catch { return false; } };
@@ -118,7 +118,7 @@ async function mountOracleBar() {
       { id: 'rn-ab-recast', label: 'Cast again' },
       { id: 'rn-ab-copylink', label: 'Copy link' },
       { id: 'rn-ab-md', label: '⤓ Download MD' },
-      { id: 'rn-ab-diviner', label: '✶ Ask the diviner' },
+      { id: 'rn-ab-diviner', label: 'Ask the diviner' },
     ],
     summary: () => ({ verdict: '', text: reading ? `${reading.method.label}.` : '' }),
   });
@@ -225,7 +225,7 @@ function toMarkdown() {
 }
 
 // --- rendering --------------------------------------------------------------
-function explainChip(text) { return `<button type="button" class="btn sm rn-explain" data-q="${esc(text)}">✶ explain</button>`; }
+function explainChip(text) { return `<button type="button" class="btn sm rn-explain" data-q="${esc(text)}">explain</button>`; }
 
 function render() {
   $('rn-method-note').innerHTML = methodNoteHtml(reading.method);

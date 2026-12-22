@@ -30,7 +30,7 @@ const offLabel = off => `UTC${off >= 0 ? '+' : '−'}${Math.abs(off) % 1 ? Math.
 
 export function initMuhurta() {
   // defaults: NOW at Delhi (a natural home for the pañcāṅga clock); the
-  // 📍 button switches to here-and-now, the city preset to anywhere.
+  // button switches to here-and-now, the city preset to anywhere.
   const istNow = new Date(Date.now() + 5.5 * 3600000).toISOString();
   $('mu-date').value = istNow.slice(0, 10);
   $('mu-time').value = istNow.slice(11, 16);
