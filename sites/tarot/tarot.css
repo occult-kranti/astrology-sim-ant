@@ -17,7 +17,7 @@
 .table { margin-top: 1.6rem; scroll-margin-top: 80px; }
 .table-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin-bottom: .9rem; } .table-head h2 { margin: 0; flex: 1 1 auto; } .table-head p { margin: 0; color: var(--ui-muted); }
 .stage { display: grid; gap: 1.4rem; align-items: start; }
-@media (min-width: 900px) { .stage.is-tall { grid-template-columns: auto minmax(0, 1fr); gap: 2.4rem; } .stage.is-tall .cloth { position: sticky; top: 84px; } }
+@media (min-width: 900px) { .stage.is-tall { grid-template-columns: minmax(0, var(--bw, 50%)) minmax(0, 1fr); gap: 2.4rem; } .stage.is-tall .cloth { position: sticky; top: 84px; } }
 .cloth { container-type: inline-size; width: 100%; max-width: var(--bw, 100%); margin-inline: auto; padding-top: var(--lab, 0px); }
 .board { position: relative; width: calc(var(--cw) * var(--W)); height: calc(var(--cw) * var(--H)); margin-inline: auto; --cw: min(calc(100cqw / var(--W)), var(--cmax), calc(var(--hmax) / var(--H))); }
 .slot { position: absolute; left: calc(var(--cw) * var(--x)); top: calc(var(--cw) * var(--y)); width: var(--cw); }

@@ -44,6 +44,8 @@ function setBoard(key) {
   const L = LAYOUT[key], board = $('#board'), cloth = board.parentElement;
   board.style.cssText = `--W:${L.W};--H:${L.H};--cmax:${L.cmax};--hmax:${L.tall ? 'min(74dvh, 660px)' : 'min(52dvh, 420px)'}`;
   cloth.style.cssText = `--bw:calc(${L.cmax} * ${L.W});--lab:${L.label ? '1.9rem' : '10px'}`;
+  // The stage needs the table's width too: beside the reading, the table's column cannot size itself from its cards.
+  $('#stage').style.setProperty('--bw', `calc(${L.cmax} * ${L.W})`);
   $('#stage').classList.toggle('is-tall', !!L.tall);
   return L;
 }
