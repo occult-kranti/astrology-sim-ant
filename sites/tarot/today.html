@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>Today’s card | Tarot</title>
+<meta name="description" content="One tarot card for the day, the same for everyone, with its meaning in plain words. A new card each morning.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="tarot.css">
+</head>
+<body data-room="ask">
+<main>
+  <div class="cover slim">
+    <div>
+      <p class="kicker" id="day-date">Today</p>
+      <h1>Today’s card.</h1>
+      <p class="lede">One card a day, the same for everyone. Turn it over.</p>
+    </div>
+    <img class="print" src="../../assets/img/art/tarot-sun.webp" width="300" height="517" alt="The Sun: a child on a white horse under a great sun, with sunflowers behind a wall.">
+  </div>
+  <div class="day">
+    <div id="day-card"></div>
+    <div class="day-text" id="day-text" aria-live="polite"><p class="focus-empty muted">Tap the card to turn it.</p></div>
+  </div>
+  <hr class="rule2">
+  <div class="btn-row">
+    <a class="btn" href="index.html">Lay a full spread</a>
+    <a class="btn ghost" href="cards.html">See all 78 cards</a>
+  </div>
+  <p class="note" style="margin-top:1.4rem">The day’s card is worked out from the date alone, so it is the same on every device and changes at your local midnight. It is a prompt for reflection, not a forecast.</p>
+  <noscript><p class="note">This page needs JavaScript to turn the card.</p></noscript>
+</main>
+<script type="module" src="today.js"></script>
+</body>
+</html>

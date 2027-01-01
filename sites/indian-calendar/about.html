@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>Indian Calendar: how it is worked out</title>
+<meta name="description" content="How this site works out the tithi, nakshatra, lunar month and sankranti from the Sun and Moon, what it was checked against, and where almanacs differ.">
+<meta property="og:title" content="Indian Calendar: how it is worked out">
+<meta property="og:description" content="How this site works out the tithi, nakshatra, lunar month and sankranti from the Sun and Moon, what it was checked against, and where almanacs differ.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="in.css">
+</head>
+<body data-room="india">
+<main>
+  <section class="cover slim">
+    <div>
+      <p class="kicker">About</p>
+      <h1>How the calendar is worked out</h1>
+      <p class="lede">The Indian calendar is read straight from the sky. This site does that arithmetic on your device, for the place you choose.</p>
+    </div>
+  </section>
+
+  <h2 class="part">The rules</h2>
+  <ol class="rules">
+    <li><b>The day runs from sunrise to sunrise.</b> A day takes the weekday and the tithi that hold at sunrise, so the same tithi can fall on different dates in Delhi and in New York.</li>
+    <li><b>A tithi is 12° of the Moon’s lead over the Sun.</b> Thirty of them make a lunar month: fifteen in Shukla, the bright half up to the full moon, and fifteen in Krishna, the dark half down to the new moon.</li>
+    <li><b>A nakshatra is the Moon’s place among the stars,</b> in 27 equal parts of 13°20′. A yoga is the Sun’s and Moon’s places added together, in the same 27 parts. A karana is half a tithi.</li>
+    <li><b>Places among the stars use the Lahiri ayanamsa,</b> the Indian national standard for the gap between the seasons’ zodiac and the stars’ zodiac.</li>
+    <li><b>A lunar month runs from new moon to new moon</b> and is named for the sign the Sun enters during it. When the Sun enters no sign in a month, that month is an extra one, Adhika, and the next month takes the same name.</li>
+    <li><b>A sankranti is the moment the Sun enters a sign</b> among the stars. Solar months begin from it.</li>
+    <li><b>Rahu kalam, Yamaganda and Gulika</b> are each one eighth of the daylight, in an order that depends on the weekday. Abhijit is the eighth of fifteen equal parts of daylight, centred on midday.</li>
+  </ol>
+
+  <h2 class="part">What it was checked against</h2>
+  <div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">Check</th><th scope="col">Published</th><th scope="col">This site</th></tr></thead><tbody>
+    <tr><td>Makara Sankranti 2026, New Delhi</td><td>3:07 PM on 14 January, in almanacs built on the Swiss Ephemeris with Lahiri ayanamsa</td><td>3:07 PM</td></tr>
+    <tr><td>Seven more sankrantis of 2026</td><td>From two such almanacs, to the minute</td><td>All within one minute</td></tr>
+    <tr><td>Diwali 2026: Amavasya</td><td>8 November 11:27 AM to 9 November 12:31 PM, Drik Panchang as widely reported</td><td>11:28 AM to 12:31 PM</td></tr>
+    <tr><td>14 January 2026, New Delhi</td><td>Krishna Ekadashi, Anuradha, Ganda; Rahu kalam 12:30 to 1:48 PM; Abhijit 12:09 to 12:51 PM</td><td>The same names; 12:30 to 1:49 PM; 12:09 to 12:51 PM</td></tr>
+    <tr><td>India’s civil calendar</td><td>The Indian calendar built into every browser</td><td>Every day of 2024 to 2028 agrees</td></tr>
+  </tbody></table></div>
+
+  <h2 class="part">Where almanacs differ</h2>
+  <ul class="rules">
+    <li><b>By a minute or two.</b> Almanacs use slightly different figures for the Moon, for sunrise and for rounding, so an end time here can sit a minute or two from the one in print.</li>
+    <li><b>Sankranti in Drik Panchang.</b> Drik Panchang lists Makara Sankranti 2026 at 3:13 PM where this site and several other almanacs give 3:07 PM. The difference comes from the ayanamsa figure used.</li>
+    <li><b>Sunrise.</b> This site takes sunrise as the first edge of the Sun on a sea-level horizon, with the air’s bending of light. Some almanacs use the Sun’s centre. Hills and tall buildings change what you see.</li>
+    <li><b>The lunar year.</b> The Shaka and Vikram years here begin with the regular month of Chaitra. Gujarat begins the Vikram year after Diwali, and the sixty-year cycle is named here by the southern count.</li>
+    <li><b>Festival days.</b> This site shows the hours a festival’s tithi runs and leaves the choice of day to your tradition.</li>
+  </ul>
+
+  <h2 class="part">Your place and your privacy</h2>
+  <p style="max-width:70ch">The place you pick is kept only in this browser so the site opens on it next time. If you use “Use where I am”, your location is read once by your browser, used for the arithmetic on your device and never sent anywhere.</p>
+</main>
+<script type="module" src="about.js"></script>
+</body>
+</html>

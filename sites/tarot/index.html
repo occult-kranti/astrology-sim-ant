@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>Tarot: lay a spread and turn the cards</title>
+<meta name="description" content="Choose a spread, think of your question and turn the 78 cards one at a time. Each card is read in its place, in plain words. Free, nothing to install, and nothing you type leaves your device.">
+<meta property="og:title" content="Tarot: lay a spread and turn the cards">
+<meta property="og:description" content="Choose a spread, think of your question and turn the cards one at a time.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="tarot.css">
+</head>
+<body data-room="ask">
+<main>
+  <div class="cover">
+    <div>
+      <p class="kicker">Tarot</p>
+      <h1>Lay a spread.</h1>
+      <p class="lede">Pick a layout, hold a question in mind, and turn the cards one at a time.</p>
+    </div>
+    <img class="print" src="../../assets/img/art/tarot-star.webp" width="300" height="517" alt="The Star: a woman pours water on land and pool under one great star and seven small ones.">
+  </div>
+
+  <form id="draw-form" novalidate>
+    <fieldset class="spreads" id="spreads"><legend>1. Choose a spread</legend></fieldset>
+    <div class="ask">
+      <label class="field"><span>2. Your question, if you have one</span>
+        <input id="question" type="text" maxlength="200" autocomplete="off" placeholder="What should I understand about this?"></label>
+      <div class="ask-go">
+        <button type="submit" class="btn big" id="draw">Shuffle and draw</button>
+        <label class="check"><input type="checkbox" id="reversals" checked> Let cards come out upside down</label>
+      </div>
+    </div>
+  </form>
+
+  <section class="table" id="table" aria-labelledby="table-title">
+    <div class="table-head"><h2 id="table-title">The table</h2><p id="table-hint">Your cards will be laid here, face down.</p>
+      <button type="button" class="btn ghost sm" id="turn-all" hidden>Turn them all</button></div>
+    <div class="stage" id="stage">
+      <div class="cloth"><div class="board" id="board"></div></div>
+      <div class="focus sheet strong" id="focus" aria-live="polite"><p class="focus-empty">Turn a card and its reading appears here.</p></div>
+    </div>
+  </section>
+
+  <section id="whole" hidden aria-labelledby="whole-title">
+    <hr class="rule2">
+    <h2 id="whole-title">The whole reading</h2>
+    <p class="muted" id="whole-question"></p>
+    <ul class="glance" id="glance"></ul>
+    <div class="reading-list" id="reading-list"></div>
+    <details class="fold" id="pairs-fold" style="margin-top:1.6rem"><summary>How neighbouring cards get on</summary><p class="muted">Cards that sit together are read by their elements. Like strengthens like, Fire and Air are friends, so are Water and Earth. Fire against Water, and Air against Earth, weaken each other.</p><div id="pairs"></div></details>
+    <details class="fold"><summary>A story, not a verdict</summary><p>A reading lays out a story for you to think with. Each place frames its card, an upside down card softens or blocks it, and neighbours colour each other. Nothing here predicts what will happen.</p><p class="muted">Sources: A. E. Waite, <i>The Pictorial Key to the Tarot</i> (1911); the Golden Dawn’s <i>Book T</i>.</p></details>
+    <div class="btn-row no-print" style="margin-top:1.4rem">
+      <button type="button" class="btn" id="again">Draw again</button>
+      <button type="button" class="btn ghost" id="copy">Copy a link to this spread</button>
+      <button type="button" class="btn ghost" id="save">Save as text</button>
+      <a class="btn ghost" id="workbench" href="https://astrology.occultkranti.com/pages/tarot.html">Ask an AI about it in the Workbench</a>
+    </div>
+  </section>
+  <noscript><p class="note">This page needs JavaScript to shuffle and lay the cards.</p></noscript>
+</main>
+<script type="module" src="draw.js"></script>
+</body>
+</html>

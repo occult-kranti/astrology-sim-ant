@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>How the Chinese calendar is worked out | Chinese Calendar</title>
+<meta name="description" content="The rules behind the Chinese lunisolar calendar in plain words: months by the new Moon, the leap month, the 24 solar terms, the cycle of sixty, and what this site checks its dates against.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="cn.css">
+</head>
+<body data-room="calendars">
+<main>
+  <div class="cover slim">
+    <div>
+      <p class="kicker">About</p>
+      <h1>How the calendar works.</h1>
+      <p class="lede">The Moon sets the months, the Sun keeps them in season.</p>
+    </div>
+    <img class="print" src="../../assets/img/ink/dunhuang.webp" width="852" height="866" alt="The stars around the north celestial pole on a Chinese paper scroll of about the year 700, with the Big Dipper below.">
+  </div>
+
+  <h2>The rules, in five lines</h2>
+  <ol class="rules">
+    <li><b>A day</b> runs from midnight to midnight on Beijing’s clock.</li>
+    <li><b>A month</b> begins on the day of the new Moon, so it has 29 or 30 days.</li>
+    <li><b>The eleventh month</b> is the one that holds the winter solstice.</li>
+    <li><b>A leap month</b> is added when thirteen new Moons fall between two eleventh months. It is the first month in which the Sun does not enter a new sign, and it repeats the number of the month before.</li>
+    <li><b>The year</b> begins with the first month, in late January or February.</li>
+  </ol>
+  <p>These are the rules of China’s national standard, GB/T 33661-2017. This site works them out from the positions of the Sun and Moon instead of reading a printed table, so it keeps working for any year from 1901 to 2100.</p>
+
+  <h2>The 24 solar terms</h2>
+  <p>The Sun’s yearly round is cut into 24 equal steps of 15°. Each step has a name from the farming year, from Start of Spring to Major Cold. They fall on nearly the same dates every year, which is why the Qingming and Winter Solstice festivals stay put while the lunar festivals move. <a href="year.html#terms-title">See this year’s terms</a>.</p>
+
+  <h2>Animals, elements and the count of sixty</h2>
+  <p>Years, and days too, are named with one of ten stems and one of twelve branches. The pairs repeat every sixty. Each branch has an animal and each pair of stems an element, so 2026, <span class="han" lang="zh-Hans">丙午</span>, is the Fire Horse. <a href="year.html">See any year</a>.</p>
+
+  <h2>What it is checked against</h2>
+  <div class="scroll-x"><table class="tbl"><thead><tr><th>What</th><th>Checked against</th></tr></thead><tbody>
+    <tr><td>Months and leap months</td><td>Every day of 2026, 2027 and 2033 in the Hong Kong Observatory’s conversion tables: 1,095 days, no differences. 2033 is the hard year, with its leap eleventh month</td></tr>
+    <tr><td>Solar term days</td><td>The 72 term days in those same three tables</td></tr>
+    <tr><td>Solar term times</td><td>All 24 terms of 2026 as published by Taiwan’s Central Weather Administration, to within two minutes</td></tr>
+    <tr><td>Day names</td><td>The standard unbroken count of sixty, tested on three days whose names are widely recorded</td></tr>
+  </tbody></table></div>
+
+  <h2>What it doesn’t do</h2>
+  <p class="note"><b>No fortune-telling.</b> There are no lucky or unlucky days here and no Four Pillars reading. <b>No public holidays.</b> Days off are set by each government. <b>One calendar.</b> Korea and Vietnam keep close relatives of this calendar on their own clocks, and now and then a date differs by a day.</p>
+  <p>The astronomy is by <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, and the calendar code is shared with <a href="https://astrology.occultkranti.com/pages/calendars/chinese.html">The Astrologer’s Workbench</a>, where the Chinese date can be set beside a dozen other calendars.</p>
+  <p>The scroll at the top is the Dunhuang star chart, drawn about the year 700. The jade animals on the Year page were carved in the eighteenth century. Both pictures are in the public domain.</p>
+</main>
+<script type="module" src="about.js"></script>
+</body>
+</html>

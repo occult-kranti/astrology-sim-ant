@@ -1,0 +1,24 @@
+/* cn.css — the Chinese Calendar site's own pieces. Colors come from kit.css. */
+.moon-dark { fill: color-mix(in srgb, var(--ui-ink) 72%, var(--ui-canvas)); } .moon-lit { fill: var(--ui-surface); } .moon-rim { stroke: var(--ui-ink); stroke-width: 1; }
+html[data-ui-theme="midnight"] .moon-dark { fill: #3a3338; } html[data-ui-theme="midnight"] .moon-lit { fill: #eadfc8; }
+.moon { vertical-align: -.3em; margin-right: .35rem; }
+
+/* ---- the day: the answer first ---- */
+.day-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 2rem; align-items: center; padding-block: 1.5rem 0; }
+.day-hero h1 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.7rem); } .day-hero .big-han { font: 400 clamp(1.9rem, 1.3rem + 2.6vw, 3rem)/1.15 var(--han); margin: .35rem 0 0; letter-spacing: .04em; }
+.day-hero .lede { margin: .7rem 0 0; } .day-hero .kicker { display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; }
+.day-hero::after { content: ''; grid-column: 1 / -1; height: 6px; background: var(--rule2); margin-top: 1rem; }
+.seal { display: grid; place-items: center; width: clamp(92px, 17vw, 150px); aspect-ratio: 1; border: 3px solid var(--hue); border-radius: 6px; color: var(--hue); font: 400 clamp(2rem, 1.2rem + 3vw, 3.4rem)/1.05 var(--han); text-align: center; rotate: -3deg; box-shadow: inset 0 0 0 3px var(--ui-canvas), inset 0 0 0 4px var(--hue); }
+.seal small { display: block; font: 400 .98rem/1.1 var(--title); letter-spacing: 0; margin-top: .25rem; }
+@media (max-width: 519px) { .day-hero { gap: .4rem .8rem; } }
+.day-nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0 0; } .day-nav input[type="date"] { width: auto; min-width: 11rem; flex: 0 1 auto; }
+
+/* ---- the twelve animals ---- */
+.animals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.6rem), 1fr)); gap: .5rem; }
+.animals a { display: grid; gap: .1rem; padding: .6rem .7rem; border: 1px solid var(--ui-border); border-radius: 2px; color: var(--ui-ink); text-decoration: none; background: color-mix(in srgb, var(--ui-surface) 62%, transparent); min-height: 44px; }
+.animals a:hover { border-color: var(--ui-ink); } .animals a[aria-current] { box-shadow: inset 0 0 0 2px var(--ui-ink); background: var(--ui-surface); }
+.animals b { font: 400 1.18rem var(--title); } .animals span { color: var(--ui-muted); font-size: 1rem; }
+.year-nav { display: flex; gap: .5rem; align-items: end; flex-wrap: wrap; margin-bottom: 1.2rem; } .year-nav .field { width: 8.5rem; }
+.result { margin-top: 1rem; } .result h3 { margin: 0 0 .2rem; font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); } .result .big-han { font: 400 1.7rem/1.2 var(--han); margin: 0 0 .5rem; }
+.tool h2 { margin-top: 0; }
+.rules { margin: 0 0 1rem; padding-left: 1.4rem; display: grid; gap: .5rem; max-width: 70ch; } .rules b { font-weight: 600; }

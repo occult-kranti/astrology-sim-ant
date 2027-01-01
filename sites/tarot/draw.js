@@ -1,0 +1,142 @@
+// draw.js — the Draw page. Choose a spread, shuffle, and turn the cards one at a
+// time. The reading itself comes from the Workbench's engine (core/tarot.js); this
+// file only lays it on the table.
+import { tarotReading, SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
+import { cardSVG } from '../../assets/js/core/tarot-face.js';
+import { $, $$, esc, copyText, download } from '../_kit/kit.js';
+import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
+
+mount('index.html');
+
+// How each spread sits on the table, in card widths (a card is 1 wide and 5/3 tall).
+// `label` puts the place's name over the card; the Celtic Cross is too close for that and uses numbers.
+const TALL = 5 / 3, STEP = TALL + 0.1, CROSS = (3 * STEP + TALL - (3 * TALL + 0.2)) / 2;
+const LAYOUT = {
+  single: { W: 1, H: TALL, cmax: '200px', label: true, at: [[0, 0]] },
+  three: { W: 3.28, H: TALL, cmax: '176px', label: true, at: [[0, 0], [1.14, 0], [2.28, 0]] },
+  horseshoe: { W: 5.4, H: TALL + 0.9, cmax: '132px', label: true, at: [[0, 0.9], [1.1, 0.32], [2.2, 0], [3.3, 0.32], [4.4, 0.9]] },
+  celticCross: { W: 5.29, H: 3 * STEP + TALL, cmax: '112px', tall: true, at: [
+    [1.42, CROSS + TALL + 0.1], [1.42, CROSS + TALL + 0.1], [1.42, CROSS + 2 * (TALL + 0.1)], [0, CROSS + TALL + 0.1], [1.42, CROSS], [2.84, CROSS + TALL + 0.1],
+    [4.29, 3 * STEP], [4.29, 2 * STEP], [4.29, STEP], [4.29, 0]] },
+};
+const FRIENDLY = {
+  single: ['One card', 'For today, or a simple question.'],
+  three: ['Three cards', 'Past, present and future.'],
+  horseshoe: ['Horseshoe', 'Five cards: what’s hidden and what’s in the way.'],
+  celticCross: ['Celtic Cross', 'Ten cards for the whole picture.'],
+};
+const RELATION = { reinforce: 'They double each other', strengthen: 'They help each other', weaken: 'They pull against each other', neutral: 'They leave each other alone' };
+
+let spreadKey = 'three', reading = null, draws = null, turned = new Set(), selected = -1;
+
+// ---- 1. the four spreads as tiles
+function thumb(key) {
+  const L = LAYOUT[key], s = Math.min(180 / L.W, 56 / L.H), ox = (200 - L.W * s) / 2, oy = (60 - L.H * s) / 2;
+  return `<svg viewBox="0 0 200 60" aria-hidden="true">${L.at.map(([x, y], i) => {
+    const cross = key === 'celticCross' && i === 1, cx = ox + (x + 0.5) * s, cy = oy + (y + TALL / 2) * s;
+    return `<rect x="${(cx - s / 2).toFixed(1)}" y="${(cy - TALL * s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${(TALL * s).toFixed(1)}" rx="1"${cross ? ` transform="rotate(90 ${cx.toFixed(1)} ${cy.toFixed(1)})"` : ''}/>`;
+  }).join('')}</svg>`;
+}
+$('#spreads').insertAdjacentHTML('beforeend', SPREAD_KEYS.map(k => `<label class="spread"><input type="radio" name="spread" value="${k}"${k === spreadKey ? ' checked' : ''}>${thumb(k)}<div><b>${FRIENDLY[k][0]}</b><span>${FRIENDLY[k][1]}</span></div></label>`).join(''));
+
+// ---- 2. the table
+function setBoard(key) {
+  const L = LAYOUT[key], board = $('#board'), cloth = board.parentElement;
+  board.style.cssText = `--W:${L.W};--H:${L.H};--cmax:${L.cmax};--hmax:${L.tall ? 'min(74dvh, 660px)' : 'min(52dvh, 420px)'}`;
+  cloth.style.cssText = `--bw:calc(${L.cmax} * ${L.W});--lab:${L.label ? '1.9rem' : '10px'}`;
+  $('#stage').classList.toggle('is-tall', !!L.tall);
+  return L;
+}
+function slotHTML(key, i, inner) {
+  const L = LAYOUT[key], pos = SPREADS[key].positions[i], [x, y] = L.at[i];
+  return `<div class="slot${pos.rotated ? ' is-cross' : ''}" style="--x:${x};--y:${y}">${L.label ? `<span class="where">${esc(pos.label)}</span>` : `<span class="no" aria-hidden="true">${pos.n}</span>`}${inner}</div>`;
+}
+function showEmpty() {
+  setBoard(spreadKey);
+  $('#board').innerHTML = SPREADS[spreadKey].positions.map((_, i) => slotHTML(spreadKey, i, '<span class="placeholder"></span>')).join('');
+  $('#table-hint').textContent = `${FRIENDLY[spreadKey][0]}: ${SPREADS[spreadKey].description}`;
+  $('#turn-all').hidden = true; $('#whole').hidden = true;
+  $('#focus').innerHTML = '<p class="focus-empty">Turn a card and its reading appears here.</p>';
+}
+const labelFor = (c, up) => up ? `${c.position}: ${c.card.name}${c.reversed ? ', upside down' : ''}. Show its reading.` : `Card ${c.n}, ${c.position}: face down. Turn it.`;
+function lay(newDraws, { reveal = false } = {}) {
+  const question = $('#question').value.trim();
+  try { reading = tarotReading(spreadKey, newDraws, { question }); }
+  catch (e) { $('#focus').innerHTML = `<p class="focus-empty">The cards couldn’t be laid (${esc(e.message)}). Try drawing again.</p>`; return; }
+  draws = newDraws; turned = new Set(); selected = -1;
+  setBoard(spreadKey);
+  $('#board').innerHTML = reading.cards.map((c, i) => slotHTML(spreadKey, i,
+    `<button type="button" class="tc" data-i="${i}" style="--i:${i}" aria-label="${esc(labelFor(c, false))}"><span class="tc-in"><span class="tc-f tc-back">${cardBack()}</span><span class="tc-f tc-front${c.reversed ? ' is-rev' : ''}">${cardSVG(c.card)}</span></span></button>`)).join('');
+  $('#table-hint').textContent = reading.cards.length > 1 ? 'Tap a card to turn it. Start with number one.' : 'Tap the card to turn it.';
+  $('#turn-all').hidden = reading.cards.length < 2; $('#whole').hidden = true;
+  $('#focus').innerHTML = '<p class="focus-empty">Turn a card and its reading appears here.</p>';
+  history.replaceState(null, '', `${location.pathname}?${new URLSearchParams({ ts: spreadKey, td: encodeDraws(draws), ...(question ? { tq: question } : {}) })}`);
+  if (reveal) turnAll(true);
+}
+function cardHTML(c) {
+  return `<article class="reading-card"><div class="face${c.reversed ? ' is-rev' : ''}">${cardSVG(c.card)}</div><div>
+    <p class="kicker where">${reading.cards.length > 1 ? `${c.n}. ` : ''}${esc(c.position)}</p>
+    <h3>${esc(c.card.name)}${c.reversed ? ' <span class="tag red">upside down</span>' : ''}</h3>
+    <p class="asks">${esc(c.positionMeaning)}</p>
+    <p class="words">${(c.text || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
+    ${c.reversed ? `<p>Upside down, a card’s force is blocked, turned inward or delayed.</p><p class="muted">Upright it shows this: ${esc(c.card.meaning)}</p>` : `<p>${esc(c.meaning)}</p>`}</div></article>`;
+}
+function select(i) {
+  selected = i;
+  $$('.tc').forEach(b => b.classList.toggle('is-sel', +b.dataset.i === i));
+  $('#focus').innerHTML = cardHTML(reading.cards[i]);
+}
+function turn(i, quiet = false) {
+  const btn = $(`.tc[data-i="${i}"]`), c = reading.cards[i];
+  if (!turned.has(i)) { turned.add(i); btn.classList.add('is-up'); btn.setAttribute('aria-label', labelFor(c, true)); }
+  if (!quiet) select(i);
+  if (turned.size === reading.cards.length) finish();
+}
+function turnAll(instant = false) {
+  reading.cards.forEach((_, i) => { if (!turned.has(i)) setTimeout(() => turn(i, true), instant ? 0 : i * 130); });
+  setTimeout(() => select(selected < 0 ? 0 : selected), instant ? 0 : reading.cards.length * 130);
+}
+function finish() {
+  const r = reading;
+  $('#turn-all').hidden = true;
+  $('#table-hint').textContent = r.cards.length > 1 ? 'All turned. Tap any card to read it again.' : 'Turned.';
+  $('#whole-question').textContent = r.question ? `You asked: ${r.question}` : '';
+  $('#glance').innerHTML = r.summaryLines.map(s => `<li>${esc(s)}</li>`).join('');
+  $('#reading-list').innerHTML = r.cards.length > 1 ? r.cards.map(cardHTML).join('') : '';
+  $('#pairs').innerHTML = r.dignities.map(d => `<div class="pair"><b>${esc(d.between[0])} and ${esc(d.between[1])}</b><span>${RELATION[d.relation] || esc(d.relation)}: ${esc(d.note)}</span></div>`).join('');
+  $('#pairs-fold').hidden = !r.dignities.length;
+  $('#workbench').href = `https://astrology.occultkranti.com/pages/tarot.html${location.search}`;
+  $('#whole').hidden = false;
+}
+function asText() {
+  const r = reading;
+  return [`Tarot: ${FRIENDLY[spreadKey][0]}`, r.question ? `Question: ${r.question}` : '', '',
+    ...r.cards.map(c => `${c.n}. ${c.position}: ${c.card.name}${c.reversed ? ' (upside down)' : ''}\n   ${(c.text || []).join(', ')}.\n   ${c.reversed ? `Upright it shows this: ${c.card.meaning}` : c.meaning}`), '',
+    ...(r.summaryLines.length ? ['At a glance', ...r.summaryLines.map(s => `- ${s}`), ''] : []),
+    'A story to think with, not a prediction.', `Drawn ${new Date().toLocaleString()} at ${location.origin}${location.pathname}`, location.href].filter(l => l !== '').join('\n') + '\n';
+}
+
+// ---- wiring
+$('#spreads').addEventListener('change', e => { if (e.target.name === 'spread') { spreadKey = e.target.value; reading = null; showEmpty(); history.replaceState(null, '', location.pathname); } });
+$('#draw-form').addEventListener('submit', e => {
+  e.preventDefault();
+  lay(shuffledDraw(SPREADS[spreadKey].count, $('#reversals').checked));
+  $('#table').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+$('#board').addEventListener('click', e => { const b = e.target.closest('.tc'); if (b && reading) turn(+b.dataset.i); });
+$('#turn-all').addEventListener('click', () => turnAll());
+$('#again').addEventListener('click', () => { $('#draw').click(); });
+$('#copy').addEventListener('click', () => copyText(location.href, 'Link copied. It opens this same spread.'));
+$('#save').addEventListener('click', () => download(asText(), 'tarot-reading.txt'));
+
+// A link with a spread in it opens that spread, already turned.
+(function restore() {
+  const q = new URLSearchParams(location.search), key = q.get('ts'), list = decodeDraws(q.get('td'));
+  if (key && SPREADS[key] && list.length === SPREADS[key].count) {
+    spreadKey = key; const radio = $(`input[name="spread"][value="${key}"]`); if (radio) radio.checked = true;
+    $('#question').value = (q.get('tq') || '').slice(0, 200);
+    lay(list, { reveal: true });
+    if (reading) return;
+  }
+  showEmpty();
+})();

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>Indian Calendar: the lunar months and sankrantis of the year</title>
+<meta name="description" content="The Shaka and Vikram years, every lunar month with its new and full moon, any extra month, and the twelve days the Sun changes sign, for any year from 1900 to 2100.">
+<meta property="og:title" content="Indian Calendar: the year">
+<meta property="og:description" content="The Shaka and Vikram years, every lunar month with its new and full moon, any extra month, and the twelve days the Sun changes sign, for any year from 1900 to 2100.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="in.css">
+</head>
+<body data-room="india">
+<main>
+  <section class="cover slim">
+    <div>
+      <p class="kicker" id="y-kicker">The year</p>
+      <h1 id="y-title">The year</h1>
+      <p class="lede" id="y-line"></p>
+    </div>
+  </section>
+  <form class="year-nav no-print" id="y-form">
+    <button type="button" class="chip place-btn" id="place"></button>
+    <button type="button" class="chip" id="y-prev" aria-label="The year before"></button>
+    <label class="field"><span>Year</span><input type="number" id="y-pick" min="1900" max="2100" inputmode="numeric"></label>
+    <button type="button" class="chip" id="y-next" aria-label="The next year"></button>
+    <button class="btn sm">Show</button>
+  </form>
+
+  <h2 class="part">The lunar months<small>Each runs from new moon to new moon and is named for the sign the Sun enters during it. In the north the same months are counted from the full moon, two weeks earlier.</small></h2>
+  <div class="scroll-x"><table class="tbl" id="y-months"><thead><tr><th scope="col">Month</th><th scope="col">Begins at new moon</th><th scope="col">Full moon</th><th scope="col">Ends</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 class="part">The Sun’s twelve signs<small>A sankranti is the moment the Sun enters a sign. The solar months of Tamil Nadu, Kerala, Bengal and others begin from these.</small></h2>
+  <div class="scroll-x"><table class="tbl" id="y-suns"><thead><tr><th scope="col">Sankranti</th><th scope="col">When</th><th scope="col">Solar month it begins</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" style="margin-top:1rem">Each region has its own rule for whether a solar month’s first day is the day of the sankranti or the day after, so a regional calendar can be one day later than the moment shown.</p>
+
+  <h2 class="part">The civil calendar<small>India’s national calendar keeps the Shaka year but is fixed to the seasons, like the Gregorian one.</small></h2>
+  <dl class="facts" id="y-civil"></dl>
+  <noscript><p class="note">This page needs JavaScript to work out the year.</p></noscript>
+</main>
+<script type="module" src="year.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>Indian Calendar: today’s panchang, tithi and nakshatra for your city</title>
+<meta name="description" content="Today’s tithi, nakshatra, yoga and karana, sunrise and moonrise, Rahu kalam and the lunar month, worked out for your own city. Free, no account.">
+<meta property="og:title" content="Indian Calendar: today’s panchang">
+<meta property="og:description" content="Today’s tithi, nakshatra, yoga and karana, sunrise and moonrise, Rahu kalam and the lunar month, worked out for your own city. Free, no account.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="in.css">
+</head>
+<body data-room="india">
+<main>
+  <section class="day-hero" aria-live="polite" aria-atomic="true">
+    <div>
+      <p class="kicker" id="d-date">Today</p>
+      <h1 id="d-title">The day’s tithi</h1>
+      <p class="big-deva deva" id="d-deva" lang="sa"></p>
+      <p class="lede" id="d-line"></p>
+    </div>
+    <div id="d-moon" aria-hidden="true"></div>
+  </section>
+  <div class="day-nav no-print">
+    <button type="button" class="chip place-btn" id="place"></button>
+    <button type="button" class="chip" id="d-prev" aria-label="The day before"></button>
+    <button type="button" class="chip" id="d-today">Today</button>
+    <button type="button" class="chip" id="d-next" aria-label="The next day"></button>
+    <label class="field"><span class="sr">Go to a date</span><input type="date" id="d-pick" min="1900-01-01" max="2100-12-31"></label>
+  </div>
+
+  <div id="d-body">
+    <h2 class="part" id="five-title">The five parts of the day<small>The panchang: weekday, tithi, nakshatra, yoga and karana, counted from sunrise.</small></h2>
+    <dl class="facts" id="d-five"></dl>
+
+    <h2 class="part">Sun and Moon</h2>
+    <dl class="facts" id="d-sky"></dl>
+
+    <h2 class="part">Hours of the day<small>Three stretches that tradition avoids for starting something new, and the one at midday it favours.</small></h2>
+    <div class="hours" id="d-hours"></div>
+
+    <h2 class="part">Month and year</h2>
+    <dl class="facts" id="d-cal"></dl>
+  </div>
+
+  <section aria-labelledby="m-title" style="margin-top:2.2rem">
+    <div class="cal-head">
+      <h2 id="m-title">The month</h2>
+      <button type="button" class="kb-btn" id="m-prev" aria-label="The month before"></button>
+      <button type="button" class="kb-btn" id="m-next" aria-label="The next month"></button>
+    </div>
+    <div class="cal" id="m-grid" role="group" aria-label="Days of the month"></div>
+    <p class="muted small" style="margin-top:.7rem">Each day shows the tithi at sunrise: S for Shukla, the bright half, and K for Krishna, the dark half. Tap a day to read it above.</p>
+  </section>
+  <noscript><p class="note">This page needs JavaScript to work out the day.</p></noscript>
+</main>
+<script type="module" src="today.js"></script>
+</body>
+</html>

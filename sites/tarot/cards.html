@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>All 78 tarot cards and their meanings | Tarot</title>
+<meta name="description" content="Every tarot card with its upright and upside-down meanings: the 22 Major Arcana and the suits of Wands, Cups, Swords and Pentacles.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="tarot.css">
+</head>
+<body data-room="ask">
+<main>
+  <div class="cover slim">
+    <div>
+      <p class="kicker">The deck</p>
+      <h1>All 78 cards.</h1>
+      <p class="lede">Tap a card for what it means, upright and upside down.</p>
+    </div>
+    <img class="print" src="../../assets/img/art/tarot-moon.webp" width="572" height="989" alt="The Moon: a dog and a wolf howl at the moon between two towers, a crayfish climbing from the water.">
+  </div>
+  <div class="deck-tools">
+    <div class="chips scroll" id="filters" role="group" aria-label="Show"></div>
+    <label class="field"><span class="sr">Find a card</span><input id="find" type="search" placeholder="Find a card or a word" autocomplete="off"></label>
+  </div>
+  <p class="deck-count" id="deck-count" role="status"></p>
+  <div class="deck" id="deck"></div>
+  <dialog class="sheet-dialog" id="card-dialog" aria-labelledby="card-name">
+    <div class="sd-top"><b id="card-kind"></b>
+      <button type="button" class="kb-btn" id="card-prev" aria-label="The card before"></button>
+      <button type="button" class="kb-btn" id="card-next" aria-label="The next card"></button>
+      <button type="button" class="kb-btn" id="card-close" aria-label="Close"></button></div>
+    <div class="sd-body" id="card-body"></div>
+  </dialog>
+  <noscript><p class="note">This page needs JavaScript to draw the cards.</p></noscript>
+</main>
+<script type="module" src="cards.js"></script>
+</body>
+</html>

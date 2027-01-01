@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/app/appearance-boot.js"></script>
+<title>Chinese Calendar: today’s lunar date, solar terms and festivals</title>
+<meta name="description" content="Today’s date in the Chinese calendar, the year’s animal, the current solar term, the next festival and a month view with every lunar day. Calculated on your device, free, no account.">
+<meta property="og:title" content="Chinese Calendar: today’s lunar date">
+<meta property="og:description" content="Today’s lunar date, the year’s animal, solar terms and festivals, with a month view.">
+<meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="cn.css">
+</head>
+<body data-room="calendars">
+<main>
+  <section class="day-hero" aria-live="polite" aria-atomic="true">
+    <div>
+      <p class="kicker" id="d-date">Today</p>
+      <h1 id="d-title">The Chinese date</h1>
+      <p class="big-han han" id="d-han" lang="zh-Hans"></p>
+      <p class="lede" id="d-line"></p>
+    </div>
+    <div class="seal han" id="d-seal" aria-hidden="true"></div>
+  </section>
+  <div class="day-nav no-print">
+    <button type="button" class="chip" id="d-prev" aria-label="The day before"></button>
+    <button type="button" class="chip" id="d-today">Today</button>
+    <button type="button" class="chip" id="d-next" aria-label="The next day"></button>
+    <label class="field"><span class="sr">Go to a date</span><input type="date" id="d-pick" min="1901-01-01" max="2100-12-31"></label>
+  </div>
+
+  <dl class="facts" id="d-facts" style="margin-top:1.4rem"></dl>
+
+  <section aria-labelledby="m-title" style="margin-top:1.8rem">
+    <div class="cal-head">
+      <h2 id="m-title">The month</h2>
+      <button type="button" class="kb-btn" id="m-prev" aria-label="The month before"></button>
+      <button type="button" class="kb-btn" id="m-next" aria-label="The next month"></button>
+    </div>
+    <div class="chips" style="margin-bottom:.7rem" role="group" aria-label="Show the lunar day as">
+      <button type="button" class="chip" data-script="num" aria-pressed="true">Lunar day as 23</button>
+      <button type="button" class="chip" data-script="han" aria-pressed="false">as <span class="han" lang="zh-Hans">廿三</span></button>
+    </div>
+    <div class="cal" id="m-grid" role="group" aria-label="Days of the month"></div>
+    <p class="muted small" style="margin-top:.7rem">Each day shows its lunar day. Red marks the first day of a lunar month. Tap a day to read it above.</p>
+  </section>
+  <noscript><p class="note">This page needs JavaScript to work out the date.</p></noscript>
+</main>
+<script type="module" src="today.js"></script>
+</body>
+</html>
