@@ -6,8 +6,8 @@
 //
 //  The RANDOMNESS (the "scatter") lives HERE (the app), never in the engine — so
 //  the engine stays pure & testable. We draw DISTINCT stave indices with
-//  crypto.getRandomValues (a partial Fisher–Yates over 0..23), matching the
-//  other diviner apps.
+//  chance.js (a Fisher–Yates shuffle of all 24 lots), as the tarot page does,
+//  or the reader picks them from the shuffled lots (pick-deck.js).
 //
 //  HONEST FRAMING: the Elder Futhark was a writing system; no ancient source
 //  gives a rune-by-rune meaning table — the per-rune oracle is a 20th-century
@@ -20,6 +20,8 @@ import {
 import { autolinkResultPanels } from './shared.js';
 import { initDivinationAssistant } from './divination-assistant.js';
 import { renderCastHour } from './cast-hour.js';
+import { watchHand, plainShuffle, shuffleFairly, workbenchSources, sourcesLine } from './chance.js';
+import { openDeck, showProof } from './pick-deck.js';
 import { copyShareLink, readStateFromURL, downloadText } from './state.js';
 
 const $ = id => document.getElementById(id);
@@ -32,19 +34,9 @@ let divAssistant = null;
 const subscribers = [];
 
 // --- randomness (the "scatter") lives here ----------------------------------
-function rand(n) {
-  try { const a = new Uint32Array(1); (self.crypto || window.crypto).getRandomValues(a); return a[0] % n; }
-  catch { return Math.floor(Math.random() * n); }
-}
-// draw `count` DISTINCT stave indices from 0..deckSize-1 (partial Fisher–Yates)
-function drawDistinct(count, deckSize) {
-  const pool = Array.from({ length: deckSize }, (_, i) => i);
-  for (let i = 0; i < count; i++) {
-    const j = i + rand(deckSize - i);
-    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-  }
-  return pool.slice(0, count);
-}
+const LOTS = RUNES.slice(0, DECK_SIZE).map(r => r.id);
+const indexOf = id => RUNES.findIndex(r => r.id === id);
+let casting = false, picker = null, lastWay = 'cast';
 
 // --- the shaped reading (contract for the AI wiring; see manifest) ----------
 function shapeReading() {
@@ -71,8 +63,10 @@ export function initRunes() {
   buildMethods();
   renderReference();
   renderFraming();
+  watchHand();   // the reader's own movements are one of the things the lots are mixed from (chance.js)
+  $('rn-pick-own').addEventListener('click', pickOwn);
 
-  $('rn-form').addEventListener('submit', e => { e.preventDefault(); castNow(); });
+  $('rn-form').addEventListener('submit', e => { e.preventDefault(); castFully(); });
 
   // delegated per-stave "explain this" → the diviner box
   document.addEventListener('click', e => {
@@ -123,7 +117,7 @@ async function mountOracleBar() {
     summary: () => ({ verdict: '', text: reading ? `${reading.method.label}.` : '' }),
   });
   const on = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
-  on('rn-ab-recast', () => castNow());
+  on('rn-ab-recast', () => (lastWay === 'pick' ? pickOwn() : castFully()));
   on('rn-ab-copylink', () => copyShareLink($('rn-share-status'), shareState()));
   on('rn-ab-md', () => downloadText(toMarkdown(), 'runes-reading.md', 'text/markdown;charset=utf-8'));
   on('rn-ab-diviner', () => askDiviner());
@@ -154,7 +148,7 @@ function buildMethods() {
     </label>`).join('');
   host.querySelectorAll('input[name=rn-method]').forEach(r => r.addEventListener('change', () => {
     host.querySelectorAll('.rn-method').forEach(l => l.classList.toggle('sel', l.querySelector('input').checked));
-    castNow();   // re-scatter with the newly chosen method
+    if (picker) picker.set(wanted()); else castNow();   // re-scatter with the newly chosen method, or ask for that many
   }));
 }
 function currentMethod() { const r = document.querySelector('input[name=rn-method]:checked'); return r ? r.value : 'tacitus'; }
@@ -166,17 +160,51 @@ function setMethod(id) {
 }
 
 // --- cast -------------------------------------------------------------------
-function castNow() {
-  const methodId = currentMethod();
-  const m = CASTING_METHODS.find(x => x.id === methodId) || CASTING_METHODS[0];
-  const indices = drawDistinct(m.drawCount, DECK_SIZE);
-  compute(indices, methodId);
+const methodNow = () => CASTING_METHODS.find(x => x.id === currentMethod()) || CASTING_METHODS[0];
+// At once, with the browser's own generator: when the page opens and when the method changes.
+function castNow() { const m = methodNow(); compute(plainShuffle(LOTS).slice(0, m.drawCount).map(c => indexOf(c.id)), m.id); }
+// When the reader asks for a cast: the full shuffle.
+async function castFully() {
+  if (casting) return;
+  if (picker) picker.close();
+  casting = true; lastWay = 'cast';
+  const button = $('rn-cast'), words = button.textContent;
+  button.disabled = true; button.textContent = 'Mixing the lots…';
+  const result = await shuffleFairly(LOTS, workbenchSources());
+  button.disabled = false; button.textContent = words; casting = false;
+  const m = methodNow();
+  compute(result.order.slice(0, m.drawCount).map(c => indexOf(c.id)), m.id);
+  told(result, null);
+}
+function told(result, proof) {
+  $('rn-sources').hidden = !result; $('rn-sources').textContent = result ? sourcesLine(result) : '';
+  showProof($('rn-proof'), proof, { words: WORDS });
+}
+
+// --- or the reader picks, from all 24 lots mixed face down in front of them (pick-deck.js) ---
+const WORDS = { one: 'lot', many: 'lots', all: 'the whole set' };
+const BACK = `center / 100% 100% no-repeat url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><rect x="1" y="1" width="88" height="118" rx="5" fill="#b98b55" stroke="#24170e" stroke-width="2"/><path d="M14 2C10 40 20 74 13 118M30 2C34 30 24 62 32 118M47 2C43 46 54 80 46 118M63 2C68 38 58 70 66 118M78 2C74 44 83 84 77 118" fill="none" stroke="#6d4a26" stroke-width="1.600" opacity=".7"/><ellipse cx="47" cy="58" rx="7" ry="11" fill="none" stroke="#6d4a26" stroke-width="1.600"/></svg>')}")`;
+const wanted = () => ({ need: methodNow().drawCount, places: [] });
+function pickOwn() {
+  const show = el => el.scrollIntoView({ behavior: oracleMotionOK() ? 'smooth' : 'auto', block: 'start' });
+  if (casting) return;
+  if (picker) { show($('rn-pick-card')); return; }
+  lastWay = 'pick'; $('rn-pick-card').hidden = false; $('rn-stage').hidden = true;
+  const done = () => { picker = null; $('rn-pick-card').hidden = true; $('rn-stage').hidden = false; };
+  picker = openDeck($('rn-pick'), {
+    items: LOTS.map(id => RUNES[indexOf(id)]).map(r => ({ id: r.id, name: `${r.name} (${r.translit})`, face: () => `<span class="pk-rune" aria-hidden="true">${r.char}</span>` })),
+    ...wanted(), back: BACK, ratio: '3 / 4', columns: [6, 8, 12], words: WORDS, options: workbenchSources(),
+    onLay: (picked, proof) => { done(); compute(picked.map(c => indexOf(c.id)), methodNow().id); told(proof.result, proof); show($('rn-stage')); },
+    onClose: () => { done(); $('rn-pick-own').focus({ preventScroll: true }); },
+  });
+  show($('rn-pick-card'));
 }
 function compute(indices, methodId) {
   question = $('rn-question').value.trim();
   try { reading = castFromDraws(indices, methodId); }
   catch (e) { $('rn-out').innerHTML = `<p class="muted">Could not cast (${esc(e.message)}).</p>`; return; }
   lastReading = shapeReading();
+  told(null, null);
   render();
   notify();
 }

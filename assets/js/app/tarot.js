@@ -14,6 +14,8 @@ import { cardSVG } from '../core/tarot-face.js';
 import { autolinkResultPanels } from './shared.js';
 import { initDivinationAssistant } from './divination-assistant.js';
 import { renderCastHour } from './cast-hour.js';
+import { watchHand, plainShuffle, shuffleFairly, workbenchSources, sourcesLine } from './chance.js';
+import { openDeck, showProof } from './pick-deck.js';
 import { copyShareLink, readStateFromURL, downloadText } from './state.js';
 
 const $ = id => document.getElementById(id);
@@ -25,27 +27,25 @@ let lastDraws = null;                 // the drawn cards of the current spread (
 let divAssistant = null;
 const subscribers = [];
 
-// --- crypto-quality shuffle (the randomness lives in the app) ----------------
-function randInt(n) {
-  try { const a = new Uint32Array(1); (self.crypto || window.crypto).getRandomValues(a); return a[0] % n; }
-  catch { return Math.floor(Math.random() * n); }
-}
-function shuffledDraw(count, reversals) {
-  const ids = DECK_IDS.slice();
-  for (let i = ids.length - 1; i > 0; i--) { const j = randInt(i + 1); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-  return ids.slice(0, count).map(id => ({ id, reversed: reversals && randInt(2) === 1 }));
-}
+// --- the shuffle (the randomness lives in the app; see chance.js) -------------
+const dealt = (order, count, reversals) => order.slice(0, count).map(c => ({ id: c.id, reversed: !!reversals && c.reversed }));
+let drawing = false, picker = null, lastWay = 'draw';
+
+// The back of a card on the picking table: the compass star on ruled paper, in the same ink as the faces.
+const BACK = `center / 100% 100% no-repeat url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><defs><pattern id="r" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#24170e" stroke-width=".7" opacity=".55"/></pattern></defs><rect width="120" height="200" rx="4" fill="#f3e7cd"/><rect x="9" y="9" width="102" height="182" fill="url(#r)" stroke="#98291b" stroke-width="2"/><circle cx="60" cy="100" r="33" fill="#f3e7cd" stroke="#24170e" stroke-width="2"/><path d="M60 74l5.400 20.600L86 100l-20.600 5.400L60 126l-5.400-20.600L34 100l20.600-5.400z" fill="#24170e"/><rect x=".7" y=".7" width="118.600" height="198.600" rx="3.500" fill="none" stroke="#24170e" stroke-width="1.400"/></svg>')}")`;
 
 export function initTarot() {
   try { renderCastHour('cast-hour'); } catch { /* non-fatal */ }
   $('tarot-spread').innerHTML = SPREAD_KEYS.map(k => `<option value="${k}">${esc(SPREADS[k].name)}</option>`).join('');
   $('tarot-spread').value = 'three';
   renderReference();
+  watchHand();   // the reader's own movements are one of the things a shuffle is mixed from (chance.js)
+  $('tarot-pick-own').addEventListener('click', pickOwn);
 
   // the draw button is type=submit, so the form-submit handler covers both click
   // and Enter — a separate click handler would fire draw() twice.
   $('tarot-form').addEventListener('submit', e => { e.preventDefault(); draw(); });
-  $('tarot-spread').addEventListener('change', () => { $('tarot-spread-desc').textContent = SPREADS[$('tarot-spread').value].description; });
+  $('tarot-spread').addEventListener('change', () => { $('tarot-spread-desc').textContent = SPREADS[$('tarot-spread').value].description; if (picker) picker.set(wanted()); });
   $('tarot-reversals').addEventListener('change', () => { reversalsOn = $('tarot-reversals').checked; });
   $('tarot-spread-desc').textContent = SPREADS.three.description;
 
@@ -67,7 +67,7 @@ export function initTarot() {
 
   mountOracleBar();   // the share/download actions now live on the sticky oracle bar
 
-  if (!restoreFromURL()) draw(); // a shared spread, else a first draw on load (pure compute, no network)
+  if (!restoreFromURL()) firstDraw(); // a shared spread, else a first draw on load (pure compute, no network)
 }
 
 // --- the oracle action bar (ui3-spec §8): [Cast again][Copy link][⤓ Download MD]
@@ -91,7 +91,7 @@ async function mountOracleBar() {
     summary: () => ({ verdict: '', text: reading ? `${reading.spread.name} laid.` : '' }),
   });
   const on = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener('click', fn); };
-  on('tarot-ab-recast', () => draw());
+  on('tarot-ab-recast', () => (lastWay === 'pick' ? pickOwn() : draw()));
   on('tarot-ab-copylink', () => copyShareLink($('tarot-share-status'), shareState()));
   on('tarot-ab-md', () => downloadText(toMarkdown(), 'tarot-reading.md', 'text/markdown;charset=utf-8'));
   on('tarot-ab-diviner', () => askDiviner());
@@ -158,16 +158,53 @@ function toMarkdown() {
 function currentReading() { return reading ? { kind: 'tarot', question, spreadKey, reading } : null; }
 function notify() { const r = currentReading(); subscribers.forEach(cb => { try { cb(r); } catch { /* non-fatal */ } }); }
 
-function draw() {
+function readForm() {
   spreadKey = $('tarot-spread').value;
   reversalsOn = $('tarot-reversals').checked;
   question = $('tarot-question').value.trim();
-  computeFromDraws(shuffledDraw(SPREADS[spreadKey].count, reversalsOn));
+}
+// The spread that is on the page when it opens: dealt at once, with the browser's own generator and no network.
+function firstDraw() { readForm(); computeFromDraws(dealt(plainShuffle(DECK_IDS), SPREADS[spreadKey].count, reversalsOn)); }
+async function draw() {
+  if (drawing) return;
+  if (picker) picker.close();
+  drawing = true; lastWay = 'draw';
+  const button = $('tarot-draw'), words = button.textContent;
+  button.disabled = true; button.textContent = 'Shuffling…';
+  const result = await shuffleFairly(DECK_IDS, workbenchSources());
+  button.disabled = false; button.textContent = words; drawing = false;
+  readForm();
+  computeFromDraws(dealt(result.order, SPREADS[spreadKey].count, reversalsOn));
+  told(result, null);
+}
+// What the shuffle was mixed from, and, when the reader picked, the sealed order to check it by.
+function told(result, proof) {
+  $('tarot-sources').hidden = !result; $('tarot-sources').textContent = result ? sourcesLine(result) : '';
+  showProof($('tarot-proof'), proof, { words: WORDS });
+}
+
+// --- or the reader picks: the whole deck, shuffled in front of them (pick-deck.js) ---
+const WORDS = { one: 'card', many: 'cards', all: 'the whole deck' };
+const wanted = () => { const s = SPREADS[$('tarot-spread').value]; return { need: s.count, places: s.positions.map(p => p.label) }; };
+function pickOwn() {
+  const show = el => el.scrollIntoView({ behavior: oracleMotionOK() ? 'smooth' : 'auto', block: 'start' });
+  if (drawing) return;
+  if (picker) { show($('tarot-pick-card')); return; }
+  lastWay = 'pick'; $('tarot-pick-card').hidden = false; $('tarot-stage').hidden = true;
+  const done = () => { picker = null; $('tarot-pick-card').hidden = true; $('tarot-stage').hidden = false; };
+  picker = openDeck($('tarot-pick'), {
+    items: TAROT_DECK.map(c => ({ id: c.id, name: c.name, face: () => cardSVG(c) })), ...wanted(), back: BACK, words: WORDS,
+    options: workbenchSources(), upsideDown: () => $('tarot-reversals').checked,
+    onLay: (picked, proof) => { done(); readForm(); computeFromDraws(picked); told(proof.result, proof); show($('tarot-stage')); },
+    onClose: () => { done(); $('tarot-pick-own').focus({ preventScroll: true }); },
+  });
+  show($('tarot-pick-card'));
 }
 function computeFromDraws(draws) {
   try { reading = tarotReading(spreadKey, draws, { question }); }
   catch (e) { $('tarot-out').innerHTML = `<p class="muted">Could not lay the spread (${esc(e.message)}).</p>`; reading = null; return; }
   lastDraws = draws;
+  told(null, null);
   render();
   notify();
 }

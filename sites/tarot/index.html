@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#efe3c8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%B6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="../../assets/css/pick-deck.css">
 <link rel="stylesheet" href="tarot.css">
 </head>
 <body data-room="ask">
@@ -32,6 +33,7 @@
         <input id="question" type="text" maxlength="200" autocomplete="off" placeholder="What should I understand about this?"></label>
       <div class="ask-go">
         <button type="submit" class="btn big" id="draw">Shuffle and draw</button>
+        <button type="button" class="btn big ghost" id="pick-own">Pick my own cards</button>
         <label class="check"><input type="checkbox" id="reversals" checked> Let cards come out upside down</label>
       </div>
     </div>
@@ -40,6 +42,7 @@
   <section class="table" id="table" aria-labelledby="table-title">
     <div class="table-head"><h2 id="table-title">The table</h2><p id="table-hint">Your cards will be laid here, face down.</p>
       <button type="button" class="btn ghost sm" id="turn-all" hidden>Turn them all</button></div>
+    <div id="pick" hidden></div>
     <div class="stage" id="stage">
       <div class="cloth"><div class="board" id="board"></div></div>
       <div class="focus sheet strong" id="focus" aria-live="polite"><p class="focus-empty">Turn a card and its reading appears here.</p></div>
@@ -49,6 +52,7 @@
       <p class="muted" id="chance-note"></p>
       <p class="muted"><a href="guide.html#shuffle-title">More about the shuffle</a></p>
     </details>
+    <div id="proof" hidden></div>
   </section>
 
   <section id="whole" hidden aria-labelledby="whole-title">

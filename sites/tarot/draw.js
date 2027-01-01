@@ -3,6 +3,8 @@
 // file only lays it on the table.
 import { tarotReading, SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
 import { DECK_IDS } from '../../assets/js/core/data/tarot-deck.js';
+import { openDeck, showProof } from '../../assets/js/app/pick-deck.js';
+import { TAROT_DECK } from '../../assets/js/core/data/tarot-deck.js';
 import { cardSVG, showsOf } from './face.js';
 import { $, $$, esc, icon, copyText, download } from '../_kit/kit.js';
 import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
@@ -160,10 +162,14 @@ function showChance(result) {
     : 'This browser could only use its own generator for this shuffle. It is still a fair one.';
   $('#chance').hidden = false; $('#chance').open = false;
 }
-let shuffling = false;
+// The outside sources are asked for at this site's own address. A copy of these pages kept elsewhere has no such address, and shuffles with the device and the hand.
+const OPTIONS = { endpoint: location.pathname.includes('/sites/') ? null : 'entropy' };
+let shuffling = false, picker = null, lastWay = 'draw';
 async function shuffleAndLay() {
   if (shuffling) return;
-  shuffling = true;
+  if (picker) { picker.close(); }
+  lastWay = 'draw'; showProof($('#proof'), null);
+  shuffling = true; $('#pick-own').disabled = true;
   const button = $('#draw'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   button.disabled = true; button.textContent = 'Shuffling…';
   showEmpty(); $('#chance').hidden = true;
@@ -173,18 +179,46 @@ async function shuffleAndLay() {
   $('#table').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   const least = new Promise(done => setTimeout(done, calm ? 0 : 700));   // long enough to see the deck move
   let result = null;
-  // The outside sources are asked for at this site's own address. A copy of these pages kept elsewhere has no such address, and shuffles with the device and the hand.
-  try { if (canMix()) result = await shuffleDeck(DECK_IDS, { endpoint: location.pathname.includes('/sites/') ? null : 'entropy' }); } catch { result = null; }
+  try { if (canMix()) result = await shuffleDeck(DECK_IDS, OPTIONS); } catch { result = null; }
   await least;
   const count = SPREADS[spreadKey].count, upsideDown = $('#reversals').checked;
   const draws = result ? result.order.slice(0, count).map(c => ({ id: c.id, reversed: upsideDown && c.reversed })) : shuffledDraw(count, upsideDown);
-  button.disabled = false; button.textContent = 'Shuffle and draw'; shuffling = false;
+  button.disabled = false; button.textContent = 'Shuffle and draw'; shuffling = false; $('#pick-own').disabled = false;
   lay(draws); showChance(result);
 }
 
+// ---- or the reader picks: the whole deck face up, turned over, shuffled as often as they like, and picked from (pick-deck.js)
+const WORDS = { one: 'card', many: 'cards', all: 'the whole deck' };
+const BACK = `center / 100% 100% no-repeat url("data:image/svg+xml,${encodeURIComponent(cardBack().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
+const placesOf = key => SPREADS[key].positions.map(p => p.label);
+function pickOwn() {
+  if (shuffling || picker) { if (picker) $('#table').scrollIntoView({ block: 'start' }); return; }
+  const before = { reading, whole: $('#whole').hidden, turnAll: $('#turn-all').hidden, hint: $('#table-hint').textContent };
+  lastWay = 'pick'; $('#stage').hidden = true; $('#whole').hidden = true; $('#turn-all').hidden = true; $('#chance').hidden = true; showProof($('#proof'), null);
+  $('#table-hint').textContent = '';
+  picker = openDeck($('#pick'), {
+    items: TAROT_DECK.map(c => ({ id: c.id, name: c.name, face: () => cardSVG(c) })),
+    need: SPREADS[spreadKey].count, places: placesOf(spreadKey), back: BACK, words: WORDS, options: OPTIONS,
+    upsideDown: () => $('#reversals').checked,
+    onShuffle: result => showChance(result.plain ? null : result),
+    onLay: (picked, proof) => {
+      picker = null; $('#stage').hidden = false;
+      lay(picked); showChance(proof.result.plain ? null : proof.result); showProof($('#proof'), proof, { words: WORDS });
+      $('#table').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      const first = $('#board .tc'); if (first) first.focus({ preventScroll: true });
+    },
+    onClose: () => { picker = null; $('#stage').hidden = false; if (reading && reading === before.reading) { $('#whole').hidden = before.whole; $('#turn-all').hidden = before.turnAll; $('#table-hint').textContent = before.hint; } else showEmpty(); $('#chance').hidden = true; if (!shuffling) $('#pick-own').focus({ preventScroll: true }); },
+  });
+  $('#table').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
 // ---- wiring
-$('#spreads').addEventListener('change', e => { if (e.target.name === 'spread') { spreadKey = e.target.value; if (shuffling) return; reading = null; showEmpty(); $('#chance').hidden = true; history.replaceState(null, '', location.pathname); } });
+$('#spreads').addEventListener('change', e => { if (e.target.name === 'spread') { spreadKey = e.target.value; if (shuffling) return; reading = null;
+  if (picker) { showEmpty(); $('#table-hint').textContent = ''; picker.set({ need: SPREADS[spreadKey].count, places: placesOf(spreadKey) }); history.replaceState(null, '', location.pathname); return; }   // the deck on the table stays as it is, and only the number to pick changes
+  showEmpty(); $('#chance').hidden = true; showProof($('#proof'), null); history.replaceState(null, '', location.pathname); } });
 $('#draw-form').addEventListener('submit', e => { e.preventDefault(); shuffleAndLay(); });
+$('#pick-own').addEventListener('click', pickOwn);
+$('#reversals').addEventListener('change', () => { if (picker && picker.state === 'down') picker.say('That counts from the next shuffle. Shuffle again to use it.'); });
 $('#board').addEventListener('click', e => { const b = e.target.closest('.tc'); if (b && reading) turn(+b.dataset.i); });
 $('#focus').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'); if (!b || !reading) return;
@@ -193,7 +227,7 @@ $('#focus').addEventListener('click', e => {
   const again = $(`#focus [data-step="${way}"]:not([disabled])`) || $('#focus [data-step="1"]'); if (again) again.focus({ preventScroll: true });   // the buttons were redrawn: keep the place for a keyboard
 });
 $('#turn-all').addEventListener('click', () => turnAll());
-$('#again').addEventListener('click', () => { $('#draw').click(); });
+$('#again').addEventListener('click', () => { if (lastWay === 'pick') pickOwn(); else $('#draw').click(); });
 // A phone has its own share sheet, so there the button opens it. Anywhere else, and if the sheet fails, the link is copied.
 const canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
 if (canShare) $('#copy').textContent = 'Share this spread';

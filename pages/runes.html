@@ -49,6 +49,8 @@
 <link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
 <link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
 <link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/pick-deck.css">
+<style>.pk-rune { display: grid; place-items: center; height: 100%; background: #f3e7cd; color: #24170e; border: 1px solid #24170e; border-radius: 3px; font: 400 clamp(1.5rem, 8cqw, 2.2rem)/1 "Segoe UI Historic", "Noto Sans Runic", "Segoe UI Symbol", serif; box-sizing: border-box; }</style>
 </head>
 <body data-page-family="oracles">
 <main class="wrap">
@@ -69,7 +71,7 @@
     table</b> — the neat "each rune = one meaning" oracle is a <b>20th-century construction</b> (Ralph Blum, 1982).
     The three rune poems <em>are</em> attested; the stanza gists here are <b>original paraphrases after Bruce Dickins
     (1915, public domain)</b>, not a copyrighted modern translation. A historical divinatory art of <b>no demonstrated
-    validity</b>. The lots are drawn by your browser's random generator; nothing leaves the page. <b>No blank rune</b>
+    validity</b>. The lots are mixed in your browser, or picked by you; your question never leaves the page. <b>No blank rune</b>
     ships here (see the framing note below).</div></details>
 
   <form id="rn-form" class="calc">
@@ -83,15 +85,21 @@
     </div>
     <div class="field-row" style="margin-top:.7rem">
       <button type="submit" class="btn" id="rn-cast">ᛦ Cast the lots</button>
+      <button type="button" class="btn ghost" id="rn-pick-own">Pick the lots myself</button>
       <span id="rn-share-status" class="small muted"></span>
     </div>
   </form>
+
+  <section class="card" id="rn-pick-card" aria-labelledby="rn-pick-title" hidden><h2 style="margin-top:0" id="rn-pick-title">Pick the lots yourself</h2>
+    <div id="rn-pick"></div></section>
 
   <section class="casting-stage" id="rn-stage"><h2 style="margin-top:0">The cast</h2>
     <div id="rn-method-note" class="small muted"></div>
     <p class="stage-verdict" id="rn-stage-verdict" aria-live="polite"></p>
     <div id="rn-cards" class="rn-cards"></div>
-    <div class="casting-stage-controls"><button type="button" class="btn-quiet" id="rn-reveal">Reveal instantly</button></div></section>
+    <div class="casting-stage-controls"><button type="button" class="btn-quiet" id="rn-reveal">Reveal instantly</button></div>
+    <p class="small muted" id="rn-sources" hidden></p>
+    <div id="rn-proof" hidden></div></section>
 
   <section class="card"><h2 style="margin-top:0">The reading</h2>
     <div id="rn-out"></div>
@@ -120,8 +128,9 @@
     <ol class="small">
       <li>The 24 staves are a fixed, cited dataset (<code>core/data/runes-data.js</code>): each with its verified Unicode
         codepoint, transliteration, ætt, reconstructed name, attested rune-poem stanzas and a flagged modern keyword.</li>
-      <li>The app scatters the lots with <b>crypto.getRandomValues</b> and draws the required number of <b>distinct</b>
-        staves (1 for a single draw, 3 for the Tacitus cast and the three-rune spread).</li>
+      <li>The app mixes all 24 lots (<code>app/chance.js</code>) and draws the required number of <b>distinct</b>
+        staves (1 for a single draw, 3 for the Tacitus cast and the three-rune spread). With <b>Pick the lots myself</b>
+        they are mixed face down in front of you, and you take them.</li>
       <li>The <b>pure</b> engine (<code>core/runes.js</code> — no randomness, no DOM) validates the draws and assembles
         the reading: the drawn staves, each poem stanza above the modern keyword, the method note, and the framing.</li>
       <li>Nothing is predicted. The output reproduces a 20th-century practice over medieval poem material — described,

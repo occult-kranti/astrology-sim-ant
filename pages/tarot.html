@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="../assets/css/site-components.css" data-site-design="site-components">
 <link rel="stylesheet" href="../assets/css/site-patterns.css" data-site-design="site-patterns">
 <link rel="stylesheet" href="../assets/css/atlas.css" data-site-design="atlas">
+<link rel="stylesheet" href="../assets/css/pick-deck.css">
 </head>
 <body data-page-family="oracles">
 <main class="wrap">
@@ -46,8 +47,8 @@
   <details class="callout science"><summary>Honest note</summary><div>
     Tarot cartomancy is a <b>historical divinatory art of no demonstrated validity</b>. The deck's correspondences
     (Hebrew letters, decans, elements) are a <b>late-Victorian Golden Dawn / Waite–Smith synthesis</b> (c. 1888–1911) —
-    a symbolic grammar, not a fact about the world. The cards are shuffled by your browser's random generator; the
-    reading is the tradition's, reproduced for study — never a prediction or advice.</div></details>
+    a symbolic grammar, not a fact about the world. The cards are shuffled in your browser, or picked
+    by you from the shuffled deck; the reading is the tradition's, reproduced for study — never a prediction or advice.</div></details>
 
   <form id="tarot-form" class="calc">
     <div class="field-row">
@@ -58,15 +59,21 @@
       <div class="field" style="flex:1 1 260px"><label for="tarot-spread">Spread</label><select id="tarot-spread"></select></div>
       <label class="small" style="display:flex;align-items:center;gap:.3rem"><input type="checkbox" id="tarot-reversals" checked> include reversals</label>
       <button type="submit" class="btn" id="tarot-draw">Shuffle &amp; draw</button>
+      <button type="button" class="btn ghost" id="tarot-pick-own">Pick my own cards</button>
       <span id="tarot-share-status" class="small muted"></span>
     </div>
     <p id="tarot-spread-desc" class="small muted" style="margin:.4rem 0 0"></p>
   </form>
 
+  <section class="card" id="tarot-pick-card" aria-labelledby="tarot-pick-title" hidden><h2 style="margin-top:0" id="tarot-pick-title">Pick your own cards</h2>
+    <div id="tarot-pick"></div></section>
+
   <section class="casting-stage" id="tarot-stage"><h2 style="margin-top:0">The spread</h2>
     <p class="stage-verdict" id="tarot-stage-verdict" aria-live="polite"></p>
     <div id="tarot-board"></div>
-    <div class="casting-stage-controls"><button type="button" class="btn-quiet" id="tarot-reveal">Reveal instantly</button></div></section>
+    <div class="casting-stage-controls"><button type="button" class="btn-quiet" id="tarot-reveal">Reveal instantly</button></div>
+    <p class="small muted" id="tarot-sources" hidden></p>
+    <div id="tarot-proof" hidden></div></section>
 
   <section class="card"><h2 style="margin-top:0">The reading</h2>
     <div id="tarot-out"></div>

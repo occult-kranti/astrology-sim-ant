@@ -1,0 +1,28 @@
+/* pick-deck.css — the whole deck laid out to be shuffled and picked from (assets/js/app/pick-deck.js).
+   The colors are the page's own, so it takes the look of whichever page opens it. */
+.pk { container-type: inline-size; }
+.pk-say { margin: 0 0 .7rem; min-height: 3em; font-size: 1.08rem; line-height: 1.45; text-wrap: pretty; }
+.pk-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .9rem; } .pk-bar [hidden] { display: none; }
+.pk-deck { position: relative; display: grid; grid-template-columns: repeat(var(--c1), minmax(0, 1fr)); gap: 4px 3px; touch-action: manipulation; }
+@container (max-width: 559px) { .pk-bar { display: grid; grid-template-columns: 1fr 1fr; } .pk-bar .btn { padding-inline: .5rem; } }
+@container (min-width: 560px) { .pk-deck { grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); gap: 6px; } .pk-say { min-height: 1.5em; } }
+@container (min-width: 860px) { .pk-deck { grid-template-columns: repeat(var(--c3), minmax(0, 1fr)); } }
+/* Three times the class, because the pages that open this give every button a height and padding of its own. */
+button.pk-c.pk-c.pk-c { position: relative; display: block; width: 100%; min-width: 0; min-height: 0; aspect-ratio: var(--ratio); margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; box-shadow: none; color: inherit; cursor: default; }
+.pk-deck[data-state="down"] .pk-c.pk-c.pk-c { cursor: pointer; }
+.pk-f, .pk-b { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 3px; }
+.pk-f > svg { display: block; width: 100%; height: 100%; } .pk-f.is-rev { rotate: 180deg; }
+.pk-b { background: var(--back); background-size: 100% 100%; box-shadow: 0 1px 2px #24170e55; opacity: 0; transition: opacity .2s; transition-delay: calc(var(--i) * 5ms); }
+.pk-deck.is-down .pk-b { opacity: 1; }
+.pk-c::after { content: attr(data-n); position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; display: none; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; background: var(--ui-canvas); color: var(--ui-ink); border: 1px solid var(--ui-ink); font: 600 .95rem/1 var(--sans); }
+.pk-c.is-picked::after { display: grid; }
+.pk-c.is-picked { z-index: 2; } .pk-c.is-picked .pk-b { outline: 3px solid var(--ui-accent); outline-offset: 0; translate: 0 -4px; }
+@media (hover: hover) { .pk-deck[data-state="down"] .pk-c:not(.is-picked):hover .pk-b { translate: 0 -4px; } }
+.pk-c:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 1px; z-index: 3; }
+.pk-seal { margin-top: 1.2rem; }
+.pk-code { display: block; overflow-wrap: anywhere; font: 400 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; user-select: all; }
+.pk-order { columns: 15rem; column-gap: 2rem; margin: 0 0 1rem; padding-left: 2.2rem; } .pk-order li { break-inside: avoid; padding-block: .1rem; }
+.pk-order .is-mine { background: color-mix(in srgb, var(--ui-accent) 14%, transparent); } .pk-order b { color: var(--ui-accent-ink); font-weight: 600; }
+textarea.pk-text { width: 100%; font: 400 1rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+@media (prefers-reduced-motion: reduce) { .pk-b { transition: none; } }
+@media print { .pk, .pk-proof { display: none !important; } }

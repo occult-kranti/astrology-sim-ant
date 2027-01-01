@@ -108,3 +108,7 @@
 .print.card-print { mix-blend-mode: normal; filter: none; height: clamp(130px, 24vh, 230px); aspect-ratio: 3 / 5; width: auto; border-radius: 4px; box-shadow: 0 1px 0 #24170e33, 0 5px 12px #24170e2e; }
 .card-print .tface { width: 100%; height: 100%; }
 @media (max-width: 619px) { .print.card-print { height: 110px; } }
+
+/* ---- picking from the whole deck (assets/css/pick-deck.css) ---- */
+#pick, #proof { scroll-margin-top: 80px; } #proof { margin-top: 0; }
+#chance + #proof details.fold { border-top: 0; }

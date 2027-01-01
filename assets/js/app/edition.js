@@ -5,7 +5,7 @@
    Nothing the reader saved is touched: charts, notes, places and the downloaded
    offline library all stay. EDITION is the date and name in VERSION in sw.js. */
 (() => {
-  const EDITION = '2026-12-22-paper-and-ink', KEY = 'wb:edition', root = document.documentElement;
+  const EDITION = '2027-01-01-pick-your-own', KEY = 'wb:edition', root = document.documentElement;
   if (!navigator.serviceWorker?.controller || !window.caches) return;
   const mine = 'awb-' + encodeURIComponent(new URL('../../../', document.currentScript.src).pathname) + '-';
   const old = name => name.startsWith(mine) && name.endsWith('-runtime') && !name.startsWith(mine + EDITION);
