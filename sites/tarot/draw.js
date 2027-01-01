@@ -7,6 +7,7 @@ import { cardSVG } from '../../assets/js/core/tarot-face.js';
 import { $, $$, esc, icon, copyText, download } from '../_kit/kit.js';
 import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
 import { canMix, watchHand, shuffleDeck } from './chance.js';
+import { lineFor } from './lines.js';
 
 mount('index.html');
 watchHand();   // the reader's own movements are one of the things the shuffle is mixed from (chance.js)
@@ -83,12 +84,14 @@ function lay(newDraws, { reveal = false } = {}) {
   if (reveal) turnAll(true);
 }
 function cardHTML(c) {
+  // The line for this card in this place (lines.js), then the tradition's own words, kept small beneath it.
+  const say = lineFor(c.card, c.reversed, reading.spread?.key || spreadKey, c.n);
   return `<article class="reading-card"><div class="face${c.reversed ? ' is-rev' : ''}">${cardSVG(c.card)}</div><div>
     <p class="kicker where">${reading.cards.length > 1 ? `${c.n}. ` : ''}${esc(c.position)}</p>
     <h3>${esc(c.card.name)}${c.reversed ? ' <span class="tag red">upside down</span>' : ''}</h3>
-    <p class="asks">${esc(c.positionMeaning)}</p>
+    ${say ? `<p class="says">${esc(say.line)}</p><p class="place">${esc(say.place)}</p><p class="asks-you"><b>What it asks of you.</b> ${esc(say.asks)}</p>` : `<p class="asks">${esc(c.positionMeaning)}</p>`}
     <p class="words">${(c.text || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
-    ${c.reversed ? `<p>Upside down, a card’s force is blocked, turned inward or delayed.</p><p class="muted">Upright it shows this: ${esc(c.card.meaning)}</p>` : `<p>${esc(c.meaning)}</p>`}</div></article>`;
+    <p class="muted small">${c.reversed ? `Upside down, a card’s force is blocked, turned inward or delayed. Upright, the tradition describes it like this: ${esc(c.card.meaning)}` : `In the tradition’s own words: ${esc(c.meaning)}`}</p></div></article>`;
 }
 // The two steps over the reading: back one card, and on to the next, which turns it when it is still face down.
 // They let a spread be read through with one thumb, without going back up to the table for each card.
@@ -130,7 +133,7 @@ function finish() {
 function asText() {
   const r = reading;
   return [`Tarot: ${FRIENDLY[spreadKey][0]}`, r.question ? `Question: ${r.question}` : '', '',
-    ...r.cards.map(c => `${c.n}. ${c.position}: ${c.card.name}${c.reversed ? ' (upside down)' : ''}\n   ${(c.text || []).join(', ')}.\n   ${c.reversed ? `Upright it shows this: ${c.card.meaning}` : c.meaning}`), '',
+    ...r.cards.map(c => { const say = lineFor(c.card, c.reversed, r.spread?.key || spreadKey, c.n); return `${c.n}. ${c.position}: ${c.card.name}${c.reversed ? ' (upside down)' : ''}\n${say ? `   ${say.line}\n   ${say.place}\n   What it asks of you: ${say.asks}\n` : ''}   Keywords: ${(c.text || []).join(', ')}.`; }), '',
     ...(r.summaryLines.length ? ['At a glance', ...r.summaryLines.map(s => `- ${s}`), ''] : []),
     'A story to think with, not a prediction.', `Drawn ${new Date().toLocaleString()} at ${location.origin}${location.pathname}`, location.href].filter(l => l !== '').join('\n') + '\n';
 }

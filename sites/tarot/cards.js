@@ -3,6 +3,7 @@ import { TAROT_DECK, SUITS, COURT_RANKS } from '../../assets/js/core/data/tarot-
 import { cardSVG } from '../../assets/js/core/tarot-face.js';
 import { $, $$, esc, icon, onSwipe } from '../_kit/kit.js';
 import { mount } from './site.js';
+import { sayOf } from './lines.js';
 
 mount('cards.html');
 
@@ -32,8 +33,8 @@ function show(i, push = true) {
   $('#card-body').innerHTML = `<div class="face">${cardSVG(c)}</div><div>
     <h2 id="card-name">${esc(c.name)}</h2>
     <p>${esc(c.meaning)}</p>
-    <h3>Upright</h3><p class="words">${(c.upright || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
-    <h3>Upside down</h3><p class="words">${(c.reversed || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
+    ${[['Upright', c.upright, sayOf(c, false)], ['Upside down', c.reversed, sayOf(c, true)]].map(([h, words, say]) => `<h3>${h}</h3><p class="words">${(words || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
+    ${say ? `<p>It stands for ${esc(say.stands)}.</p><p class="asks-you"><b>What it asks of you.</b> ${esc(say.asks)}</p>` : ''}`).join('')}
     <dl>${c.arcana === 'minor' ? `<dt>Suit</dt><dd>${SUITS[c.suit].name}: ${esc(SUITS[c.suit].of)}</dd>` : ''}
       ${c.element ? `<dt>Element</dt><dd>${esc(c.element)}</dd>` : ''}${c.astro ? `<dt>In the sky</dt><dd>${esc(c.astro)}</dd>` : ''}${c.hebrew ? `<dt>Hebrew letter</dt><dd>${esc(c.hebrew)}</dd>` : ''}</dl>
     <p class="muted small">Meanings follow A. E. Waite (1911) and the Golden Dawn. The picture is this site’s own drawing, not a copy of any deck.</p></div>`;

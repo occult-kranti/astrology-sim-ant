@@ -4,6 +4,7 @@ import { TAROT_DECK } from '../../assets/js/core/data/tarot-deck.js';
 import { cardSVG } from '../../assets/js/core/tarot-face.js';
 import { $, esc, todayIn, longDate } from '../_kit/kit.js';
 import { mount, cardBack } from './site.js';
+import { sayOf, sayName } from './lines.js';
 
 mount('today.html');
 
@@ -20,11 +21,12 @@ $('#day-card').innerHTML = `<button type="button" class="tc" style="--i:0" aria-
 $('#day-card').addEventListener('click', () => {
   const btn = $('#day-card .tc');
   btn.classList.add('is-up'); btn.setAttribute('aria-label', `Today’s card: ${card.name}${reversed ? ', upside down' : ''}`);
-  const words = reversed ? card.reversed : card.upright;
+  const words = reversed ? card.reversed : card.upright, say = sayOf(card, reversed);
   $('#day-text').innerHTML = `<p class="kicker">${card.arcana === 'major' ? 'Major Arcana' : `Suit of ${card.suit[0].toUpperCase()}${card.suit.slice(1)}`}${card.element ? ` · ${esc(card.element)}` : ''}</p>
     <h2>${esc(card.name)}${reversed ? ' <span class="tag red">upside down</span>' : ''}</h2>
     <p class="words">${words.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
-    ${reversed ? `<p>Upside down, a card’s force is blocked, turned inward or delayed.</p><p class="muted">Upright it shows this: ${esc(card.meaning)}</p>` : `<p>${esc(card.meaning)}</p>`}
+    ${say ? `<p class="says">Today ${esc(sayName(card).replace(/^The /, 'the '))}${reversed ? ', upside down,' : ''} points to ${esc(say.stands)}.</p><p class="asks-you"><b>What it asks of you.</b> ${esc(say.asks)}</p>` : ''}
+    <p class="muted small">${reversed ? `Upside down, a card’s force is blocked, turned inward or delayed. Upright, the tradition describes it like this: ${esc(card.meaning)}` : `In the tradition’s own words: ${esc(card.meaning)}`}</p>
     <p><a href="cards.html#${esc(card.id)}">More about this card</a></p>`;
   // On a phone the words open under the card, so bring them into view once the card has turned.
   const text = $('#day-text'), smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
