@@ -48,8 +48,8 @@
 /* ---- today's card ---- */
 .day { display: grid; gap: 1.6rem; justify-items: center; text-align: center; margin-top: 1rem; }
 .day .tc { width: min(58vw, 230px); } .day-text { max-width: 44ch; } .day-text h2 { margin: .2rem 0 .4rem; }
-@media (min-width: 760px) { .day { grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; align-items: center; gap: 3rem; } .day .words { justify-content: start; } }
 .day .words { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; margin: 0 0 .8rem; }
+@media (min-width: 760px) { .day { grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; align-items: center; gap: 3rem; } .day .words { justify-content: start; } }
 
 /* ---- all 78 ---- */
 .deck-tools { display: grid; gap: .8rem; margin-bottom: 1.2rem; } @media (min-width: 820px) { .deck-tools { grid-template-columns: minmax(0, 1fr) 17rem; align-items: center; } }
