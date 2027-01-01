@@ -3,7 +3,7 @@
 // file only lays it on the table.
 import { tarotReading, SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
 import { DECK_IDS } from '../../assets/js/core/data/tarot-deck.js';
-import { cardSVG } from './face.js';
+import { cardSVG, showsOf } from './face.js';
 import { $, $$, esc, icon, copyText, download } from '../_kit/kit.js';
 import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
 import { canMix, watchHand, shuffleDeck } from './chance.js';
@@ -84,14 +84,15 @@ function lay(newDraws, { reveal = false } = {}) {
   if (reveal) turnAll(true);
 }
 function cardHTML(c) {
-  // The line for this card in this place (lines.js), then the tradition's own words, kept small beneath it.
+  // The line for this card in this place (lines.js), then, kept small beneath it, what the picture shows (for the
+  // Major Arcana, whose old descriptions are of other pictures) or the tradition's own words.
   const say = lineFor(c.card, c.reversed, reading.spread?.key || spreadKey, c.n);
   return `<article class="reading-card"><div class="face${c.reversed ? ' is-rev' : ''}">${cardSVG(c.card)}</div><div>
     <p class="kicker where">${reading.cards.length > 1 ? `${c.n}. ` : ''}${esc(c.position)}</p>
     <h3>${esc(c.card.name)}${c.reversed ? ' <span class="tag red">upside down</span>' : ''}</h3>
     ${say ? `<p class="says">${esc(say.line)}</p><p class="place">${esc(say.place)}</p><p class="asks-you"><b>What it asks of you.</b> ${esc(say.asks)}</p>` : `<p class="asks">${esc(c.positionMeaning)}</p>`}
     <p class="words">${(c.text || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
-    <p class="muted small">${c.reversed ? `Upside down, a card’s force is blocked, turned inward or delayed. Upright, the tradition describes it like this: ${esc(c.card.meaning)}` : `In the tradition’s own words: ${esc(c.meaning)}`}</p></div></article>`;
+    <p class="muted small">${c.reversed ? 'Upside down, a card’s force is blocked, turned inward or delayed. ' : ''}${c.card.arcana === 'major' ? `In the picture: ${esc(showsOf(c.card))}` : c.reversed ? `Upright, the tradition describes it like this: ${esc(c.card.meaning)}` : `In the tradition’s own words: ${esc(c.meaning)}`}</p></div></article>`;
 }
 // The two steps over the reading: back one card, and on to the next, which turns it when it is still face down.
 // They let a spread be read through with one thumb, without going back up to the table for each card.

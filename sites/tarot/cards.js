@@ -33,7 +33,7 @@ function show(i, push = true) {
   $('#card-body').innerHTML = `<div class="face">${cardSVG(c)}</div><div>
     <h2 id="card-name">${esc(c.name)}</h2>
     <p><b>In the picture.</b> ${esc(showsOf(c))}</p>
-    <p class="muted">In the tradition’s own words: ${esc(c.meaning)}</p>
+    <p class="muted">${c.arcana === 'major' ? 'The older cards are described like this' : 'In the tradition’s own words'}: ${esc(c.meaning)}</p>
     ${[['Upright', c.upright, sayOf(c, false)], ['Upside down', c.reversed, sayOf(c, true)]].map(([h, words, say]) => `<h3>${h}</h3><p class="words">${(words || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
     ${say ? `<p>It stands for ${esc(say.stands)}.</p><p class="asks-you"><b>What it asks of you.</b> ${esc(say.asks)}</p>` : ''}`).join('')}
     <dl>${c.arcana === 'minor' ? `<dt>Suit</dt><dd>${SUITS[c.suit].name}: ${esc(SUITS[c.suit].of)}</dd>` : ''}
