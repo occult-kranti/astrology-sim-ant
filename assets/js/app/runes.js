@@ -196,7 +196,7 @@ function pickOwn() {
   picker = openDeck($('rn-pick'), {
     items: LOTS.map(id => RUNES[indexOf(id)]).map(r => ({ id: r.id, name: `${r.name} (${r.translit})`, face: () => `<span class="pk-rune" aria-hidden="true">${r.char}</span>` })),
     ...wanted(), back: BACK, ratio: '3 / 4', columns: [6, 8, 12], words: WORDS, options: workbenchSources(),
-    onLay: (picked, proof) => { done(); compute(picked.map(c => indexOf(c.id)), methodNow().id); told(proof.result, proof); show($('rn-stage')); },
+    onLay: (picked, proof) => { done(); compute(picked.map(c => indexOf(c.id)), methodNow().id); told(proof.result, proof); show($('rn-stage-verdict')); },
     onClose: () => { done(); $('rn-pick-own').focus({ preventScroll: true }); },
   });
   show($('rn-pick-card'));

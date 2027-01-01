@@ -34,7 +34,7 @@
 // Bump on every deploy that changes cached bytes, with EDITION in app/edition.js. The date-ish tag makes stale
 // caches obvious in DevTools → Application → Cache Storage.
 const CACHE_PREFIX = 'awb-' + encodeURIComponent(new URL('./', self.location.href).pathname) + '-';
-const VERSION = CACHE_PREFIX + '2027-01-01-pick-your-own-2';
+const VERSION = CACHE_PREFIX + '2027-01-01-pick-your-own-3';
 const ownsCache = name => name.startsWith(CACHE_PREFIX); // Never clear another project’s caches.
 const PRECACHE = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
