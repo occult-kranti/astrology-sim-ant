@@ -45,6 +45,14 @@
 .tc.is-sel .tc-f { box-shadow: 0 0 0 2px var(--ui-canvas), 0 0 0 4px var(--hue), 0 6px 14px #24170e40; }
 .placeholder { display: block; width: 100%; aspect-ratio: 3 / 5; border: 1px dashed var(--ui-muted); border-radius: 4px; background: color-mix(in srgb, var(--ui-surface) 45%, transparent); }
 @keyframes deal { from { opacity: 0; translate: 0 18px; } }
+/* while the deck is shuffled, the empty places stir */
+.placeholder.is-shuffling { animation: stir .42s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -90ms); background: color-mix(in srgb, var(--room) 30%, var(--ui-surface)); border-style: solid; }
+@keyframes stir { from { translate: 0 2px; rotate: -1.6deg; } to { translate: 0 -5px; rotate: 1.6deg; } }
+/* where the shuffle's chance came from */
+.chance { margin-top: 1.4rem; } .chance-list { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.chance-list li { display: grid; gap: .1rem; padding: .6rem 0; border-top: 1px solid var(--ui-border); } .chance-list li:first-child { border-top: 0; padding-top: 0; }
+.chance-list b { font: 400 1.16rem/1.25 var(--title); } .chance-list span { color: var(--ui-muted); }
+@media (min-width: 820px) { .chance-list li { grid-template-columns: 17rem minmax(0, 1fr); gap: 1.4rem; align-items: baseline; } }
 
 /* ---- the card in hand, and the whole reading ---- */
 .focus { min-height: 9rem; } .focus-empty { color: var(--ui-muted); font-style: italic; }
@@ -86,6 +94,7 @@
 }
 
 /* ---- guide ---- */
+.rules { margin: 0 0 1rem; padding-left: 1.4rem; display: grid; gap: .5rem; max-width: 70ch; } .rules b { font-weight: 600; }
 .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; } .steps li { counter-increment: step; display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; }
 .steps li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--ui-ink); border-radius: 50%; font: 400 1.3rem var(--title); } .steps b { font: 400 1.22rem var(--title); } .steps span { color: var(--ui-muted); }
 .suits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; } .suits .sheet { display: grid; grid-template-columns: 64px 1fr; gap: .2rem 1rem; align-items: center; } .suits .sheet .tface { grid-row: span 2; } .suits b { font: 400 1.22rem var(--title); } .suits span { color: var(--ui-muted); align-self: start; }

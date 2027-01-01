@@ -15,7 +15,7 @@ let filter = 'all', shown = TAROT_DECK, open = -1;
 $('#filters').innerHTML = FILTERS.map(([k, label]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${k === filter}">${label}</button>`).join('');
 $('#deck').innerHTML = TAROT_DECK.map((c, i) => `<button type="button" data-i="${i}" data-group="${groupOf(c)}" data-hay="${esc(hay(c))}">${cardSVG(c)}<span>${esc(c.name)}</span></button>`).join('');
 $('#card-prev').innerHTML = icon('left'); $('#card-next').innerHTML = icon('right'); $('#card-close').innerHTML = icon('x');
-$('#card-prev2').innerHTML = `${icon('left')} The card before`; $('#card-next2').innerHTML = `The next card ${icon('right')}`;   // the same two steps, under the thumb on a phone
+$('#card-prev2').innerHTML = `${icon('left')} Card before`; $('#card-next2').innerHTML = `Next card ${icon('right')}`;   // the same two steps, under the thumb on a phone
 
 function apply() {
   const q = $('#find').value.trim().toLowerCase();

@@ -2,11 +2,14 @@
 // time. The reading itself comes from the Workbench's engine (core/tarot.js); this
 // file only lays it on the table.
 import { tarotReading, SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
+import { DECK_IDS } from '../../assets/js/core/data/tarot-deck.js';
 import { cardSVG } from '../../assets/js/core/tarot-face.js';
 import { $, $$, esc, icon, copyText, download } from '../_kit/kit.js';
 import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
+import { canMix, watchHand, shuffleDeck } from './chance.js';
 
 mount('index.html');
+watchHand();   // the reader's own movements are one of the things the shuffle is mixed from (chance.js)
 
 // How each spread sits on the table, in card widths (a card is 1 wide and 5/3 tall).
 // `label` puts the place's name over the card; the Celtic Cross is too close for that and uses numbers.
@@ -132,13 +135,52 @@ function asText() {
     'A story to think with, not a prediction.', `Drawn ${new Date().toLocaleString()} at ${location.origin}${location.pathname}`, location.href].filter(l => l !== '').join('\n') + '\n';
 }
 
+// ---- the shuffle: chance gathered from the device, the reader's hand, a quantum generator and public beacons (chance.js)
+const utc = time => `${new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(time))} UTC`;
+const DRAND_CHAIN = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971';
+// What each source is, in plain words. A link is built here from a round number, never taken from an answer.
+const SOURCE = {
+  device: () => ['Your device', 'Its own generator, which the system feeds from hardware noise, and the small wobble in its own timing.'],
+  hand: s => ['Your hand', `${s.moves.toLocaleString('en')} movements, taps and keys since this page opened, each timed to a fraction of a millisecond.`],
+  quantum: (s, all) => s.bytes ? ['A quantum generator', `${s.bytes} bytes decided by single photons, fetched for this shuffle alone from the ${s.from || 'laboratory'}.${all.direct ? ' These bits placed every card.' : ''}`] : ['A quantum generator', 'It could not be reached for this shuffle, so the other sources carried it.'],
+  drand: s => [`drand, round ${s.round.toLocaleString('en')}`, 'A public value from the League of Entropy, a new one every three seconds.', `https://api.drand.sh/${DRAND_CHAIN}/public/${s.round}`],
+  nist: s => [`NIST beacon, pulse ${s.round.toLocaleString('en')}`, `Published${s.time ? ` at ${utc(s.time)}` : ''} by the United States’ standards laboratory.`, s.chain ? `https://beacon.nist.gov/beacon/2.0/chain/${s.chain}/pulse/${s.round}` : ''],
+  curby: s => [`CURBy, pulse ${s.round.toLocaleString('en')}`, `The University of Colorado’s public beacon${s.time ? `, at ${utc(s.time)}` : ''}.`],
+  server: () => ['This site’s server', '64 bytes from its own generator.'],
+};
+function showChance(result) {
+  const sources = result ? result.sources : [{ id: 'device' }];
+  $('#chance-list').innerHTML = sources.filter(s => SOURCE[s.id]).map(s => { const [name, line, link] = SOURCE[s.id](s, result || {}); return `<li><b>${esc(name)}</b><span>${esc(line)}${link ? ` <a href="${esc(link)}" rel="noopener">See it</a>` : ''}</span></li>`; }).join('');
+  $('#chance-note').textContent = result
+    ? 'All of it is hashed together, so the shuffle is at least as unpredictable as the best of these, even if another failed. A fair shuffle doesn’t make a reading true. It only means that nobody, and nothing, chose your cards.'
+    : 'This browser could only use its own generator for this shuffle. It is still a fair one.';
+  $('#chance').hidden = false; $('#chance').open = false;
+}
+let shuffling = false;
+async function shuffleAndLay() {
+  if (shuffling) return;
+  shuffling = true;
+  const button = $('#draw'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  button.disabled = true; button.textContent = 'Shuffling…';
+  showEmpty(); $('#chance').hidden = true;
+  $$('#board .placeholder').forEach((p, i) => { p.classList.add('is-shuffling'); p.style.setProperty('--i', i); });
+  $('#table-hint').textContent = 'Shuffling. Chance is being gathered from your device, your hand, a quantum generator and three public beacons.';
+  $('#focus').innerHTML = '<p class="focus-empty">The deck is being shuffled.</p>';
+  $('#table').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  const least = new Promise(done => setTimeout(done, calm ? 0 : 700));   // long enough to see the deck move
+  let result = null;
+  // The outside sources are asked for at this site's own address. A copy of these pages kept elsewhere has no such address, and shuffles with the device and the hand.
+  try { if (canMix()) result = await shuffleDeck(DECK_IDS, { endpoint: location.pathname.includes('/sites/') ? null : 'entropy' }); } catch { result = null; }
+  await least;
+  const count = SPREADS[spreadKey].count, upsideDown = $('#reversals').checked;
+  const draws = result ? result.order.slice(0, count).map(c => ({ id: c.id, reversed: upsideDown && c.reversed })) : shuffledDraw(count, upsideDown);
+  button.disabled = false; button.textContent = 'Shuffle and draw'; shuffling = false;
+  lay(draws); showChance(result);
+}
+
 // ---- wiring
-$('#spreads').addEventListener('change', e => { if (e.target.name === 'spread') { spreadKey = e.target.value; reading = null; showEmpty(); history.replaceState(null, '', location.pathname); } });
-$('#draw-form').addEventListener('submit', e => {
-  e.preventDefault();
-  lay(shuffledDraw(SPREADS[spreadKey].count, $('#reversals').checked));
-  $('#table').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-});
+$('#spreads').addEventListener('change', e => { if (e.target.name === 'spread') { spreadKey = e.target.value; if (shuffling) return; reading = null; showEmpty(); $('#chance').hidden = true; history.replaceState(null, '', location.pathname); } });
+$('#draw-form').addEventListener('submit', e => { e.preventDefault(); shuffleAndLay(); });
 $('#board').addEventListener('click', e => { const b = e.target.closest('.tc'); if (b && reading) turn(+b.dataset.i); });
 $('#focus').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'); if (!b || !reading) return;
