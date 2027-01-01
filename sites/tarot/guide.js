@@ -2,7 +2,7 @@
 // so the guide can never describe a spread the table doesn't lay.
 import { SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
 import { SUITS, TAROT_DECK } from '../../assets/js/core/data/tarot-deck.js';
-import { cardSVG } from '../../assets/js/core/tarot-face.js';
+import { cardSVG } from './face.js';
 import { $, esc } from '../_kit/kit.js';
 import { mount } from './site.js';
 

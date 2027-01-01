@@ -3,7 +3,7 @@
 // file only lays it on the table.
 import { tarotReading, SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
 import { DECK_IDS } from '../../assets/js/core/data/tarot-deck.js';
-import { cardSVG } from '../../assets/js/core/tarot-face.js';
+import { cardSVG } from './face.js';
 import { $, $$, esc, icon, copyText, download } from '../_kit/kit.js';
 import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
 import { canMix, watchHand, shuffleDeck } from './chance.js';

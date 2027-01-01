@@ -1,6 +1,6 @@
 // cards.js — the whole deck on one page, with a sheet for each card.
 import { TAROT_DECK, SUITS, COURT_RANKS } from '../../assets/js/core/data/tarot-deck.js';
-import { cardSVG } from '../../assets/js/core/tarot-face.js';
+import { cardSVG, showsOf } from './face.js';
 import { $, $$, esc, icon, onSwipe } from '../_kit/kit.js';
 import { mount } from './site.js';
 import { sayOf } from './lines.js';
@@ -32,12 +32,13 @@ function show(i, push = true) {
   $('#card-kind').textContent = kindOf(c);
   $('#card-body').innerHTML = `<div class="face">${cardSVG(c)}</div><div>
     <h2 id="card-name">${esc(c.name)}</h2>
-    <p>${esc(c.meaning)}</p>
+    <p><b>In the picture.</b> ${esc(showsOf(c))}</p>
+    <p class="muted">In the tradition’s own words: ${esc(c.meaning)}</p>
     ${[['Upright', c.upright, sayOf(c, false)], ['Upside down', c.reversed, sayOf(c, true)]].map(([h, words, say]) => `<h3>${h}</h3><p class="words">${(words || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
     ${say ? `<p>It stands for ${esc(say.stands)}.</p><p class="asks-you"><b>What it asks of you.</b> ${esc(say.asks)}</p>` : ''}`).join('')}
     <dl>${c.arcana === 'minor' ? `<dt>Suit</dt><dd>${SUITS[c.suit].name}: ${esc(SUITS[c.suit].of)}</dd>` : ''}
       ${c.element ? `<dt>Element</dt><dd>${esc(c.element)}</dd>` : ''}${c.astro ? `<dt>In the sky</dt><dd>${esc(c.astro)}</dd>` : ''}${c.hebrew ? `<dt>Hebrew letter</dt><dd>${esc(c.hebrew)}</dd>` : ''}</dl>
-    <p class="muted small">Meanings follow A. E. Waite (1911) and the Golden Dawn. The picture is this site’s own drawing, not a copy of any deck.</p></div>`;
+    <p class="muted small">Meanings follow A. E. Waite (1911) and the Golden Dawn. The picture is this site’s own drawing in the manner of ancient Egyptian painting, not a copy of any deck.</p></div>`;
   const d = $('#card-dialog'); if (!d.open) d.showModal();
   d.scrollTop = 0;
   if (push) history.replaceState(null, '', `#${c.id}`);

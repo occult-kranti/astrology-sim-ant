@@ -1,7 +1,7 @@
 // today.js — one card for the day. The date picks it, so it is the same for everyone
 // and nothing is stored. A small fixed mixing function turns the date into a number.
 import { TAROT_DECK } from '../../assets/js/core/data/tarot-deck.js';
-import { cardSVG } from '../../assets/js/core/tarot-face.js';
+import { cardSVG } from './face.js';
 import { $, esc, todayIn, longDate } from '../_kit/kit.js';
 import { mount, cardBack } from './site.js';
 import { sayOf, sayName } from './lines.js';
