@@ -190,7 +190,9 @@ function pickOwn() {
   const show = el => el.scrollIntoView({ behavior: oracleMotionOK() ? 'smooth' : 'auto', block: 'start' });
   if (drawing) return;
   if (picker) { show($('tarot-pick-card')); return; }
-  lastWay = 'pick'; $('tarot-pick-card').hidden = false; $('tarot-stage').hidden = true;
+  lastWay = 'pick'; $('tarot-pick-card').hidden = false;
+  $('tarot-pick-card').classList.remove('is-bare');   // chrome.js hides a section that is only a heading, and would show this one a moment too late to scroll to
+  $('tarot-stage').hidden = true;
   const done = () => { picker = null; $('tarot-pick-card').hidden = true; $('tarot-stage').hidden = false; };
   picker = openDeck($('tarot-pick'), {
     items: TAROT_DECK.map(c => ({ id: c.id, name: c.name, face: () => cardSVG(c) })), ...wanted(), back: BACK, words: WORDS,

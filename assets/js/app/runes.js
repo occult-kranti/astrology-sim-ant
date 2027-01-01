@@ -189,7 +189,9 @@ function pickOwn() {
   const show = el => el.scrollIntoView({ behavior: oracleMotionOK() ? 'smooth' : 'auto', block: 'start' });
   if (casting) return;
   if (picker) { show($('rn-pick-card')); return; }
-  lastWay = 'pick'; $('rn-pick-card').hidden = false; $('rn-stage').hidden = true;
+  lastWay = 'pick'; $('rn-pick-card').hidden = false;
+  $('rn-pick-card').classList.remove('is-bare');   // chrome.js hides a section that is only a heading, and would show this one a moment too late to scroll to
+  $('rn-stage').hidden = true;
   const done = () => { picker = null; $('rn-pick-card').hidden = true; $('rn-stage').hidden = false; };
   picker = openDeck($('rn-pick'), {
     items: LOTS.map(id => RUNES[indexOf(id)]).map(r => ({ id: r.id, name: `${r.name} (${r.translit})`, face: () => `<span class="pk-rune" aria-hidden="true">${r.char}</span>` })),

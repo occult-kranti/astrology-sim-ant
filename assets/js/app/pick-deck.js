@@ -72,10 +72,10 @@ export function openDeck(host, { items, need, places = [], back, ratio = '3 / 5'
       el.setAttribute('aria-label', up ? `${i + 1} of ${total}: ${it.name}${order[i].reversed ? ', upside down' : ''}` : `${i + 1} of ${total}, face down${at >= 0 ? `, picked${place(at) ? ` for ${place(at)}` : ` as number ${at + 1}`}` : ''}`);
     });
     const busy = state === 'busy';
-    button('lay').hidden = state !== 'down'; button('lay').disabled = picks.length < need;
+    button('lay').hidden = state !== 'down' && !busy; button('lay').disabled = busy || picks.length < need;   // all four are there during the shuffle, so that nothing jumps when it ends
     button('shuffle').disabled = busy; button('shuffle').textContent = shuffles ? 'Shuffle again' : 'Shuffle them';
     button('shuffle').classList.toggle('ghost', state === 'down');
-    button('look').hidden = state !== 'down'; button('close').disabled = false;
+    button('look').hidden = state !== 'down' && !busy; button('look').disabled = busy; button('close').disabled = false;
     $('.pk-seal').hidden = state !== 'down' || !seal; if (seal) $('.pk-code').textContent = seal.code;
     say(told());
   }
@@ -105,7 +105,7 @@ export function openDeck(host, { items, need, places = [], back, ratio = '3 / 5'
   }
   async function shuffle() {
     if (state === 'busy') return;
-    const wasUp = state !== 'down';
+    const wasUp = state !== 'down', held = host.contains(document.activeElement);
     state = 'busy'; picks = []; seal = null; refresh();
     const still = calm();
     if (wasUp) { deck.classList.add('is-down'); if (!still) await sleep(620); hideFaces(); }
@@ -117,7 +117,9 @@ export function openDeck(host, { items, need, places = [], back, ratio = '3 / 5'
     try { seal = canMix() ? await sealOrder(order) : null; } catch { seal = null; }
     if (!alive) return;
     cards.forEach((el, i) => { el.tabIndex = i ? -1 : 0; el.style.setProperty('--i', i); });
-    state = 'down'; refresh(); onShuffle(found);
+    state = 'down'; refresh();
+    if (held && !host.contains(document.activeElement)) button('shuffle').focus({ preventScroll: true });   // a button that is switched off lets go of the keyboard
+    onShuffle(found);
   }
   function look() {
     if (state !== 'down') return;

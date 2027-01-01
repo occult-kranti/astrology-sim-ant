@@ -7,8 +7,9 @@
 @container (max-width: 559px) { .pk-bar { display: grid; grid-template-columns: 1fr 1fr; } .pk-bar .btn { padding-inline: .5rem; } }
 @container (min-width: 560px) { .pk-deck { grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); gap: 6px; } .pk-say { min-height: 1.5em; } }
 @container (min-width: 860px) { .pk-deck { grid-template-columns: repeat(var(--c3), minmax(0, 1fr)); } }
-/* Three times the class, because the pages that open this give every button a height and padding of its own. */
-button.pk-c.pk-c.pk-c { position: relative; display: block; width: 100%; min-width: 0; min-height: 0; aspect-ratio: var(--ratio); margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; box-shadow: none; color: inherit; cursor: default; }
+/* Three times the class, because the pages that open this give every button a height and padding of its own,
+   and fade one that can't be pressed. A card that can't be picked yet is still there to be looked at. */
+button.pk-c.pk-c.pk-c { position: relative; display: block; width: 100%; min-width: 0; min-height: 0; aspect-ratio: var(--ratio); margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; box-shadow: none; color: inherit; opacity: 1; cursor: default; }
 .pk-deck[data-state="down"] .pk-c.pk-c.pk-c { cursor: pointer; }
 .pk-f, .pk-b { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 3px; }
 .pk-f > svg { display: block; width: 100%; height: 100%; } .pk-f.is-rev { rotate: 180deg; }
