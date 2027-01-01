@@ -1,5 +1,5 @@
 // today.js — the Today page: one day read in full, and the month around it.
-import { $, $$, esc, icon, todayIn, fromISO, iso, addDays, monthGrid, weekday, WEEKDAYS, MONTHS, ordinal } from '../_kit/kit.js';
+import { $, $$, esc, icon, onSwipe, todayIn, fromISO, iso, addDays, monthGrid, weekday, WEEKDAYS, MONTHS, ordinal } from '../_kit/kit.js';
 import { lunarDate, lunarYear, termOn, termAround, festivalOn, nextFestival, dayCycle, moonOn, daysBetween, FIRST_YEAR, LAST_YEAR } from './engine.js';
 import { mount, dateWords, dateShort, han, inDays, moonSVG } from './site.js';
 
@@ -36,15 +36,22 @@ function renderDay() {
 }
 function renderMonth() {
   $('#m-title').textContent = `${MONTHS[shownMonth.m - 1]} ${shownMonth.y}`;
+  const named = [];   // the month's named days, listed under the grid on a phone, where a cell has no room for a name
   const cells = monthGrid(shownMonth.y, shownMonth.m).map(c => {
     if (c.y < FIRST_YEAR || c.y > LAST_YEAR) return '<button type="button" class="out" disabled></button>';
     const l = lunarDate(c), fest = festivalOn(c, l), term = termOn(c);
-    const lunar = l.day === 1 ? (script === 'han' ? l.monthHan : `${l.leap ? 'Leap ' : ''}Month ${l.month}`) : (script === 'han' ? l.dayHan : String(l.day));
+    // "Month 12" is too long for a phone's cell, so a phone reads "M12".
+    const lunar = l.day === 1 ? (script === 'han' ? esc(l.monthHan) : `<span class="not-phone">${l.leap ? 'Leap ' : ''}Month ${l.month}</span><span class="only-phone">${l.leap ? 'L' : 'M'}${l.month}</span>`) : (script === 'han' ? esc(l.dayHan) : String(l.day));
+    if (c.m === shownMonth.m) {
+      const what = [fest && [`${fest.name} ${fest.han}`, true], term && [`${term.name} ${term.han} begins`, false], l.day === 1 && !fest && [`${l.monthName} ${l.monthHan} begins`, true]].filter(Boolean);
+      if (what.length) named.push({ day: c, what });
+    }
     const mark = fest ? `<span class="m red">${script === 'han' ? esc(fest.han) : esc(fest.name)}</span>` : term ? `<span class="m">${script === 'han' ? esc(term.han) : esc(term.name)}</span>` : '';
     const label = `${WEEKDAYS[weekday(c)]} ${dateWords(c)}: ${l.monthName}, day ${l.day}${fest ? `, ${fest.name}` : ''}${term ? `, ${term.name} begins` : ''}`;
-    return `<button type="button" data-d="${iso(c)}" class="${c.m !== shownMonth.m ? 'out ' : ''}${same(c, today) ? 'today' : ''}" aria-pressed="${same(c, day)}" aria-label="${esc(label)}"><span class="g">${c.d}</span><span class="l${l.day === 1 ? ' first' : ''}${script === 'han' ? ' han' : ''}">${esc(lunar)}</span>${mark}</button>`;
+    return `<button type="button" data-d="${iso(c)}" class="${c.m !== shownMonth.m ? 'out ' : ''}${same(c, today) ? 'today' : ''}" aria-pressed="${same(c, day)}" aria-label="${esc(label)}"><span class="g">${c.d}</span><span class="l${l.day === 1 ? ' first' : ''}${script === 'han' ? ' han' : ''}">${lunar}</span>${mark}</button>`;
   }).join('');
   $('#m-grid').innerHTML = WEEKDAYS.map(w => `<div class="dow" aria-hidden="true">${w.slice(0, 3)}</div>`).join('') + cells;
+  $('#m-list').innerHTML = named.map(n => `<li><button type="button" data-d="${iso(n.day)}"><b>${WEEKDAYS[weekday(n.day)].slice(0, 3)} ${n.day.d}</b><span>${n.what.map(([text, red]) => `<span class="tri"><i${red ? ' class="red"' : ''}></i>${esc(text)}</span>`).join('')}</span></button></li>`).join('') || '<li class="none">No festival or solar term this month.</li>';
   $$('[data-script]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.script === script)));
 }
 function go(next, { keepMonth = false } = {}) {
@@ -61,7 +68,10 @@ $('#d-today').addEventListener('click', () => go(today));
 $('#d-pick').addEventListener('change', e => { const d = fromISO(e.target.value); if (d) go(d); });
 $('#m-prev').addEventListener('click', () => shiftMonth(-1));
 $('#m-next').addEventListener('click', () => shiftMonth(1));
-$('#m-grid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) { go(fromISO(b.dataset.d), { keepMonth: true }); $('.day-hero').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } });
+const pickDay = e => { const b = e.target.closest('button[data-d]'); if (b) { go(fromISO(b.dataset.d), { keepMonth: true }); $('.day-hero').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } };
+$('#m-grid').addEventListener('click', pickDay); $('#m-list').addEventListener('click', pickDay);
+// On a phone, a sideways swipe turns the month, and on the day's own words it turns the day.
+onSwipe($('#m-grid'), n => shiftMonth(n)); onSwipe($('.day-hero'), n => go(addDays(day, n)));
 document.addEventListener('click', e => { const b = e.target.closest('[data-script]'); if (!b) return; script = b.dataset.script; try { localStorage.setItem('cc:script', script); } catch { /* not kept */ } renderMonth(); });
 
 renderDay(); renderMonth();

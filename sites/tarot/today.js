@@ -26,4 +26,7 @@ $('#day-card').addEventListener('click', () => {
     <p class="words">${words.map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
     ${reversed ? `<p>Upside down, a card’s force is blocked, turned inward or delayed.</p><p class="muted">Upright it shows this: ${esc(card.meaning)}</p>` : `<p>${esc(card.meaning)}</p>`}
     <p><a href="cards.html#${esc(card.id)}">More about this card</a></p>`;
+  // On a phone the words open under the card, so bring them into view once the card has turned.
+  const text = $('#day-text'), smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => text.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'nearest' }), 450);
 });

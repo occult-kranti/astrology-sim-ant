@@ -24,11 +24,11 @@
     </div>
     <div class="seal han" id="d-seal" aria-hidden="true"></div>
   </section>
-  <div class="day-nav no-print">
+  <div class="ctl day-nav no-print">
     <button type="button" class="chip" id="d-prev" aria-label="The day before"></button>
-    <button type="button" class="chip" id="d-today">Today</button>
-    <button type="button" class="chip" id="d-next" aria-label="The next day"></button>
     <label class="field"><span class="sr">Go to a date</span><input type="date" id="d-pick" min="1901-01-01" max="2100-12-31"></label>
+    <button type="button" class="chip" id="d-next" aria-label="The next day"></button>
+    <button type="button" class="chip ctl-go" id="d-today">Today</button>
   </div>
 
   <dl class="facts" id="d-facts" style="margin-top:1.4rem"></dl>
@@ -44,7 +44,8 @@
       <button type="button" class="chip" data-script="han" aria-pressed="false">as <span class="han" lang="zh-Hans">廿三</span></button>
     </div>
     <div class="cal" id="m-grid" role="group" aria-label="Days of the month"></div>
-    <p class="muted small" style="margin-top:.7rem">Each day shows its lunar day. Red marks the first day of a lunar month. Tap a day to read it above.</p>
+    <ul class="cal-list" id="m-list" aria-label="Named days this month"></ul>
+    <p class="muted small" style="margin-top:.7rem">Each day shows its lunar day. Red marks the first day of a lunar month. Tap a day to read it above.<span class="only-phone"> Swipe the month sideways to change it.</span></p>
   </section>
   <noscript><p class="note">This page needs JavaScript to work out the date.</p></noscript>
 </main>

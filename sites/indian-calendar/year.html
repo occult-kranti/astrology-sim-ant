@@ -22,22 +22,23 @@
       <p class="lede" id="y-line"></p>
     </div>
   </section>
-  <form class="year-nav no-print" id="y-form">
-    <button type="button" class="chip place-btn" id="place"></button>
+  <form class="ctl year-nav no-print" id="y-form">
     <button type="button" class="chip" id="y-prev" aria-label="The year before"></button>
     <label class="field"><span>Year</span><input type="number" id="y-pick" min="1900" max="2100" inputmode="numeric"></label>
     <button type="button" class="chip" id="y-next" aria-label="The next year"></button>
-    <button class="btn sm">Show</button>
+    <button class="btn sm ctl-go">Show</button>
+    <button type="button" class="chip place-btn ctl-wide" id="place"></button>
   </form>
+  <nav class="chips scroll jump" aria-label="On this page"><a class="chip" href="#months-title">Lunar months</a><a class="chip" href="#suns-title">The Sun’s signs</a><a class="chip" href="#civil-title">Civil calendar</a></nav>
 
-  <h2 class="part">The lunar months<small>Each runs from new moon to new moon and is named for the sign the Sun enters during it. In the north the same months are counted from the full moon, two weeks earlier.</small></h2>
-  <div class="scroll-x"><table class="tbl" id="y-months"><thead><tr><th scope="col">Month</th><th scope="col">Begins at new moon</th><th scope="col">Full moon</th><th scope="col">Ends</th></tr></thead><tbody></tbody></table></div>
+  <h2 class="part" id="months-title">The lunar months<small>Each runs from new moon to new moon and is named for the sign the Sun enters during it. In the north the same months are counted from the full moon, two weeks earlier.</small></h2>
+  <div class="scroll-x"><table class="tbl" id="y-months"><thead><tr><th scope="col">Month</th><th scope="col" data-l="New moon">Begins at new moon</th><th scope="col">Full moon</th><th scope="col">Ends</th></tr></thead><tbody></tbody></table></div>
 
-  <h2 class="part">The Sun’s twelve signs<small>A sankranti is the moment the Sun enters a sign. The solar months of Tamil Nadu, Kerala, Bengal and others begin from these.</small></h2>
-  <div class="scroll-x"><table class="tbl" id="y-suns"><thead><tr><th scope="col">Sankranti</th><th scope="col">When</th><th scope="col">Solar month it begins</th></tr></thead><tbody></tbody></table></div>
+  <h2 class="part" id="suns-title">The Sun’s twelve signs<small>A sankranti is the moment the Sun enters a sign. The solar months of Tamil Nadu, Kerala, Bengal and others begin from these.</small></h2>
+  <div class="scroll-x"><table class="tbl" id="y-suns"><thead><tr><th scope="col">Sankranti</th><th scope="col">When</th><th scope="col" data-l="Solar month">Solar month it begins</th></tr></thead><tbody></tbody></table></div>
   <p class="note" style="margin-top:1rem">Each region has its own rule for whether a solar month’s first day is the day of the sankranti or the day after, so a regional calendar can be one day later than the moment shown.</p>
 
-  <h2 class="part">The civil calendar<small>India’s national calendar keeps the Shaka year but is fixed to the seasons, like the Gregorian one.</small></h2>
+  <h2 class="part" id="civil-title">The civil calendar<small>India’s national calendar keeps the Shaka year but is fixed to the seasons, like the Gregorian one.</small></h2>
   <dl class="facts" id="y-civil"></dl>
   <noscript><p class="note">This page needs JavaScript to work out the year.</p></noscript>
 </main>

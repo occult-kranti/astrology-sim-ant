@@ -24,25 +24,26 @@
     </div>
     <div id="d-moon" aria-hidden="true"></div>
   </section>
-  <div class="day-nav no-print">
-    <button type="button" class="chip place-btn" id="place"></button>
+  <div class="ctl day-nav no-print">
     <button type="button" class="chip" id="d-prev" aria-label="The day before"></button>
-    <button type="button" class="chip" id="d-today">Today</button>
-    <button type="button" class="chip" id="d-next" aria-label="The next day"></button>
     <label class="field"><span class="sr">Go to a date</span><input type="date" id="d-pick" min="1900-01-01" max="2100-12-31"></label>
+    <button type="button" class="chip" id="d-next" aria-label="The next day"></button>
+    <button type="button" class="chip ctl-go" id="d-today">Today</button>
+    <button type="button" class="chip place-btn ctl-wide" id="place"></button>
   </div>
+  <nav class="chips scroll jump" aria-label="On this page"><a class="chip" href="#five-title">Five parts</a><a class="chip" href="#sky-title">Sun and Moon</a><a class="chip" href="#hours-title">Hours</a><a class="chip" href="#cal-title">Month and year</a><a class="chip" href="#m-title">Calendar</a></nav>
 
   <div id="d-body">
     <h2 class="part" id="five-title">The five parts of the day<small>The panchang: weekday, tithi, nakshatra, yoga and karana, counted from sunrise.</small></h2>
     <dl class="facts" id="d-five"></dl>
 
-    <h2 class="part">Sun and Moon</h2>
+    <h2 class="part" id="sky-title">Sun and Moon</h2>
     <dl class="facts" id="d-sky"></dl>
 
-    <h2 class="part">Hours of the day<small>Three stretches that tradition avoids for starting something new, and the one at midday it favours.</small></h2>
+    <h2 class="part" id="hours-title">Hours of the day<small>Three stretches that tradition avoids for starting something new, and the one at midday it favours.</small></h2>
     <div class="hours" id="d-hours"></div>
 
-    <h2 class="part">Month and year</h2>
+    <h2 class="part" id="cal-title">Month and year</h2>
     <dl class="facts" id="d-cal"></dl>
   </div>
 
@@ -53,7 +54,8 @@
       <button type="button" class="kb-btn" id="m-next" aria-label="The next month"></button>
     </div>
     <div class="cal" id="m-grid" role="group" aria-label="Days of the month"></div>
-    <p class="muted small" style="margin-top:.7rem">Each day shows the tithi at sunrise: S for Shukla, the bright half, and K for Krishna, the dark half. Tap a day to read it above.</p>
+    <ul class="cal-list" id="m-list" aria-label="Named days this month"></ul>
+    <p class="muted small" style="margin-top:.7rem">Each day shows the tithi at sunrise: S for Shukla, the bright half, and K for Krishna, the dark half. Tap a day to read it above.<span class="only-phone"> Swipe the month sideways to change it.</span></p>
   </section>
   <noscript><p class="note">This page needs JavaScript to work out the day.</p></noscript>
 </main>

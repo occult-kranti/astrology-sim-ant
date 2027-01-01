@@ -26,8 +26,16 @@ for (const site of ['tarot', 'chinese-calendar', 'indian-calendar']) {
     assert.equal((html.match(/<main[\s>]/g) || []).length, 1, `${site}/${page} has one main`);
     assert.ok(!/https?:\/\/[^"']*(googleapis|gstatic|cdn|unpkg|jsdelivr)/.test(html), `${site}/${page} loads nothing from another site`);
     n += 3;
+    // On a phone a long page opens with chips that jump to its sections: each chip must have somewhere to land.
+    const jump = /<nav class="chips scroll jump"[^>]*>(.*?)<\/nav>/s.exec(html);
+    for (const [, id] of jump ? jump[1].matchAll(/href="#([a-z-]+)"/g) : []) { assert.ok(html.includes(`id="${id}"`), `${site}/${page}: the chip to #${id} has a section to land on`); n++; }
+    // The row of controls under a title is laid out by its order: back, the value, forward, then the rest.
+    const ctl = /<(?:div|form) class="ctl [^>]*>(.*?)<\/(?:div|form)>/s.exec(html);
+    if (ctl) { const kids = [...ctl[1].matchAll(/<(button|label)\b[^>]*>/g)].map(m => m[1]); assert.deepEqual(kids.slice(0, 3), ['button', 'label', 'button'], `${site}/${page}: controls run back, value, forward`); n++; }
   }
 }
+// The phone rules the pages lean on are in the kit.
+for (const rule of ['.ctl {', '.cal-list {', '.only-phone {', '.not-phone {', '[data-l]::before', '.jump {']) { assert.ok(kit.includes(rule), `kit.css has ${rule}`); n++; }
 const frame = readFileSync('sites/_kit/kit.js', 'utf8');
 assert.ok(frame.includes("bar.className = 'kb site'") && frame.includes('class="skip skip-link" href="#content"') && frame.includes('<div id="site-nav"><nav class="kb-nav" aria-label="Primary">'), 'the frame carries the names the every-page check looks for'); n++;
 console.log(`sites-kit: ${n} checks passed`);

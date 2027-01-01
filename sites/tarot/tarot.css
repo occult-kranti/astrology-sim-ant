@@ -6,11 +6,20 @@
 .spreads legend { padding: 0; margin-bottom: .6rem; font: 400 1.25rem var(--title); }
 .spread { position: relative; display: grid; grid-template-rows: auto 1fr; gap: .5rem; padding: .7rem .8rem .8rem; border: 1px solid var(--ui-border); border-radius: 2px; background: color-mix(in srgb, var(--ui-surface) 62%, transparent); cursor: pointer; min-width: 0; }
 .spread input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.spread svg { width: 100%; height: 58px; } .spread svg rect { fill: color-mix(in srgb, var(--room) 45%, var(--ui-surface)); stroke: var(--ui-ink); stroke-width: 1.2; }
+.spread svg { width: 100%; height: 58px; } .spread svg rect { fill: color-mix(in srgb, var(--room) 45%, var(--ui-surface)); stroke: var(--ui-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .spread b { display: block; font: 400 1.16rem/1.15 var(--title); } .spread span { display: block; font-size: 1rem; line-height: 1.3; color: var(--ui-muted); margin-top: .15rem; }
 .spread:hover { border-color: var(--ui-ink); } .spread:has(input:checked) { border: 1px solid var(--ui-ink); box-shadow: inset 0 0 0 2px var(--ui-ink); background: var(--ui-surface); }
 .spread:has(input:focus-visible) { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
-@media (max-width: 719px) { .spreads { grid-template-columns: 1fr 1fr; } .spread svg { height: 46px; } .spread span { font-size: .96rem; } }
+.spread-line { display: none; }
+/* On a phone the four spreads are two rows of two, each its picture and its name, and the chosen one's line
+   is said beneath them, so the button to draw is on the first screen. */
+@media (max-width: 719px) {
+  .spreads { grid-template-columns: 1fr 1fr; gap: .45rem; } .spreads legend { font-size: 1.16rem; margin-bottom: .5rem; }
+  .spread { grid-template-columns: 42px minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: .6rem; min-height: 58px; padding: .4rem .6rem; }
+  .spread svg { width: 42px; height: 42px; } .spread b { font-size: 1.1rem; } .spread span { display: none; }
+  .spread-line { display: block; margin: .55rem 0 0; color: var(--ui-muted); }
+  .ask { margin-top: .9rem; } .ask-go .btn { width: 100%; }
+}
 .ask { display: grid; gap: .9rem; margin-top: 1.1rem; } .ask-go { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; }
 
 /* ---- the table ---- */
@@ -19,7 +28,9 @@
 .stage { display: grid; gap: 1.4rem; align-items: start; }
 @media (min-width: 900px) { .stage.is-tall { grid-template-columns: minmax(0, var(--bw, 50%)) minmax(0, 1fr); gap: 2.4rem; } .stage.is-tall .cloth { position: sticky; top: 84px; } }
 .cloth { container-type: inline-size; width: 100%; max-width: var(--bw, 100%); margin-inline: auto; padding-top: var(--lab, 0px); }
-.board { position: relative; width: calc(var(--cw) * var(--W)); height: calc(var(--cw) * var(--H)); margin-inline: auto; --cw: min(calc(100cqw / var(--W)), var(--cmax), calc(var(--hmax) / var(--H))); }
+.board { position: relative; width: calc(var(--cw) * var(--W)); height: calc(var(--cw) * var(--H)); margin-inline: auto; --cw: min(calc(100cqw / var(--W)), var(--cmax), calc(var(--hmax) / var(--H))); --hmax-flat: min(52svh, 420px); --hmax-tall: min(74svh, 660px); }
+/* Where the reading sits under the table, a tall spread is held to half the screen, so the card in hand shows beneath it. */
+@media (max-width: 899px) { .board { --hmax-tall: min(50svh, 520px); } }
 .slot { position: absolute; left: calc(var(--cw) * var(--x)); top: calc(var(--cw) * var(--y)); width: var(--cw); }
 .slot.is-cross { rotate: 90deg; z-index: 2; }
 .slot .where { position: absolute; left: 50%; bottom: calc(100% + .3rem); translate: -50% 0; white-space: nowrap; font-size: 1rem; color: var(--ui-muted); }
@@ -37,6 +48,8 @@
 
 /* ---- the card in hand, and the whole reading ---- */
 .focus { min-height: 9rem; } .focus-empty { color: var(--ui-muted); font-style: italic; }
+.focus-nav { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: .6rem; align-items: center; margin: -.3rem 0 .9rem; padding-bottom: .7rem; border-bottom: 1px solid var(--ui-border); }
+.focus-nav .btn { min-height: 48px; } .focus-nav .btn.ghost { padding: 0; } .focus-nav .btn .ic { width: 20px; height: 20px; } .focus-nav > span { text-align: center; color: var(--ui-muted); }
 .reading-card { display: grid; grid-template-columns: clamp(76px, 22%, 128px) minmax(0, 1fr); gap: 1rem 1.2rem; align-items: start; }
 .reading-card .face.is-rev .tface { rotate: 180deg; } .reading-card .face { box-shadow: 0 1px 0 #24170e33, 0 5px 12px #24170e2e; border-radius: 4px; }
 .reading-card h3 { margin: 0 0 .2rem; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); } .reading-card .where { margin: 0 0 .15rem; }
@@ -47,7 +60,7 @@
 
 /* ---- today's card ---- */
 .day { display: grid; gap: 1.6rem; justify-items: center; text-align: center; margin-top: 1rem; }
-.day .tc { width: min(58vw, 230px); } .day-text { max-width: 44ch; } .day-text h2 { margin: .2rem 0 .4rem; }
+.day .tc { width: min(52vw, 230px); } .day-text { max-width: 44ch; } .day-text h2 { margin: .2rem 0 .4rem; }
 .day .words { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; margin: 0 0 .8rem; }
 @media (min-width: 760px) { .day { grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; align-items: center; gap: 3rem; } .day .words { justify-content: start; } }
 
@@ -63,7 +76,14 @@
 .sd-body { display: grid; grid-template-columns: minmax(120px, 210px) minmax(0, 1fr); gap: 1.4rem; padding: 1.2rem 1.2rem 1.5rem; } .sd-body h2 { margin: 0 0 .3rem; }
 .sd-body dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: .8rem 0; } .sd-body dt { color: var(--ui-muted); } .sd-body dd { margin: 0; }
 .sd-body h3 { font: italic 400 1.08rem var(--title); color: var(--hue); margin: 1rem 0 .3rem; } .sd-body .words { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .5rem; }
-@media (max-width: 599px) { .sd-body { grid-template-columns: 1fr; } .sd-body .face { width: min(52vw, 190px); margin-inline: auto; } }
+.sd-foot { display: none; }
+@media (max-width: 599px) {
+  .sheet-dialog { width: 100%; max-width: none; max-height: 92svh; margin: auto 0 0; border-width: 4px 0 0; touch-action: pan-y; }
+  .sd-body { grid-template-columns: 1fr; padding-bottom: 1rem; } .sd-body .face { width: min(44vw, 170px); margin-inline: auto; }
+  .sd-top #card-prev, .sd-top #card-next { display: none; }
+  .sd-foot { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .5rem .8rem calc(.5rem + env(safe-area-inset-bottom, 0px)); background: var(--ui-canvas) var(--paper); border-top: 1px solid var(--ui-ink); }
+  .sd-foot .btn .ic { width: 20px; height: 20px; }
+}
 
 /* ---- guide ---- */
 .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; } .steps li { counter-increment: step; display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; }

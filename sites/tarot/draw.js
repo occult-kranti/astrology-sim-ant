@@ -3,7 +3,7 @@
 // file only lays it on the table.
 import { tarotReading, SPREADS, SPREAD_KEYS } from '../../assets/js/core/tarot.js';
 import { cardSVG } from '../../assets/js/core/tarot-face.js';
-import { $, $$, esc, copyText, download } from '../_kit/kit.js';
+import { $, $$, esc, icon, copyText, download } from '../_kit/kit.js';
 import { mount, cardBack, shuffledDraw, encodeDraws, decodeDraws } from './site.js';
 
 mount('index.html');
@@ -30,11 +30,13 @@ const RELATION = { reinforce: 'They double each other', strengthen: 'They help e
 let spreadKey = 'three', reading = null, draws = null, turned = new Set(), selected = -1;
 
 // ---- 1. the four spreads as tiles
+// The little picture of a spread is drawn in card widths and fitted to whatever box the page gives it,
+// so it stays readable in a wide tile on a desk and in a small square on a phone.
 function thumb(key) {
-  const L = LAYOUT[key], s = Math.min(180 / L.W, 56 / L.H), ox = (200 - L.W * s) / 2, oy = (60 - L.H * s) / 2;
-  return `<svg viewBox="0 0 200 60" aria-hidden="true">${L.at.map(([x, y], i) => {
-    const cross = key === 'celticCross' && i === 1, cx = ox + (x + 0.5) * s, cy = oy + (y + TALL / 2) * s;
-    return `<rect x="${(cx - s / 2).toFixed(1)}" y="${(cy - TALL * s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${(TALL * s).toFixed(1)}" rx="1"${cross ? ` transform="rotate(90 ${cx.toFixed(1)} ${cy.toFixed(1)})"` : ''}/>`;
+  const L = LAYOUT[key];
+  return `<svg viewBox="-0.06 -0.06 ${(L.W + 0.12).toFixed(2)} ${(L.H + 0.12).toFixed(2)}" aria-hidden="true">${L.at.map(([x, y], i) => {
+    const cross = key === 'celticCross' && i === 1;
+    return `<rect x="${x}" y="${y.toFixed(3)}" width="1" height="${TALL.toFixed(3)}" rx=".05"${cross ? ` transform="rotate(90 ${(x + 0.5).toFixed(3)} ${(y + TALL / 2).toFixed(3)})"` : ''}/>`;
   }).join('')}</svg>`;
 }
 $('#spreads').insertAdjacentHTML('beforeend', SPREAD_KEYS.map(k => `<label class="spread"><input type="radio" name="spread" value="${k}"${k === spreadKey ? ' checked' : ''}>${thumb(k)}<div><b>${FRIENDLY[k][0]}</b><span>${FRIENDLY[k][1]}</span></div></label>`).join(''));
@@ -42,7 +44,7 @@ $('#spreads').insertAdjacentHTML('beforeend', SPREAD_KEYS.map(k => `<label class
 // ---- 2. the table
 function setBoard(key) {
   const L = LAYOUT[key], board = $('#board'), cloth = board.parentElement;
-  board.style.cssText = `--W:${L.W};--H:${L.H};--cmax:${L.cmax};--hmax:${L.tall ? 'min(74dvh, 660px)' : 'min(52dvh, 420px)'}`;
+  board.style.cssText = `--W:${L.W};--H:${L.H};--cmax:${L.cmax};--hmax:var(${L.tall ? '--hmax-tall' : '--hmax-flat'})`;   // the two heights are in tarot.css, which sets them by screen
   cloth.style.cssText = `--bw:calc(${L.cmax} * ${L.W});--lab:${L.label ? '1.9rem' : '10px'}`;
   // The stage needs the table's width too: beside the reading, the table's column cannot size itself from its cards.
   $('#stage').style.setProperty('--bw', `calc(${L.cmax} * ${L.W})`);
@@ -57,6 +59,7 @@ function showEmpty() {
   setBoard(spreadKey);
   $('#board').innerHTML = SPREADS[spreadKey].positions.map((_, i) => slotHTML(spreadKey, i, '<span class="placeholder"></span>')).join('');
   $('#table-hint').textContent = `${FRIENDLY[spreadKey][0]}: ${SPREADS[spreadKey].description}`;
+  $('#spread-line').textContent = FRIENDLY[spreadKey][1];
   $('#turn-all').hidden = true; $('#whole').hidden = true;
   $('#focus').innerHTML = '<p class="focus-empty">Turn a card and its reading appears here.</p>';
 }
@@ -71,7 +74,8 @@ function lay(newDraws, { reveal = false } = {}) {
     `<button type="button" class="tc" data-i="${i}" style="--i:${i}" aria-label="${esc(labelFor(c, false))}"><span class="tc-in"><span class="tc-f tc-back">${cardBack()}</span><span class="tc-f tc-front${c.reversed ? ' is-rev' : ''}">${cardSVG(c.card)}</span></span></button>`)).join('');
   $('#table-hint').textContent = reading.cards.length > 1 ? 'Tap a card to turn it. Start with number one.' : 'Tap the card to turn it.';
   $('#turn-all').hidden = reading.cards.length < 2; $('#whole').hidden = true;
-  $('#focus').innerHTML = '<p class="focus-empty">Turn a card and its reading appears here.</p>';
+  $('#spread-line').textContent = FRIENDLY[spreadKey][1];
+  $('#focus').innerHTML = `${stepsHTML()}<p class="focus-empty">Turn a card and its reading appears here.</p>`;
   history.replaceState(null, '', `${location.pathname}?${new URLSearchParams({ ts: spreadKey, td: encodeDraws(draws), ...(question ? { tq: question } : {}) })}`);
   if (reveal) turnAll(true);
 }
@@ -83,10 +87,20 @@ function cardHTML(c) {
     <p class="words">${(c.text || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</p>
     ${c.reversed ? `<p>Upside down, a card’s force is blocked, turned inward or delayed.</p><p class="muted">Upright it shows this: ${esc(c.card.meaning)}</p>` : `<p>${esc(c.meaning)}</p>`}</div></article>`;
 }
+// The two steps over the reading: back one card, and on to the next, which turns it when it is still face down.
+// They let a spread be read through with one thumb, without going back up to the table for each card.
+function nextCard() { for (let i = 0; i < reading.cards.length; i++) if (!turned.has(i)) return i; return (selected + 1) % reading.cards.length; }
+function stepsHTML() {
+  const n = reading.cards.length; if (n < 2) return '';
+  const left = n - turned.size;
+  return `<div class="focus-nav"><button type="button" class="btn ghost sm" data-step="-1"${selected <= 0 ? ' disabled' : ''} aria-label="The card before">${icon('left')}</button>
+    <span>${selected >= 0 ? `${selected + 1} of ${n}` : `${n} cards, face down`}</span>
+    <button type="button" class="btn sm" data-step="1">${left ? `Turn card ${nextCard() + 1}` : 'Next card'}${icon('right')}</button></div>`;
+}
 function select(i) {
   selected = i;
   $$('.tc').forEach(b => b.classList.toggle('is-sel', +b.dataset.i === i));
-  $('#focus').innerHTML = cardHTML(reading.cards[i]);
+  $('#focus').innerHTML = stepsHTML() + cardHTML(reading.cards[i]);
 }
 function turn(i, quiet = false) {
   const btn = $(`.tc[data-i="${i}"]`), c = reading.cards[i];
@@ -126,9 +140,21 @@ $('#draw-form').addEventListener('submit', e => {
   $('#table').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 });
 $('#board').addEventListener('click', e => { const b = e.target.closest('.tc'); if (b && reading) turn(+b.dataset.i); });
+$('#focus').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b || !reading) return;
+  const way = b.dataset.step;
+  if (way === '1') turn(nextCard()); else if (selected > 0) turn(selected - 1);
+  const again = $(`#focus [data-step="${way}"]:not([disabled])`) || $('#focus [data-step="1"]'); if (again) again.focus({ preventScroll: true });   // the buttons were redrawn: keep the place for a keyboard
+});
 $('#turn-all').addEventListener('click', () => turnAll());
 $('#again').addEventListener('click', () => { $('#draw').click(); });
-$('#copy').addEventListener('click', () => copyText(location.href, 'Link copied. It opens this same spread.'));
+// A phone has its own share sheet, so there the button opens it. Anywhere else, and if the sheet fails, the link is copied.
+const canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
+if (canShare) $('#copy').textContent = 'Share this spread';
+$('#copy').addEventListener('click', async () => {
+  if (canShare) { try { await navigator.share({ title: document.title, url: location.href }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  copyText(location.href, 'Link copied. It opens this same spread.');
+});
 $('#save').addEventListener('click', () => download(asText(), 'tarot-reading.txt'));
 
 // A link with a spread in it opens that spread, already turned.

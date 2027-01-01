@@ -1,5 +1,5 @@
 // today.js — the Today page: one day read in full at one place, and the month around it.
-import { $, esc, icon, todayIn, fromISO, iso, addDays, monthGrid, weekday, WEEKDAYS, MONTHS } from '../_kit/kit.js';
+import { $, esc, icon, onSwipe, todayIn, fromISO, iso, addDays, monthGrid, weekday, WEEKDAYS, MONTHS } from '../_kit/kit.js';
 import { panchang, dayMark, civilDay, FIRST_YEAR, LAST_YEAR } from './engine.js';
 import { mount, getPlace, placeChooser, clock, when, span, deva, dateWords, dateShort, moonSVG, moonName } from './site.js';
 
@@ -81,6 +81,7 @@ function renderDay() {
 
 function renderMonth() {
   $('#m-title').textContent = `${MONTHS[shownMonth.m - 1]} ${shownMonth.y}`;
+  const named = [];   // the month's named days, listed under the grid on a phone, where a cell has no room for a name
   const cells = monthGrid(shownMonth.y, shownMonth.m).map(c => {
     if (c.y < FIRST_YEAR || c.y > LAST_YEAR) return '<button type="button" class="out" disabled></button>';
     const k = dayMark(c, place);
@@ -88,9 +89,14 @@ function renderMonth() {
     const t = k.tithi, short = t.number === 15 ? (t.bright ? 'Full' : 'New') : `${t.bright ? 'S' : 'K'} ${t.number}`;
     const marks = [...(k.monthStart ? [{ text: k.monthStart.label, red: true }] : []), ...k.marks.filter(m => m.kind !== 'full' && m.kind !== 'new').map(m => ({ text: m.text, red: m.kind === 'sankranti' }))];
     const label = `${WEEKDAYS[weekday(c)]} ${dateWords(c)}: ${t.label}, ${k.nakshatra.name}${k.monthStart ? `, ${k.monthStart.label} begins` : ''}${k.marks.filter(m => m.kind === 'sankranti').map(m => `, ${m.text}`).join('')}`;
+    if (c.m === shownMonth.m) {
+      const what = [...(k.monthStart ? [[`${k.monthStart.label} begins`, true]] : []), ...k.marks.map(m => [m.kind === 'full' ? 'Purnima, the full moon' : m.kind === 'new' ? 'Amavasya, the new moon' : m.text, m.kind === 'sankranti'])];
+      if (what.length) named.push({ day: c, what });
+    }
     return `<button type="button" data-d="${iso(c)}" class="${c.m !== shownMonth.m ? 'out ' : ''}${same(c, today) ? 'today' : ''}" aria-pressed="${same(c, day)}" aria-label="${esc(label)}"><span class="g">${c.d}</span><span class="l${t.number === 15 ? ' first' : ''}">${short}</span>${marks.map(m => `<span class="m${m.red ? ' red' : ''}">${esc(m.text)}</span>`).join('')}</button>`;
   }).join('');
   $('#m-grid').innerHTML = WEEKDAYS.map(w => `<div class="dow" aria-hidden="true">${w.slice(0, 3)}</div>`).join('') + cells;
+  $('#m-list').innerHTML = named.map(n => `<li><button type="button" data-d="${iso(n.day)}"><b>${WEEKDAYS[weekday(n.day)].slice(0, 3)} ${n.day.d}</b><span>${n.what.map(([text, red]) => `<span class="tri"><i${red ? ' class="red"' : ''}></i>${esc(text)}</span>`).join('')}</span></button></li>`).join('') || '<li class="none">No named day this month.</li>';
 }
 function go(next, { keepMonth = false } = {}) {
   day = clamp(next);
@@ -107,6 +113,9 @@ $('#d-today').addEventListener('click', () => go(today));
 $('#d-pick').addEventListener('change', e => { const d = fromISO(e.target.value); if (d) go(d); });
 $('#m-prev').addEventListener('click', () => shiftMonth(-1));
 $('#m-next').addEventListener('click', () => shiftMonth(1));
-$('#m-grid').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) { go(fromISO(b.dataset.d), { keepMonth: true }); $('.day-hero').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } });
+const pickDay = e => { const b = e.target.closest('button[data-d]'); if (b) { go(fromISO(b.dataset.d), { keepMonth: true }); $('.day-hero').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } };
+$('#m-grid').addEventListener('click', pickDay); $('#m-list').addEventListener('click', pickDay);
+// On a phone, a sideways swipe turns the month, and on the day's own words it turns the day.
+onSwipe($('#m-grid'), n => shiftMonth(n)); onSwipe($('.day-hero'), n => go(addDays(day, n)));
 
 renderDay(); renderMonth();

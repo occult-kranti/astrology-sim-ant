@@ -26,11 +26,11 @@ function render() {
     ['Length', `${year.days} days`, year.leapMonth ? `13 months: the ${ordinal(year.leapMonth)} month comes twice` : '12 months, no leap month'],
     ['In the count of sixty', `Number ${c.index + 1}`, `The same name returns in ${y + 60} and was last used in ${y - 60}`],
   ].map(([k, v, s]) => `<div><dt>${k}</dt><dd>${esc(v)}<small>${esc(s)}</small></dd></div>`).join('');
-  $('#y-months').innerHTML = year.months.map(q => `<tr><td>${esc(q.name)}</td><td>${han(q.han)}</td><td>${dayLink(q.start)}</td><td>${q.length} <span class="muted">${q.length === 30 ? 'long' : 'short'}</span></td></tr>`).join('');
-  $('#y-fests').innerHTML = festivalsOfYear(y).map(f => `<tr><td>${esc(f.name)}<br><span class="muted small">${esc(f.why)}</span></td><td>${han(f.han)}</td><td>${esc(f.lunar)}</td><td>${dayLink(f.day)}<br><span class="muted small">${weekdayWord(f.day)}</span></td></tr>`).join('');
+  $('#y-months').innerHTML = year.months.map(q => `<tr><td>${esc(q.name)} <span class="only-phone">${han(q.han)}</span></td><td class="not-phone">${han(q.han)}</td><td>${dayLink(q.start)}</td><td>${q.length} <span class="muted">${q.length === 30 ? 'long' : 'short'}</span></td></tr>`).join('');
+  $('#y-fests').innerHTML = festivalsOfYear(y).map(f => `<tr><td>${esc(f.name)} <span class="only-phone">${han(f.han)}</span><br><span class="muted small">${esc(f.why)}</span></td><td class="not-phone">${han(f.han)}</td><td>${esc(f.lunar)}</td><td>${dayLink(f.day)}<br><span class="muted small">${weekdayWord(f.day)}</span></td></tr>`).join('');
   $('#y-terms-note').textContent = `The Sun reaches each 15° of its yearly round at these moments in ${y}. A term’s date is its date in Beijing; the last column is the same moment on your clock (${zone.replace(/_/g, ' ')}).`;
   const t = today, isNow = term => y === t.y && term === [...solarTerms(y)].reverse().find(x => x.day.m < t.m || (x.day.m === t.m && x.day.d <= t.d));
-  $('#y-terms').innerHTML = solarTerms(y).map(term => `<tr${isNow(term) ? ' class="is-now"' : ''}><td>${esc(term.name)}${isNow(term) ? ' <span class="tag">now</span>' : ''}</td><td>${han(term.han)}</td><td>${dayLink(term.day)}</td><td>${clock(term.instant, 'Asia/Shanghai')}</td><td>${esc(localDay(term.instant, zone))}, ${clock(term.instant, zone)}</td></tr>`).join('');
+  $('#y-terms').innerHTML = solarTerms(y).map(term => `<tr${isNow(term) ? ' class="is-now"' : ''}><td>${esc(term.name)} <span class="only-phone">${han(term.han)}</span>${isNow(term) ? ' <span class="tag">now</span>' : ''}</td><td class="not-phone">${han(term.han)}</td><td>${dayLink(term.day)}</td><td>${clock(term.instant, 'Asia/Shanghai')}</td><td>${esc(localDay(term.instant, zone))}, ${clock(term.instant, zone)}</td></tr>`).join('');
   $('#y-animals').innerHTML = BRANCHES.map((b, i) => {
     // the nearest year of this animal, looking forward from the year shown
     let near = y; while (yearCycle(near).animal !== b[2]) near++;

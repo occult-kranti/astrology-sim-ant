@@ -1,7 +1,7 @@
 // cards.js — the whole deck on one page, with a sheet for each card.
 import { TAROT_DECK, SUITS, COURT_RANKS } from '../../assets/js/core/data/tarot-deck.js';
 import { cardSVG } from '../../assets/js/core/tarot-face.js';
-import { $, $$, esc, icon } from '../_kit/kit.js';
+import { $, $$, esc, icon, onSwipe } from '../_kit/kit.js';
 import { mount } from './site.js';
 
 mount('cards.html');
@@ -15,6 +15,7 @@ let filter = 'all', shown = TAROT_DECK, open = -1;
 $('#filters').innerHTML = FILTERS.map(([k, label]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${k === filter}">${label}</button>`).join('');
 $('#deck').innerHTML = TAROT_DECK.map((c, i) => `<button type="button" data-i="${i}" data-group="${groupOf(c)}" data-hay="${esc(hay(c))}">${cardSVG(c)}<span>${esc(c.name)}</span></button>`).join('');
 $('#card-prev').innerHTML = icon('left'); $('#card-next').innerHTML = icon('right'); $('#card-close').innerHTML = icon('x');
+$('#card-prev2').innerHTML = `${icon('left')} The card before`; $('#card-next2').innerHTML = `The next card ${icon('right')}`;   // the same two steps, under the thumb on a phone
 
 function apply() {
   const q = $('#find').value.trim().toLowerCase();
@@ -46,6 +47,8 @@ $('#filters').addEventListener('click', e => { const b = e.target.closest('[data
 $('#find').addEventListener('input', apply);
 $('#deck').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); });
 $('#card-prev').addEventListener('click', () => step(-1)); $('#card-next').addEventListener('click', () => step(1));
+$('#card-prev2').addEventListener('click', () => step(-1)); $('#card-next2').addEventListener('click', () => step(1));
+onSwipe($('#card-dialog'), n => step(n));
 $('#card-close').addEventListener('click', () => $('#card-dialog').close());
 $('#card-dialog').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 $('#card-dialog').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));

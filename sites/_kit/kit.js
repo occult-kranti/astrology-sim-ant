@@ -35,8 +35,10 @@ export const icon = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="tr
 // ---- the three looks: the Workbench's own key and values, so one choice reads the same on each site
 const LOOKS = [['parchment', 'Paper', '#efe3c8'], ['midnight', 'Night', '#1b191c'], ['mineral', 'Blue paper', '#b2c0c4']];
 const KEY = 'wb:appearance:v1';
+// The phone browser's own bar takes the look's paper color.
+function tintBrowser(theme) { const meta = $('meta[name="theme-color"]'), look = LOOKS.find(l => l[0] === theme); if (meta && look) meta.content = look[2]; }
 function setLook(theme) {
-  document.documentElement.dataset.uiTheme = theme;
+  document.documentElement.dataset.uiTheme = theme; tintBrowser(theme);
   try { localStorage.setItem(KEY, JSON.stringify({ theme })); } catch { /* private mode: the look holds for this page */ }
   $$('.looks button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === theme)));
 }
@@ -55,6 +57,34 @@ export async function copyText(text, done = 'Copied.') {
 export function download(text, name, type = 'text/plain;charset=utf-8') {
   const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a');
   a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Calls back with 1 for a swipe to the left (go on) and -1 for a swipe to the right (go back).
+ *  Scrolling up and down is left alone, and so are the screen's edges, where the phone's own back gesture lives. */
+export function onSwipe(el, fn) {
+  if (!el) return;
+  let x0 = 0, y0 = 0, t0 = 0, live = false;
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; live = e.touches.length === 1 && t.clientX > 24 && t.clientX < window.innerWidth - 24; x0 = t.clientX; y0 = t.clientY; t0 = e.timeStamp; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (!live) return; live = false;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (e.timeStamp - t0 < 800 && Math.abs(dx) > 56 && Math.abs(dx) > 2 * Math.abs(dy)) fn(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
+
+// On a phone each table row is shown as a short block (kit.css), so every cell after the first needs its column's
+// name beside it. The name comes from the column's heading, or from data-l on that heading when a shorter one reads better.
+// The roles keep the table a table for a screen reader once its rows are no longer laid out as one.
+function labelTables(root) {
+  for (const table of $$('table.tbl', root)) {
+    const heads = $$('thead th', table), names = heads.map(th => th.dataset.l != null ? th.dataset.l : th.textContent.trim());
+    if (!table.hasAttribute('role')) { table.setAttribute('role', 'table'); $$('thead, tbody', table).forEach(g => g.setAttribute('role', 'rowgroup')); $$('thead tr', table).forEach(r => r.setAttribute('role', 'row')); heads.forEach(th => th.setAttribute('role', 'columnheader')); }
+    for (const row of $$('tbody tr', table)) {
+      if (row.hasAttribute('role')) continue;
+      row.setAttribute('role', 'row');
+      [...row.children].forEach((cell, i) => { cell.setAttribute('role', cell.tagName === 'TH' ? 'rowheader' : 'cell'); if (i && names[i]) cell.dataset.l = names[i]; });
+    }
+  }
 }
 
 /** mountSite({ id, name, nav: [{ href, label, icon, line }], current, note }) */
@@ -98,6 +128,8 @@ export function mountSite({ id, name, nav, current, note }) {
     const look = e.target.closest('[data-look]'); if (look) setLook(look.dataset.look);
   });
   const main = $('main'); if (main && !main.id) main.id = 'content';
+  tintBrowser(now);
+  if (main) { labelTables(main); new MutationObserver(() => labelTables(main)).observe(main, { childList: true, subtree: true }); }
 }
 
 // ---- small date helpers both calendars use: a civil day is { y, m, d }

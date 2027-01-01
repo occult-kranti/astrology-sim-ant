@@ -21,26 +21,27 @@
     </div>
     <img class="print" src="../../assets/img/art/chinese-zodiac.webp" width="1000" height="800" alt="Twelve small jade carvings of the animals of the Chinese zodiac.">
   </div>
-  <form class="year-nav no-print" id="y-form">
+  <form class="ctl year-nav no-print" id="y-form">
     <button type="button" class="chip" id="y-prev" aria-label="The year before"></button>
     <label class="field"><span>Year</span><input type="number" id="y-input" min="1901" max="2100" step="1" inputmode="numeric" required></label>
     <button type="button" class="chip" id="y-next" aria-label="The next year"></button>
-    <button type="submit" class="btn sm">Show</button>
-    <button type="button" class="chip" id="y-now">This year</button>
+    <button type="submit" class="btn sm ctl-go">Show</button>
+    <button type="button" class="chip ctl-wide" id="y-now">This year</button>
   </form>
+  <nav class="chips scroll jump" aria-label="On this page"><a class="chip" href="#months-title">Months</a><a class="chip" href="#fest-title">Festivals</a><a class="chip" href="#terms-title">Solar terms</a><a class="chip" href="#animals-title">The twelve animals</a></nav>
   <dl class="facts" id="y-facts"></dl>
 
   <h2 id="months-title">The months</h2>
-  <div class="scroll-x"><table class="tbl" aria-labelledby="months-title"><thead><tr><th>Month</th><th>In Chinese</th><th>Begins</th><th>Days</th></tr></thead><tbody id="y-months"></tbody></table></div>
+  <div class="scroll-x"><table class="tbl" aria-labelledby="months-title"><thead><tr><th>Month</th><th class="not-phone">In Chinese</th><th>Begins</th><th>Days</th></tr></thead><tbody id="y-months"></tbody></table></div>
 
   <h2 id="fest-title">The festivals</h2>
-  <div class="scroll-x"><table class="tbl" aria-labelledby="fest-title"><thead><tr><th>Festival</th><th>In Chinese</th><th>Chinese date</th><th>Falls on</th></tr></thead><tbody id="y-fests"></tbody></table></div>
+  <div class="scroll-x"><table class="tbl" aria-labelledby="fest-title"><thead><tr><th>Festival</th><th class="not-phone">In Chinese</th><th>Chinese date</th><th>Falls on</th></tr></thead><tbody id="y-fests"></tbody></table></div>
 
   <h2 id="terms-title">The 24 solar terms</h2>
   <p class="muted" id="y-terms-note"></p>
-  <div class="scroll-x"><table class="tbl" aria-labelledby="terms-title"><thead><tr><th>Term</th><th>In Chinese</th><th>Date in Beijing</th><th>Beijing time</th><th id="y-zone">Your time</th></tr></thead><tbody id="y-terms"></tbody></table></div>
+  <div class="scroll-x"><table class="tbl" aria-labelledby="terms-title"><thead><tr><th>Term</th><th class="not-phone">In Chinese</th><th data-l="In Beijing">Date in Beijing</th><th>Beijing time</th><th id="y-zone">Your time</th></tr></thead><tbody id="y-terms"></tbody></table></div>
 
-  <h2>The twelve animals</h2>
+  <h2 id="animals-title">The twelve animals</h2>
   <p class="muted">Each year takes the next animal. Tap one for its nearest year.</p>
   <div class="animals" id="y-animals"></div>
   <noscript><p class="note">This page needs JavaScript to work out the year.</p></noscript>
